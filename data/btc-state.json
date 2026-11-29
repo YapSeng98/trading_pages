@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-29 19:26 SGT",
+ "updated": "2026-11-29 20:20 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 58687.7,
- "priceTime": "2026-11-29 19:15 SGT",
+ "price": 59032.5,
+ "priceTime": "2026-11-29 20:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 59373.3,
   "high": 59647.1,
   "low": 58237,
-  "changeFromPrevClose": -685.7,
-  "changePct": -1.15,
+  "changeFromPrevClose": -340.8,
+  "changePct": -0.57,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -69,7 +69,7 @@
    {
     "label": "形态",
     "ok": null,
-    "text": "日线、4 小时、1 小时都没有已完成的形态"
+    "text": "1 小时对称三角形（已向下突破），只作参考"
    }
   ]
  },
@@ -107,8 +107,8 @@
    "name": "4 小时",
    "trend": "向上",
    "since": "2026-11-27 16:00 SGT",
-   "rsi": 41.9,
-   "atr": 855.96,
+   "rsi": 39.2,
+   "atr": 876.54,
    "turnsUpAbove": 62248.9,
    "turnsDownBelow": 58792.4
   },
@@ -117,8 +117,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-11-27 23:00 SGT",
-   "rsi": 28.3,
-   "atr": 324.04,
+   "rsi": 45,
+   "atr": 351.68,
    "turnsUpAbove": 59711.1,
    "turnsDownBelow": null
   },
@@ -127,23 +127,13 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-11-29 16:30 SGT",
-   "rsi": 38.6,
-   "atr": 194.48,
+   "rsi": 53,
+   "atr": 197.45,
    "turnsUpAbove": 59647.1,
-   "turnsDownBelow": null
+   "turnsDownBelow": 58237
   }
  ],
  "resistance": [
-  {
-   "price": 58792.4,
-   "what": "4小时前低、4小时区间底",
-   "strength": 4
-  },
-  {
-   "price": 58934.6,
-   "what": "昨日低点、4小时近期小低点",
-   "strength": 4
-  },
   {
    "price": 59126.7,
    "what": "1小时向下突破位",
@@ -158,13 +148,33 @@
    "price": 59711.1,
    "what": "1小时前高",
    "strength": 1
+  },
+  {
+   "price": 60266,
+   "what": "昨日高点、4小时区间中点",
+   "strength": 4
+  },
+  {
+   "price": 61622.4,
+   "what": "4小时向上转折位",
+   "strength": 1
   }
  ],
  "support": [
   {
+   "price": 58934.6,
+   "what": "昨日低点、4小时近期小低点",
+   "strength": 4
+  },
+  {
+   "price": 58792.4,
+   "what": "4小时前低",
+   "strength": 2
+  },
+  {
    "price": 58237,
-   "what": "1小时区间底",
-   "strength": 1
+   "what": "4小时区间底、1小时区间底",
+   "strength": 3
   },
   {
    "price": 55130,
