@@ -114,9 +114,10 @@ def analyse(res):
 def main():
     try:
         with open(OUT_JSON, encoding="utf-8") as f:
-            old = json.load(f).get("quotes", {})
+            old_doc = json.load(f)
     except (OSError, ValueError):
-        old = {}
+        old_doc = {}
+    old = old_doc.get("quotes", {})
 
     quotes, failed = {}, []
     for tk in tickers():
@@ -141,12 +142,17 @@ def main():
         print("No ticker could be fetched; leaving the data files untouched.", file=sys.stderr)
         return 1
 
-    if not failed and quotes == old:
-        print("No price has changed since the last run; data files left as they are.")
-        return 0
+    # `checked` is the time of this run, `updated` the time a price last changed. A run that finds nothing new (a weekend,
+    # a holiday) still writes `checked`, so the home page's status card can tell a quiet market from a job that stopped
+    # (2026-11-29: the card said 停了 on a Saturday while the job had run twice on time and found Friday's closes in place).
+    now = datetime.now(SGT).strftime("%Y-%m-%d %H:%M SGT")
+    same = not failed and quotes == old
+    if same:
+        print("No price has changed since the last run; only the check time is written.")
 
     data = {
-        "updated": datetime.now(SGT).strftime("%Y-%m-%d %H:%M SGT"),
+        "updated": old_doc.get("updated", now) if same else now,
+        "checked": now,
         "source": "Yahoo Finance chart API, daily bars",
         "failed": failed,
         "quotes": quotes,
@@ -158,7 +164,7 @@ def main():
     with open(OUT_JS, "w", encoding="utf-8") as f:
         f.write("// Written by scripts/update_quotes.py. Do not edit by hand.\n")
         f.write("window.STOCK_QUOTES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    print("Wrote %d quotes (%d fresh, %d failed) at %s" % (len(quotes), fresh, len(failed), data["updated"]))
+    print("Wrote %d quotes (%d fresh, %d failed); checked %s, prices last changed %s" % (len(quotes), fresh, len(failed), data["checked"], data["updated"]))
     return 0
 
 

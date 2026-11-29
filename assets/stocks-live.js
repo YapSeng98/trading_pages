@@ -134,7 +134,7 @@
     });
     el.className = "fresh" + (oldest > 5 ? " old" : "");
     var stale = (META.failed || []).length;
-    el.appendChild(h("span", { class: "when", text: EN ? (oldest > 5 ? "market data over 5 days old · " : "") + (stale ? stale + " without new data · " : "") + "fetched " + META.updated : (oldest > 5 ? "行情已超过 5 天没更新 · " : "") + (stale ? stale + " 只没取到新数据 · " : "") + "数据抓取于 " + META.updated }));
+    el.appendChild(h("span", { class: "when", text: EN ? (oldest > 5 ? "market data over 5 days old · " : "") + (stale ? stale + " without new data · " : "") + "fetched " + (META.checked || META.updated) : (oldest > 5 ? "行情已超过 5 天没更新 · " : "") + (stale ? stale + " 只没取到新数据 · " : "") + "数据抓取于 " + (META.checked || META.updated) }));
   }
 
   // ---------- review table ----------
