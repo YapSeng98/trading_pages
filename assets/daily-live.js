@@ -16,25 +16,25 @@
     .replace("等小周期转多", "Waiting for the small timeframes to turn up").replace("等小周期转空", "Waiting for the small timeframes to turn down").replace(/回调中 · 大方向向上/, "Pullback · big trend up").replace(/反弹中 · 大方向向下/, "Bounce · big trend down").replace("先观望", "Wait"); }
   function trendEn(t) { return !EN ? t : t === "向上" ? "up" : t === "向下" ? "down" : t; }
   var css = "#since-note{min-width:0}" +
-    ".since{background:var(--bg2,#15151C);border:1px solid var(--border,#282833);border-left:3px solid var(--gold,#D4A72C);border-radius:14px;padding:14px 18px}" +
-    ".since .hd{font-size:13.5px;color:var(--white,#F6F5F3);line-height:1.6}" +
+    ".since{background:var(--bg2,#11151C);border:1px solid var(--border,#212833);border-left:3px solid var(--gold,#D4A72C);border-radius:14px;padding:14px 18px}" +
+    ".since .hd{font-size:13.5px;color:var(--white,#E8ECF2);line-height:1.6}" +
     ".since .hd b{font-family:'IBM Plex Mono',monospace;font-weight:600}" +
     ".since ul{list-style:none;margin:8px 0 0;padding:0}" +
-    ".since li{position:relative;padding:5px 0 5px 18px;font-size:13px;line-height:1.65;color:var(--text,#C9C4BD);border-top:1px solid rgba(255,255,255,.05)}" +
+    ".since li{position:relative;padding:5px 0 5px 18px;font-size:13px;line-height:1.65;color:var(--text,#AEB7C4);border-top:1px solid rgba(255,255,255,.05)}" +
     ".since li::before{content:'›';position:absolute;left:4px;top:4px;color:var(--gold,#D4A72C);font-weight:700}" +
-    ".since li.hot{color:var(--white,#F6F5F3)} .since li.hot::before{content:'!';color:var(--bear,#F87171)}" +
-    ".since .ft{font-size:11.5px;color:var(--dim,#8A857E);margin-top:8px}" +
+    ".since li.hot{color:var(--white,#E8ECF2)} .since li.hot::before{content:'!';color:var(--bear,#F87171)}" +
+    ".since .ft{font-size:11.5px;color:var(--dim,#7B8595);margin-top:8px}" +
     ".since .up,.lv-tag.up,.tf-now.up{color:var(--bull,#34D399)} .since .dn,.lv-tag.dn,.tf-now.dn{color:var(--bear,#F87171)}" +
-    ".lv-tag{display:inline-block;font:600 10.5px/1 'Noto Sans SC',sans-serif;padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;background:rgba(255,255,255,.06)}" +
+    ".lv-tag{display:inline-block;font:600 10.5px/1 'Inter','Noto Sans SC',sans-serif;padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;background:rgba(255,255,255,.06)}" +
     ".lv-tag.dn{background:rgba(248,113,113,.13)} .lv-tag.up{background:rgba(52,211,153,.13)} .lv-tag.near{color:var(--gold-lt,#E6BE55);background:rgba(212,167,44,.12)}" +
     ".lvl-table tr.lv-now td{background:rgba(212,167,44,.09)} .lvl-table tr.lv-now .lvl-price{color:var(--gold-lt,#E6BE55)}" +
     ".lvl-table tr.lv-crossed .lvl-price{opacity:.75}" +
-    ".tf-now{display:block;font:600 11px/1.4 'Noto Sans SC',sans-serif;margin-top:6px;white-space:nowrap}" +
-    ".tf-now.same{color:var(--dim,#8A857E);font-weight:500}" +
+    ".tf-now{display:block;font:600 11px/1.4 'Inter','Noto Sans SC',sans-serif;margin-top:6px;white-space:nowrap}" +
+    ".tf-now.same{color:var(--dim,#7B8595);font-weight:500}" +
     ".tf-table tr.tf-turned td{background:rgba(248,113,113,.06)}" +
     "@media(max-width:760px){.lvl-table tr.lv-now{background:rgba(212,167,44,.09);border-radius:8px}.tf-table tr.tf-turned{background:rgba(248,113,113,.06);border-radius:8px}" +
     ".lvl-table tr.lv-now td,.tf-table tr.tf-turned td{background:none}.biasbar.short .badge:not(.biaslabel + .badge){display:none}}" +
-    ".bias-more{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--gold-lt,#E6BE55);font:600 12px/1 'Noto Sans SC',sans-serif;cursor:pointer;padding:2px 0}" +
+    ".bias-more{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--gold-lt,#E6BE55);font:600 12px/1 'Inter','Noto Sans SC',sans-serif;cursor:pointer;padding:2px 0}" +
     "@media(min-width:761px){.bias-more{display:none}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -192,7 +192,7 @@
     var box = el("div", "tradingview-widget-container"), inner = el("div", "tradingview-widget-container__widget");
     box.style.height = "100%"; inner.style.height = "100%"; box.appendChild(inner);
     var sc = document.createElement("script"); sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"; sc.async = true;
-    sc.textContent = JSON.stringify({ autosize: true, symbol: host.dataset.symbol || "OANDA:XAUUSD", interval: host.dataset.interval || "60", timezone: "Asia/Singapore", theme: "dark", style: "1", locale: "en", backgroundColor: "#15151C", hide_side_toolbar: false, allow_symbol_change: true, support_host: "https://www.tradingview.com" });
+    sc.textContent = JSON.stringify({ autosize: true, symbol: host.dataset.symbol || "OANDA:XAUUSD", interval: host.dataset.interval || "60", timezone: "Asia/Singapore", theme: "dark", style: "1", locale: "en", backgroundColor: "#11151C", hide_side_toolbar: false, allow_symbol_change: true, support_host: "https://www.tradingview.com" });
     box.appendChild(sc); host.appendChild(box);
   }
 

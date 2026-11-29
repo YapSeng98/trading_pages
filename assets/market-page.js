@@ -557,7 +557,7 @@
     if (inR(e) && s !== null) { var ys = Math.max(T, Math.min(H - B, y(s))); sv("rect", { x: wx, y: Math.min(y(e), ys), width: W - R - wx, height: Math.abs(y(e) - ys), fill: "var(--m-bear)", "fill-opacity": 0.1 }, svg); }
     var far = t2 !== null ? t2 : t1;
     if (inR(e) && far !== null) { var yf = Math.max(T, Math.min(H - B, y(far))); sv("rect", { x: wx, y: Math.min(y(e), yf), width: W - R - wx, height: Math.abs(y(e) - yf), fill: "var(--m-bull)", "fill-opacity": 0.1 }, svg); }
-    [["entry", e, "var(--m-blue)", "#0A0A0F", tx("入场", "Entry")], ["stop", s, "var(--m-bear)", "#FFFFFF", tx("止损", "Stop")], ["tp1", t1, "var(--m-bull)", "#0A0A0F", tx("目标1", "TP1")], ["tp2", t2, "var(--m-bull)", "#0A0A0F", tx("目标2", "TP2")]].forEach(function (d) {
+    [["entry", e, "var(--m-blue)", "#0B0E13", tx("入场", "Entry")], ["stop", s, "var(--m-bear)", "#FFFFFF", tx("止损", "Stop")], ["tp1", t1, "var(--m-bull)", "#0B0E13", tx("目标1", "TP1")], ["tp2", t2, "var(--m-bull)", "#0B0E13", tx("目标2", "TP2")]].forEach(function (d) {
       if (!inR(d[1])) return;
       sv("line", { x1: L, x2: W - R, y1: y(d[1]), y2: y(d[1]), stroke: d[2], "stroke-width": 1.5 }, svg);
       tags.push({ y: y(d[1]), text: Math.round(d[1]).toLocaleString("en-US"), fill: d[2], ink: d[3] });
@@ -567,11 +567,11 @@
     palList().forEach(function (a) {                                            // your price alerts that are still waiting
       var p = sh(a.price); if (a.at || !inR(p)) return;
       sv("line", { x1: L, x2: W - R, y1: y(p), y2: y(p), stroke: "#A78BFA", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
-      tags.push({ y: y(p), text: "🔔" + Math.round(p).toLocaleString("en-US"), fill: "#A78BFA", ink: "#0A0A0F" });
+      tags.push({ y: y(p), text: "🔔" + Math.round(p).toLocaleString("en-US"), fill: "#A78BFA", ink: "#0B0E13" });
     });
     if (inR(price)) {
       sv("line", { x1: L, x2: W - R, y1: y(price), y2: y(price), stroke: "var(--m-gold)", "stroke-width": 1.25 }, svg);
-      tags.push({ y: y(price), text: fmt(price, 1), fill: "var(--m-gold)", ink: "#0A0A0F" });
+      tags.push({ y: y(price), text: fmt(price, 1), fill: "var(--m-gold)", ink: "#0B0E13" });
     }
 
     // labels: strongest first, skip any that would collide
@@ -2314,6 +2314,8 @@
     if (r) { ev.preventDefault(); showRead(r, true); history.replaceState(null, "", "#read-" + r); }
     if (t) { showTab(t); }
   }); });
+  // the home page's record card links here (2026-11-29): open the 成绩记录 tab and go to it
+  if (location.hash === "#record" && $("dtabs")) setTimeout(function () { showTab("proof"); $("dtabs").scrollIntoView({ block: "start" }); }, 600);
   (function () {
     if (!$("read")) return;                                                     // btc.html has no written brief
     var m = location.hash.match(/^#read-(daily|news|risk)$/);

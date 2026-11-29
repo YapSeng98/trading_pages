@@ -8,12 +8,12 @@
 <script src="assets/i18n.js?v=2"></script>
 <title>黄金 XAU/USD · 实时结论、分析与计划 · Trading Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0A0A0F">
+<meta name="theme-color" content="#0B0E13">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23D4A72C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://freeserv.dukascopy.com">
 <link rel="preconnect" href="https://data-api.binance.vision" crossorigin>
 <style>
@@ -22,18 +22,18 @@
   --bear:#F87171;--bull:#34D399;--blue:#60A5FA;--violet:#9B8CF0;--neut:#94A3B8;
   /* chart marks: validated for colour-blind separation on --bg2 (text keeps the tokens above) */
   --m-bull:#0ab074;--m-bear:#db2943;--m-gold:#c08a11;--m-blue:#3690e3;
-  --bg:#0A0A0F;--bg2:#15151C;--bg3:#1E1E27;--bg4:#2B2B36;
+  --bg:#0B0E13;--bg2:#11151C;--bg3:#171C25;--bg4:#202733;
   --glass-brd:rgba(255,255,255,.075);
-  --border:#282833;--border-2:#37374553;--text:#C9C4BD;--dim:#8A857E;--ink:#F6F5F3;
+  --border:#212833;--border-2:#2C3442;--text:#AEB7C4;--dim:#7B8595;--ink:#E8ECF2;
   --r-lg:22px;--r-md:14px;--r-sm:10px;
   --shadow-sm:0 1px 2px rgba(0,0,0,.5),0 2px 12px rgba(0,0,0,.35);
   --shadow-md:0 4px 12px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.5);
   --shadow-gold:0 6px 30px rgba(212,167,44,.16);
-  --f-d:'Space Grotesk','Noto Sans SC',sans-serif;--f-m:'IBM Plex Mono',monospace;
+  --f-d:'Inter','Noto Sans SC',sans-serif;--f-m:'IBM Plex Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;font-size:14px;line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased;position:relative}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans SC',sans-serif;font-size:14px;line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased;position:relative}
 body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 900px 500px at 50% 0%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 900px 500px at 50% 0%,#000,transparent 75%)}
 button,input,textarea,select{font:inherit;color:inherit}
 
@@ -45,7 +45,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 /* ── top accent + sticky glass nav ── */
 .topstrip{height:3px;background:linear-gradient(90deg,#8A6B28,#E8C96D,#C9A84C,#F59E0B,#8A6B28);background-size:220% 100%}
-.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(10,10,15,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(11,14,19,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
 .navbar .brand{display:flex;align-items:center;gap:9px;font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:-.3px;margin-right:auto;white-space:nowrap;flex-shrink:0}
 .navbar .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#E8C96D,var(--gold));box-shadow:0 0 0 3px rgba(184,134,11,.15)}
 .navbar a.nl{font-size:12.5px;color:var(--dim);text-decoration:none;padding:7px 13px;border-radius:999px;transition:all .18s}
@@ -115,7 +115,7 @@ body.refreshing .live-data{opacity:.72;transition:opacity .2s}
 .hn,.st-n{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-d);color:#17130A;background:linear-gradient(135deg,#E8C96D,var(--gold));flex-shrink:0}
 .st-n.done{background:var(--m-bull);color:#04130d} .st-n.bad{background:var(--m-bear);color:#fff} .st-n.na{background:var(--bg4);color:var(--dim)}
 .howto .btn{margin-left:auto}
-.gnav{position:sticky;top:var(--navh,54px);z-index:40;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:-6px 0 -4px;background:linear-gradient(var(--bg) 70%,rgba(10,10,15,0))}
+.gnav{position:sticky;top:var(--navh,54px);z-index:40;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:-6px 0 -4px;background:linear-gradient(var(--bg) 70%,rgba(11,14,19,0))}
 .gnav::-webkit-scrollbar{display:none}
 .gnav a{flex:none;font-size:12px;color:var(--dim);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg2);transition:color .15s,border-color .15s}
 .gnav a:hover,.gnav a.on{color:var(--gold-lt);border-color:rgba(212,167,44,.45)}
@@ -308,7 +308,7 @@ details.tbl th:first-child,details.tbl td:first-child{text-align:left}
 .cand .ct{font-size:12.5px;color:var(--ink);font-weight:500;line-height:1.45}
 .cand .cd{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.5}
 .cand .cr{text-align:right;font-family:var(--f-m);font-size:12px;font-weight:600;color:var(--gold-lt);white-space:nowrap}
-.cand .cr small{display:block;font-family:'Noto Sans SC',sans-serif;font-size:10px;font-weight:400;color:var(--dim)}
+.cand .cr small{display:block;font-family:'Inter','Noto Sans SC',sans-serif;font-size:10px;font-weight:400;color:var(--dim)}
 .side-seg{display:flex;width:100%}
 .side-seg button{flex:1;padding:10px 14px;font-size:13px}
 .side-seg button[aria-pressed="true"].long{background:rgba(52,211,153,.14);color:var(--bull);box-shadow:0 0 0 1px rgba(52,211,153,.35) inset}
@@ -448,7 +448,7 @@ table.mx{width:100%;border-collapse:collapse;min-width:700px}
 .ladder li.now .bar{background:var(--m-gold)} .ladder li.now b{color:var(--gold-lt)}
 .ladder li.act{grid-template-columns:1fr;background:var(--bg3);cursor:default;padding:8px;border-top:0}
 .ladder li.act .quick{flex-wrap:wrap}
-.ladder li.act .quick button{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:500;padding:7px 10px}
+.ladder li.act .quick button{font-family:'Inter','Noto Sans SC',sans-serif;font-size:11px;font-weight:500;padding:7px 10px}
 .str{display:inline-flex;gap:2px;margin-left:7px;vertical-align:middle} .str i{width:4px;height:9px;border-radius:1px;background:var(--bg4)} .str i.on{background:var(--gold)}
 .zl{display:grid;gap:8px}
 .zi{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:var(--r-sm);background:var(--bg3);border:1px solid var(--border)}
@@ -532,12 +532,12 @@ footer .disc strong{color:var(--text)}
 .v-alert{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:rgba(255,255,255,.02);font-size:12.5px;line-height:1.6;color:var(--text)}
 .v-alert.on{border-color:rgba(212,167,44,.4);background:rgba(212,167,44,.06)}
 .v-alert .t{flex:1 1 260px;min-width:0}.v-alert b{color:var(--ink)}
-.v-price .gapl{margin-top:6px;color:#E6BE55;font:500 12px/1.6 'Noto Sans SC',sans-serif;letter-spacing:0;text-transform:none}
+.v-price .gapl{margin-top:6px;color:#E6BE55;font:500 12px/1.6 'Inter','Noto Sans SC',sans-serif;letter-spacing:0;text-transform:none}
 .v-palert{margin-top:12px;padding:12px 14px;border:1px solid rgba(167,139,250,.3);border-radius:var(--r-md);background:rgba(167,139,250,.045);font-size:12.5px;line-height:1.6}
 .v-palert .pa-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.v-palert .pa-h b{color:var(--ink)}
 .v-palert .pa-s{color:var(--dim);margin:3px 0 9px}
 .pa-mode{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.pa-mode button,.pa-pick{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#C9C4BD;font:500 12px/1.25 'Noto Sans SC',sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
+.pa-mode button,.pa-pick{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#AEB7C4;font:500 12px/1.25 'Inter','Noto Sans SC',sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
 .pa-mode button[aria-pressed="true"]{border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.16);color:#DDD6FE}
 .pa-pick:hover{border-color:rgba(167,139,250,.5)}.pa-pick.on{border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.1);color:#DDD6FE;cursor:default}
 .pa-add{display:flex;gap:8px;margin-bottom:8px}
@@ -630,9 +630,9 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 /* phones: the bars that scroll sideways fade at the right edge, so it is clear there is more */
 @media(max-width:640px){.navbar{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:38px}.gnav,#dtabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:38px}}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0A0A0F!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0B0E13!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -965,12 +965,12 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 <script src="assets/xau-feed.js?v=11"></script>
 <script src="assets/xau-engine.js?v=6"></script>
 <script src="assets/xau-plan.js?v=20"></script>
-<script src="assets/pattern-chart.js?v=5"></script>
-<script src="assets/pattern-guide.js?v=2"></script>
-<script src="assets/alert-kit.js?v=5"></script>
+<script src="assets/pattern-chart.js?v=6"></script>
+<script src="assets/pattern-guide.js?v=3"></script>
+<script src="assets/alert-kit.js?v=6"></script>
 <script>window.MARKET = { id: "xau" };   // gold: the defaults in assets/market-page.js</script>
-<script src="assets/market-page.js?v=42"></script>
-<script src="assets/drivers.js?v=3" defer></script>
+<script src="assets/market-page.js?v=43"></script>
+<script src="assets/drivers.js?v=4" defer></script>
 <script src="assets/site.js?v=7" defer></script>
 </body>
 </html>

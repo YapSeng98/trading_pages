@@ -71,11 +71,11 @@
     mk("polygon", { points: line.join(" ") + " " + X(pts.length - 1).toFixed(1) + "," + (H - B) + " " + L + "," + (H - B), fill: "url(#g7g)" }, svg);
     mk("polyline", { points: line.join(" "), fill: "none", stroke: "#D4A72C", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     pts.forEach(function (p, i) {
-      mk("circle", { cx: X(i).toFixed(1), cy: Y(p.v).toFixed(1), r: i === pts.length - 1 ? "3.5" : "2", fill: "#D4A72C", stroke: "#15151C", "stroke-width": "1" }, svg);
-      mk("text", { x: i === 0 ? "0" : X(i).toFixed(1), y: H - 3, fill: "#8A857E", "font-size": "11", "font-family": "'IBM Plex Mono',monospace", "text-anchor": i === 0 ? "start" : "middle" }, svg).textContent = p.d;
+      mk("circle", { cx: X(i).toFixed(1), cy: Y(p.v).toFixed(1), r: i === pts.length - 1 ? "3.5" : "2", fill: "#D4A72C", stroke: "#11151C", "stroke-width": "1" }, svg);
+      mk("text", { x: i === 0 ? "0" : X(i).toFixed(1), y: H - 3, fill: "#7B8595", "font-size": "11", "font-family": "'IBM Plex Mono',monospace", "text-anchor": i === 0 ? "start" : "middle" }, svg).textContent = p.d;
     });
     var last = pts[pts.length - 1];
-    mk("text", { x: (X(pts.length - 1) + 5).toFixed(1), y: (Y(last.v) + 3).toFixed(1), fill: "#F6F5F3", "font-size": "11", "font-weight": "700", "font-family": "'Space Grotesk',monospace" }, svg).textContent = "$" + fmt(last.v, 0);
+    mk("text", { x: (X(pts.length - 1) + 5).toFixed(1), y: (Y(last.v) + 3).toFixed(1), fill: "#E8ECF2", "font-size": "11", "font-weight": "700", "font-family": "'Inter',monospace" }, svg).textContent = "$" + fmt(last.v, 0);
     set("g7-range", tr("低 $", "Low $") + fmt(lo, 0) + tr(" · 高 $", " · High $") + fmt(hi, 0));
   }
   function drawScore(sc) {
@@ -83,9 +83,9 @@
     var cx = 85, cy = 82, r = 58, pt = function (p) { var a = Math.PI * (1 - p); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
     var arc = function (p0, p1, color) { var s = pt(Math.min(p0, p1)), e = pt(Math.max(p0, p1)); mk("path", { d: "M" + s[0].toFixed(1) + " " + s[1].toFixed(1) + " A" + r + " " + r + " 0 0 1 " + e[0].toFixed(1) + " " + e[1].toFixed(1), fill: "none", stroke: color, "stroke-width": 10, "stroke-linecap": "round" }, svg); };
     var p = (Math.max(-10, Math.min(10, sc)) + 10) / 20;
-    arc(0, 1, "#2B2B36"); if (sc !== 0) arc(0.5, p, sc > 0 ? "#0ab074" : "#db2943");
-    mk("text", { x: cx, y: cy - 8, fill: "#F6F5F3", "font-size": "22", "font-weight": "700", "font-family": "'Space Grotesk',monospace", "text-anchor": "middle" }, svg).textContent = sgn(sc, 0);
-    mk("text", { x: cx, y: cy + 8, fill: "#8A857E", "font-size": "8.5", "font-family": "'IBM Plex Mono',monospace", "text-anchor": "middle" }, svg).textContent = scoreWord(sc) + tr(" · 范围 ±10", " · range ±10");
+    arc(0, 1, "#202733"); if (sc !== 0) arc(0.5, p, sc > 0 ? "#0ab074" : "#db2943");
+    mk("text", { x: cx, y: cy - 8, fill: "#E8ECF2", "font-size": "22", "font-weight": "700", "font-family": "'Inter',monospace", "text-anchor": "middle" }, svg).textContent = sgn(sc, 0);
+    mk("text", { x: cx, y: cy + 8, fill: "#7B8595", "font-size": "8.5", "font-family": "'IBM Plex Mono',monospace", "text-anchor": "middle" }, svg).textContent = scoreWord(sc) + tr(" · 范围 ±10", " · range ±10");
   }
 
   function paint() {
@@ -184,32 +184,129 @@
       paint();
     }).catch(function () {});
   }
-  // what's moving gold this week (data/drivers.json): the short list; the full card is on the gold page
-  var DRV = { dxy: tr("美元指数", "US dollar index"), us10y: tr("美债 10 年收益率", "US 10-year yield"), real10y: tr("10 年实际收益率", "10-year real yield"), oil: tr("原油", "Crude oil"), silver: tr("白银", "Silver"), spx: tr("标普 500", "S&P 500") };
-  function spark(vals) {
-    var svg = mk("svg", { viewBox: "0 0 64 20", preserveAspectRatio: "none", "aria-hidden": "true" }); if (!vals || vals.length < 2) return svg;
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), r = hi - lo || 1;
-    mk("polyline", { points: vals.map(function (v, i) { return (i * 64 / (vals.length - 1)).toFixed(1) + "," + (2 + 16 * (1 - (v - lo) / r)).toFixed(1); }).join(" "), fill: "none", stroke: "#E6BE55", "stroke-width": "1.4", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }, svg);
+  // ---------- 市场行情: the market board (2026-11-29, owner: "make looks more professional and the data showing is useful") ----------
+  // One row of the markets around gold, as on a terminal: Bitcoin (data/btc-state.json) and the six drivers
+  // (data/drivers.json), each with its price, the day's move, the week's move, the last 20 closes, and for the dollar and
+  // the two yields which way the week's move usually pushes gold. Gold itself is the card below it. A market that was
+  // trading when the data job last ran shows that price and its move since the last close ("盘中 HH:MM"); while Yahoo has
+  // not yet published the last session's close (`now.wait`) the cell keeps the last close, so a move is never mislabelled
+  // as today's. Context, never a signal. It replaced the home page's drivers card, which listed the same markets.
+  var BQ = [
+    { id: "btc", zh: "比特币", en: "Bitcoin", sym: "BTCUSDT", d: 0, href: "btc.html" },
+    { id: "dxy", zh: "美元指数", en: "Dollar index", sym: "DXY", d: 2, push: -1 },
+    { id: "us10y", zh: "美债 10 年", en: "US 10-year", sym: "US10Y", d: 3, push: -1 },
+    { id: "real10y", zh: "实际利率", en: "Real yield", sym: "DFII10", d: 2, push: -1 },
+    { id: "oil", zh: "原油", en: "Crude oil", sym: "WTI", d: 2 },
+    { id: "silver", zh: "白银", en: "Silver", sym: "SI", d: 2 },
+    { id: "spx", zh: "标普 500", en: "S&P 500", sym: "SPX", d: 0 }
+  ];
+  function bqChg(kind, v) {
+    if (typeof v !== "number" || !isFinite(v)) return { t: "—", c: "" };
+    if (kind === "pp") { var bp = Math.round(v * 100); return { t: (bp > 0 ? "+" : bp < 0 ? "−" : "") + Math.abs(bp) + " bp", c: bp > 0 ? "up" : bp < 0 ? "dn" : "" }; }
+    return { t: sgn(v, 2) + "%", c: v > 0 ? "up" : v < 0 ? "dn" : "" };
+  }
+  function spark(vals, color) {
+    var svg = mk("svg", { viewBox: "0 0 100 24", preserveAspectRatio: "none", "aria-hidden": "true" }); if (!vals || vals.length < 2) return svg;
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), r = hi - lo || 1, pts = vals.map(function (v, i) { return (i * 100 / (vals.length - 1)).toFixed(1) + "," + (2 + 20 * (1 - (v - lo) / r)).toFixed(1); });
+    mk("polygon", { points: "0,24 " + pts.join(" ") + " 100,24", fill: color, "fill-opacity": ".09", stroke: "none" }, svg);
+    mk("polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": "1.4", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }, svg);
     return svg;
   }
-  function paintDrivers(d) {
-    var top = $("hub-drv-top"), ul = $("hub-drv"); if (!top || !ul) return;
-    var rows = (d && d.series) || [], gold = rows.filter(function (s) { return s.id === "gold"; })[0];
-    while (ul.firstChild) ul.removeChild(ul.firstChild); while (top.firstChild) top.removeChild(top.firstChild);
-    if (!gold) { top.textContent = tr("驱动因素的数据暂时读不到。", "The drivers data is not available right now."); return; }
-    var ch = function (s) { var v = s.chg1w; if (typeof v !== "number") return ["—", ""]; if (s.kind === "pp") { var bp = Math.round(v * 100); return [(bp > 0 ? "+" : bp < 0 ? "−" : "") + Math.abs(bp) + " bp", bp > 0 ? "up" : bp < 0 ? "dn" : ""]; } return [sgn(v, 2) + "%", v > 0 ? "up" : v < 0 ? "dn" : ""]; };
-    var g = ch(gold); top.appendChild(document.createTextNode(tr("黄金（期货）这一周 ", "Gold (futures) this week "))); top.appendChild(el("b", g[1], g[0]));
-    var gn = gold.now && !gold.now.wait && typeof gold.now.chg === "number" ? gold.now : null;   // trading when the data job last ran: today's move so far (`wait`: the last session's close is not out yet, so it would not be today's)
-    if (gn) { top.appendChild(document.createTextNode(tr(" · 今天 ", " · today "))); top.appendChild(el("b", gn.chg > 0 ? "up" : gn.chg < 0 ? "dn" : "", sgn(gn.chg, 2) + "%")); }
-    rows.forEach(function (s) {
-      if (!DRV[s.id]) return;
-      var li = el("li"), c = ch(s), nm = el("span", "nm", DRV[s.id]), push = { dxy: -1, us10y: -1, real10y: -1 }[s.id];   // a rising dollar or yield usually weighs on gold
-      if (push && typeof s.chg1w === "number" && s.chg1w !== 0) nm.appendChild(el("em", null, s.chg1w * push < 0 ? tr("不利", "headwind") : tr("有利", "tailwind")));
-      li.appendChild(nm); li.appendChild(spark(s.spark)); li.appendChild(el("b", c[1], c[0])); ul.appendChild(li);
-    });
-    set("hub-drv-ft", tr("日收盘到 ", "Daily closes to ") + gold.date + (gn ? tr(" · 盘中 ", " · intraday ") + String(gn.at).slice(5, 16) : "") + tr(" · 参考，不是信号", " · context, not a signal"));
+  function hm(t) { var m = String(t || "").match(/(\d{2}):(\d{2})/); return m ? m[1] + ":" + m[2] : ""; }
+  function md(t) { var m = String(t || "").match(/\d{4}-(\d{2})-(\d{2})/); return m ? (+m[1]) + "/" + (+m[2]) : ""; }
+  function bqCell(q, o) {
+    var c = el(q.href ? "a" : "div", "bq" + (o ? "" : " ld")); if (q.href) c.href = q.href;
+    var h = el("div", "bq-h"); h.appendChild(el("b", null, EN ? q.en : q.zh)); h.appendChild(el("small", null, q.sym)); c.appendChild(h);
+    if (!o) { c.appendChild(el("div", "bq-p", "—")); c.appendChild(el("div", "bq-c", tr("载入中…", "Loading…"))); return c; }
+    c.appendChild(el("div", "bq-p", fmt(o.px, q.d) + (o.kind === "pp" ? "%" : "")));
+    var d1 = bqChg(o.kind, o.d1), row = el("div", "bq-c"); row.appendChild(el("b", d1.c, d1.t));
+    var w = bqChg(o.kind, o.w1), ws = el("span", null, tr("1周 ", "1W ") + w.t); row.appendChild(ws); c.appendChild(row);
+    var sp = (o.spark || []).slice(-20), col = sp.length > 1 && sp[sp.length - 1] < sp[0] ? "#F87171" : "#34D399"; c.appendChild(spark(sp, col));
+    var f = el("div", "bq-f", o.when);
+    if (q.push && typeof o.w1 === "number" && o.w1 !== 0) { f.appendChild(document.createTextNode(" · ")); var hw = o.w1 * q.push < 0; f.appendChild(el("em", hw ? "hw" : "tw", hw ? tr("金价逆风", "headwind") : tr("金价顺风", "tailwind"))); f.title = tr("这一周的走向通常对金价" + (hw ? "不利" : "有利"), "This week's move usually " + (hw ? "weighs on" : "supports") + " gold"); }
+    c.title = (EN ? q.en : q.zh) + " · " + o.src + (sp.length > 1 ? tr(" · 曲线：近 " + sp.length + " 个收盘", " · line: last " + sp.length + " closes") : "");
+    c.appendChild(f); return c;
   }
-  function loadFiles() { get("data/drivers.json").then(function (d) { S.drv = d; paintDrivers(d); paintSys(); }); return Promise.all([get("data/xau-state.json"), get("data/calendar.json")]).then(function (r) { S.state = r[0]; S.cal = r[1]; S.tried = true; paint(); paintSys(); }); }
+  function paintBoard() {
+    var box = $("hub-board"); if (!box) return;
+    var d = S.drv, b = S.btc, rows = (d && d.series) || [], by = {};
+    rows.forEach(function (r) { by[r.id] = r; });
+    while (box.firstChild) box.removeChild(box.firstChild);
+    BQ.forEach(function (q) {
+      var o = null;
+      if (q.id === "btc" && b && typeof b.price === "number") {
+        var rd = (b.recentDays || []).map(function (x) { return x.close; }), t = b.today || {}, wk = rd.length >= 7 ? rd[rd.length - 7] : null;
+        o = { px: b.price, kind: "pct", d1: t.changePct, w1: wk ? (b.price / wk - 1) * 100 : null, spark: rd.concat([b.price]), src: tr("币安", "Binance"),
+          when: tr("UTC 日 · ", "UTC day · ") + hm(b.priceTime) + " SGT" };
+      } else if (by[q.id]) {
+        var s = by[q.id], n = s.now && typeof s.now.price === "number" && !s.now.wait && typeof s.now.chg === "number" ? s.now : null;
+        o = { px: n ? n.price : s.last, kind: s.kind, d1: n ? n.chg : s.chg1d, w1: s.chg1w, spark: (s.spark || []).concat(n ? [n.price] : []), src: s.source + " " + s.symbol,
+          when: n ? tr("盘中 ", "live ") + hm(n.at) : md(s.date) + (q.push && s.chg1w ? "" : tr(" 收盘", " close")) };   // the headwind tag needs the room
+      }
+      box.appendChild(bqCell(q, o));
+    });
+    var info = el("div", "bq info"), p1 = el("p"), p2 = el("p");
+    p1.appendChild(el("b", null, tr("数据时间", "Data as of"))); p1.appendChild(el("br")); p1.appendChild(document.createTextNode(d ? String(d.updated || "").slice(5, 16) + " SGT" : "—"));
+    p2.textContent = tr("Yahoo、FRED、币安。黄金看下面。参考，不是信号。", "Yahoo, FRED, Binance. Gold is below. Context, not a signal.");
+    info.appendChild(p1); info.appendChild(p2); box.appendChild(info);
+  }
+  // ---------- 规则成绩: the rule's paper record on the home page (2026-11-29) ----------
+  // The paper trades scripts/xau_track.js has logged since the rule went live (data/xau-signals.json), each trade's result
+  // in R, and the same health check as the gold page: the total against what the replay gives after as many trades
+  // (average x n ± 1.96 x spread x √n, `proof` in data/xau-backtest.json), and the fall from the record's peak against the
+  // replay's worst drawdown, the line agreed on 2026-10-26 for stopping the rule with real money. Never softened here.
+  function paintRecord() {
+    var top = $("hub-rec-top"), svg = $("hub-rec-bars"); if (!top || !svg) return;
+    var sig = S.sig, bt = S.bt; if (!sig) return;
+    var all = sig.signals || [], done = all.filter(function (x) { return (x.status === "target" || x.status === "stop") && typeof x.R === "number"; }).sort(function (a, b) { return a.ms - b.ms; });
+    var open = all.filter(function (x) { return x.status === "open"; })[0], n = done.length, tot = 0, peak = 0, dd = 0, wins = 0;
+    done.forEach(function (x) { tot += x.R; if (x.R > 0) wins++; peak = Math.max(peak, tot); dd = Math.max(dd, peak - tot); });
+    var px = S.state && typeof S.state.price === "number" ? (S.live !== null && S.state.marketOpen ? S.live : S.state.price) : null;
+    var oR = open && px !== null && open.risk ? (px - open.entry) / open.risk * (open.side === "做空" ? -1 : 1) : null, ddNow = Math.max(dd, peak - (tot + (oR || 0)));
+    while (top.firstChild) top.removeChild(top.firstChild);
+    top.appendChild(el("b", tot > 0 ? "up" : tot < 0 ? "dn" : "", n ? sgn(tot, 1) + "R" : "—"));
+    top.appendChild(el("span", null, n ? (EN ? n + " finished: " + wins + " won, " + (n - wins) + " lost · " + sgn(tot / n, 2) + "R a trade" : n + " 笔已结束：" + wins + " 赚 " + (n - wins) + " 亏 · 平均每笔 " + sgn(tot / n, 2) + "R") : tr("还没有结束的纸面单", "No paper trade has finished yet")));
+    // one bar per finished trade (the latest 24), with the open one hollow at its value now
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var bars = done.slice(-24).map(function (x) { return { r: x.R, id: x.id }; }); if (oR !== null) bars.push({ r: oR, id: open.id, open: true });
+    var W = 300, H = 74, mid = H / 2, mx = Math.max(3, Math.max.apply(null, bars.map(function (x) { return Math.abs(x.r); }).concat([1]))), bw = Math.min(22, (W - 4) / Math.max(bars.length, 1) - 4);
+    mk("line", { x1: 0, x2: W, y1: mid, y2: mid, stroke: "#2C3442", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }, svg);
+    bars.forEach(function (x, i) {
+      var hgt = Math.max(1.5, Math.abs(x.r) / mx * (mid - 3)), xx = 2 + i * (bw + 4), col = x.r >= 0 ? "#34D399" : "#F87171";
+      var r = mk("rect", { x: xx.toFixed(1), y: (x.r >= 0 ? mid - hgt : mid).toFixed(1), width: bw.toFixed(1), height: hgt.toFixed(1), rx: 1.5, fill: x.open ? "none" : col, stroke: x.open ? col : "none", "stroke-width": x.open ? 1.2 : 0, "stroke-dasharray": x.open ? "3 2" : "", "vector-effect": "non-scaling-stroke" }, svg);
+      mk("title", {}, r).textContent = "#" + x.id + " " + sgn(x.r, 2) + "R" + (x.open ? tr("（持仓中，按现价）", " (open, at the price now)") : "");
+    });
+    var k = $("hub-rec-k"); if (k) { while (k.firstChild) k.removeChild(k.firstChild); k.appendChild(el("span", null, bars.length ? tr("每笔结果（R），旧 → 新", "Each trade (R), old → new") : "")); k.appendChild(el("span", null, bars.length ? tr("满刻度 ±", "scale ±") + fmt(mx, 1) + "R" : "")); }
+    // health check, the gold page's rule and words
+    var y = bt && bt.proof, hc = $("hub-rec-hc");
+    if (hc && y) {
+      var lo = y.avgR * n - 1.96 * y.sd * Math.sqrt(n), hi = y.avgR * n + 1.96 * y.sd * Math.sqrt(n);
+      var lv = ddNow >= y.maxDD ? "stop" : !n ? "wait" : tot < lo ? "low" : "ok";
+      var word = (EN ? { stop: "stop", wait: "waiting for the first trade", low: "low", ok: "normal" } : { stop: "停用", wait: "等第一笔结束", low: "偏低", ok: "正常" })[lv];
+      var txt = EN ? (lv === "stop" ? " The record has fallen " + ddNow.toFixed(1) + "R from its peak, deeper than the replay's worst (" + y.maxDD + "R): stop trading this rule with real money."
+        : lv === "wait" ? " The comparison with the replay starts after the first trade. Stop line: a " + y.maxDD + "R fall from the peak."
+        : lv === "low" ? " Below the replay's normal range after " + n + " trades (" + sgn(lo, 1) + " to " + sgn(hi, 1) + "R): halve the size and keep watching."
+        : " After " + n + " trades the replay is usually between " + sgn(lo, 1) + " and " + sgn(hi, 1) + "R. " + ddNow.toFixed(1) + "R below the peak; stop line " + y.maxDD + "R.")
+        : (lv === "stop" ? "纸面记录从高点回落 " + ddNow.toFixed(1) + "R，超过回放最深回撤 " + y.maxDD + "R：先停止用真钱做这个规则。"
+        : lv === "wait" ? "第一笔结束后开始和回放对照。停用线：从高点回落 " + y.maxDD + "R。"
+        : lv === "low" ? "低于回放里 " + n + " 笔后的正常范围（" + sgn(lo, 1) + " 到 " + sgn(hi, 1) + "R）：先把手数减半，继续观察。"
+        : "回放里 " + n + " 笔后通常在 " + sgn(lo, 1) + " 到 " + sgn(hi, 1) + "R 之间。从高点回落 " + ddNow.toFixed(1) + "R，停用线 " + y.maxDD + "R。");
+      hc.className = "rec-hc " + lv; while (hc.firstChild) hc.removeChild(hc.firstChild);
+      hc.appendChild(el("b", null, tr("健康检查：", "Health check: ") + word + tr("。", ". "))); hc.appendChild(document.createTextNode(txt));
+    }
+    var yr = function (t) { return String(t || "").slice(0, 4); };
+    set("hub-rec-ft", (EN ? "Since " + String(sig.since || "").slice(0, 10) + " · " + (sig.summary ? sig.summary.signals : all.length) + " signals" : "从 " + String(sig.since || "").slice(0, 10) + " 起 · 信号 " + (sig.summary ? sig.summary.signals : all.length) + " 次")
+      + (open ? tr(" · 持仓中 1 笔", " · 1 open") : "")
+      + (y ? (EN ? " · replay " + yr(bt.from) + "–" + yr(bt.to) + ": " + sgn(y.avgR, 2) + "R a trade over " + y.n : " · 回放 " + yr(bt.from) + "–" + yr(bt.to) + "：" + y.n + " 笔平均 " + sgn(y.avgR, 2) + "R") : ""));
+  }
+  var ONCE = {}; function getOnce(u) { return ONCE[u] || (ONCE[u] = get(u)); }
+  function loadFiles() {
+    get("data/drivers.json").then(function (d) { S.drv = d; paintBoard(); paintSys(); });
+    get("data/btc-state.json").then(function (d) { if (d) S.btc = d; paintBoard(); });
+    getOnce("data/xau-signals.json").then(function (d) { S.sig = d; paintRecord(); });
+    getOnce("data/xau-backtest.json").then(function (d) { S.bt = d; paintRecord(); });
+    return Promise.all([get("data/xau-state.json"), get("data/calendar.json")]).then(function (r) { S.state = r[0]; S.cal = r[1]; S.tried = true; paint(); paintSys(); paintRecord(); });
+  }
 
   // ---------- 系统状态: is every part still updating itself? ----------
   // The owner asked to be able to confirm it (2026-11-15: "i want to confirm that entire system is auto updated").
@@ -395,7 +492,7 @@
   function startSince() {
     var box = $("hub-since");
     if (box && !box.hidden && seen0) {
-      get("data/xau-signals.json").then(function (d) { SN.sig = d || { changes: [], signals: [] }; paintSince(); });
+      getOnce("data/xau-signals.json").then(function (d) { SN.sig = d || { changes: [], signals: [] }; paintSince(); });
       get("data/news.json").then(function (d) { SN.news = d; paintSince(); });
       var x = $("sn-x"); if (x) x.addEventListener("click", function () { saveSeen(); box.hidden = true; });
     }

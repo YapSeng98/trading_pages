@@ -8,31 +8,31 @@
 <script src="assets/i18n.js?v=2"></script>
 <title>XAUUSD 每日深度分析 · Trading Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0A0A0F">
+<meta name="theme-color" content="#0B0E13">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script src="assets/embed.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   --gold:#D4A72C;--gold-lt:#E6BE55;--gold-dk:#C2A055;--violet:#9B8CF0;
   --bear:#F87171;--bull:#34D399;--neut:#94A3B8;
-  --bg:#0A0A0F;--bg2:#15151C;--bg3:#1E1E27;--bg4:#2B2B36;
-  --border:#282833;--text:#C9C4BD;--dim:#8A857E;--white:#F6F5F3;
+  --bg:#0B0E13;--bg2:#11151C;--bg3:#171C25;--bg4:#202733;
+  --border:#212833;--text:#AEB7C4;--dim:#7B8595;--white:#E8ECF2;
   --gut:max(20px,calc((100% - 1040px) / 2 + 24px));
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;font-size:14px;line-height:1.7;position:relative}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans SC',sans-serif;font-size:14px;line-height:1.7;position:relative}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")}
 .mesh{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .mesh::before{content:'';position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(212,167,44,.10),transparent 65%);filter:blur(46px)}
 .mesh::after{content:'';position:absolute;top:38%;right:-200px;width:640px;height:520px;background:radial-gradient(ellipse,rgba(96,165,250,.06),transparent 65%);filter:blur(50px)}
 .mesh .orb-violet{position:absolute;top:8%;left:-160px;width:480px;height:480px;background:radial-gradient(circle,rgba(155,140,240,.06),transparent 68%);filter:blur(50px)}
 .topstrip{height:3px;background:linear-gradient(90deg,#8A6B28,#E8C96D,#C9A84C,#F59E0B,#8A6B28);background-size:220% 100%}
-.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(10,10,15,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
-.navbar .brand{white-space:nowrap;flex:none;display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--white);text-decoration:none;letter-spacing:-.3px;margin-right:auto}
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(11,14,19,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
+.navbar .brand{white-space:nowrap;flex:none;display:flex;align-items:center;gap:9px;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;color:var(--white);text-decoration:none;letter-spacing:-.3px;margin-right:auto}
 .navbar .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#E8C96D,var(--gold));box-shadow:0 0 0 3px rgba(184,134,11,.15)}
 .navbar a.nl{font-size:12.5px;color:var(--dim);text-decoration:none;padding:7px 13px;border-radius:999px;transition:all .18s}
 .navbar a.nl:hover{color:var(--white);background:var(--bg3)}
@@ -41,7 +41,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;op
 /* header: title and today's summary on the left, live price on the right */
 header{background:var(--bg2);border-bottom:1px solid var(--border);padding:26px var(--gut) 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:14px 36px;align-items:start}
 .hl-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold-dk);text-transform:uppercase;margin-bottom:8px}
-header h1{font-family:'Space Grotesk','Noto Sans SC',sans-serif;font-size:38px;font-weight:900;color:var(--white);line-height:1.1;letter-spacing:-1px}
+header h1{font-family:'Inter','Noto Sans SC',sans-serif;font-size:38px;font-weight:900;color:var(--white);line-height:1.1;letter-spacing:-1px}
 header h1 em{color:var(--gold);font-style:normal}
 .hdate{font-size:13.5px;line-height:1.75;color:var(--text);margin-top:12px;max-width:760px}
 .hprice{text-align:right;min-width:0}
@@ -49,7 +49,7 @@ header h1 em{color:var(--gold);font-style:normal}
 .hprice-chg{font-size:12.5px;line-height:1.65;margin-top:6px}
 .hprice-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);margin-top:6px}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.more-btn{background:none;border:0;color:var(--gold-lt);font:600 12px/1 'Noto Sans SC',sans-serif;cursor:pointer;padding:6px 0 0}
+.more-btn{background:none;border:0;color:var(--gold-lt);font:600 12px/1 'Inter','Noto Sans SC',sans-serif;cursor:pointer;padding:6px 0 0}
 /* bias bar: the written conclusion first, then one readable line per timeframe group */
 .biasbar{background:var(--bg3);border-bottom:1px solid var(--border);padding:12px var(--gut);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
 .biaslabel{grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
@@ -60,7 +60,7 @@ header h1 em{color:var(--gold);font-style:normal}
 .badge.neut{background:rgba(148,163,184,.08);color:#C3CCD8;border-color:rgba(148,163,184,.25)}
 .badge.caut{background:rgba(212,167,44,.08);color:var(--gold-lt);border-color:rgba(212,167,44,.25)}
 /* section links */
-.secnav{position:sticky;top:var(--navh,54px);z-index:40;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px var(--gut);background:rgba(10,10,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.secnav{position:sticky;top:var(--navh,54px);z-index:40;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px var(--gut);background:rgba(11,14,19,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .secnav::-webkit-scrollbar{display:none}
 .secnav a{flex:none;font-size:12px;color:var(--dim);text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid var(--border);transition:all .15s}
 .secnav a:hover{color:var(--white);border-color:var(--bg4)}
@@ -76,12 +76,12 @@ main{max-width:1088px;margin:0 auto;padding:22px 24px 64px;display:grid;grid-tem
 .card-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;color:var(--gold-dk);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .card-eyebrow::after{content:'';flex:1;height:1px;background:var(--border);order:1}
 .card[data-fold] .card-eyebrow,.card[data-fold] > h2{cursor:pointer;user-select:none}
-.fold-btn{order:2;flex:none;background:var(--bg3);border:1px solid var(--border);color:var(--text);font:600 11.5px/1 'Noto Sans SC',sans-serif;letter-spacing:0;padding:6px 11px;border-radius:999px;cursor:pointer;text-transform:none}
+.fold-btn{order:2;flex:none;background:var(--bg3);border:1px solid var(--border);color:var(--text);font:600 11.5px/1 'Inter','Noto Sans SC',sans-serif;letter-spacing:0;padding:6px 11px;border-radius:999px;cursor:pointer;text-transform:none}
 .fold-btn:hover{color:var(--white);border-color:var(--bg4)}
 .card.folded > :not(.card-eyebrow):not(h2){display:none !important}
 .card.folded > h2{margin-bottom:0}
 .card.folded{padding-bottom:18px}
-.card h2{font-family:'Space Grotesk','Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:var(--white);line-height:1.45;margin-bottom:16px}
+.card h2{font-family:'Inter','Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:var(--white);line-height:1.45;margin-bottom:16px}
 .card p{font-size:13.5px;color:var(--text);line-height:1.8}
 .card p+p{margin-top:10px}
 /* snapshot */
@@ -241,9 +241,9 @@ main{max-width:1088px;margin:0 auto;padding:22px 24px 64px;display:grid;grid-tem
 /* phones: the bars that scroll sideways fade at the right edge, so it is clear there is more */
 @media(max-width:640px){.navbar{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:38px}.secnav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:38px}}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0A0A0F!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0B0E13!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -517,8 +517,8 @@ main{max-width:1088px;margin:0 auto;padding:22px 24px 64px;display:grid;grid-tem
 
 <script src="assets/xau-feed.js?v=10" defer></script>
 <script src="assets/gold-live.js?v=2" defer></script>
-<script src="assets/gold-bar.js?v=10" defer></script>
-<script src="assets/daily-live.js?v=4" defer></script>
+<script src="assets/gold-bar.js?v=11" defer></script>
+<script src="assets/daily-live.js?v=5" defer></script>
 <script src="assets/site.js?v=7" defer></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var tr = window.T || function (zh) { return zh; };
   var LAB = { top: tr("顶", "top"), bottom: tr("底", "bottom"), ls: tr("左肩", "L shoulder"), head: tr("头", "head"), rs: tr("右肩", "R shoulder") };
-  var C = { bull: "var(--m-bull,#0ab074)", bear: "var(--m-bear,#db2943)", gold: "var(--gold,#D4A72C)", ink: "var(--ink,#F6F5F3)", dim: "var(--dim,#8A857E)" };
+  var C = { bull: "var(--m-bull,#0ab074)", bear: "var(--m-bear,#db2943)", gold: "var(--gold,#D4A72C)", ink: "var(--ink,#E8ECF2)", dim: "var(--dim,#7B8595)" };
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function txt(p, x, y, s, a) { var t = el("text", Object.assign({ x: x.toFixed(1), y: y.toFixed(1) }, a || {}), p); t.textContent = s; return t; }
   function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
@@ -96,7 +96,7 @@
       var r = rows[i], high = q.k === "top" || q.k === "hi" || ((q.k === "ls" || q.k === "head" || q.k === "rs") && q.p >= (r[1] + r[4]) / 2), x = X(i), y = Y(q.p);
       if (q.k === "neck") { el("rect", { x: (x - 3).toFixed(1), y: (y - 3).toFixed(1), width: 6, height: 6, transform: "rotate(45 " + x.toFixed(1) + " " + y.toFixed(1) + ")", fill: C.gold }, svg); return; }
       if (q.k === "pole") return;
-      el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: LAB[q.k] ? 4.5 : 3, fill: "var(--bg2,#101016)", stroke: C.gold, "stroke-width": 2 }, svg);
+      el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: LAB[q.k] ? 4.5 : 3, fill: "var(--bg2,#11151C)", stroke: C.gold, "stroke-width": 2 }, svg);
       if (LAB[q.k]) txt(svg, x, high ? y - 9 : y + 17, LAB[q.k], { class: "pc-lab", "text-anchor": "middle", fill: C.ink });
     });
 
@@ -110,7 +110,7 @@
       labs.push({ y: y, text: lv.label + (off ? (lv.v > hi ? " ↑" : " ↓") : ""), val: o.fmt ? o.fmt(lv.v) : String(lv.v), col: COLS[lv.kind] });
     });
     var lastR = rows[e], cy = Y(lastR[4]);
-    el("circle", { cx: X(e).toFixed(1), cy: cy.toFixed(1), r: 3.5, fill: C.ink, stroke: "var(--bg2,#101016)", "stroke-width": 1.5 }, svg);
+    el("circle", { cx: X(e).toFixed(1), cy: cy.toFixed(1), r: 3.5, fill: C.ink, stroke: "var(--bg2,#11151C)", "stroke-width": 1.5 }, svg);
     labs.push({ y: cy, text: tr("最后收盘", "last close"), val: o.fmt ? o.fmt(lastR[4]) : String(lastR[4]), col: C.ink, close: true });
     if (plan) {                                        // the measured move, as an arrow from the last close toward the target
       var ty = clampY(Y(plan.target)), tx = xEnd + (xR - xEnd) * 0.55;

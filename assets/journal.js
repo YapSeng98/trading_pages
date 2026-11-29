@@ -284,7 +284,7 @@
   function confetti() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var cv = h("canvas", { id: "confetti", "aria-hidden": "true" }); document.body.appendChild(cv);
-    var W = cv.width = window.innerWidth, H = cv.height = window.innerHeight, x = cv.getContext("2d"), cols = ["#E8C96D", "#D4A72C", "#F5B23E", "#34D399", "#A99BFF", "#F6F5F3"], P = [], t0 = performance.now();
+    var W = cv.width = window.innerWidth, H = cv.height = window.innerHeight, x = cv.getContext("2d"), cols = ["#E8C96D", "#D4A72C", "#F5B23E", "#34D399", "#A99BFF", "#E8ECF2"], P = [], t0 = performance.now();
     for (var i = 0; i < 160; i++) P.push({ x: W * (0.2 + Math.random() * 0.6), y: H * 0.25, vx: (Math.random() - 0.5) * 9, vy: -4 - Math.random() * 9, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, w: 5 + Math.random() * 6, c: cols[i % cols.length] });
     (function step(ts) {
       var k = (ts - t0) / 1000; x.clearRect(0, 0, W, H);
@@ -1244,7 +1244,7 @@
         var qr = window.qrcode(0, "M"); qr.addData(pairLink()); qr.make();
         var n = qr.getModuleCount(), svg = sv("svg", { viewBox: "0 0 " + n + " " + n, "shape-rendering": "crispEdges" }), d = "";
         for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
-        sv("path", { d: d, fill: "#0B0B10" }, svg); clear(box).appendChild(svg);
+        sv("path", { d: d, fill: "#0D1016" }, svg); clear(box).appendChild(svg);
       }, function () { box.hidden = true; });
     }
     function okKey(k) { return !/^sb_secret_/.test(k) && jwtRole(k) !== "service_role" && (/^sb_publishable_[A-Za-z0-9_-]+$/.test(k) || jwtRole(k) === "anon"); }

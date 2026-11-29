@@ -15,7 +15,7 @@
 /* ── review section ── */
 .rv{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 24px;box-shadow:var(--shadow-sm);margin-bottom:18px}
 .rv-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-bottom:6px}
-.rv h2{font-family:'Space Grotesk','Noto Sans SC',sans-serif;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.rv h2{font-family:'Inter','Noto Sans SC',sans-serif;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
 .rv h2 small{font-size:12px;font-weight:500;color:var(--dim);margin-left:8px}
 .rv-intro{font-size:12.5px;color:var(--dim);line-height:1.75;margin-bottom:16px;max-width:90ch}
 .rv-hi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
@@ -23,11 +23,11 @@
 .rv-hc:hover{border-color:rgba(184,134,11,.5);transform:translateY(-1px)}
 .rv-hc .hk{font-size:11px;color:var(--dim)}
 .rv-hc .hn{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-hc .hv{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.3px}
+.rv-hc .hv{font-family:'Inter',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.3px}
 .rv-hc .hv.up{color:var(--bull)} .rv-hc .hv.down{color:var(--bear)} .rv-hc .hv.gold{color:var(--gold-lt)}
 .rv-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
 .rv-seg{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--bg3)}
-.rv-seg button{border:0;background:transparent;color:var(--dim);font:600 12px/1 'Space Grotesk','Noto Sans SC',sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.rv-seg button{border:0;background:transparent;color:var(--dim);font:600 12px/1 'Inter','Noto Sans SC',sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .rv-seg button:hover{color:var(--ink)}
 .rv-seg button[aria-pressed="true"]{background:var(--bg2);color:var(--ink);box-shadow:0 0 0 1px var(--border-2) inset}
 .rv-prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim)}
@@ -57,12 +57,12 @@
 .rv-nm .sub{display:block;font-size:11px;color:var(--dim);line-height:1.4}
 .rv-nm .ty{display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .rv-nm .ty.growth{color:var(--bull);background:rgba(52,211,153,.10)} .rv-nm .ty.divi{color:var(--gold-lt);background:rgba(212,167,44,.12)}
-.rv-px b{display:block;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
+.rv-px b{display:block;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
 .rv-pos{display:inline-flex;align-items:center;gap:8px}
 .rv-pos .t{position:relative;width:70px;height:5px;border-radius:999px;background:var(--bg4)}
 .rv-pos .t i{position:absolute;top:-3px;width:3px;height:11px;border-radius:2px;background:var(--gold-lt);transform:translateX(-50%)}
 .rv-pos .w{font-size:11px;color:var(--dim);width:30px;text-align:left}
-.rv-sc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--bg3);color:var(--ink)}
+.rv-sc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--bg3);color:var(--ink)}
 .rv-sc.a{background:rgba(52,211,153,.14);color:var(--bull)} .rv-sc.b{background:rgba(212,167,44,.14);color:var(--gold-lt)} .rv-sc.c{background:rgba(248,113,113,.12);color:var(--bear)}
 .rv-chk{width:22px;height:22px;border-radius:50%;border:1px solid var(--border-2);background:var(--bg3);color:var(--bull);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .rv-chk[aria-pressed="true"]{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.45)}
@@ -73,7 +73,7 @@
 
 /* ── price line on each stock card, and on the US glance cards ── */
 .px-row{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:2px 0 8px;font-size:11.5px;color:var(--dim)}
-.px-row b{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.px-row b{font-family:'Inter',sans-serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
 .px-row .pc{font-family:'IBM Plex Mono',monospace;font-weight:600}
 .px-row .pc.up{color:var(--bull)} .px-row .pc.down{color:var(--bear)} .px-row .pc.flat{color:var(--neut)}
 .stock.flash{animation:stockflash 1.6s ease}
