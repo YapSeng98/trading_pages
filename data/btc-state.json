@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-29 21:14 SGT",
+ "updated": "2026-11-29 22:07 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 58962.7,
- "priceTime": "2026-11-29 21:00 SGT",
+ "price": 59678.3,
+ "priceTime": "2026-11-29 22:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 59373.3,
-  "high": 59647.1,
+  "high": 60102.5,
   "low": 58237,
-  "changeFromPrevClose": -410.6,
-  "changePct": -0.69,
+  "changeFromPrevClose": 305,
+  "changePct": 0.51,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -69,7 +69,7 @@
    {
     "label": "形态",
     "ok": null,
-    "text": "1 小时对称三角形（已向下突破），只作参考"
+    "text": "日线、4 小时、1 小时都没有已完成的形态"
    }
   ]
  },
@@ -80,7 +80,7 @@
    "text": "4 小时收盘跌破这里，就三周期同向向下"
   }
  ],
- "score": -6,
+ "score": -2,
  "timeframes": [
   {
    "tf": "W",
@@ -115,34 +115,29 @@
   {
    "tf": "1H",
    "name": "1 小时",
-   "trend": "向下",
-   "since": "2026-11-27 23:00 SGT",
-   "rsi": 42.6,
-   "atr": 360.39,
-   "turnsUpAbove": 59647.1,
+   "trend": "向上",
+   "since": "2026-11-29 22:00 SGT",
+   "rsi": 56.4,
+   "atr": 423.25,
+   "turnsUpAbove": null,
    "turnsDownBelow": null
   },
   {
    "tf": "15M",
    "name": "15 分钟",
-   "trend": "向下",
-   "since": "2026-11-29 16:30 SGT",
-   "rsi": 50.6,
-   "atr": 208.44,
-   "turnsUpAbove": 59206.8,
+   "trend": "向上",
+   "since": "2026-11-29 21:30 SGT",
+   "rsi": 64.5,
+   "atr": 296.57,
+   "turnsUpAbove": null,
    "turnsDownBelow": 58237
   }
  ],
  "resistance": [
   {
-   "price": 59126.7,
-   "what": "1小时向下突破位",
+   "price": 60102.5,
+   "what": "1小时区间顶",
    "strength": 1
-  },
-  {
-   "price": 59647.1,
-   "what": "1小时前高、1小时区间顶、1小时近期小高点",
-   "strength": 3
   },
   {
    "price": 60266,
@@ -158,9 +153,19 @@
    "price": 62248.9,
    "what": "4小时前高、4小时区间顶、4小时近期小高点",
    "strength": 5
+  },
+  {
+   "price": 65696.2,
+   "what": "上周高点",
+   "strength": 4
   }
  ],
  "support": [
+  {
+   "price": 59647.1,
+   "what": "1小时向上转折位",
+   "strength": 1
+  },
   {
    "price": 58934.6,
    "what": "昨日低点、4小时近期小低点",
