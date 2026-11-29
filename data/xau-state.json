@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-30 06:12 SGT",
+ "updated": "2026-11-30 07:06 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
- "marketOpen": false,
+ "marketOpen": true,
  "price": 3653.9,
  "priceTime": "2026-11-28 03:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
@@ -60,7 +60,7 @@
  },
  "verdict": {
   "level": "none",
-  "tag": "休市中 · 先观望",
+  "tag": "先观望",
   "title": "先观望：大周期方向不一致",
   "text": "周线向下、日线向下、4 小时向上。回放里只有三个大周期同向时才有优势，其余时间进场和抛硬币差不多，逆着它们做则是长期亏损。",
   "reasons": [
