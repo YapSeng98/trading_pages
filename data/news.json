@@ -1,11 +1,25 @@
 {
- "updated": "2026-11-29 15:32 SGT",
+ "updated": "2026-11-29 15:50 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Thanksgiving inflation, the Fed’s debt trap, and Gold’s eastward shift [Video]",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWm1pSm5RbEl0ZWpnTjFTTzhmX09PTVAxUldiYU1mZTd0Y2xxNVRROWxhY2t3NUlON1pSZy1BLWlCN3E3alRoOGpTUTIyR3NnbGI2Z180LTFtZVk0OVpsZEJXNEZaUGh5SGdBdkRmZmhCcjIzNDFVdUZURVVYSVhWMkF5NWNSSmptX2hjc0FlUDZaUlIyYlhSWVNqNk1jQVlVTUw5dlBIcHlVenBDWloxUDVXWQ?oc=5",
+   "ms": 1795912167000,
+   "time": "11/29 08:29"
+  },
+  {
+   "t": "Psagot Mutual Funds Ltd. - I.B.I. SAL (4D) LBMA Gold Price AM (IBI-F61.TA) Seasonal returns chart",
+   "src": "Yahoo Finance UK",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9YalY5WTJfbHpQY0UwYk1adFo0eTBhMEgtTHBtOFhoUTNEMVlqMGlXVlZVdXJVSFN1am9hRE01OXZwQkpUWTc1WUxhUUNrNFVTQWlDU1lVa1ZPWFpKbVZjMllMdXBUeGk2M1E?oc=5",
+   "ms": 1795899750000,
+   "time": "11/29 05:02"
+  },
   {
    "t": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls",
    "src": "CNBC",
@@ -82,13 +96,6 @@
    "url": "https://www.investing.com/analysis/gold-remains-under-pressure-as-the-weekly-close-fails-to-reclaim-3618-200692467",
    "ms": 1795809120000,
    "time": "11/28 03:52"
-  },
-  {
-   "t": "Gold price pares gains as Fed hike risks linger, eyes first weekly rise in three weeks",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-pares-gains-as-fed-hike-risks-linger-eyes-first-weekly-rise-in-three-weeks/",
-   "ms": 1795808280000,
-   "time": "11/28 03:38"
   }
  ]
 }
