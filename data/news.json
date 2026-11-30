@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 22:11 SGT",
+ "updated": "2026-11-30 22:24 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,18 @@
  ],
  "items": [
   {
-   "t": "Global Stocks Rise as AI Trade Extends Comeback: Markets Wrap",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVHNvMndKSWJRSklyMW01NmZlOVVfRkVyR05HS0pvT3VEVzNldmM1dmc3UG5vQV94S2F2SkVDVWZrdHBnZXNFQ3hwNVFEZjZjbTBXOVR0dTdQOXlfVDdXTmFyd2hoRThFVlNkX2tfb3hrV0hGU2Y4TFFFRXNaa1NaZG93TGdybFlvZnl4WHhERjdKdXVV?oc=5",
-   "ms": 1796043031000,
-   "time": "11/30 20:50"
+   "t": "Gold Price Tests Correlation with Tech Stocks as AI Rally Extends",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbk1KYy1nbHVKOEpjSEctWktmelBpV0dhLWpfSlNQZjVPQ29nZm9FajJJNWthRnI3WGpIR01tRURRNkJKVGNqSTRTVmEyd0x4c1JZTHl6M2ItVnkyWTltLVM1XzR4cEwxMmhyM0Uxd1F3OUlabHlpekIwSVVxeGh1bk1CMVRQQ1dk?oc=5",
+   "ms": 1796048100000,
+   "time": "11/30 22:15"
+  },
+  {
+   "t": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS3RQb25JbzdzRVNxRm1ueWVVRW9PcEFQcFFCZUNVbXNoclhCNEMxY3VHUUpIWTFtTXZob3RwMVVtZHp0WGZBUXRnWFZyS1RBTm5UbVhjWFdzTlppWUVUVXRTVy1aclA2b1hvaGplTzFzY0pod0dwZWNTS05XWTFCSHp2Q2tweFpxT1lqVWloaVNuSTVRZlBSS3dIZGJ5UXplSVhlSTNOMl9hNjF6R21iYlFkZ2plTVJvQmc?oc=5",
+   "ms": 1796047227000,
+   "time": "11/30 22:00"
   },
   {
    "t": "US Dollar: Jobs data to sustain Fed hike bets - ING",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaDF5Y3RINVhRSmY0em51dmJzb2YySnp1MHZIem5nR25WTGN6NW5VNXhXbG5zRTAzU1J1aDdIdGtnS3VvdjhYMWtPcks2ZXpadGUwT1JZcDVaMXlQdlRhVWVKYVRKdUw2MkNyc3JpOFdrU1Vqc0UtWmVrN2NKUnBkRWYxSFBBNHB6WGhrZnpXTnZSU2xEVlZVenpMVGU2QU9DOXFxejJNLUFsbnhXcmp6VlBqNFpqRkU?oc=5",
    "ms": 1796028541000,
    "time": "11/30 16:49"
-  },
-  {
-   "t": "Gold’s Rebound Stalls Near 3,700",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-rebound-stalls-near-3700-200692516",
-   "ms": 1796027760000,
-   "time": "11/30 16:36"
   }
  ]
 }
