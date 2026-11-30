@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-01 01:48 SGT",
+ "updated": "2026-12-01 02:15 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Was Gold’s Recent Surge a Dead Cat Bounce?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-recovery-a-deadcat-bounce-200692542",
+   "ms": 1796062080000,
+   "time": "12/01 02:08"
+  },
+  {
+   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
+   "ms": 1796060708000,
+   "time": "12/01 01:45"
+  },
   {
    "t": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield",
    "src": "Kitco",
@@ -61,20 +75,6 @@
    "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOQXN3Uk9yYWRiNDJFcHRyM1pORVdINzJVLUZRczk5MDZEN0xJWFpxV3Q0ZV9LNEJCUmtMMElnNFRFYnlweC1rbHNRYlRaRHpnRXk0TWJ2RU4xTTdONFFvNmVsekwxQlExbzctcko1cnhIem9rV3Y2cmFHeTlrNVFkeGR5c2lUeUFHUFhfWEYtNkRQUUNjazd4eVBhY2VndHcyWEpkVkVUNEVSR09WSWJ6US1FRjJTRTNfZkFVTWxnT01XT3NPMFRncVhtOGFxZmlLT3FiTUdHZlkzclRzMTBHbndoNWhsWWU5eldLeUJDNUowcTFrMG5NU2Ntcm9ieUQ4eGZWeEs0ajZKNHU4SlE?oc=5",
    "ms": 1796041351000,
    "time": "11/30 20:22"
-  },
-  {
-   "t": "Was Gold’s Recent Surge a Dead Cat Bounce?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-recovery-a-deadcat-bounce-200692542",
-   "ms": 1796040300000,
-   "time": "11/30 20:05"
-  },
-  {
-   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
-   "ms": 1796040165000,
-   "time": "11/30 20:02"
   },
   {
    "t": "Gold Options After a 4.4% Weekly Gain: What the CME Map Shows",
