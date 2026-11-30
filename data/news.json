@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 00:13 SGT",
+ "updated": "2026-12-01 00:26 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -63,6 +63,13 @@
    "time": "11/30 21:37"
   },
   {
+   "t": "Tehran plans daily power cuts as Iran faces energy shortages",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbDgwWk5vNzh2WFBPb3hTTjdsTkZkd3ZuYVctSjNzUXpfQmpYM3hsVGYybGFMZGMwbjltNGdiOUY1X2hBd2pvbnUzV0k3aEUtQkl3QkNoV0RVZHNxdGtyOU8wVThtUUZ4Q0NOd0N3UmgyVnlHNDFiTjM1MU9xbVhyS1owVTJTMC04TFdwdDRJSEZaQUJRMDBPTkgzWm9RSDRvYlAtNTlkTHF5Q2Vmb2c?oc=5",
+   "ms": 1796044993000,
+   "time": "11/30 21:23"
+  },
+  {
    "t": "US Dollar: Jobs data to sustain Fed hike bets - ING",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdWd3T3RnSnVzbkxkWVkzaW4xYjBBUkozeVVzN1Noc1FOcHBKYzZoY29oRkFSMFEtY0pJdmREaEVsTWhPQU5tVEZpbkRUU1JZVjBINnVCSnVhOHR4aEpiWHpuc0lwQmJFekxxbVBZUTgtNlB1cGZweEVLOF9QTFp1MjZuaEtuYmRfSWJRdUozWEdqbmt5SHc?oc=5",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRHBsWDRtUTdVaFBnd0lrUGpTR0dJMTh5TDlUY0RmWlY5M2lCQTdNdlF2cVF6V1UtOHljSndsc1VPcUJGbDRJaDU2OU1DVTFLQzFjb1luQUxwa2dRb2NIdjJfOTUwWG5sM2FVZHNGNGVoNlhlMy1GX0g0VUw1TFpQX2p0Z1gxVW9wakZQT3BnWmlRSXA1SjMyeWtKR0lrMllNN3c?oc=5",
    "ms": 1796038406000,
    "time": "11/30 19:33"
-  },
-  {
-   "t": "Indian Gold Lenders Drop as Regulator Steps Up Loan Risk Checks",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZ0twTDJTeVczczZabjNfOTVpTzJpY1d5VVNEZmo5N3dYUjdDVjg5OFlBaWI3NXgtU05XYjJLU3ZBdERVOHc0a0ZKSDN1MHh3eWFkVFk4cWJENndqNmM0bEw5WnRRT2hxTWVjelFSZkhBbEQ0N21QcHVzMkRoR3lwajY4THo4MEdBMmQ2eWdBbHZ1eWJSd0hyeGdTdVRwUGxsaWZOMmtyTENIcy0zT2ZjSUx3eUVWem9tdlpEa085XzREb0RQ?oc=5",
-   "ms": 1796035195000,
-   "time": "11/30 18:39"
   }
  ]
 }
