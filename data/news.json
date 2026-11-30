@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 00:40 SGT",
+ "updated": "2026-12-01 01:20 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -21,8 +21,15 @@
    "time": "11/30 23:35"
   },
   {
+   "t": "Gold eyes third consecutive monthly decline as Fed rate hike bets weigh",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNElYdGwxTWhtLTJhYUdndkpRcDhSTmFoemJVMFlOa2VDTmNZaU4zR2l1Y0Y4VGx1Y3pxRmVhN2hSdXY2a1ppcExOWEsxZ2lWUmlxUnNZVVkyNHJxUTZFWURYZDZzQzJCSlpNNXJybUpWVXJtUl94clVhdk53RENHUmNkbjNvRS1EcEdycFluOHNNZUlKQmxMU1BzV0NyLXlURjJRM29Fenc1ajg0WUpF?oc=5",
+   "ms": 1796051637000,
+   "time": "11/30 23:13"
+  },
+  {
    "t": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQU3haMHYzRVpOT0xkeWMtT01XZUtSRjRiUjRrQWlVSkNQcXFPZG1pRnMwUjBhTHZEQUljaUlkV2F6d2dFSHhnY3dDemVxaUE4NGh5ZHFGN3ptMUMwV1BTM1JueVcwaFUtTVRFeVkxek12X1N6WEd6YVhucGtkV09OT3Q2Z1R0TUU1dTVnQTlRR2JSQVdWalRZYUdnU3ZLZGJxdmZoWFhOWC1TS2lybS1JUkNiTQ?oc=5",
    "ms": 1796051143000,
    "time": "11/30 23:05"
@@ -42,13 +49,6 @@
    "time": "11/30 22:01"
   },
   {
-   "t": "Gold eyes third consecutive monthly decline as Fed rate hike bets weigh",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNElYdGwxTWhtLTJhYUdndkpRcDhSTmFoemJVMFlOa2VDTmNZaU4zR2l1Y0Y4VGx1Y3pxRmVhN2hSdXY2a1ppcExOWEsxZ2lWUmlxUnNZVVkyNHJxUTZFWURYZDZzQzJCSlpNNXJybUpWVXJtUl94clVhdk53RENHUmNkbjNvRS1EcEdycFluOHNNZUlKQmxMU1BzV0NyLXlURjJRM29Fenc1ajg0WUpF?oc=5",
-   "ms": 1796047234000,
-   "time": "11/30 22:00"
-  },
-  {
    "t": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS3RQb25JbzdzRVNxRm1ueWVVRW9PcEFQcFFCZUNVbXNoclhCNEMxY3VHUUpIWTFtTXZob3RwMVVtZHp0WGZBUXRnWFZyS1RBTm5UbVhjWFdzTlppWUVUVXRTVy1aclA2b1hvaGplTzFzY0pod0dwZWNTS05XWTFCSHp2Q2tweFpxT1lqVWloaVNuSTVRZlBSS3dIZGJ5UXplSVhlSTNOMl9hNjF6R21iYlFkZ2plTVJvQmc?oc=5",
@@ -61,13 +61,6 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVHNvMndKSWJRSklyMW01NmZlOVVfRkVyR05HS0pvT3VEVzNldmM1dmc3UG5vQV94S2F2SkVDVWZrdHBnZXNFQ3hwNVFEZjZjbTBXOVR0dTdQOXlfVDdXTmFyd2hoRThFVlNkX2tfb3hrV0hGU2Y4TFFFRXNaa1NaZG93TGdybFlvZnl4WHhERjdKdXVV?oc=5",
    "ms": 1796045855000,
    "time": "11/30 21:37"
-  },
-  {
-   "t": "Tehran plans daily power cuts as Iran faces energy shortages",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbDgwWk5vNzh2WFBPb3hTTjdsTkZkd3ZuYVctSjNzUXpfQmpYM3hsVGYybGFMZGMwbjltNGdiOUY1X2hBd2pvbnUzV0k3aEUtQkl3QkNoV0RVZHNxdGtyOU8wVThtUUZ4Q0NOd0N3UmgyVnlHNDFiTjM1MU9xbVhyS1owVTJTMC04TFdwdDRJSEZaQUJRMDBPTkgzWm9RSDRvYlAtNTlkTHF5Q2Vmb2c?oc=5",
-   "ms": 1796044993000,
-   "time": "11/30 21:23"
   },
   {
    "t": "US Dollar: Jobs data to sustain Fed hike bets - ING",
@@ -105,11 +98,18 @@
    "time": "11/30 19:59"
   },
   {
-   "t": "Congo State Gold Trader Wants to Double Purchases Next Year",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOS1U4cFVEYzdvdjJLdC1JMUJ5MkdPdTEzckpVVkUyM29paTRTZTBIM05sLW5HWmJNVF9SZWRwd2ljZFRwbkl0eExLZzUzbFJkY1kxRVB5MkoySHhZeGxxX0xURzd1V1E5dG9qSmF6U0JrUmI5cE1PYXhtQjZFNHRxejlfOVpXcE1pSGFpdUlpZVpna1U5Z1UyeThRQXd1RzJxUVBTV2o2bVVxTXpHdTNB?oc=5",
-   "ms": 1796039691000,
-   "time": "11/30 19:54"
+   "t": "TRX Gold Reports Record FY2026 Revenue of $128.4 Million as Gold Production Increases 57%",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRHBsWDRtUTdVaFBnd0lrUGpTR0dJMTh5TDlUY0RmWlY5M2lCQTdNdlF2cVF6V1UtOHljSndsc1VPcUJGbDRJaDU2OU1DVTFLQzFjb1luQUxwa2dRb2NIdjJfOTUwWG5sM2FVZHNGNGVoNlhlMy1GX0g0VUw1TFpQX2p0Z1gxVW9wakZQT3BnWmlRSXA1SjMyeWtKR0lrMllNN3c?oc=5",
+   "ms": 1796038406000,
+   "time": "11/30 19:33"
+  },
+  {
+   "t": "Gold Tests $3,700: Will the US Dollar Dominate or Can XAU/USD Regain Its Shine?",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNV0IyT3RMcTEyb0NyRzlaUW93bnlOblZKdFlPbHZkMkxYSVB3ZkZuRHZxWHI0SGctdHBmMTZRX3d5c1RhQWVsOXFMS1N3UVQ1YmZDSmR4STVzMFNVTW1NaW1CeG05WlZBREhDVmJNRF85RFlleVJiM0hnZ09ncmkzYkhFS1lpQnZzVHkxSXRsZkQ1Zld5NV92VUNReXZOdV9wTzJZUEpDVjR5UHh5RElKWGRfVW1qNTNSOThv?oc=5",
+   "ms": 1796035397000,
+   "time": "11/30 18:43"
   }
  ]
 }
