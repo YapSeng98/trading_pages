@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 06:18 SGT",
+ "updated": "2026-12-01 06:32 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -33,6 +33,13 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
    "ms": 1796069025000,
    "time": "12/01 04:03"
+  },
+  {
+   "t": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZFN6NXliM3NEZ3hnRC0wQUp1bkxTbjBYQ1J0SWg3cjVUN2hHZ2Q4dHB5Nm5MelA3YjMtQ21fWEFraXdOOHI5NnliS2Jwb0hpMGFHbnlJLW5pbjVhcXUwRllvN2lqTG1VV2lCQnhtZ2tYSGdmdW5GbkU3cGlueldNMjFiRU1MdnBLamJ3SjdhQmtoaXp4N21iYWp4dE9QYUQ2R3MxUHhxWURPLTdlRTV5d2tsQTZLZXZMV1JhMA?oc=5",
+   "ms": 1796068513000,
+   "time": "12/01 03:55"
   },
   {
    "t": "Gold’s Bearish Outlook Persists Despite Iran’s Warning of an Economic Crisis",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbk1KYy1nbHVKOEpjSEctWktmelBpV0dhLWpfSlNQZjVPQ29nZm9FajJJNWthRnI3WGpIR01tRURRNkJKVGNqSTRTVmEyd0x4c1JZTHl6M2ItVnkyWTltLVM1XzR4cEwxMmhyM0Uxd1F3OUlabHlpekIwSVVxeGh1bk1CMVRQQ1dk?oc=5",
    "ms": 1796048216000,
    "time": "11/30 22:16"
-  },
-  {
-   "t": "Current price of gold as of November 30, 2026",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB1RkxjZnVQdWpLT1hXSUR2X3RNZWhaZW5laVE2UFduVkZmSDZlUnY4WW0yamhQWGROWTVuOWdRUmE0azFxcEpVSGYxTXVtOG1VcVlHbm4yZzVMVzlZVENid2N5STJnVlBwTE5tVFRB?oc=5",
-   "ms": 1796047260000,
-   "time": "11/30 22:01"
   }
  ]
 }
