@@ -1,11 +1,18 @@
 {
- "updated": "2026-11-30 23:59 SGT",
+ "updated": "2026-12-01 00:13 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSzV1dXA4TGQ4dzFBZzdmY2UzZnlHYUFvVzBUUk95eHMwQTNRcFhVRHExXzZiRHhfbzFwQXh0MnczNk5ndjN5emotMVlpX09PcDEzaklVWFJlYkVPRGlHWjlOQ3c1Uno5ZjlZckpJS1dYWVF0TGhrZG5PLWxhMkpfYWV6aHU3ZzV6eFhQdVdMMmlFQkNhdERnS1pxdVR2b0ZEMUJYZ2hfZDAzdVZpd0t5b3JJYVBSUDJX?oc=5",
+   "ms": 1796053809000,
+   "time": "11/30 23:50"
+  },
   {
    "t": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank",
    "src": "Kitco",
@@ -56,13 +63,6 @@
    "time": "11/30 21:37"
   },
   {
-   "t": "Gold edges higher but remains on track for third straight monthly loss",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSFRNQ0ctT1hDWXREOWtkblJQbmFBa3pCOU5sQm1mT3RwWHVzS2xiMzJZamRDaHo5UEtGUTNLdUxOakZ5R3M0Yi1MRVRGQjhPLUEwYWlTZWdENjllV0c1cHhST2JNTmFvSEo1Z2piS0loVllITnlmcjFPRjBNV0Fmal9DcktlMFhxaTNZVmwwZkNsdndZSzBMNjkxWXpoLWtURGVpbzE1VXA5Sno2M0VYb29CSkstdzk3eDhGU283TTd2cHY4dWc?oc=5",
-   "ms": 1796041663000,
-   "time": "11/30 20:27"
-  },
-  {
    "t": "US Dollar: Jobs data to sustain Fed hike bets - ING",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdWd3T3RnSnVzbkxkWVkzaW4xYjBBUkozeVVzN1Noc1FOcHBKYzZoY29oRkFSMFEtY0pJdmREaEVsTWhPQU5tVEZpbkRUU1JZVjBINnVCSnVhOHR4aEpiWHpuc0lwQmJFekxxbVBZUTgtNlB1cGZweEVLOF9QTFp1MjZuaEtuYmRfSWJRdUozWEdqbmt5SHc?oc=5",
@@ -105,11 +105,11 @@
    "time": "11/30 19:33"
   },
   {
-   "t": "Gold Tests $3,700: Will the US Dollar Dominate or Can XAU/USD Regain Its Shine?",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNV0IyT3RMcTEyb0NyRzlaUW93bnlOblZKdFlPbHZkMkxYSVB3ZkZuRHZxWHI0SGctdHBmMTZRX3d5c1RhQWVsOXFMS1N3UVQ1YmZDSmR4STVzMFNVTW1NaW1CeG05WlZBREhDVmJNRF85RFlleVJiM0hnZ09ncmkzYkhFS1lpQnZzVHkxSXRsZkQ1Zld5NV92VUNReXZOdV9wTzJZUEpDVjR5UHh5RElKWGRfVW1qNTNSOThv?oc=5",
-   "ms": 1796035397000,
-   "time": "11/30 18:43"
+   "t": "Indian Gold Lenders Drop as Regulator Steps Up Loan Risk Checks",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZ0twTDJTeVczczZabjNfOTVpTzJpY1d5VVNEZmo5N3dYUjdDVjg5OFlBaWI3NXgtU05XYjJLU3ZBdERVOHc0a0ZKSDN1MHh3eWFkVFk4cWJENndqNmM0bEw5WnRRT2hxTWVjelFSZkhBbEQ0N21QcHVzMkRoR3lwajY4THo4MEdBMmQ2eWdBbHZ1eWJSd0hyeGdTdVRwUGxsaWZOMmtyTENIcy0zT2ZjSUx3eUVWem9tdlpEa085XzREb0RQ?oc=5",
+   "ms": 1796035195000,
+   "time": "11/30 18:39"
   }
  ]
 }
