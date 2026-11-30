@@ -1,11 +1,25 @@
 {
- "updated": "2026-11-30 20:09 SGT",
+ "updated": "2026-11-30 20:22 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold’s Recovery a Dead-Cat Bounce?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-recovery-a-deadcat-bounce-200692542",
+   "ms": 1796040300000,
+   "time": "11/30 20:05"
+  },
+  {
+   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
+   "ms": 1796040165000,
+   "time": "11/30 20:02"
+  },
   {
    "t": "Gold eyes third consecutive monthly decline as Fed rate hike bets weigh",
    "src": "FXStreet",
@@ -28,11 +42,11 @@
    "time": "11/30 18:31"
   },
   {
-   "t": "Iran’s Currency Weakens to Fresh Record as US Blockade Bites",
+   "t": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
    "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazNpbXFQZDdjNU5QTlp0bTY0QVR6V2I0YXF2YXBFQVlNS1R3QjdBOXI5WmVEcERIOFY3U1ZyZHFBNzNLeUU4bzhDMC1yYkJFY2RXdXFkMzRsbnRwbmJiVHhoQjZyOGljdHpyVm5uVWZvU0JOcF9pb3JlcENSa1FWaWxTTmdBS2JiVmdPMDh3ODVtVkRlNUd2cDZERmpNd2RLXzN4d2ZXUmJzTEIyam9ZZQ?oc=5",
-   "ms": 1796029830000,
-   "time": "11/30 17:10"
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQU3haMHYzRVpOT0xkeWMtT01XZUtSRjRiUjRrQWlVSkNQcXFPZG1pRnMwUjBhTHZEQUljaUlkV2F6d2dFSHhnY3dDemVxaUE4NGh5ZHFGN3ptMUMwV1BTM1JueVcwaFUtTVRFeVkxek12X1N6WEd6YVhucGtkV09OT3Q2Z1R0TUU1dTVnQTlRR2JSQVdWalRZYUdnU3ZLZGJxdmZoWFhOWC1TS2lybS1JUkNiTQ?oc=5",
+   "ms": 1796031985000,
+   "time": "11/30 17:46"
   },
   {
    "t": "Gold Weekly: The Squeeze Is On, but the US Dollar Still Holds Court",
@@ -77,13 +91,6 @@
    "time": "11/30 15:47"
   },
   {
-   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
-   "ms": 1796022660000,
-   "time": "11/30 15:11"
-  },
-  {
    "t": "Gold’s Trade Jagged, but Not Shattered",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/golds-trade-jagged-but-not-shattered-200692510",
@@ -98,18 +105,11 @@
    "time": "11/30 14:05"
   },
   {
-   "t": "Gold poised for third monthly decline as focus shifts to U.S. jobs data",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTEViTGd2QzJWR3Z5UnE2d1dxY3lNaWtiR1dnZ01ZazdUdll3WlZ2ZW1TaGtvaG5DemNCZUZtazZtb0JqYkNLblh3WjN3cEowZGZjQmk3Ty1OdTJZNWFVc285dWExR1JfZmhUUGx6bmFGaXREODFRQnpSUnFEQ0F0RW1YMS1mZ9IBiwFBVV95cUxOaTBUZURSNDh5LVZTb1BFeHpwQnhSa0NKdk90bU1veU9ydkNVS1I1N2NzZkFqVDFERWhuZHp1MExaNVA5am1sQndwYS12VmN0ZEJrNmZCTHhSWndSQXl0WjVvT0MtdkxQdDFlVkZTUkFGNmFaS1dQNWxmMW40ejI5Q1JjTHZRZ09BSkRR?oc=5",
-   "ms": 1796013720000,
-   "time": "11/30 12:42"
-  },
-  {
-   "t": "Gold poised for third monthly decline; US jobs data in focus",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWVpmdHYtYURmSG1wWUlZNGJCbzh3a3ZwSXlrSzlVRlpRRng4R2lxcURUNmVRdG9Gb3U2Tng3RFVmakFIODkyelFoQ2U3aHhGTHo2YnVQV3QyV3A2OVZ6OHNzRmQ1RExUVTJWelJGbkhHaVdwVzI2NFRhUkNrUEVJeTJPMEdzMjQwQkxsVElOazBZTGFydEJKbi1iQW1QTm1FVjJEdFB1YmVETEE?oc=5",
-   "ms": 1796010600000,
-   "time": "11/30 11:50"
+   "t": "EUR/USD Price Forecast: Seems vulnerable above 1.0900 as traders await German CPI",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVE55LUY2RjdLOEVkZ2MzVjhTM3p1UTIxd293N25jV1hfSkRWUlQ0M1ZQaGFjMVhFQjlaTDlVQy1KZ0ZBYUZjdW9NeEpUNEN5ZDlXZ2hFOURvd1dtWk02Vk13TDNWQmt6N1d3OVVzaHduTTFBbmgzV0t2a19xZmpuUnA5eGE1YWxKcUV6Zi1vMGRhYnFUMjRhWDF1bjJteXFtQ1VNN3JnTFFDMjJCb19tX29fMi1veHdHZGd2QVF2aw?oc=5",
+   "ms": 1796015156000,
+   "time": "11/30 13:05"
   }
  ]
 }
