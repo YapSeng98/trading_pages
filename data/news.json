@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 06:59 SGT",
+ "updated": "2026-12-01 07:26 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTByb3pRTnRLNU5FcEl6YTQ0MXZZTjc3RFRUdkJ0Ni1vbkgtaUZkWnZpa3dBazZUbDlXVkd4T1VHYzk0TnU0b2ZNRDY2dmpyYXk3YzQ0ZkIwWlF0bDMxcWJSYl9YZnZ3SXhZcGk5a1dQNzFRdW9qU0lKUWl0bTRyX1B6clMxZVdkNl9VMWZTVWZxMWoxcTgzMER2NU1xbUROQ21lZGlnYmtwM0lVUXZDRkU2MA?oc=5",
+   "ms": 1796080919000,
+   "time": "12/01 07:21"
+  },
   {
    "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
    "src": "Bloomberg.com",
@@ -35,18 +42,18 @@
    "time": "12/01 05:06"
   },
   {
-   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
-   "ms": 1796069025000,
-   "time": "12/01 04:03"
-  },
-  {
    "t": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZFN6NXliM3NEZ3hnRC0wQUp1bkxTbjBYQ1J0SWg3cjVUN2hHZ2Q4dHB5Nm5MelA3YjMtQ21fWEFraXdOOHI5NnliS2Jwb0hpMGFHbnlJLW5pbjVhcXUwRllvN2lqTG1VV2lCQnhtZ2tYSGdmdW5GbkU3cGlueldNMjFiRU1MdnBLamJ3SjdhQmtoaXp4N21iYWp4dE9QYUQ2R3MxUHhxWURPLTdlRTV5d2tsQTZLZXZMV1JhMA?oc=5",
    "ms": 1796068513000,
    "time": "12/01 03:55"
+  },
+  {
+   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-flashes-bullish-signals-but-bond-yields-warn-otherwise-200692568",
+   "ms": 1796068440000,
+   "time": "12/01 03:54"
   },
   {
    "t": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard Chartered",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdmFudmhJVzhlUk9tcW5tVXRsVVA3c244b2lsOENndHdGT2ZnUjItM21GWE9SQVRra0pETWxKTDBFNzJDLVBfelNJc0NpMUZPMnBpOGIyUjdNdDBNQTVab18wLUxtY095c3VLa1Jua09wTGFNaC1QbXNZdmozeTdWOWhJUmtCY0xxclRsZHdRSTNZWlVYRWFCMGdfcWdzb01OY3Rzd2xiZHFwOUVrY09LMkhad3lFSkR3b0Jyag?oc=5",
    "ms": 1796052959000,
    "time": "11/30 23:35"
-  },
-  {
-   "t": "Gold eyes third consecutive monthly decline as Fed rate hike bets weigh",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNElYdGwxTWhtLTJhYUdndkpRcDhSTmFoemJVMFlOa2VDTmNZaU4zR2l1Y0Y4VGx1Y3pxRmVhN2hSdXY2a1ppcExOWEsxZ2lWUmlxUnNZVVkyNHJxUTZFWURYZDZzQzJCSlpNNXJybUpWVXJtUl94clVhdk53RENHUmNkbjNvRS1EcEdycFluOHNNZUlKQmxMU1BzV0NyLXlURjJRM29Fenc1ajg0WUpF?oc=5",
-   "ms": 1796051637000,
-   "time": "11/30 23:13"
   }
  ]
 }
