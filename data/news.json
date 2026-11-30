@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 21:43 SGT",
+ "updated": "2026-11-30 21:57 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,20 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVHNvMndKSWJRSklyMW01NmZlOVVfRkVyR05HS0pvT3VEVzNldmM1dmc3UG5vQV94S2F2SkVDVWZrdHBnZXNFQ3hwNVFEZjZjbTBXOVR0dTdQOXlfVDdXTmFyd2hoRThFVlNkX2tfb3hrV0hGU2Y4TFFFRXNaa1NaZG93TGdybFlvZnl4WHhERjdKdXVV?oc=5",
    "ms": 1796043031000,
    "time": "11/30 20:50"
+  },
+  {
+   "t": "Gold edges higher but remains on track for third straight monthly loss",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSFRNQ0ctT1hDWXREOWtkblJQbmFBa3pCOU5sQm1mT3RwWHVzS2xiMzJZamRDaHo5UEtGUTNLdUxOakZ5R3M0Yi1MRVRGQjhPLUEwYWlTZWdENjllV0c1cHhST2JNTmFvSEo1Z2piS0loVllITnlmcjFPRjBNV0Fmal9DcktlMFhxaTNZVmwwZkNsdndZSzBMNjkxWXpoLWtURGVpbzE1VXA5Sno2M0VYb29CSkstdzk3eDhGU283TTd2cHY4dWc?oc=5",
+   "ms": 1796041663000,
+   "time": "11/30 20:27"
+  },
+  {
+   "t": "US Dollar: Jobs data to sustain Fed hike bets - ING",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdWd3T3RnSnVzbkxkWVkzaW4xYjBBUkozeVVzN1Noc1FOcHBKYzZoY29oRkFSMFEtY0pJdmREaEVsTWhPQU5tVEZpbkRUU1JZVjBINnVCSnVhOHR4aEpiWHpuc0lwQmJFekxxbVBZUTgtNlB1cGZweEVLOF9QTFp1MjZuaEtuYmRfSWJRdUozWEdqbmt5SHc?oc=5",
+   "ms": 1796041411000,
+   "time": "11/30 20:23"
   },
   {
    "t": "Gold prices today, Monday, November 30, 2026: Gold prices finally post weekly gain despite expected Fed plans",
@@ -63,18 +77,18 @@
    "time": "11/30 18:31"
   },
   {
+   "t": "Treasury yields mixed on final November trading day as markets await jobs data",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxUG1KVlh2UkduSjB5X0oxX1BkeUVibXota292a2FDY1Q3aEYtM3RFQkxCRkVvcHNaWmNZNlM2aWp0ZzRxSHFianBiY1h4WlMwaXc5UnhtZUZ5T0l4U1RzdjNkWnRTNGNZUWNTcXRxd9IBdEFVX3lxTE0tXy13MV9RR1RzUTJQN1lwbUh4eWxKT3lWdW5FaGYzNVhMNEZPb0FFYnlxOHhpSTdXbGNXNVY3djVoNjUwbU1FNy1RUkFzY3NDTVhQeEk5X0dfVXgxaGppa2htX2xZZzc5MTAxQTItd0d1bHE1?oc=5",
+   "ms": 1796033785000,
+   "time": "11/30 18:16"
+  },
+  {
    "t": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQU3haMHYzRVpOT0xkeWMtT01XZUtSRjRiUjRrQWlVSkNQcXFPZG1pRnMwUjBhTHZEQUljaUlkV2F6d2dFSHhnY3dDemVxaUE4NGh5ZHFGN3ptMUMwV1BTM1JueVcwaFUtTVRFeVkxek12X1N6WEd6YVhucGtkV09OT3Q2Z1R0TUU1dTVnQTlRR2JSQVdWalRZYUdnU3ZLZGJxdmZoWFhOWC1TS2lybS1JUkNiTQ?oc=5",
    "ms": 1796031985000,
    "time": "11/30 17:46"
-  },
-  {
-   "t": "Iran’s Currency Weakens to Fresh Record as US Blockade Bites",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazNpbXFQZDdjNU5QTlp0bTY0QVR6V2I0YXF2YXBFQVlNS1R3QjdBOXI5WmVEcERIOFY3U1ZyZHFBNzNLeUU4bzhDMC1yYkJFY2RXdXFkMzRsbnRwbmJiVHhoQjZyOGljdHpyVm5uVWZvU0JOcF9pb3JlcENSa1FWaWxTTmdBS2JiVmdPMDh3ODVtVkRlNUd2cDZERmpNd2RLXzN4d2ZXUmJzTEIyam9ZZQ?oc=5",
-   "ms": 1796029830000,
-   "time": "11/30 17:10"
   },
   {
    "t": "Gold Weekly: The Squeeze Is On, but the US Dollar Still Holds Court",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaDF5Y3RINVhRSmY0em51dmJzb2YySnp1MHZIem5nR25WTGN6NW5VNXhXbG5zRTAzU1J1aDdIdGtnS3VvdjhYMWtPcks2ZXpadGUwT1JZcDVaMXlQdlRhVWVKYVRKdUw2MkNyc3JpOFdrU1Vqc0UtWmVrN2NKUnBkRWYxSFBBNHB6WGhrZnpXTnZSU2xEVlZVenpMVGU2QU9DOXFxejJNLUFsbnhXcmp6VlBqNFpqRkU?oc=5",
    "ms": 1796028541000,
    "time": "11/30 16:49"
-  },
-  {
-   "t": "Gold’s Rebound Stalls Near 3,700",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-rebound-stalls-near-3700-200692516",
-   "ms": 1796027760000,
-   "time": "11/30 16:36"
-  },
-  {
-   "t": "Gold Square of 9 Outlook: $3,753.90 and $3,815.41 Align With Resistance",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-square-of-9-outlook-375390-and-381541-align-with-resistance-200692506",
-   "ms": 1796024820000,
-   "time": "11/30 15:47"
   }
  ]
 }
