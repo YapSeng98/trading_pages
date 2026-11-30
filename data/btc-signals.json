@@ -2,10 +2,10 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796080500000,
+ "lastChecked": 1796081400000,
  "a3": -1,
  "a5": 0,
- "open": 17,
+ "open": null,
  "nextId": 18,
  "signals": [
   {
@@ -263,7 +263,12 @@
    "risk": 1674.63,
    "atr": 558.21,
    "spread": 17.43,
-   "status": "open"
+   "status": "stop",
+   "exitTime": "2026-12-01 07:30 SGT",
+   "exitMs": 1796081400000,
+   "exitPrice": 59778.64,
+   "nights": 0,
+   "R": -1
   }
  ],
  "events": [
@@ -410,16 +415,22 @@
    "time": "2026-12-01 04:00 SGT",
    "type": "go",
    "text": "信号 #17：做空 58,104.0"
+  },
+  {
+   "ms": 1796081400000,
+   "time": "2026-12-01 07:30 SGT",
+   "type": "closed",
+   "text": "做空 #17 止损，−1.00R"
   }
  ],
  "summary": {
   "signals": 17,
   "taken": 6,
-  "closed": 5,
+  "closed": 6,
   "wins": 3,
-  "totalR": 6.79,
-  "avgR": 1.36,
-  "open": 1
+  "totalR": 5.79,
+  "avgR": 0.97,
+  "open": 0
  },
  "changes": [
   {
@@ -1844,7 +1855,7 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": 5,
+    "open": null,
     "nextId": 6,
     "skipped": 12,
     "prev": 0,
@@ -1942,21 +1953,26 @@
       "spread": 17.43,
       "best": 57890.43,
       "day": 20787,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-01 07:30 SGT",
+      "exitMs": 1796081400000,
+      "exitPrice": 59778.64,
+      "nights": 0,
+      "R": -1
      }
     ],
     "summary": {
      "taken": 5,
-     "closed": 4,
+     "closed": 5,
      "wins": 2,
-     "totalR": 7.59,
-     "avgR": 1.9,
-     "open": 1
+     "totalR": 6.59,
+     "avgR": 1.32,
+     "open": 0
     }
    },
    "noW": {
     "name": "不看周线，目标 3R",
-    "open": 7,
+    "open": null,
     "nextId": 8,
     "skipped": 11,
     "prev": 0,
@@ -2094,21 +2110,26 @@
       "spread": 17.43,
       "best": 58104.01,
       "day": 20787,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-01 07:30 SGT",
+      "exitMs": 1796081400000,
+      "exitPrice": 59778.64,
+      "nights": 0,
+      "R": -1
      }
     ],
     "summary": {
      "taken": 7,
-     "closed": 6,
+     "closed": 7,
      "wins": 4,
-     "totalR": 9.73,
-     "avgR": 1.62,
-     "open": 1
+     "totalR": 8.73,
+     "avgR": 1.25,
+     "open": 0
     }
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": 6,
+    "open": null,
     "nextId": 7,
     "skipped": 12,
     "prev": 0,
@@ -2226,16 +2247,21 @@
       "spread": 17.43,
       "best": 57890.43,
       "day": 20787,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-01 07:30 SGT",
+      "exitMs": 1796081400000,
+      "exitPrice": 59778.64,
+      "nights": 0,
+      "R": -1
      }
     ],
     "summary": {
      "taken": 6,
-     "closed": 5,
+     "closed": 6,
      "wins": 3,
-     "totalR": 7.71,
-     "avgR": 1.54,
-     "open": 1
+     "totalR": 6.71,
+     "avgR": 1.12,
+     "open": 0
     }
    }
   }
