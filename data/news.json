@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 04:03 SGT",
+ "updated": "2026-12-01 04:16 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
+   "ms": 1796069025000,
+   "time": "12/01 04:03"
+  },
   {
    "t": "Gold’s Bearish Outlook Persists Despite Iran’s Warning of an Economic Crisis",
    "src": "Investing.com",
@@ -80,8 +87,8 @@
    "t": "Gold Price Tests Correlation with Tech Stocks as AI Rally Extends",
    "src": "BullionVault",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbk1KYy1nbHVKOEpjSEctWktmelBpV0dhLWpfSlNQZjVPQ29nZm9FajJJNWthRnI3WGpIR01tRURRNkJKVGNqSTRTVmEyd0x4c1JZTHl6M2ItVnkyWTltLVM1XzR4cEwxMmhyM0Uxd1F3OUlabHlpekIwSVVxeGh1bk1CMVRQQ1dk?oc=5",
-   "ms": 1796048100000,
-   "time": "11/30 22:15"
+   "ms": 1796048216000,
+   "time": "11/30 22:16"
   },
   {
    "t": "Current price of gold as of November 30, 2026",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdWd3T3RnSnVzbkxkWVkzaW4xYjBBUkozeVVzN1Noc1FOcHBKYzZoY29oRkFSMFEtY0pJdmREaEVsTWhPQU5tVEZpbkRUU1JZVjBINnVCSnVhOHR4aEpiWHpuc0lwQmJFekxxbVBZUTgtNlB1cGZweEVLOF9QTFp1MjZuaEtuYmRfSWJRdUozWEdqbmt5SHc?oc=5",
    "ms": 1796041411000,
    "time": "11/30 20:23"
-  },
-  {
-   "t": "Gold prices today, Monday, November 30, 2026: Gold prices finally post weekly gain despite expected Fed plans",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOQXN3Uk9yYWRiNDJFcHRyM1pORVdINzJVLUZRczk5MDZEN0xJWFpxV3Q0ZV9LNEJCUmtMMElnNFRFYnlweC1rbHNRYlRaRHpnRXk0TWJ2RU4xTTdONFFvNmVsekwxQlExbzctcko1cnhIem9rV3Y2cmFHeTlrNVFkeGR5c2lUeUFHUFhfWEYtNkRQUUNjazd4eVBhY2VndHcyWEpkVkVUNEVSR09WSWJ6US1FRjJTRTNfZkFVTWxnT01XT3NPMFRncVhtOGFxZmlLT3FiTUdHZlkzclRzMTBHbndoNWhsWWU5eldLeUJDNUowcTFrMG5NU2Ntcm9ieUQ4eGZWeEs0ajZKNHU4SlE?oc=5",
-   "ms": 1796041351000,
-   "time": "11/30 20:22"
   }
  ]
 }
