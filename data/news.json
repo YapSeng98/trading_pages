@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 23:18 SGT",
+ "updated": "2026-11-30 23:32 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -42,6 +42,13 @@
    "time": "11/30 21:37"
   },
   {
+   "t": "Gold gains ground but interest rate bets set it up for third monthly decline",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMDB0MHRMa3NhSXozMDZmMTVaU05vT0N3aWcxVFdWd2lkWmpocjdDOHNacF92eVBmeVdRQ2k2d1VSRERBN0M5bENvd0U3a2NiR1JEdmw4ZTU5RUhENUlSeTRXYmdWWTlxVnZBVl9FczlUU2VXOExkVGU2Wm5iTDl0SHpscjVOQ3JuZUJqdjVmUF9mM3VXNGJ5RmVqakZzS0FHNnhuQmktVFFRNUttTlBjRGQ3bkZ1ODA?oc=5",
+   "ms": 1796042055000,
+   "time": "11/30 20:34"
+  },
+  {
    "t": "US Dollar: Jobs data to sustain Fed hike bets - ING",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdWd3T3RnSnVzbkxkWVkzaW4xYjBBUkozeVVzN1Noc1FOcHBKYzZoY29oRkFSMFEtY0pJdmREaEVsTWhPQU5tVEZpbkRUU1JZVjBINnVCSnVhOHR4aEpiWHpuc0lwQmJFekxxbVBZUTgtNlB1cGZweEVLOF9QTFp1MjZuaEtuYmRfSWJRdUozWEdqbmt5SHc?oc=5",
@@ -70,6 +77,13 @@
    "time": "11/30 20:02"
   },
   {
+   "t": "Congo State Gold Trader Wants to Double Purchases Next Year",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOS1U4cFVEYzdvdjJLdC1JMUJ5MkdPdTEzckpVVkUyM29paTRTZTBIM05sLW5HWmJNVF9SZWRwd2ljZFRwbkl0eExLZzUzbFJkY1kxRVB5MkoySHhZeGxxX0xURzd1V1E5dG9qSmF6U0JrUmI5cE1PYXhtQjZFNHRxejlfOVpXcE1pSGFpdUlpZVpna1U5Z1UyeThRQXd1RzJxUVBTV2o2bVVxTXpHdTNB?oc=5",
+   "ms": 1796039691000,
+   "time": "11/30 19:54"
+  },
+  {
    "t": "TRX Gold Reports Record FY2026 Revenue of $128.4 Million as Gold Production Increases 57%",
    "src": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRHBsWDRtUTdVaFBnd0lrUGpTR0dJMTh5TDlUY0RmWlY5M2lCQTdNdlF2cVF6V1UtOHljSndsc1VPcUJGbDRJaDU2OU1DVTFLQzFjb1luQUxwa2dRb2NIdjJfOTUwWG5sM2FVZHNGNGVoNlhlMy1GX0g0VUw1TFpQX2p0Z1gxVW9wakZQT3BnWmlRSXA1SjMyeWtKR0lrMllNN3c?oc=5",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZGJzZ1FvMDg1dEF1cXFnNEdxV2xhUkpYUnpUck02bWxtWkd0MW5yQTFiSjNuZVlIcXZiakFzWWRwYnhELW1aQzdPTTZVUjVBZm5tek5MMW13WXBpVk41eU1NbVpSdklnaGNxU3BNVVNqMkhWcmpiS0ZOR3RSc3Q5NlR0VWhHMy0tM3pDTWpGS1BHR1dyN0Nj?oc=5",
    "ms": 1796034704000,
    "time": "11/30 18:31"
-  },
-  {
-   "t": "Treasury yields mixed on final November trading day as markets await jobs data",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxUG1KVlh2UkduSjB5X0oxX1BkeUVibXota292a2FDY1Q3aEYtM3RFQkxCRkVvcHNaWmNZNlM2aWp0ZzRxSHFianBiY1h4WlMwaXc5UnhtZUZ5T0l4U1RzdjNkWnRTNGNZUWNTcXRxd9IBdEFVX3lxTE0tXy13MV9RR1RzUTJQN1lwbUh4eWxKT3lWdW5FaGYzNVhMNEZPb0FFYnlxOHhpSTdXbGNXNVY3djVoNjUwbU1FNy1RUkFzY3NDTVhQeEk5X0dfVXgxaGppa2htX2xZZzc5MTAxQTItd0d1bHE1?oc=5",
-   "ms": 1796033785000,
-   "time": "11/30 18:16"
-  },
-  {
-   "t": "Gold Weekly: The Squeeze Is On, but the US Dollar Still Holds Court",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-weekly-the-squeeze-is-on-but-the-us-dollar-still-holds-court-200692520",
-   "ms": 1796029500000,
-   "time": "11/30 17:05"
   }
  ]
 }
