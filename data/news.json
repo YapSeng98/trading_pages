@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 07:39 SGT",
+ "updated": "2026-12-01 07:53 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNb0FSOTd6dzl4OG1INnV1RDlWS2VQcFZ4enFrem5fZVZLVm1YaXNZSjVQSnBtWUZ1WkVsM0Vvd2thc1E2Y3ZRb2RWcHJXWDlqZnFLdVIwUDdJVUd6UlM4eFREMWRmTzlIRzdYZ0JMZlJ0Vk55VXVRbzVMVDBKWC1XSXZvQ0FuMURvdWlnTktQQVR5NGRuM2M2OXpDNWRxMlJrc1JNMFdDLUZXQUlCbjBmNW9rZzVSRE9KU1RJ?oc=5",
+   "ms": 1796082307000,
+   "time": "12/01 07:45"
+  },
   {
    "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
    "src": "FXStreet",
@@ -40,13 +47,6 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUHJXcGdZdF9aVFlIbzN4SkFpc1Nsb09FTmluNlFOWWFLeWlya05UdzVjZ19YWGhOOXB6ZkRKNjNqYnVqR0VQX3RwcXJIQVJoZ0NXalQ1U3FMTV9tSXdoSVV6YjVTVW9pREFVQ1QzVW5jLW9DaDlXVFJ1ZjhkODZFZ1NlWGtpdGl2TXR2anFQTm1CSmk4M1JUTjA0bHNIRFJFRkhDX0ZmcGlaall2ZGJXSHhCVQ?oc=5",
    "ms": 1796073412000,
    "time": "12/01 05:16"
-  },
-  {
-   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/",
-   "ms": 1796072809000,
-   "time": "12/01 05:06"
   },
   {
    "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
