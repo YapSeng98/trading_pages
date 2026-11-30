@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 04:57 SGT",
+ "updated": "2026-12-01 05:10 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/",
+   "ms": 1796072809000,
+   "time": "12/01 05:06"
+  },
   {
    "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
    "src": "Investing.com",
@@ -19,13 +26,6 @@
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE10VHhid1FvbzVnOF9uZE9xR0ViVnlyMDFEdl9EQk9OSWN0eXVrRWNzZ29lY3EtV1BfV09JTkNKOVRodEstR0F0amJOTFJYSWM5TkY4aWlfLXhLWVdJbFIwT1ltQQ?oc=5",
    "ms": 1796068714000,
    "time": "12/01 03:58"
-  },
-  {
-   "t": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard Chartered",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZ1l4TnNsVk10RWFsUFVYc0d5eG9nLXZDRVExejg1ZzlPOFJkX3BTRG5qY3RNODlBZHdFcmlzOW92cGZJbkFLVFU0SXBGWnFpQW9QVG05YlppXzRDeEdjMzE0RW54SDZ1WHpxak9lU05TS0xmSzJXZlVIOGNuMVZ0UmVWOVp5a2lqaXBxZEJ5OF9Db2Y4WHNIeFFRc3liYmhmUlFBWThwZU1Vb1ZBTk8wQVpvODBQMXc?oc=5",
-   "ms": 1796065152000,
-   "time": "12/01 02:59"
   },
   {
    "t": "Gold’s Bearish Outlook Persists Despite Iran’s Warning of an Economic Crisis",
