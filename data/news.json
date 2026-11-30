@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 14:31 SGT",
+ "updated": "2026-11-30 14:58 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -14,7 +14,7 @@
    "time": "11/30 14:05"
   },
   {
-   "t": "Gold poised for third monthly decline as focus shifts to US jobs data",
+   "t": "Gold poised for third monthly decline; US jobs data in focus",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWVpmdHYtYURmSG1wWUlZNGJCbzh3a3ZwSXlrSzlVRlpRRng4R2lxcURUNmVRdG9Gb3U2Tng3RFVmakFIODkyelFoQ2U3aHhGTHo2YnVQV3QyV3A2OVZ6OHNzRmQ1RExUVTJWelJGbkhHaVdwVzI2NFRhUkNrUEVJeTJPMEdzMjQwQkxsVElOazBZTGFydEJKbi1iQW1QTm1FVjJEdFB1YmVETEE?oc=5",
    "ms": 1796010600000,
@@ -35,13 +35,6 @@
    "time": "11/30 11:30"
   },
   {
-   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
-   "ms": 1796007480000,
-   "time": "11/30 10:58"
-  },
-  {
    "t": "Gold extends recovery as investors await U.S. jobs data and Fed rate clues By Investing.com",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPekJtWGQ4Tmc1Y1plWklxTlQ2V2FTQlpUYlpTcG83dWtzV0k0Z1k5Qkl2SEZaREFkb1ZRMWMzNzBDcXlkOTBaSEdwS2pGNnJYN3NWekpWN1hDLU53ci1yR2k5OHZYMVNHT2lwQ1ZKVko2R2dPYkQxMVRMUUNtY2p5WW1ib3NjNnhQUGJfVDJJYkpLbHFqLUY2NThsblBUQVVUbEhYeDFQMkpkLVZJSjFKZmplNUxJUXQtOFBBeW13NVJsaTR0WmlF?oc=5",
@@ -56,6 +49,13 @@
    "time": "11/30 09:28"
   },
   {
+   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
+   "ms": 1795996705000,
+   "time": "11/30 07:58"
+  },
+  {
    "t": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
    "src": "CNBC",
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTmpIZnY3NFY2RkpXREY0VnYyYVhNck1DVmxGTmNnekpHOXFzNWt2dkRPT0ZiM2xYUGtwVWRkMEY5eWpMQlI5bUEtVGY3ZGttdXNfYVJBcFVTLXRMSVJnOUFuYXJGREZ4SkhWdFJ4WFF2Y0Rtd1ZxcjQxVkoyc1Bic2ttck85d9IBiwFBVV95cUxPa1pVLWstN1RkWG5Md0Q1UGlnblhHc2NLZmlpXzd4cWYtakVjV2gwSWVSTEMtQ1hSaXdHaW40WmZIN2RSMEdxR2FrQWl6QnJ5UFdmRC1RYTFsMTlkVDhWb0dzZWpFTDNQYUxmU2dVLXktS3VlaEtYbFFrTjJjcjVPdUI5Uno5REE5OFdr?oc=5",
@@ -68,6 +68,13 @@
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQOG1KQjBVN1dNUXZKZWZKWHRYQmI1WHp4ZVBYZnRBWXdJcEgzYmdFRHJjMEYxWDFFSXFHNzV4Ri1BdnN5dkJpT1FhZ05YZU5mMmhFQkpLSzRGODZMbHVGQXY0aUNoQ0pnbHNBeWxPeDBGOVo0VTRVMWNBNmFscGhZYUZLdGo0M3JLN2JXdDlfT2g5UEhFaGV2cUZVTU14dG91ejlNeDVJaWdiNFZEeVgyTjdMNlVVbVVaOWRkc1ZHS00wTzFpY0g2Tktaaw?oc=5",
    "ms": 1795957903000,
    "time": "11/29 21:11"
+  },
+  {
+   "t": "Thanksgiving inflation, the Fed’s debt trap, and Gold’s eastward shift [Video]",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWm1pSm5RbEl0ZWpnTjFTTzhmX09PTVAxUldiYU1mZTd0Y2xxNVRROWxhY2t3NUlON1pSZy1BLWlCN3E3alRoOGpTUTIyR3NnbGI2Z180LTFtZVk0OVpsZEJXNEZaUGh5SGdBdkRmZmhCcjIzNDFVdUZURVVYSVhWMkF5NWNSSmptX2hjc0FlUDZaUlIyYlhSWVNqNk1jQVlVTUw5dlBIcHlVenBDWloxUDVXWQ?oc=5",
+   "ms": 1795912167000,
+   "time": "11/29 08:29"
   },
   {
    "t": "SpaceX says report Iran used Starlink to attack US forces is 'patently false'",
