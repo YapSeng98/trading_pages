@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 03:09 SGT",
+ "updated": "2026-12-01 03:22 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -70,13 +70,6 @@
    "time": "11/30 23:13"
   },
   {
-   "t": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQU3haMHYzRVpOT0xkeWMtT01XZUtSRjRiUjRrQWlVSkNQcXFPZG1pRnMwUjBhTHZEQUljaUlkV2F6d2dFSHhnY3dDemVxaUE4NGh5ZHFGN3ptMUMwV1BTM1JueVcwaFUtTVRFeVkxek12X1N6WEd6YVhucGtkV09OT3Q2Z1R0TUU1dTVnQTlRR2JSQVdWalRZYUdnU3ZLZGJxdmZoWFhOWC1TS2lybS1JUkNiTQ?oc=5",
-   "ms": 1796051143000,
-   "time": "11/30 23:05"
-  },
-  {
    "t": "Gold Price Tests Correlation with Tech Stocks as AI Rally Extends",
    "src": "BullionVault",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbk1KYy1nbHVKOEpjSEctWktmelBpV0dhLWpfSlNQZjVPQ29nZm9FajJJNWthRnI3WGpIR01tRURRNkJKVGNqSTRTVmEyd0x4c1JZTHl6M2ItVnkyWTltLVM1XzR4cEwxMmhyM0Uxd1F3OUlabHlpekIwSVVxeGh1bk1CMVRQQ1dk?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOQXN3Uk9yYWRiNDJFcHRyM1pORVdINzJVLUZRczk5MDZEN0xJWFpxV3Q0ZV9LNEJCUmtMMElnNFRFYnlweC1rbHNRYlRaRHpnRXk0TWJ2RU4xTTdONFFvNmVsekwxQlExbzctcko1cnhIem9rV3Y2cmFHeTlrNVFkeGR5c2lUeUFHUFhfWEYtNkRQUUNjazd4eVBhY2VndHcyWEpkVkVUNEVSR09WSWJ6US1FRjJTRTNfZkFVTWxnT01XT3NPMFRncVhtOGFxZmlLT3FiTUdHZlkzclRzMTBHbndoNWhsWWU5eldLeUJDNUowcTFrMG5NU2Ntcm9ieUQ4eGZWeEs0ajZKNHU4SlE?oc=5",
    "ms": 1796041351000,
    "time": "11/30 20:22"
+  },
+  {
+   "t": "Gold Options After a 4.4% Weekly Gain: What the CME Map Shows",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-options-after-a-44-weekly-gain-what-the-cme-map-shows-200692543",
+   "ms": 1796039940000,
+   "time": "11/30 19:59"
   }
  ]
 }

@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-01 02:28 SGT",
+ "updated": "2026-12-01 03:22 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 58565.1,
- "priceTime": "2026-12-01 02:15 SGT",
+ "price": 58325.1,
+ "priceTime": "2026-12-01 03:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 60013,
   "high": 60652,
-  "low": 58463.1,
-  "changeFromPrevClose": -1447.9,
-  "changePct": -2.41,
+  "low": 58270,
+  "changeFromPrevClose": -1687.9,
+  "changePct": -2.81,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -80,7 +80,7 @@
    "text": "4 小时收盘跌破这里，就三周期同向向下"
   }
  ],
- "score": -4,
+ "score": -6,
  "timeframes": [
   {
    "tf": "W",
@@ -115,33 +115,28 @@
   {
    "tf": "1H",
    "name": "1 小时",
-   "trend": "向上",
-   "since": "2026-11-29 22:00 SGT",
-   "rsi": 39.4,
-   "atr": 570.36,
+   "trend": "向下",
+   "since": "2026-12-01 03:00 SGT",
+   "rsi": 32.3,
+   "atr": 575.06,
    "turnsUpAbove": 60652,
-   "turnsDownBelow": 58764.1
+   "turnsDownBelow": null
   },
   {
    "tf": "15M",
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-11-30 05:30 SGT",
-   "rsi": 37.3,
-   "atr": 310.99,
-   "turnsUpAbove": 59929.7,
-   "turnsDownBelow": 58463.1
+   "rsi": 34,
+   "atr": 278.36,
+   "turnsUpAbove": 59459.2,
+   "turnsDownBelow": null
   }
  ],
  "resistance": [
   {
    "price": 58764.1,
-   "what": "1小时前低",
-   "strength": 1
-  },
-  {
-   "price": 59647.1,
-   "what": "1小时向上转折位",
+   "what": "1小时向下转折位",
    "strength": 1
   },
   {
@@ -156,16 +151,16 @@
   },
   {
    "price": 60652,
-   "what": "1小时前高",
-   "strength": 1
+   "what": "1小时前高、1小时区间顶",
+   "strength": 2
+  },
+  {
+   "price": 61000,
+   "what": "昨日高点、4小时前高、4小时近期小高点",
+   "strength": 6
   }
  ],
  "support": [
-  {
-   "price": 58463.1,
-   "what": "1小时近期小低点",
-   "strength": 1
-  },
   {
    "price": 58237,
    "what": "昨日低点、4小时前低、4小时区间底、1小时区间底、4小时近期小低点",
@@ -185,6 +180,11 @@
    "price": 55130,
    "what": "日线前低、周线区间底、日线区间底",
    "strength": 9
+  },
+  {
+   "price": 54718.6,
+   "what": "4小时头肩顶目标",
+   "strength": 1
   }
  ],
  "record": {
