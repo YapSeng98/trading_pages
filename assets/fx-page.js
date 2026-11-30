@@ -146,7 +146,7 @@
       box.appendChild(h("h3", { class: "fx-grp" }, [g[1] + " ", h("span", { text: rows.length + tr(" 个", "") })]));
       rows.forEach(function (r) { box.appendChild(card(r)); });
     });
-    renderLots();
+    renderLots(); renderStats();
   }
   function arrows(r) {
     return h("div", { class: "fx-tf" }, TFS.map(function (tf) { var v = r.dirs ? r.dirs[tf] : 0; return h("span", { class: v > 0 ? "up" : v < 0 ? "dn" : "", title: TFN[tf] }, [h("i", { text: (EN ? { W: "W", D: "D", "4H": "4H", "1H": "1H", "15M": "15M" } : { W: "周", D: "日", "4H": "4H", "1H": "1H", "15M": "15M" })[tf] }), h("b", { text: v > 0 ? "↑" : v < 0 ? "↓" : "–" })]); }));
@@ -270,6 +270,44 @@
   }
   // a price from a 15-minute close more than 45 minutes old while the market is open
   function late(ms) { return Date.now() - ms > 45 * 60000 && !F.closed(Date.now() / 1000); }
+
+  // ---------- 统计 (2026-11-30, owner: "more statistics chart and accurate details for every single ... forex"): each pair's
+  // own daily and hourly candles described by assets/market-stats.js; one table of all 11, then the charts of the pair
+  // picked. The candles here are scaled to whole points for the engine (r.k), so they are scaled back first. Reference only.
+  var ST = { cache: {}, sel: ls.get("stSel", null), sort: ls.get("stSort", { k: null, dir: -1 }) };
+  function pipOf(p) { return p.d === 3 ? 0.01 : 0.0001; }
+  function statsOf(r) {
+    var D = (r.K && r.K.D) || [], key = D.length + ":" + (D.length ? D[D.length - 1][0] : 0), c = ST.cache[r.p.i];
+    if (c && c.key === key) return c.st;
+    var un = function (rows) { return rows.map(function (x) { return [x[0], x[1] / r.k, x[2] / r.k, x[3] / r.k, x[4] / r.k]; }); };
+    var st = window.MStats ? MStats.compute(un(D), { annual: 252 }) : null; if (st) st.hourly = MStats.hourly(un(r.K["1H"] || []), 90);
+    ST.cache[r.p.i] = { key: key, st: st }; return st;
+  }
+  function renderStats() {
+    var box = $("fx-st-tab"); if (!box || !window.MStats) return;
+    var rows = PAIRS.map(function (p) { var r = S.res[p.i]; return r && r.K ? { p: p, r: r, st: statsOf(r) } : null; }).filter(function (x) { return x && x.st; });
+    if (!rows.length) return;
+    if (!ST.sel || !rows.some(function (x) { return x.p.i === ST.sel; })) ST.sel = rows[0].p.i;
+    var M = MStats, cell = function (t, sub) { var e = M.el("span"); e.appendChild(M.el("b", null, t)); if (sub) e.appendChild(M.el("small", null, sub)); return e; };
+    M.table(box, [
+      { k: "pair", label: tr("货币对", "Pair"), left: true, cell: function (x) { return cell(x.p.i, x.p.n); } },
+      { k: "px", label: tr("现价", "Price"), cell: function (x) { return MStats.fmt(x.r.price, x.p.d); } },
+      { k: "d1", label: tr("今日", "Today"), get: function (x) { return MStats.isNum(x.r.chg) ? x.r.chg / 100 : null; }, cell: function (x) { return M.cellPct(MStats.isNum(x.r.chg) ? x.r.chg / 100 : null); } },
+      { k: "w1", label: tr("1 周", "1 wk"), get: function (x) { return x.st.ret.w1; }, cell: function (x) { return M.cellPct(x.st.ret.w1); } },
+      { k: "m1", label: tr("1 月", "1 mo"), get: function (x) { return x.st.ret.m1; }, cell: function (x) { return M.cellPct(x.st.ret.m1); } },
+      { k: "ytd", label: tr("今年", "YTD"), get: function (x) { return x.st.ret.ytd; }, cell: function (x) { return M.cellPct(x.st.ret.ytd); } },
+      { k: "pos", label: tr("52 周位置", "52-wk pos."), get: function (x) { return x.st.pos52; }, cell: function (x) { return M.cellPos(x.st.pos52); } },
+      { k: "atr", label: tr("ATR 点", "ATR pips"), get: function (x) { return MStats.isNum(x.st.atr) ? x.st.atr / pipOf(x.p) : null; }, cell: function (x) { return MStats.isNum(x.st.atr) ? MStats.fmt(x.st.atr / pipOf(x.p), 1) : "—"; } },
+      { k: "vol", label: tr("年化波动", "Volatility"), get: function (x) { return x.st.vol20; }, cell: function (x) { return M.upct(x.st.vol20, 1); } },
+      { k: "rsi", label: "RSI", get: function (x) { return x.st.rsi; }, cell: function (x) { return MStats.isNum(x.st.rsi) ? MStats.fmt(x.st.rsi, 0) : "—"; } }
+    ], rows, { sort: ST.sort, onSort: function (s2) { ST.sort = s2; ls.set("stSort", s2); }, isOn: function (x) { return x.p.i === ST.sel; },
+      onPick: function (x) { ST.sel = x.p.i; ls.set("stSel", x.p.i); renderStats(); var one = $("fx-st-one"); if (one && one.getBoundingClientRect().top > innerHeight * 0.7) one.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+    var pick = rows.filter(function (x) { return x.p.i === ST.sel; })[0], one = $("fx-st-one");
+    while (one.firstChild) one.removeChild(one.firstChild);
+    var head = M.el("div", "ms-oh"); head.appendChild(M.el("b", null, pick.p.i + " · " + pick.p.n)); head.appendChild(M.el("span", null, tr("日线到 ", "Daily to ") + pick.st.date + tr(" · 今日一栏按最新 15 分钟收盘，其他按日线收盘", " · «Today» uses the latest 15-minute close, the rest daily closes"))); one.appendChild(head);
+    var body = M.el("div"); one.appendChild(body);
+    M.render(body, pick.st, { dec: pick.p.d, pip: pipOf(pick.p), hourly: pick.st.hourly, src: tr("Dukascopy 的经纪商日线（纽约 17:00 换日）", "Dukascopy broker days (rolling at 17:00 New York)") });
+  }
 
   // ---------- loading: two pairs at a time; newest bars only after the first load ----------
   function scan() {

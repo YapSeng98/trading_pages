@@ -620,7 +620,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0B0E13!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -654,7 +654,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
   </header>
 
   <nav class="gnav" id="gnav" aria-label="本页目录" data-en-label="On this page">
-    <a href="#verdict" data-en="Answer">结论</a><a href="#changes" data-en="Trend changes">趋势变化</a><a href="#short" data-en="Intraday">短线</a><a href="#ask" data-en="Ask Claude">问 Claude</a><a href="#chart-sec" data-en="Chart">图表</a><a href="#plan" data-en="Plan">交易计划</a>
+    <a href="#verdict" data-en="Answer">结论</a><a href="#changes" data-en="Trend changes">趋势变化</a><a href="#short" data-en="Intraday">短线</a><a href="#mstats" data-en="Statistics">统计</a><a href="#ask" data-en="Ask Claude">问 Claude</a><a href="#chart-sec" data-en="Chart">图表</a><a href="#plan" data-en="Plan">交易计划</a>
     <a href="#replay" data-en="Replay">回放成绩</a><a href="#dtabs" data-tab="proof" data-en="Record">成绩记录</a>
   </nav>
 
@@ -715,6 +715,13 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
     <div class="card-head"><h2 data-en="Intraday">短线 <small>Intraday</small></h2><span class="chip neut" data-en="Today's market · follows the live price">今天的盘面 · 随现价更新</span></div>
     <div id="short-body"><p class="note" data-en="Loading…">正在载入…</p></div>
   </section>
+
+  <!-- the daily and hourly candles described (assets/market-stats.js, 2026-11-30). Reference, not a signal -->
+  <section class="card" id="mstats" aria-label="统计" data-en-label="Statistics">
+    <div class="card-head"><h2 data-en="Statistics">统计 <small>Statistics</small></h2><span class="chip neut" id="stats-at"><span data-en="daily candles · reference">日线统计 · 参考</span></span></div>
+    <div id="stats-body" style="min-height:420px"><p class="note" data-en="Loading…">正在载入…</p></div>
+  </section>
+
 
   <section class="card pos" id="pos" hidden aria-label="我的持仓" data-en-label="My position"></section>
 
@@ -936,6 +943,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 <script src="assets/xau-engine.js?v=6"></script>
 <script src="assets/xau-plan.js?v=20"></script>
 <script src="assets/pattern-chart.js?v=6"></script>
+<script src="assets/market-stats.js?v=1"></script>
 <script src="assets/pattern-guide.js?v=3"></script>
 <script src="assets/alert-kit.js?v=6"></script>
 <script>
@@ -1025,7 +1033,7 @@ XauPlan.setMarket({ goText: T("这个规则是在黄金上选出来的，在比�
   }).catch(function () { var b = document.getElementById("rp-body"); if (b) b.innerHTML = window.LANG === "en" ? '<p class="note">The replay results (data/btc-backtest.json) cannot be read.</p>' : '<p class="note">读不到回放结果（data/btc-backtest.json）。</p>'; });
 })();
 </script>
-<script src="assets/market-page.js?v=43"></script>
+<script src="assets/market-page.js?v=44"></script>
 <script src="assets/site.js?v=7" defer></script>
 </body>
 </html>

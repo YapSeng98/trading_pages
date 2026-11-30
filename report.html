@@ -632,7 +632,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0B0E13!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -666,7 +666,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
   </header>
 
   <nav class="gnav" id="gnav" aria-label="本页目录" data-en-label="On this page">
-    <a href="#verdict" data-en="Answer">结论</a><a href="#changes" data-en="Trend changes">趋势变化</a><a href="#short" data-en="Intraday">短线</a><a href="#drivers" data-en="Drivers">驱动因素</a><a href="#ask" data-en="Ask Claude">问 Claude</a><a href="#chart-sec" data-en="Chart">图表</a><a href="#plan" data-en="Plan">交易计划</a>
+    <a href="#verdict" data-en="Answer">结论</a><a href="#changes" data-en="Trend changes">趋势变化</a><a href="#short" data-en="Intraday">短线</a><a href="#drivers" data-en="Drivers">驱动因素</a><a href="#mstats" data-en="Statistics">统计</a><a href="#ask" data-en="Ask Claude">问 Claude</a><a href="#chart-sec" data-en="Chart">图表</a><a href="#plan" data-en="Plan">交易计划</a>
     <a href="#read-daily" data-read="daily" data-en="Daily brief">每日分析</a><a href="#read-news" data-read="news" data-en="News">快讯</a><a href="#read-risk" data-read="risk" data-en="Calendar &amp; risk">日历与风险</a><a href="#dtabs" data-tab="proof" data-en="Record">成绩记录</a>
   </nav>
 
@@ -733,6 +733,12 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
   <section class="card" id="drivers" aria-label="驱动因素" data-en-label="What's moving gold">
     <div class="card-head"><h2 data-en="What's moving gold">驱动因素 <small>Drivers</small></h2><span class="chip neut" id="drv-at"><span data-en="daily closes · reference">每日收盘 · 参考</span></span></div>
     <div id="drv-body"><p class="note" data-en="Loading…">正在载入…</p></div>
+  </section>
+
+  <!-- the daily and hourly candles described (assets/market-stats.js, 2026-11-30). Reference, not a signal -->
+  <section class="card" id="mstats" aria-label="统计" data-en-label="Statistics">
+    <div class="card-head"><h2 data-en="Statistics">统计 <small>Statistics</small></h2><span class="chip neut" id="stats-at"><span data-en="daily candles · reference">日线统计 · 参考</span></span></div>
+    <div id="stats-body" style="min-height:420px"><p class="note" data-en="Loading…">正在载入…</p></div>
   </section>
 
   <section class="card pos" id="pos" hidden aria-label="我的持仓" data-en-label="My position"></section>
@@ -966,10 +972,11 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 <script src="assets/xau-engine.js?v=6"></script>
 <script src="assets/xau-plan.js?v=20"></script>
 <script src="assets/pattern-chart.js?v=6"></script>
+<script src="assets/market-stats.js?v=1"></script>
 <script src="assets/pattern-guide.js?v=3"></script>
 <script src="assets/alert-kit.js?v=6"></script>
 <script>window.MARKET = { id: "xau" };   // gold: the defaults in assets/market-page.js</script>
-<script src="assets/market-page.js?v=43"></script>
+<script src="assets/market-page.js?v=44"></script>
 <script src="assets/drivers.js?v=4" defer></script>
 <script src="assets/site.js?v=7" defer></script>
 </body>

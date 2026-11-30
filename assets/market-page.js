@@ -2582,6 +2582,19 @@
   }
   function nowOut(t) { return Date.now() / 1000 >= t; }
   function renderAll() { renderShort(); renderPos(); renderVerdict(); renderPatChart(); renderTfTabs(); renderMatrix(); renderCands(); renderLevels(); renderPlan(); drawChart(); fillTable(); renderPal(); }
+  // ---------- 统计 (2026-11-30, owner: "more statistics chart and accurate details"): the page's own daily and hourly
+  // candles described by assets/market-stats.js: returns by period, the 52-week range, volatility and ATR with their rank
+  // in the year, drawdowns, the spread of daily moves, months, weekdays and hours of the day. Worked out again when a new
+  // daily candle closes and each hour (the hour now is marked); reference only, never part of the rule.
+  function renderStats() {
+    var box = $("stats-body"); if (!box || !window.MStats || !S.feed) return;
+    var K = S.feed.K || {}, D = K.D || [], key = S.feed.source + ":" + D.length + ":" + (D.length ? D[D.length - 1][0] : 0) + ":" + Math.floor(Date.now() / 3600000);
+    if (S.statsKey === key) return; S.statsKey = key;
+    var btc = M.id === "btc", st = MStats.compute(D, { annual: btc ? 365 : 252 });
+    var src = btc ? tx("币安 BTC/USDT 的 UTC 日线", "Binance BTC/USDT, UTC days") : S.feed.source === "spot" ? tx("Dukascopy 现货金的经纪商日线（纽约 17:00 换日）", "Dukascopy spot gold, broker days rolling at 17:00 New York") : tx("备用数据 PAXG（已移到现货价位）", "the backup feed, PAXG moved onto spot");
+    MStats.render(box, st, { dec: M.pxDec, cur: btc ? "$" : "", hourly: MStats.hourly(K["1H"], 90), src: src });
+    var at = $("stats-at"); if (at && st) at.textContent = tx("日线到 ", "Daily to ") + st.date + tx(" · 参考，不是信号", " · reference, not a signal");
+  }
   function refresh() {
     if (S.busy) return; S.busy = true; S.lastTry = Date.now(); document.body.classList.add("refreshing");
     XAU_TFS.forEach(function (c) { c.bars = CHART_BARS[c.tf]; });
@@ -2604,7 +2617,7 @@
       }).catch(function () {});
       if (!S.hadPlan) { S.hadPlan = true; var k0 = sysPlanNow(false); if (k0 && P.regime(E).full) { S.plan.side = k0.side; S.plan.entry = k0.entry; S.plan.stop = k0.stop; S.plan.tp1 = k0.tp1; S.plan.tp2 = null; touched(); syncInputs(); } }
       $("err").hidden = true; $("feed-warn").hidden = !feed.warn; $("feed-warn-t").textContent = feed.warn || "";
-      renderAll(); setStamp(); palCheck(true); posCheck(); paintRadar(true);
+      renderAll(); setStamp(); palCheck(true); posCheck(); paintRadar(true); renderStats();
       renderProof(); trendCheck(E, feed.source); preResolve(E, feed.source); patCheck(E, feed.source); renderChanges();
       if (location.hash === "#ask" && !S.askJumped) { S.askJumped = true; setTimeout(function () { $("ask").scrollIntoView({ block: "start" }); $("ask-q").focus({ preventScroll: true }); }, 300); }   // arrived from another page's "问 Claude" link
     }).catch(function (e) {
