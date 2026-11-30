@@ -1,18 +1,11 @@
 {
- "updated": "2026-11-30 09:48 SGT",
+ "updated": "2026-11-30 10:01 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "Gold rises to near $3,700 on renewed buying interest",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcGI1b0ZSejl4aDFhMk5iS3AzZ2E4aDlqWkNMS3BxMTU3dzh0NXFDdXVNRzV2SnMtTVVPQldhNk50TEdfcjkxRjRCQnpidXdkS25CWFFaeERMTUMwcXA3OHpiQ1ZrYTV1QXVwblkyRzl0eG5FLVM1NS04MXlaTmJnSWJNZHBYT3NBRklJNmVsUTFJS2VPUk5xYjNn?oc=5",
-   "ms": 1796002082000,
-   "time": "11/30 09:28"
-  },
   {
    "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
    "src": "Bloomberg.com",
@@ -40,20 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVno4ZGNJOTJnb0FqX0Y4b01iSTNibTNxS2ctVG5FRHRCLTBGQUlkbWVvNndwRGh1VTJnY3pRQmN5em9iSDZxbnlLY3BKWGlYM29HM09MZVRvbEx3alZEVkhIb0xYZ0lGYTh3M05ucG1TMEV6UUpJY2Q1NWNYSnBFeE5mX2RBTnFaSHJkR3V4QdIBlAFBVV95cUxQeEw4SDI0Y2JsUEUzTG9SakRtc0JJY3hxeUhDMGZLN2VCT2hod1kyTDhueUVibHMtZ3lHWHFfeXhfaS1ybEtDdDc3ZzJ0NTJaTF8xNUlkX1Z4V0tlejc5c2JvSEMyTXIwRTgzV1A2OGo0eHJLRnAwenp3N25RcDlPREs1cHVTVWJjb01mWFdfZmdxZmQ4?oc=5",
    "ms": 1795874803000,
    "time": "11/28 22:06"
-  },
-  {
-   "t": "BCA Research Identifies US Dollar Reversal as Key Condition for Renewed Gold Investment",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNXJoaFBTZEx6TEJVVWgyNjgwQTd5S3VyS0gzX2s0RzlSU2lCSEVibllGNjFpSHpsd1Y2N0QydGdtM29paHJ5Y0N1YXVDZG9rVFc0QTNyaTlyVmtBeEk4cTYtMl9FbjBjdE5LMTJYQzhfNnZqSnpqZmRnaTM4UEtZV1ZkZjZXZjdJSnc?oc=5",
-   "ms": 1795866000000,
-   "time": "11/28 19:40"
-  },
-  {
-   "t": "BCA Research Awaits Sustained US Dollar Peak Before Returning to Gold",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZDF6OTVQaUk2NUpDZWJlZjlpNEtiRmZNSG1ibFAwanVZcHJqZ1owSzkxOGJPdURHTlVnWFNnSEJES0pOM0MtX2lPaUlyQ1E3X0t2Z2JaUzBWM3pWRUhHeEtFYllXNDJZamFGUWZ4RTNFU0xuaWdLaFdvN1JFcVpnT3h1STRaUlprNUN3dVZrN2c3NmF6V0lNWUduSVc1YmVIM0Z6ag?oc=5",
-   "ms": 1795865940000,
-   "time": "11/28 19:39"
   },
   {
    "t": "RBI Steps Up Gold Loan Scrutiny as Bullion Rout Signals Strain",
@@ -110,6 +89,27 @@
    "url": "https://www.investing.com/analysis/gold-remains-under-pressure-as-the-weekly-close-fails-to-reclaim-3618-200692467",
    "ms": 1795809120000,
    "time": "11/28 03:52"
+  },
+  {
+   "t": "Gold price pares gains as Fed hike risks linger, eyes first weekly rise in three weeks",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/gold-price-pares-gains-as-fed-hike-risks-linger-eyes-first-weekly-rise-in-three-weeks/",
+   "ms": 1795808280000,
+   "time": "11/28 03:38"
+  },
+  {
+   "t": "Gold Steadies as Fed Rate Path and AI Stocks Frame Volatile Week",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdjBId0RKMFpkWFQ3R3VMeVV3T0VOMEI5dzRuWWZaMGNLVFBtRXZoWjJlWHhsdXVqdGNYT2NNc3ctSU9zdXpCR3ZaSXFENDhwQ1BQa1RqV01palJ3LWcxOWFnRXZFRm40NGRTaU9XYU9yOGF2WXAtV0lxOEdDcWZmSUxfYlZfZENjV3JUX0k5YmstSkk3V1ZWVWpkR1VjdDNzdkF6ZGxSNXpOZ1AxZmlGNThJTE0zUQ?oc=5",
+   "ms": 1795807300000,
+   "time": "11/28 03:21"
+  },
+  {
+   "t": "Gold’s $2.15 Billion ETF Exodus Highlights the Cost of Higher Rates",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-215-billion-etf-exodus-highlights-the-cost-of-higher-rates-200692463",
+   "ms": 1795805760000,
+   "time": "11/28 02:56"
   }
  ]
 }
