@@ -33,7 +33,7 @@
     if (R.length < 30) return null;
     var n = R.length, last = R[n - 1], A = o.annual || 252, out = { n: n, last: last.c, t: last.t, date: ymd(last.t), first: ymd(R[0].t), annual: A };
     var at = function (ms) { for (var i = n - 1; i >= 0; i--) if (R[i].t <= ms) return R[i]; return null; };
-    var back = function (days) { var r = at(last.t - days * DAY + DAY / 2); return r && r !== last && last.t - r.t >= days * DAY * 0.8 ? last.c / r.c - 1 : null; };
+    var back = function (days) { var tg = last.t - days * DAY + DAY / 2, r = at(tg) || (R[0].t - tg < 5 * DAY ? R[0] : null); return r && r !== last && last.t - r.t >= days * DAY * 0.8 ? last.c / r.c - 1 : null; };
     var dLast = sgt(last.t), y0 = Date.UTC(dLast.getUTCFullYear(), 0, 1) - 8 * 3600000, prevYear = at(y0 - 1);
     out.ret = { d1: n > 1 ? last.c / R[n - 2].c - 1 : null, w1: back(7), m1: back(30.4), m3: back(91.3), m6: back(182.6), ytd: prevYear ? last.c / prevYear.c - 1 : null, y1: back(365) };
     out.prevClose = n > 1 ? R[n - 2].c : null;
@@ -128,6 +128,10 @@
       ".ms-tab td b{color:var(--ink,#E8ECF2);font-family:'Inter','Noto Sans SC',sans-serif;font-weight:600}.ms-tab td small{display:block;color:var(--dim,#7B8595);font:400 10.5px/1.3 'Inter','Noto Sans SC',sans-serif}.ms-tab .up{color:#34D399}.ms-tab .dn{color:#F87171}" +
       ".ms-pb{display:inline-block;width:56px;height:5px;border-radius:3px;background:var(--bg4,#202733);position:relative;vertical-align:2px;margin-right:6px}.ms-pb i{position:absolute;top:-2px;width:2px;height:9px;background:#E6BE55;border-radius:1px}" +
       ".ms-one{margin-top:14px}.ms-oh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}.ms-oh b{font:600 16px/1.3 'Inter','Noto Sans SC',sans-serif;color:var(--ink,#E8ECF2)}.ms-oh span{font-size:12px;color:var(--dim,#7B8595)}" +
+      ".ms-dlg{margin:auto;width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--border-2,#2C3442);border-radius:14px;background:var(--bg,#0B0E13);color:var(--text,#AEB7C4);box-shadow:0 24px 60px rgba(0,0,0,.6)}.ms-dlg::backdrop{background:rgba(5,7,10,.72)}" +
+      ".ms-dh{position:sticky;top:0;z-index:4;display:flex;align-items:flex-start;gap:12px;padding:14px 18px;background:var(--bg2,#11151C);border-bottom:1px solid var(--border,#212833)}.ms-dh h3{margin:0;font:600 17px/1.35 'Inter','Noto Sans SC',sans-serif;color:var(--ink,#E8ECF2)}.ms-dh p{margin:3px 0 0;font:400 12px/1.5 'IBM Plex Mono',monospace;color:var(--dim,#7B8595)}" +
+      ".ms-dh button{margin-left:auto;flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--border-2,#2C3442);background:transparent;color:var(--text,#AEB7C4);font-size:18px;line-height:1;cursor:pointer}.ms-dh button:hover{color:var(--ink,#E8ECF2);background:var(--bg3,#171C25)}.ms-db{padding:16px 18px 22px}" +
+      "@media(max-width:640px){.ms-dlg{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:14px 14px 0 0}.ms-db{padding:12px 12px 18px}}" +
       "@media(max-width:900px){.ms-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.ms-k{padding:10px}.ms-k .v{font-size:16px}.ms-hm{grid-template-columns:34px repeat(12,minmax(0,1fr));font-size:9.5px}.ms-hm span{min-height:24px}}";
     document.head.appendChild(st);
   }
@@ -251,6 +255,7 @@
     if (isNum(st.ma50)) kpi(K, T("均线", "Moving averages"), "MA50 " + pct(st.last / st.ma50 - 1, 1), sign(st.last - st.ma50), T("50 日 ", "50-day ") + P(st.ma50) + (isNum(st.ma200) ? T(" · 200 日 ", " · 200-day ") + P(st.ma200) + "（" + pct(st.last / st.ma200 - 1, 1) + "）" : T(" · 200 日：历史不够", " · 200-day: not enough history")));
     if (isNum(st.rsi)) kpi(K, "RSI (14)", fmt(st.rsi, 0), "", st.rsi >= 70 ? T("70 以上：近期涨得多", "Above 70: a strong run up") : st.rsi <= 30 ? T("30 以下：近期跌得多", "Below 30: a strong run down") : T("30 到 70 之间", "Between 30 and 70"));
     (o.extra || []).forEach(function (x) { kpi(K, x[0], x[1], x[2], x[3]); });
+    while (K.children.length % 4) K.appendChild(el("div", "ms-k"));   // whole rows: an empty grid cell would show as a grey block
     root.appendChild(K);
     // charts, each drawn at its card's width (an SVG stretched to fit would blow its text up on a wide screen)
     var G = el("div", "ms-grid"); root.appendChild(G); box.appendChild(root);
@@ -304,5 +309,23 @@
   // small pieces for table cells
   function cellPct(v, d) { var e = el("span", sign(v), pct(v, d === undefined ? 2 : d)); return e; }
   function cellPos(p) { var w = el("span"), b = el("span", "ms-pb"), i = el("i"); i.style.left = (Math.max(0, Math.min(1, p || 0)) * 100) + "%"; b.appendChild(i); w.appendChild(b); w.appendChild(document.createTextNode(isNum(p) ? Math.round(p * 100) + "%" : "—")); return w; }
-  window.MStats = { compute: compute, hourly: hourly, render: render, table: table, cellPct: cellPct, isNum: isNum, cellPos: cellPos, fmt: fmt, pct: pct, upct: upct, ymd: ymd, el: el };
+  // one dialog, reused: the panel of one market opened from a list (stocks). Returns the body to render into; it is open
+  // before anything is drawn, so the charts can take their card's width.
+  function dialog(title, sub) {
+    css();
+    var d = document.getElementById("ms-dlg");
+    if (!d) {
+      d = el("dialog", "ms-dlg"); d.id = "ms-dlg"; d.setAttribute("aria-labelledby", "ms-dt");
+      var hd = el("div", "ms-dh"), tt = el("div"), h3 = el("h3"); h3.id = "ms-dt"; tt.appendChild(h3); tt.appendChild(el("p")); hd.appendChild(tt);
+      var x = el("button", null, "×"); x.type = "button"; x.setAttribute("aria-label", T("关闭", "Close")); x.addEventListener("click", function () { d.close(); }); hd.appendChild(x);
+      d.appendChild(hd); d.appendChild(el("div", "ms-db"));
+      d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+      document.body.appendChild(d);
+    }
+    d.querySelector("h3").textContent = title; d.querySelector(".ms-dh p").textContent = sub || "";
+    var body = d.querySelector(".ms-db"); while (body.firstChild) body.removeChild(body.firstChild);
+    if (!d.open) d.showModal(); d.scrollTop = 0;
+    return body;
+  }
+  window.MStats = { compute: compute, hourly: hourly, render: render, table: table, dialog: dialog, cellPct: cellPct, isNum: isNum, cellPos: cellPos, fmt: fmt, pct: pct, upct: upct, ymd: ymd, el: el };
 })();

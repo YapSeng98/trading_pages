@@ -78,7 +78,7 @@
 
     $$(".stock").forEach(function (card) {
       var q = Q[txt($(".tk", card))], top = $(".stock-top", card); if (!q || !top || $(".px-row", card)) return;
-      top.parentNode.insertBefore(priceRow(q), top.nextSibling);
+      top.parentNode.insertBefore(priceRow(q, txt($(".tk", card))), top.nextSibling);
     });
 
     var stamp = $(".upd-stamp"), latest = latestDate();
@@ -93,13 +93,14 @@
     var st = $(".upd-stamp"), a = st && st.textContent.match(/价格更新 · (\d{4}-\d{2}-\d{2})/), b = st && st.textContent.match(/深度刷新于 (\d{4}-\d{2}-\d{2})/);
     if (a) st.textContent = "⟳ Prices updated · " + a[1] + (b ? " · scores and research last deep-refreshed " + b[1] + ", next on a Monday" : "") + " · prices and yields are approximate";
   }
-  function priceRow(q) {
+  function priceRow(q, tk) {
     return h("div", { class: "px-row" }, [
       h("b", { text: money(q, q.price) }),
       h("span", { class: "pc " + dir(q.chg), text: (q.chg > 0 ? "▲ " : q.chg < 0 ? "▼ " : "") + pct(q.chg) }),
       isNum(q.pos52) ? h("span", { text: EN ? "1-year range " + q.pos52 + "% (" + posWord(q.pos52) + ")" : "一年区间 " + q.pos52 + "%（" + posWord(q.pos52) + "）" }) : null,
       isNum(q.r1m) ? h("span", { text: tx("近 1 月 ", "1 month ") + pct(q.r1m, 1) }) : null,
-      q.yield > 0.05 ? h("span", { text: tx("股息率 ", "yield ") + q.yield.toFixed(1) + "%" }) : null
+      q.yield > 0.05 ? h("span", { text: tx("股息率 ", "yield ") + q.yield.toFixed(1) + "%" }) : null,
+      tk ? h("button", { type: "button", class: "px-st", text: tx("📊 图表与统计", "📊 Chart & stats"), onclick: function () { openTk(tk); } }) : null
     ]);
   }
   function marketDate(m) { var d = ""; Object.keys(Q).forEach(function (k) { if (Q[k].market === m && Q[k].date > d) d = Q[k].date; }); return d; }
@@ -118,6 +119,42 @@
   function goTo(r) {
     var id = r.market.toLowerCase(); if ((location.hash || "").replace("#", "") !== id) location.hash = id;   // the page's tab script follows the hash
     setTimeout(function () { r.el.scrollIntoView({ behavior: "smooth", block: "center" }); r.el.classList.remove("flash"); void r.el.offsetWidth; r.el.classList.add("flash"); }, 120);
+  }
+
+  // ---------- 图表与统计 (2026-11-30, owner: "statistics chart and accurate details for every single stock") ----------
+  // One stock's year of daily bars (data/stock-history.json, written with the quotes; fetched only when a panel is first
+  // opened) described by assets/market-stats.js, with its beta and correlation against its home index, its volume
+  // against the 50-day average and its dividends. Reference, not a recommendation.
+  var HIST_P = null, IXN = { US: "S&P 500", SG: tx("海峡时报指数", "Straits Times Index"), MY: tx("富时大马综合指数", "FTSE Bursa Malaysia KLCI") };
+  function loadHist() { return HIST_P || (HIST_P = fetch("data/stock-history.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) { if (!d) HIST_P = null; return d; })); }
+  function histRows(s) { return s.d.map(function (d, i) { return [Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100), null, s.h[i], s.l[i], s.c[i], s.v ? s.v[i] : null]; }); }
+  // beta and correlation of daily moves against the index, over the dates both traded
+  function betaOf(s, ix) {
+    var m = {}; ix.d.forEach(function (d, i) { m[d] = ix.c[i]; });
+    var a = [], b = [], pd = null;
+    s.d.forEach(function (d, i) { if (!(d in m)) return; if (pd) { a.push(s.c[i] / pd.c - 1); b.push(m[d] / pd.x - 1); } pd = { c: s.c[i], x: m[d] }; });
+    if (a.length < 60) return null;
+    var ma = a.reduce(function (x, y) { return x + y; }, 0) / a.length, mb = b.reduce(function (x, y) { return x + y; }, 0) / b.length, cov = 0, va = 0, vb = 0;
+    for (var i = 0; i < a.length; i++) { cov += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) * (a[i] - ma); vb += (b[i] - mb) * (b[i] - mb); }
+    return vb ? { beta: cov / vb, corr: va ? cov / Math.sqrt(va * vb) : null, n: a.length } : null;
+  }
+  function openTk(tk) { var r = rows().filter(function (x) { return x.tk === tk; })[0]; if (r) openStats(r); }
+  function openStats(r) {
+    if (!window.MStats) return;
+    var q = r.q, body = MStats.dialog((FLAG[r.market] || "") + " " + r.name + " · " + shortTk(r.tk), q ? money(q, q.price) + "  " + pct(q.chg) + "  ·  " + md(q.date) + tx(" 收盘", " close") + "  ·  " + MKT[r.market] : MKT[r.market]);
+    body.appendChild(h("p", { class: "ms-note", text: tx("正在读取一年的日线…", "Reading a year of daily bars…") }));
+    loadHist().then(function (d) {
+      clear(body);
+      var s = d && d.series && d.series[r.tk];
+      if (!s || !s.c || s.c.length < 30) { body.appendChild(h("p", { class: "ms-note", text: tx("这只股票的历史数据还没有到，下一次行情更新后会有。", "This stock's history is not in yet; it comes with the next quotes update.") })); return; }
+      var st = MStats.compute(histRows(s), { annual: 252 }), ix = d.series["IDX:" + r.market], ist = ix ? MStats.compute(histRows(ix), { annual: 252 }) : null, bt = ix ? betaOf(s, ix) : null, cur = q ? q.cur : "";
+      var extra = [];
+      if (bt) extra.push([tx("Beta（对 ", "Beta (vs ") + IXN[r.market] + tx("）", ")"), MStats.fmt(bt.beta, 2), "", tx("指数动 1%，它平均动 ", "When the index moves 1% it has moved ") + MStats.fmt(bt.beta, 2) + tx("%；相关系数 ", "% on average; correlation ") + MStats.fmt(bt.corr, 2) + tx("（", " (") + bt.n + tx(" 天）", " days)")]);
+      if (ist && isNum(st.ret.y1)) extra.push([tx("一年：它 vs 指数", "1 year: stock vs index"), MStats.pct(st.ret.y1, 1), st.ret.y1 > 0 ? "up" : st.ret.y1 < 0 ? "dn" : "", IXN[r.market] + " " + MStats.pct(ist.ret.y1, 1) + tx("；差 ", "; difference ") + MStats.pct(st.ret.y1 - ist.ret.y1, 1)]);
+      if (isNum(st.relVol)) extra.push([tx("成交量", "Volume"), MStats.fmt(st.relVol, 2) + "×", "", tx("上一日成交量是 50 日平均的 ", "Last day's volume is ") + MStats.fmt(st.relVol, 2) + tx(" 倍", " × its 50-day average")]);
+      if (q && q.divTtm > 0) extra.push([tx("股息（12 个月）", "Dividends (12 months)"), money(q, q.divTtm), "", tx("按现价股息率 ", "Yield at this price ") + q.yield.toFixed(2) + "%"]);
+      MStats.render(body, st, { dec: st.last < 10 ? 3 : 2, cur: cur, extra: extra, src: "Yahoo Finance " + (q ? q.symbol : r.tk) });
+    });
   }
 
   // ---------- freshness bar ----------
@@ -193,6 +230,7 @@
       head.appendChild(th);
     });
     head.appendChild(h("th", { scope: "col", class: "c-risk", text: tx("风险", "Risk") }));
+    head.appendChild(h("th", { scope: "col", class: "c-st", text: tx("图表", "Chart") }));
     var tb = h("tbody");
     list.forEach(function (r) {
       var q = r.q, seen = !!RV.seen[r.tk];
@@ -209,10 +247,11 @@
       tr.appendChild(h("td", { class: "num", text: q && q.yield > 0.05 ? q.yield.toFixed(1) + "%" : "—" }));
       tr.appendChild(h("td", null, [h("span", { class: "rv-sc " + (r.score >= 85 ? "a" : r.score >= 75 ? "b" : "c"), text: r.score === null ? "—" : String(Math.round(r.score)) })]));
       tr.appendChild(h("td", { class: "c-risk" }, [r.risk ? h("span", { class: "risk-tag " + r.riskCls, text: r.risk }) : null]));
+      tr.appendChild(h("td", { class: "c-st" }, [h("button", { type: "button", class: "rv-st", "aria-label": tx("图表与统计：", "Chart and statistics: ") + r.name, text: "📊", onclick: function (e) { e.stopPropagation(); openStats(r); } })]));
       tr.addEventListener("click", function () { goTo(r); });
       tb.appendChild(tr);
     });
-    if (!list.length) tb.appendChild(h("tr", null, [h("td", { colspan: "10", class: "rv-empty", text: tx("这个筛选下没有股票。", "No stocks for this filter.") })]));
+    if (!list.length) tb.appendChild(h("tr", null, [h("td", { colspan: "11", class: "rv-empty", text: tx("这个筛选下没有股票。", "No stocks for this filter.") })]));
     sec.appendChild(h("div", { class: "rv-wrap" }, [h("table", { class: "rv-t" }, [h("thead", null, [head]), tb])]));
     sec.appendChild(h("p", { class: "rv-note", text: tx("一年区间位置：现价在过去一年最低价和最高价之间的位置，0% 是一年最低，100% 是一年最高。股息率：过去 12 个月实际派发的股息 ÷ 现价，和研究文字里引用的预期收益率可能不同。评分 85 以上为绿色，75 到 84 为金色，75 以下为红色。", "1-year position: where the price sits between the past year's low and high; 0% is the one-year low, 100% the high. Yield: dividends actually paid in the last 12 months ÷ price, which may differ from the forward yields quoted in the research text. Scores of 85+ are green, 75–84 gold, below 75 red.") }));
     host.appendChild(sec);

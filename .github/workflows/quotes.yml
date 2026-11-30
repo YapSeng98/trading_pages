@@ -30,13 +30,13 @@ jobs:
         run: python3 scripts/update_quotes.py
       - name: Commit if the data changed
         run: |
-          if git diff --quiet -- data/quotes.json data/quotes.js; then
+          if git diff --quiet -- data/quotes.json data/quotes.js data/stock-history.json && [ -z "$(git status --porcelain -- data/stock-history.json)" ]; then
             echo "No change."
             exit 0
           fi
           git config user.name "quotes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/quotes.json data/quotes.js
+          git add data/quotes.json data/quotes.js data/stock-history.json
           git commit -m "Quotes $(TZ=Asia/Singapore date '+%Y-%m-%d %H:%M SGT')"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
