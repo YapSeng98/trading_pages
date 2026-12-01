@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 21:51 SGT",
+ "updated": "2026-12-01 22:04 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,39 @@
  ],
  "items": [
   {
+   "t": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMGJkMDlaYk9FOWlCLXBOc2p1dTNKUWJMdzIyaGduLUxkeUozVVRqZ1ZfN2ZxeDFlZXZ0a3hiVG9xWFlyb25wTjRWQmE0VGRkbW1MWXR0Y1FWc0d5bzA1dDdMOWtLZnFqZWJmWG0wQkxjTnd6eUphNVU3cUZITFM0MFdKd19tVnJDRlctblB6ZDhLd1NZbmhqVm83Tk1YcmdSalFJenA0bFR5WkNiRDM3SmdWeEc4ZVk?oc=5",
+   "ms": 1796132195000,
+   "time": "12/01 21:36"
+  },
+  {
+   "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
+   "ms": 1796129859000,
+   "time": "12/01 20:57"
+  },
+  {
+   "t": "What three Fed hikes by March 2027 would mean for Gold",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUHJVb1ZsZHFYTk1NMXVQNkxaWDB4bkxQUmMxa3FqZmlQQzF3NW1PM0tITnhrNFVLWlBoVjRKQktBMFpaVFlaYVFtbzFRWWFYVHdBTTNiUUU1dHhWRGpxYXVXazZKU29UcGtBcUI5d09oQ2xaWXdJVWk4MXQ2dEdGY0x5UlNTWkdtbGFfTENEczl4ai1DQzdYeWxkZjliWWljT05F?oc=5",
+   "ms": 1796129699000,
+   "time": "12/01 20:54"
+  },
+  {
    "t": "TSX futures gain as oil, gold prices advance By Investing.com",
    "src": "Investing.com UK",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSE9JUnNOLWl3dTk0UjZ4Wk5wMWR5TWp4YWIxWmNWVk1YY2xLVElMTDlFbkhwTkptOTR1U2xBZlRxRGZhOVBaaC1UcjVXaG94NTc0QlFNb1l5eEJDcllPQ0k0bHVUY01ZM29VZ1ZOeXhQcVdpZldPSGc4WFpleGVPUHNnTU43MVdkcnpiTlROYXQxZHl3aEdrWDFTTGpXY3I2?oc=5",
    "ms": 1796128320000,
    "time": "12/01 20:32"
+  },
+  {
+   "t": "4 Reasons to Buy Gold ETFs Despite Fed Rate Hike Worries",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeVlOVnQ1bWlyakxSRGtpaFl5TWg1ei1YVU5MRE1BNUtsc3hCTHVSNUl4RHduS3VYVU04NnhoSi1BVm4tNnJzMmdRdU5vampSN05jemZ4eFVOX0dubEV6Rm1uY2R5U3lZTUtGcjRKREpKTzF4SU5ibk9wSWRHVV94TU9VWHpmbmtWTk50ZGhfenBGQkctMmxVOQ?oc=5",
+   "ms": 1796126400000,
+   "time": "12/01 20:00"
   },
   {
    "t": "Gold Faces Fresh Selling Risk as $3,662 Support Comes Under Pressure",
@@ -77,39 +105,11 @@
    "time": "12/01 16:51"
   },
   {
-   "t": "Crude Oil Forecast: Could Renewed Strikes in Iran Take WTI Back to $90?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200692583",
-   "ms": 1796109000000,
-   "time": "12/01 15:10"
-  },
-  {
-   "t": "Oil: Strait of Hormuz disruption reshapes flows – Societe Generale",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWmllOTRvTFBHUmxjNks5SmgtVVZ6b3g4YlRJTHFyQXFkS3FZY3k3ZGFydjhkVFJZbzJIMTZMb0ZQdEhvMTEzUl84UFNreENmallrcTczOUkzVDJGZ2xOV21oNUJhczBacW9DNHM1clVnNVR6STNDZXN6aVRFbVg3ODhVVTh2bE9kTGFVamNhRTdRTUxZVmZNczJlVjZUT2loaVdMMm16ck9HUQ?oc=5",
-   "ms": 1796108556000,
-   "time": "12/01 15:02"
-  },
-  {
-   "t": "Gold Tests Technical Support as Investors Await Employment Data and Fed’s Clue",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-tests-technical-support-as-investors-await-employment-data-and-feds-clue-200692582",
-   "ms": 1796104620000,
-   "time": "12/01 13:57"
-  },
-  {
-   "t": "How Do Gold Imports and Exports in Trade Data Impact GDP Estimates?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/how-do-gold-imports-and-exports-in-trade-data-impact-gdp-estimates-200692580",
-   "ms": 1796103540000,
-   "time": "12/01 13:39"
-  },
-  {
-   "t": "Gold prices slip as strong dollar, Fed hike bets weigh",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSlZkUWJTNkhRa1ZILUZSQkZzQjI1azRJMlViWlNWUnQ2QmlLRU5ZUnY5LUJmcUswVFJyak9tWTJmTzJYWFBNMTIyZF9GbkpYX3JWck9nRUctcGdMR3JJXzI1b2tobnBwbTRQc2RZOVJqWEJ1S0J6WGt0cEpWeHBXeDFnMNIBiAFBVV95cUxOS0pVLVBaeHd1b05FTDFoOXB6aWxJMVk5S3RQLUVIVFBKSi1EOUpKNUt6Yk8wWGpCS0lXYUYwbjh6SVc4N1MxeDhRLWpwOHpnOGc3aDU0Q0lRWjRzcFFUMVpzU3lsNl8yWGU3VVlvOC1wNVhYS3R3ZVk2S3VNY19BblA5LXhRSk9F?oc=5",
-   "ms": 1796100900000,
-   "time": "12/01 12:55"
+   "t": "Kitco Global Index (KGX)",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
+   "ms": 1796112360000,
+   "time": "12/01 16:06"
   }
  ]
 }
