@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 10:48 SGT",
+ "updated": "2026-12-01 11:02 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -14,25 +14,18 @@
    "time": "12/01 10:36"
   },
   {
-   "t": "Precious Metals Prices Canada | Gold, Silver, Platinum, Palladium, Rhodium in CAD",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqalFQMEJZcTRGQUUtck45dzl5MEtzYmFhZURNVVU1NnFwcXZuNG9MQnhoenNBc28yV2RHU18wM3BuT3RpRnJPQ0FKbkNzMmlLbWxUUmduQjdPUFpGSkt3?oc=5",
-   "ms": 1796086781000,
-   "time": "12/01 08:59"
-  },
-  {
-   "t": "Gold Reserve asks US court to reopen Citgo auction to new bids",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVE5MNHJZR2s4S2t1MldKend5TnBzYnpGMTNnMTQ2WXA3T3NzU0Z0SGNXSEpfakZMblBGcFY2SnBDa3MzTGcyMEJ4bDMzMXBOMjJWZmtlbDdJOXJWRkpCV2RhbklCWDJ6al9fMHhLTGZoUzhQVW4zYkVXaDkwYjdWR2E3TjBFZnM0bHBRRS01Z1ZVOVlmZE9vQ09CZ2YxcmZZaFptZU9SOVdzanpWRHc?oc=5",
-   "ms": 1796083440000,
-   "time": "12/01 08:04"
-  },
-  {
    "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTVaWlF5b2JQLUpGbXlpRnJ2dWF1aXlSQXBhRUdIaHplaEI2ancxRnBoUEdyZWZ5YkE3NnBaYy1GNzlwWXcwZm1MX1BNNF9JWFBmZ0lnTmJPUEFOdFM5SmNwQXk3VVMzSnpfMFlXcHVySXZfSXcwX1VTSGhIbjJHSU0yMU9mZUpwYUlXbTJHLVRBWGVSemtoVk5OTDd0bnhGaUtOQzAzVUpTVllEX1NHUFpkb0Y?oc=5",
    "ms": 1796083320000,
    "time": "12/01 08:02"
+  },
+  {
+   "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnU2dTNUduLWh4WmxVQy1ndS1jN01abVlCeTNTMnFMbFdmS1d6TnFCekxTZVlXNGtKdnNRN3plT00yZm5LQmh6Rg?oc=5",
+   "ms": 1796081504000,
+   "time": "12/01 07:31"
   },
   {
    "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
@@ -84,20 +77,6 @@
    "time": "12/01 05:29"
   },
   {
-   "t": "TAG: gold price volatility",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tS19fRURuZVJreGd3S3VyUmVEMzQ2WTY4ZG05alkxVE8xQTRZdUxKVHZoY3hMSnNpUTl6eEhicUpQVEdaRTVBTU5lSWllc2ZxRUlEWlVzY1NJeG9hcEtoRTlB?oc=5",
-   "ms": 1796073936000,
-   "time": "12/01 05:25"
-  },
-  {
-   "t": "Treasuries Fall as Traders Look Ahead to Jobs Data, Fed Meeting",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUHJXcGdZdF9aVFlIbzN4SkFpc1Nsb09FTmluNlFOWWFLeWlya05UdzVjZ19YWGhOOXB6ZkRKNjNqYnVqR0VQX3RwcXJIQVJoZ0NXalQ1U3FMTV9tSXdoSVV6YjVTVW9pREFVQ1QzVW5jLW9DaDlXVFJ1ZjhkODZFZ1NlWGtpdGl2TXR2anFQTm1CSmk4M1JUTjA0bHNIRFJFRkhDX0ZmcGlaall2ZGJXSHhCVQ?oc=5",
-   "ms": 1796073412000,
-   "time": "12/01 05:16"
-  },
-  {
    "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
    "src": "mining.com",
    "url": "https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/",
@@ -110,6 +89,27 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
    "ms": 1796069284000,
    "time": "12/01 04:08"
+  },
+  {
+   "t": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZFN6NXliM3NEZ3hnRC0wQUp1bkxTbjBYQ1J0SWg3cjVUN2hHZ2Q4dHB5Nm5MelA3YjMtQ21fWEFraXdOOHI5NnliS2Jwb0hpMGFHbnlJLW5pbjVhcXUwRllvN2lqTG1VV2lCQnhtZ2tYSGdmdW5GbkU3cGlueldNMjFiRU1MdnBLamJ3SjdhQmtoaXp4N21iYWp4dE9QYUQ2R3MxUHhxWURPLTdlRTV5d2tsQTZLZXZMV1JhMA?oc=5",
+   "ms": 1796068513000,
+   "time": "12/01 03:55"
+  },
+  {
+   "t": "Gold’s trade jagged, but not shattered",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9SSjVmd2tsaDAyZE9HN21fRVFFMlF5SU04T3RyYkJqZGRhbWVWVm9VOWVWa1hZcXA5dXp5cXZVUm9URlAtd3kxMkc5ZXBoUWtTNWg0V3lTTVRVZEM3UkVWX3RCZlRRYUFZa29DZmt0WEN0dVA2bWdkWkpKMm1tQQ?oc=5",
+   "ms": 1796065629000,
+   "time": "12/01 03:07"
+  },
+  {
+   "t": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard Chartered",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZ1l4TnNsVk10RWFsUFVYc0d5eG9nLXZDRVExejg1ZzlPOFJkX3BTRG5qY3RNODlBZHdFcmlzOW92cGZJbkFLVFU0SXBGWnFpQW9QVG05YlppXzRDeEdjMzE0RW54SDZ1WHpxak9lU05TS0xmSzJXZlVIOGNuMVZ0UmVWOVp5a2lqaXBxZEJ5OF9Db2Y4WHNIeFFRc3liYmhmUlFBWThwZU1Vb1ZBTk8wQVpvODBQMXc?oc=5",
+   "ms": 1796065152000,
+   "time": "12/01 02:59"
   }
  ]
 }
