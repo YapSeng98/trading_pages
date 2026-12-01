@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 17:47 SGT",
+ "updated": "2026-12-01 17:58 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,18 +7,18 @@
  ],
  "items": [
   {
+   "t": "USD continues to rise in the FX market",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaWdseHFVSzZWbkswUzFZcG8zLWJLUHRHUXQtOUVnSmpRZWVaaE5DajM3cF9yYlE3ZHdENmFpVHB1QlBFWE9zM3BRZ3FzVmN5T3ptYjVCUzhrLWxjeG9OczNsVXBGcW5TV1RNem9CVTYtQWRmOXROTVhBeDJ1SmgwTHFfQ2tXNUJsUHFXUWR3?oc=5",
+   "ms": 1796117661000,
+   "time": "12/01 17:34"
+  },
+  {
    "t": "Gold Holds Lower Anticipation of Middle East Developments and Labor Market Data",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-holds-lower-anticipation-of-middle-east-developments-and-labor-market-data-200692593",
    "ms": 1796115480000,
    "time": "12/01 16:58"
-  },
-  {
-   "t": "Kitco Global Index (KGX)",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
-   "ms": 1796112360000,
-   "time": "12/01 16:06"
   },
   {
    "t": "Gold weakens ahead of the Fed meeting",
@@ -105,11 +105,11 @@
    "time": "12/01 10:03"
   },
   {
-   "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTByb3pRTnRLNU5FcEl6YTQ0MXZZTjc3RFRUdkJ0Ni1vbkgtaUZkWnZpa3dBazZUbDlXVkd4T1VHYzk0TnU0b2ZNRDY2dmpyYXk3YzQ0ZkIwWlF0bDMxcWJSYl9YZnZ3SXhZcGk5a1dQNzFRdW9qU0lKUWl0bTRyX1B6clMxZVdkNl9VMWZTVWZxMWoxcTgzMER2NU1xbUROQ21lZGlnYmtwM0lVUXZDRkU2MA?oc=5",
-   "ms": 1796080919000,
-   "time": "12/01 07:21"
+   "t": "US banks tap Fed repo facility for $65 billion as month-end funding pressure weighs",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMURCekluWUJuYUpUUzh5VWJ6SDZueU82dXg1ejFJUUdQS3lXRVYyQzNrZndwYURHZnB6d2lBT052MThGOGhQdmluV25iNEFKRVJRMnhLUEV6OExOM2JzOW1nUmxEbXplTG1kRnVISTh0ZWpUUW1LNmw3dlVxVE9MNlhwNnNKY0VpUzRyeEQ2ZlVScG14LXl4M3lKU2Y5YkI4NXVuV3FHbzk1R0xFbUZoQXJzUS1PWl9qbFVV?oc=5",
+   "ms": 1796082637000,
+   "time": "12/01 07:50"
   }
  ]
 }
