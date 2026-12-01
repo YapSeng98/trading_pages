@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 22:04 SGT",
+ "updated": "2026-12-01 22:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Thor Explorations approves Douta gold project development after signing Senegal mining convention",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMVFLblRNQkpBY0tYbHJpc3lsNGRDUmtha3J0TUVIQnN2NU9URjRIVVZ4bk1XSkZVVGdzYUw0VTZMYXBzU0RiRU10TFZNTzJwb1pyM1NNT2JqWHdNaXd5Q0luQTFVcWFrWGRmM1VfM2lYVmNFVHpfMS04dTFkNW1IVi02cFhTcHZuUVhHakdBbFFhYnpYUDF2Wk1CUWcxdGZ0SEx4WllFc1V1UUE?oc=5",
+   "ms": 1796132400000,
+   "time": "12/01 21:40"
+  },
   {
    "t": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report",
    "src": "Kitco",
@@ -14,17 +21,17 @@
    "time": "12/01 21:36"
   },
   {
-   "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
-   "ms": 1796129859000,
-   "time": "12/01 20:57"
-  },
-  {
    "t": "What three Fed hikes by March 2027 would mean for Gold",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUHJVb1ZsZHFYTk1NMXVQNkxaWDB4bkxQUmMxa3FqZmlQQzF3NW1PM0tITnhrNFVLWlBoVjRKQktBMFpaVFlaYVFtbzFRWWFYVHdBTTNiUUU1dHhWRGpxYXVXazZKU29UcGtBcUI5d09oQ2xaWXdJVWk4MXQ2dEdGY0x5UlNTWkdtbGFfTENEczl4ai1DQzdYeWxkZjliWWljT05F?oc=5",
    "ms": 1796129699000,
+   "time": "12/01 20:54"
+  },
+  {
+   "t": "Gold edges higher as US Dollar retreats from 20-month high",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
+   "ms": 1796129644000,
    "time": "12/01 20:54"
   },
   {
@@ -68,13 +75,6 @@
    "url": "https://www.investing.com/analysis/oil-prices-climb-as-iran-intensifies-attacks-on-tankers-200692608",
    "ms": 1796122860000,
    "time": "12/01 19:01"
-  },
-  {
-   "t": "Gold edges higher as US Dollar retreats from 20-month high",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
-   "ms": 1796122800000,
-   "time": "12/01 19:00"
   },
   {
    "t": "Gold Trades Mixed as Rising Treasury Yields and Federal Reserve Rate Expectations Limit Recovery",
