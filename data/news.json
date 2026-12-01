@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 19:35 SGT",
+ "updated": "2026-12-01 19:49 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -56,6 +56,13 @@
    "time": "12/01 16:51"
   },
   {
+   "t": "Kitco Global Index (KGX)",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
+   "ms": 1796112360000,
+   "time": "12/01 16:06"
+  },
+  {
    "t": "Gold weakens ahead of the Fed meeting",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdzZuRHZNSmJQTHRiVVJUdl9ZMnRmYVZ3WlBiV2o2bWREQlFUQnFyWHd2U2xmQXIxMEdtTWtFdXNDYklndE52LXBHSHRXT2tCZUJmZ2xxVHMyYmotTXpnWDlkVy1abzlVX2JvWHROSFpvTFUyNVF1R1NKTWFzTU1RSnFRYmp0d3VpUlVsYg?oc=5",
@@ -68,6 +75,13 @@
    "url": "https://www.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200692583",
    "ms": 1796109000000,
    "time": "12/01 15:10"
+  },
+  {
+   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
+   "ms": 1796108857000,
+   "time": "12/01 15:07"
   },
   {
    "t": "Gold Tests Technical Support as Investors Await Employment Data and Fed’s Clue",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSlZkUWJTNkhRa1ZILUZSQkZzQjI1azRJMlViWlNWUnQ2QmlLRU5ZUnY5LUJmcUswVFJyak9tWTJmTzJYWFBNMTIyZF9GbkpYX3JWck9nRUctcGdMR3JJXzI1b2tobnBwbTRQc2RZOVJqWEJ1S0J6WGt0cEpWeHBXeDFnMNIBiAFBVV95cUxOS0pVLVBaeHd1b05FTDFoOXB6aWxJMVk5S3RQLUVIVFBKSi1EOUpKNUt6Yk8wWGpCS0lXYUYwbjh6SVc4N1MxeDhRLWpwOHpnOGc3aDU0Q0lRWjRzcFFUMVpzU3lsNl8yWGU3VVlvOC1wNVhYS3R3ZVk2S3VNY19BblA5LXhRSk9F?oc=5",
    "ms": 1796100900000,
    "time": "12/01 12:55"
-  },
-  {
-   "t": "Gold recoups losses as dollar rally pauses ahead of US jobs data",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHdReHcwVjNwQm4wcFo1MjdFMlVGMUZSYzNSdG1xOVRENjFWUVNSMGVUbl9CanhHcTAxOHVEYUluTldPSlpnNERTSzJnLTNlVWd2YnF0eHp3dUEyS3Y0U3FtbWMxdGYyX0paVEFlckhyM3pBQTl0ZlBFRF9xZFdsTTJ5YmJWb1dobjIxVXRFRUU3dw?oc=5",
-   "ms": 1796100660000,
-   "time": "12/01 12:51"
-  },
-  {
-   "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTVaWlF5b2JQLUpGbXlpRnJ2dWF1aXlSQXBhRUdIaHplaEI2ancxRnBoUEdyZWZ5YkE3NnBaYy1GNzlwWXcwZm1MX1BNNF9JWFBmZ0lnTmJPUEFOdFM5SmNwQXk3VVMzSnpfMFlXcHVySXZfSXcwX1VTSGhIbjJHSU0yMU9mZUpwYUlXbTJHLVRBWGVSemtoVk5OTDd0bnhGaUtOQzAzVUpTVllEX1NHUFpkb0Y?oc=5",
-   "ms": 1796098500000,
-   "time": "12/01 12:15"
   }
  ]
 }
