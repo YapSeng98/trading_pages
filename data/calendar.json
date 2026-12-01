@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 04:43 SGT",
+ "updated": "2026-12-02 05:45 SGT",
  "source": "ForexFactory weekly calendar (this week only); times in Singapore time",
  "events": [
   {
@@ -83,7 +83,7 @@
    "impact": "high",
    "title": "Non-Farm Employment Change",
    "zh": "非农就业人数",
-   "forecast": "94K",
+   "forecast": "92K",
    "previous": "165K"
   },
   {
