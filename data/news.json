@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 15:59 SGT",
+ "updated": "2026-12-01 16:12 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold bulls seem hesitant as Fed rate hike bets and geopolitics limit USD pullback",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNa1dxRjVjME5tQ3NBT3RHN0xtaWRzZy1JQ2RpYkYzRkYyTUpoNnpzUXVaQkpEZWNOMDA3OUl5QTJxWlBScXN4UGVqZ3AtU2N6SjgteXRsY1lXNERSZHR3Ti1SU1ZxeURFOGhZeEpGQXBWLWx2c0M0ZVdPcTNWa2FESWhiUGo5blhmN1I2TS1iazc4ZDl0VHJHblozMVJJa001aGVxbFF1X3dXTklydEN4T0RZVzNIYmVYUks1bWFhRQ?oc=5",
+   "ms": 1796110321000,
+   "time": "12/01 15:32"
+  },
   {
    "t": "Crude Oil Forecast: Could Renewed Strikes in Iran Take WTI Back to $90?",
    "src": "Investing.com",
@@ -14,11 +21,11 @@
    "time": "12/01 15:10"
   },
   {
-   "t": "Gold holds above $3,600 on softer USD; Fed rate hike bets cap intraday bounce",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNa1dxRjVjME5tQ3NBT3RHN0xtaWRzZy1JQ2RpYkYzRkYyTUpoNnpzUXVaQkpEZWNOMDA3OUl5QTJxWlBScXN4UGVqZ3AtU2N6SjgteXRsY1lXNERSZHR3Ti1SU1ZxeURFOGhZeEpGQXBWLWx2c0M0ZVdPcTNWa2FESWhiUGo5blhmN1I2TS1iazc4ZDl0VHJHblozMVJJa001aGVxbFF1X3dXTklydEN4T0RZVzNIYmVYUks1bWFhRQ?oc=5",
-   "ms": 1796105232000,
-   "time": "12/01 14:07"
+   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
+   "ms": 1796108857000,
+   "time": "12/01 15:07"
   },
   {
    "t": "Gold Tests Technical Support as Investors Await Employment Data and Fed’s Clue",
@@ -77,11 +84,25 @@
    "time": "12/01 10:36"
   },
   {
-   "t": "Asia stocks pause, dollar supported as AI, Fed risks in focus",
+   "t": "Gold extends recovery as investors await U.S. jobs data and Fed rate clues By Investing.com",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSFRNQ0ctT1hDWXREOWtkblJQbmFBa3pCOU5sQm1mT3RwWHVzS2xiMzJZamRDaHo5UEtGUTNLdUxOakZ5R3M0Yi1MRVRGQjhPLUEwYWlTZWdENjllV0c1cHhST2JNTmFvSEo1Z2piS0loVllITnlmcjFPRjBNV0Fmal9DcktlMFhxaTNZVmwwZkNsdndZSzBMNjkxWXpoLWtURGVpbzE1VXA5Sno2M0VYb29CSkstdzk3eDhGU283TTd2cHY4dWc?oc=5",
+   "ms": 1796091308000,
+   "time": "12/01 10:15"
+  },
+  {
+   "t": "Asia tech shares edge higher, dollar supported with AI, Fed risks in focus",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwQVFlbVB0b0hMb1hocVAwZFBIekpaWlpnS2t1NUFGQm5hUVBscmtuVUo5WERKWU11Zkc5UGFtSUlwblp2MFJJeFVFOXpxTnM5cnNTMzBlV2VrVTk3YTV5T282aWxpSTFIQUdJRk1xY3pna3oxR2JVV1FGRQ?oc=5",
    "ms": 1796090580000,
    "time": "12/01 10:03"
+  },
+  {
+   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNb0FSOTd6dzl4OG1INnV1RDlWS2VQcFZ4enFrem5fZVZLVm1YaXNZSjVQSnBtWUZ1WkVsM0Vvd2thc1E2Y3ZRb2RWcHJXWDlqZnFLdVIwUDdJVUd6UlM4eFREMWRmTzlIRzdYZ0JMZlJ0Vk55VXVRbzVMVDBKWC1XSXZvQ0FuMURvdWlnTktQQVR5NGRuM2M2OXpDNWRxMlJrc1JNMFdDLUZXQUlCbjBmNW9rZzVSRE9KU1RJ?oc=5",
+   "ms": 1796082307000,
+   "time": "12/01 07:45"
   },
   {
    "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
@@ -89,27 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTByb3pRTnRLNU5FcEl6YTQ0MXZZTjc3RFRUdkJ0Ni1vbkgtaUZkWnZpa3dBazZUbDlXVkd4T1VHYzk0TnU0b2ZNRDY2dmpyYXk3YzQ0ZkIwWlF0bDMxcWJSYl9YZnZ3SXhZcGk5a1dQNzFRdW9qU0lKUWl0bTRyX1B6clMxZVdkNl9VMWZTVWZxMWoxcTgzMER2NU1xbUROQ21lZGlnYmtwM0lVUXZDRkU2MA?oc=5",
    "ms": 1796080919000,
    "time": "12/01 07:21"
-  },
-  {
-   "t": "He believes in gold, sold it anyway, and now holds only dollars: Chris Vermeulen on why he's waiting",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQ3p3UjdJQU02Slc5ZnBWN0pDd0M4bzdLVVdmV0ZLOWJNMmVUTW0wd3BERkVMRHFGb3FOMTFEYXZrd3JadnpacUVUYm93MkROcTJ4Z2FURm1xWHZMTXBkcFBnQWFEbEFONURFR0kya1IyTl9jV0t1dFdvbWdqdVRua3lid1MyaEVDNXdnaS1UbVhDbkNqN18wdERGeUNJQlVvRG8xXzdNWVpXVHlycE5ITHNKVS1wSlhXVHRLQg?oc=5",
-   "ms": 1796079813000,
-   "time": "12/01 07:03"
-  },
-  {
-   "t": "Gold and Silver crash? Mark Thornton says the Fed will blink",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQT1FRcnZidVBsaWFJemZESk9meU80RGZhWllManFVbkFMWFJET2JncFpGOURtU2tpVWJ1S2JfMkFoQ2pkNDU5VWJnTFAzamlra0wwbW9PM3JMVlpQTkptdi1ZYmUyY0RuYzBOSFNxV0JWQ0xKcXI2Ylg4OHhFLUtsVWstUGNxU1k2STRMOEFnVlhteVlrNElPWUNwa01uQmstNmEyU1ZhOTlhQQ?oc=5",
-   "ms": 1796079796000,
-   "time": "12/01 07:03"
-  },
-  {
-   "t": "Gold, silver end November lower despite Hormuz tensions, technology-led stock gains - Kitco PM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMGFtSVJFLVlpVlp5cGFIUXFFT2hnSmg2RUVPTDZXbUh2SzdoTkZDNi15eUZjcXNCZ2wyRG4tUGNYNjZQSzNWM2lONnBxTWl3eVByS1NGMWlLV04zT1pWeDlydUlDMnV2WVltcHh4NFM2Rk5xa25VMGxuZWZEenpyXzB2ekJZREVQM0R3OUQ0blJIWVNLbENRLXNPRHRydUZCLXBzME9tY1hpR1lSSXY5TkxvNUwwWmFRaFJYcVNB?oc=5",
-   "ms": 1796077305000,
-   "time": "12/01 06:21"
   }
  ]
 }
