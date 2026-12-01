@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 18:14 SGT",
+ "updated": "2026-12-01 18:28 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,13 +19,6 @@
    "url": "https://www.investing.com/analysis/gold-holds-lower-anticipation-of-middle-east-developments-and-labor-market-data-200692593",
    "ms": 1796115480000,
    "time": "12/01 16:58"
-  },
-  {
-   "t": "Kitco Global Index (KGX)",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
-   "ms": 1796112360000,
-   "time": "12/01 16:06"
   },
   {
    "t": "Gold weakens ahead of the Fed meeting",
@@ -87,7 +80,7 @@
    "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTVaWlF5b2JQLUpGbXlpRnJ2dWF1aXlSQXBhRUdIaHplaEI2ancxRnBoUEdyZWZ5YkE3NnBaYy1GNzlwWXcwZm1MX1BNNF9JWFBmZ0lnTmJPUEFOdFM5SmNwQXk3VVMzSnpfMFlXcHVySXZfSXcwX1VTSGhIbjJHSU0yMU9mZUpwYUlXbTJHLVRBWGVSemtoVk5OTDd0bnhGaUtOQzAzVUpTVllEX1NHUFpkb0Y?oc=5",
-   "ms": 1796098501000,
+   "ms": 1796098500000,
    "time": "12/01 12:15"
   },
   {
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwQVFlbVB0b0hMb1hocVAwZFBIekpaWlpnS2t1NUFGQm5hUVBscmtuVUo5WERKWU11Zkc5UGFtSUlwblp2MFJJeFVFOXpxTnM5cnNTMzBlV2VrVTk3YTV5T282aWxpSTFIQUdJRk1xY3pna3oxR2JVV1FGRQ?oc=5",
    "ms": 1796090580000,
    "time": "12/01 10:03"
+  },
+  {
+   "t": "Gold Reserve asks US court to reopen Citgo auction to new bids",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVE5MNHJZR2s4S2t1MldKend5TnBzYnpGMTNnMTQ2WXA3T3NzU0Z0SGNXSEpfakZMblBGcFY2SnBDa3MzTGcyMEJ4bDMzMXBOMjJWZmtlbDdJOXJWRkpCV2RhbklCWDJ6al9fMHhLTGZoUzhQVW4zYkVXaDkwYjdWR2E3TjBFZnM0bHBRRS01Z1ZVOVlmZE9vQ09CZ2YxcmZZaFptZU9SOVdzanpWRHc?oc=5",
+   "ms": 1796083440000,
+   "time": "12/01 08:04"
   }
  ]
 }
