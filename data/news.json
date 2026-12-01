@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 15:05 SGT",
+ "updated": "2026-12-01 15:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Crude Oil Forecast: Could Renewed Strikes in Iran Take WTI Back to $90?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200692583",
+   "ms": 1796109000000,
+   "time": "12/01 15:10"
+  },
   {
    "t": "Gold holds above $3,600 on softer USD; Fed rate hike bets cap intraday bounce",
    "src": "FXStreet",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbnB0MnFfOVVPeENrSEo3cm4tX2N5RXhvZUpQTU1JV25YbUNPN0o2T2MwVmROejFsYl9GU0VhVHpyN1dYbDBRb0J4MlR0SnFvRkJEa01XVHcyaUdnc1ZfYXBSV1NjeXk5eDNRWkg4R1AzQzhqcWRVYlp3a0lna2pISmFPckdJTTNzenZuY2J4WnNaSGtpLTE0ZDdjekNQam56bFFsSHltX2JJV2JkbkVuVjlfMEs?oc=5",
    "ms": 1796077115000,
    "time": "12/01 06:18"
-  },
-  {
-   "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSEhRNWlGaTRXeFpsZUlMb0hadmNWZ1RBU2NTTkdZZGp6OTFEVEdDRGpDeEx2SWpkaUhRelUwd3JiUGVYVS0xelVfcldzNHR5YnVCdVRkdXc2OUViS3lwc2MwQ2x4Tk9yUlNwWnV0c2gwdDh1N25JaXc3TXVBaUdqYWdpRGt6cVBXTkJCQ1F0QW1vc1EtUWFib01LZGxRWHEzSllrTHh3M2lpbVNCS3RsNUZ3?oc=5",
-   "ms": 1796076649000,
-   "time": "12/01 06:10"
   }
  ]
 }
