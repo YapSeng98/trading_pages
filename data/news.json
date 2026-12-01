@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 18:55 SGT",
+ "updated": "2026-12-01 19:08 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold edges higher as US Dollar retreats from 20-month high",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
+   "ms": 1796122800000,
+   "time": "12/01 19:00"
+  },
   {
    "t": "Gold Trades Mixed as Rising Treasury Yields and Federal Reserve Rate Expectations Limit Recovery",
    "src": "Yahoo Finance UK",
@@ -35,6 +42,13 @@
    "time": "12/01 16:51"
   },
   {
+   "t": "Kitco Global Index (KGX)",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
+   "ms": 1796112360000,
+   "time": "12/01 16:06"
+  },
+  {
    "t": "Gold weakens ahead of the Fed meeting",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdzZuRHZNSmJQTHRiVVJUdl9ZMnRmYVZ3WlBiV2o2bWREQlFUQnFyWHd2U2xmQXIxMEdtTWtFdXNDYklndE52LXBHSHRXT2tCZUJmZ2xxVHMyYmotTXpnWDlkVy1abzlVX2JvWHROSFpvTFUyNVF1R1NKTWFzTU1RSnFRYmp0d3VpUlVsYg?oc=5",
@@ -47,13 +61,6 @@
    "url": "https://www.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200692583",
    "ms": 1796109000000,
    "time": "12/01 15:10"
-  },
-  {
-   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
-   "ms": 1796108857000,
-   "time": "12/01 15:07"
   },
   {
    "t": "Gold Tests Technical Support as Investors Await Employment Data and Fed’s Clue",
@@ -84,7 +91,7 @@
    "time": "12/01 12:55"
   },
   {
-   "t": "Gold steadies as markets await US jobs data",
+   "t": "Gold recoups losses as dollar rally pauses ahead of US jobs data",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHdReHcwVjNwQm4wcFo1MjdFMlVGMUZSYzNSdG1xOVRENjFWUVNSMGVUbl9CanhHcTAxOHVEYUluTldPSlpnNERTSzJnLTNlVWd2YnF0eHp3dUEyS3Y0U3FtbWMxdGYyX0paVEFlckhyM3pBQTl0ZlBFRF9xZFdsTTJ5YmJWb1dobjIxVXRFRUU3dw?oc=5",
    "ms": 1796100660000,
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWmtsODFSV1dNMW1XTUdabmZ1dHFrMW5jeXFBakp0VWE3ZE93cGRSeVVaMi1LVUU5M0lJUTUzckpGWDR4aVc5X3pjajItX3EzZUt5dTBVRWlvdXNJUG9DWmI5OVJ2LWQ3bmZKaUEwM2ljUHZPX2RXdzVfVEFpWTAzcG5saHp5dWxhYWd5X3FHTzg0WEFpX0NrM3hyMjBYcXBybWJxT25jYkdrcXA5ekpR?oc=5",
    "ms": 1796094120000,
    "time": "12/01 11:02"
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD retreats further from one-week highs ahead of key US data",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOc3RNTlFKbThvQkJiUEhWczVMc29wUXhIaFZqU1VhbkZ5Mm1HSm14OEFYVXlVVlhYVXE2YmMtSm5IVXV0QzFGOU1aRVpzWlpnMjFaUU5YclBjZWh0aTNXUjBQWUFpbVpNbGVWTE9NbVgtMm85SEJMV0FlaW41TVVyYkN0YkE2VktYRl9QbjZxa1RDa0dFWkltOEtidGxhMzd5VHNzazZ1bVRSTjVhdnVmdjZIbW9HSVR2SmJ4aXV3RGNQS0docWg5RFhiLXc?oc=5",
-   "ms": 1796092586000,
-   "time": "12/01 10:36"
   }
  ]
 }
