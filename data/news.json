@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 16:12 SGT",
+ "updated": "2026-12-01 16:26 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold weakens ahead of the Fed meeting",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdzZuRHZNSmJQTHRiVVJUdl9ZMnRmYVZ3WlBiV2o2bWREQlFUQnFyWHd2U2xmQXIxMEdtTWtFdXNDYklndE52LXBHSHRXT2tCZUJmZ2xxVHMyYmotTXpnWDlkVy1abzlVX2JvWHROSFpvTFUyNVF1R1NKTWFzTU1RSnFRYmp0d3VpUlVsYg?oc=5",
+   "ms": 1796112359000,
+   "time": "12/01 16:05"
+  },
   {
    "t": "Gold bulls seem hesitant as Fed rate hike bets and geopolitics limit USD pullback",
    "src": "FXStreet",
@@ -98,18 +105,11 @@
    "time": "12/01 10:03"
   },
   {
-   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
+   "t": "US banks tap Fed repo facility for $65 billion as month-end funding pressure weighs",
    "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNb0FSOTd6dzl4OG1INnV1RDlWS2VQcFZ4enFrem5fZVZLVm1YaXNZSjVQSnBtWUZ1WkVsM0Vvd2thc1E2Y3ZRb2RWcHJXWDlqZnFLdVIwUDdJVUd6UlM4eFREMWRmTzlIRzdYZ0JMZlJ0Vk55VXVRbzVMVDBKWC1XSXZvQ0FuMURvdWlnTktQQVR5NGRuM2M2OXpDNWRxMlJrc1JNMFdDLUZXQUlCbjBmNW9rZzVSRE9KU1RJ?oc=5",
-   "ms": 1796082307000,
-   "time": "12/01 07:45"
-  },
-  {
-   "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTByb3pRTnRLNU5FcEl6YTQ0MXZZTjc3RFRUdkJ0Ni1vbkgtaUZkWnZpa3dBazZUbDlXVkd4T1VHYzk0TnU0b2ZNRDY2dmpyYXk3YzQ0ZkIwWlF0bDMxcWJSYl9YZnZ3SXhZcGk5a1dQNzFRdW9qU0lKUWl0bTRyX1B6clMxZVdkNl9VMWZTVWZxMWoxcTgzMER2NU1xbUROQ21lZGlnYmtwM0lVUXZDRkU2MA?oc=5",
-   "ms": 1796080919000,
-   "time": "12/01 07:21"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMURCekluWUJuYUpUUzh5VWJ6SDZueU82dXg1ejFJUUdQS3lXRVYyQzNrZndwYURHZnB6d2lBT052MThGOGhQdmluV25iNEFKRVJRMnhLUEV6OExOM2JzOW1nUmxEbXplTG1kRnVISTh0ZWpUUW1LNmw3dlVxVE9MNlhwNnNKY0VpUzRyeEQ2ZlVScG14LXl4M3lKU2Y5YkI4NXVuV3FHbzk1R0xFbUZoQXJzUS1PWl9qbFVV?oc=5",
+   "ms": 1796082637000,
+   "time": "12/01 07:50"
   }
  ]
 }
