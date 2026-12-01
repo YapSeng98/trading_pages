@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 22:18 SGT",
+ "updated": "2026-12-01 22:31 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold and Silver Rebound Sharply, but Rising Treasury Yields Threaten the Rally",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-silver-rebound-sharply-but-rising-treasury-yields-threaten-the-rally-200692607",
+   "ms": 1796134020000,
+   "time": "12/01 22:07"
+  },
   {
    "t": "Thor Explorations approves Douta gold project development after signing Senegal mining convention",
    "src": "Yahoo Finance",
@@ -14,18 +21,11 @@
    "time": "12/01 21:40"
   },
   {
-   "t": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMGJkMDlaYk9FOWlCLXBOc2p1dTNKUWJMdzIyaGduLUxkeUozVVRqZ1ZfN2ZxeDFlZXZ0a3hiVG9xWFlyb25wTjRWQmE0VGRkbW1MWXR0Y1FWc0d5bzA1dDdMOWtLZnFqZWJmWG0wQkxjTnd6eUphNVU3cUZITFM0MFdKd19tVnJDRlctblB6ZDhLd1NZbmhqVm83Tk1YcmdSalFJenA0bFR5WkNiRDM3SmdWeEc4ZVk?oc=5",
-   "ms": 1796132195000,
-   "time": "12/01 21:36"
-  },
-  {
-   "t": "What three Fed hikes by March 2027 would mean for Gold",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUHJVb1ZsZHFYTk1NMXVQNkxaWDB4bkxQUmMxa3FqZmlQQzF3NW1PM0tITnhrNFVLWlBoVjRKQktBMFpaVFlaYVFtbzFRWWFYVHdBTTNiUUU1dHhWRGpxYXVXazZKU29UcGtBcUI5d09oQ2xaWXdJVWk4MXQ2dEdGY0x5UlNTWkdtbGFfTENEczl4ai1DQzdYeWxkZjliWWljT05F?oc=5",
-   "ms": 1796129699000,
-   "time": "12/01 20:54"
+   "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
+   "ms": 1796129859000,
+   "time": "12/01 20:57"
   },
   {
    "t": "Gold edges higher as US Dollar retreats from 20-month high",
@@ -40,13 +40,6 @@
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSE9JUnNOLWl3dTk0UjZ4Wk5wMWR5TWp4YWIxWmNWVk1YY2xLVElMTDlFbkhwTkptOTR1U2xBZlRxRGZhOVBaaC1UcjVXaG94NTc0QlFNb1l5eEJDcllPQ0k0bHVUY01ZM29VZ1ZOeXhQcVdpZldPSGc4WFpleGVPUHNnTU43MVdkcnpiTlROYXQxZHl3aEdrWDFTTGpXY3I2?oc=5",
    "ms": 1796128320000,
    "time": "12/01 20:32"
-  },
-  {
-   "t": "4 Reasons to Buy Gold ETFs Despite Fed Rate Hike Worries",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeVlOVnQ1bWlyakxSRGtpaFl5TWg1ei1YVU5MRE1BNUtsc3hCTHVSNUl4RHduS3VYVU04NnhoSi1BVm4tNnJzMmdRdU5vampSN05jemZ4eFVOX0dubEV6Rm1uY2R5U3lZTUtGcjRKREpKTzF4SU5ibk9wSWRHVV94TU9VWHpmbmtWTk50ZGhfenBGQkctMmxVOQ?oc=5",
-   "ms": 1796126400000,
-   "time": "12/01 20:00"
   },
   {
    "t": "Gold Faces Fresh Selling Risk as $3,662 Support Comes Under Pressure",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
    "ms": 1796112360000,
    "time": "12/01 16:06"
+  },
+  {
+   "t": "Crude Oil Forecast: Could Renewed Strikes in Iran Take WTI Back to $90?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/crude-oil-forecast-could-renewed-strikes-in-iran-take-wti-back-to-90-200692583",
+   "ms": 1796109000000,
+   "time": "12/01 15:10"
   }
  ]
 }
