@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 12:50 SGT",
+ "updated": "2026-12-01 13:03 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold prices slip as strong dollar, Fed hike bets weigh",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSlZkUWJTNkhRa1ZILUZSQkZzQjI1azRJMlViWlNWUnQ2QmlLRU5ZUnY5LUJmcUswVFJyak9tWTJmTzJYWFBNMTIyZF9GbkpYX3JWck9nRUctcGdMR3JJXzI1b2tobnBwbTRQc2RZOVJqWEJ1S0J6WGt0cEpWeHBXeDFnMNIBiAFBVV95cUxOS0pVLVBaeHd1b05FTDFoOXB6aWxJMVk5S3RQLUVIVFBKSi1EOUpKNUt6Yk8wWGpCS0lXYUYwbjh6SVc4N1MxeDhRLWpwOHpnOGc3aDU0Q0lRWjRzcFFUMVpzU3lsNl8yWGU3VVlvOC1wNVhYS3R3ZVk2S3VNY19BblA5LXhRSk9F?oc=5",
+   "ms": 1796100900000,
+   "time": "12/01 12:55"
+  },
   {
    "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
    "src": "Bloomberg.com",
@@ -26,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwQVFlbVB0b0hMb1hocVAwZFBIekpaWlpnS2t1NUFGQm5hUVBscmtuVUo5WERKWU11Zkc5UGFtSUlwblp2MFJJeFVFOXpxTnM5cnNTMzBlV2VrVTk3YTV5T282aWxpSTFIQUdJRk1xY3pna3oxR2JVV1FGRQ?oc=5",
    "ms": 1796090580000,
    "time": "12/01 10:03"
-  },
-  {
-   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNb0FSOTd6dzl4OG1INnV1RDlWS2VQcFZ4enFrem5fZVZLVm1YaXNZSjVQSnBtWUZ1WkVsM0Vvd2thc1E2Y3ZRb2RWcHJXWDlqZnFLdVIwUDdJVUd6UlM4eFREMWRmTzlIRzdYZ0JMZlJ0Vk55VXVRbzVMVDBKWC1XSXZvQ0FuMURvdWlnTktQQVR5NGRuM2M2OXpDNWRxMlJrc1JNMFdDLUZXQUlCbjBmNW9rZzVSRE9KU1RJ?oc=5",
-   "ms": 1796082307000,
-   "time": "12/01 07:45"
   },
   {
    "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
@@ -98,18 +98,18 @@
    "time": "12/01 05:16"
   },
   {
+   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/",
+   "ms": 1796072809000,
+   "time": "12/01 05:06"
+  },
+  {
    "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
    "ms": 1796069284000,
    "time": "12/01 04:08"
-  },
-  {
-   "t": "TAG: long-term gold outlook",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE10VHhid1FvbzVnOF9uZE9xR0ViVnlyMDFEdl9EQk9OSWN0eXVrRWNzZ29lY3EtV1BfV09JTkNKOVRodEstR0F0amJOTFJYSWM5TkY4aWlfLXhLWVdJbFIwT1ltQQ?oc=5",
-   "ms": 1796068714000,
-   "time": "12/01 03:58"
   }
  ]
 }
