@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 07:06 SGT",
+ "updated": "2026-12-02 07:33 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold declines to near $3,600 on stronger US jobs data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNamVaRUhLMzdEX0lRN2ladTZHcUFCeG1Kd0tyVXpibjI5OU14Vy13RzV6QmxEcy1leXRfOVNKNkYwd1VaeWd0SUNHU2VUSUthRHBzNTZQNF9FbkhTUmlMTzYxX085NlAzN0RwWkdrYU5CdDY5cTJ4U0Zjd2NhU1ZDcFRvZXZlak5EVklGb1lxdmJ0X2ZzWDh3Unpndw?oc=5",
+   "ms": 1796167247000,
+   "time": "12/02 07:20"
+  },
   {
    "t": "Gold retreats toward $3,600 as yields rise, silver holds gains amid Wall Street rally - Kitco PM Report",
    "src": "Kitco",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOelgxZGFQTGt2NVo5amhKazMybnk4Z2cydmZhVEFEeVBQenZfY0hraGhseFE2UmVraU13Qk1WTmI0dUUtTnZTRGFySWtZdFFHTHNDUVlUbEt1ZjNFamM1bllzc2haXzFJbmF2V2RmdjNHV1FOWWljY01qZUt3aE9SbFREZ19JTTBqVEQ3LU4zNVYyOWN6NmpqVFV1bV9WZkZlTG5waWRiTjd0OXM4STRvSTN2cFRvVUxEWnlvTGphdw?oc=5",
    "ms": 1796139893000,
    "time": "12/01 23:44"
-  },
-  {
-   "t": "Gold slides toward $3,600 as upbeat US economic data lift US Dollar and Treasury yields",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
-   "ms": 1796139032000,
-   "time": "12/01 23:30"
   }
  ]
 }
