@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 08:47 SGT",
+ "updated": "2026-12-01 09:00 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -91,13 +91,6 @@
    "time": "12/01 03:55"
   },
   {
-   "t": "Gold’s trade jagged, but not shattered",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9SSjVmd2tsaDAyZE9HN21fRVFFMlF5SU04T3RyYkJqZGRhbWVWVm9VOWVWa1hZcXA5dXp5cXZVUm9URlAtd3kxMkc5ZXBoUWtTNWg0V3lTTVRVZEM3UkVWX3RCZlRRYUFZa29DZmt0WEN0dVA2bWdkWkpKMm1tQQ?oc=5",
-   "ms": 1796065629000,
-   "time": "12/01 03:07"
-  },
-  {
    "t": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard Chartered",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZ1l4TnNsVk10RWFsUFVYc0d5eG9nLXZDRVExejg1ZzlPOFJkX3BTRG5qY3RNODlBZHdFcmlzOW92cGZJbkFLVFU0SXBGWnFpQW9QVG05YlppXzRDeEdjMzE0RW54SDZ1WHpxak9lU05TS0xmSzJXZlVIOGNuMVZ0UmVWOVp5a2lqaXBxZEJ5OF9Db2Y4WHNIeFFRc3liYmhmUlFBWThwZU1Vb1ZBTk8wQVpvODBQMXc?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://www.investing.com/analysis/golds-bearish-outlook-persists-despite-irans-warning-of-an-economic-crisis-200692560",
    "ms": 1796064060000,
    "time": "12/01 02:41"
+  },
+  {
+   "t": "Gold retreats from $3,700 as US Dollar hits 20-month high",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVWZILVg3SW1lOHU2SXV6aGh0WWlac1RIR2RUUENvRi1XNVRQWjBYX0dBeFRhM0N3bFp3dWtjUTgxeXE3WTlJMGxHRmlTR0lhck9wclEwbUZVLURwX1BYMlYyRlFDTFpHWU9lLUJKclZhdzVrSUI4blpPeWhEQWhtS3FCQ3Bmc185V1ZQbFFjTzVkTmxfM0ZLeDI2NWt6cENP?oc=5",
+   "ms": 1796063476000,
+   "time": "12/01 02:31"
   }
  ]
 }
