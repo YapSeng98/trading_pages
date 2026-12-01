@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 09:14 SGT",
+ "updated": "2026-12-01 09:27 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,25 @@
  ],
  "items": [
   {
+   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNb0FSOTd6dzl4OG1INnV1RDlWS2VQcFZ4enFrem5fZVZLVm1YaXNZSjVQSnBtWUZ1WkVsM0Vvd2thc1E2Y3ZRb2RWcHJXWDlqZnFLdVIwUDdJVUd6UlM4eFREMWRmTzlIRzdYZ0JMZlJ0Vk55VXVRbzVMVDBKWC1XSXZvQ0FuMURvdWlnTktQQVR5NGRuM2M2OXpDNWRxMlJrc1JNMFdDLUZXQUlCbjBmNW9rZzVSRE9KU1RJ?oc=5",
+   "ms": 1796082307000,
+   "time": "12/01 07:45"
+  },
+  {
    "t": "Gold loses ground below $3,650 on stronger US Dollar, Fed rate-hike bets",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTByb3pRTnRLNU5FcEl6YTQ0MXZZTjc3RFRUdkJ0Ni1vbkgtaUZkWnZpa3dBazZUbDlXVkd4T1VHYzk0TnU0b2ZNRDY2dmpyYXk3YzQ0ZkIwWlF0bDMxcWJSYl9YZnZ3SXhZcGk5a1dQNzFRdW9qU0lKUWl0bTRyX1B6clMxZVdkNl9VMWZTVWZxMWoxcTgzMER2NU1xbUROQ21lZGlnYmtwM0lVUXZDRkU2MA?oc=5",
    "ms": 1796080919000,
    "time": "12/01 07:21"
+  },
+  {
+   "t": "He believes in gold, sold it anyway, and now holds only dollars: Chris Vermeulen on why he's waiting",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQ3p3UjdJQU02Slc5ZnBWN0pDd0M4bzdLVVdmV0ZLOWJNMmVUTW0wd3BERkVMRHFGb3FOMTFEYXZrd3JadnpacUVUYm93MkROcTJ4Z2FURm1xWHZMTXBkcFBnQWFEbEFONURFR0kya1IyTl9jV0t1dFdvbWdqdVRua3lid1MyaEVDNXdnaS1UbVhDbkNqN18wdERGeUNJQlVvRG8xXzdNWVpXVHlycE5ITHNKVS1wSlhXVHRLQg?oc=5",
+   "ms": 1796079813000,
+   "time": "12/01 07:03"
   },
   {
    "t": "Gold and Silver crash? Mark Thornton says the Fed will blink",
@@ -42,18 +56,18 @@
    "time": "12/01 05:16"
   },
   {
-   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/",
-   "ms": 1796072809000,
-   "time": "12/01 05:06"
-  },
-  {
    "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
    "ms": 1796069025000,
    "time": "12/01 04:03"
+  },
+  {
+   "t": "TAG: long-term gold outlook",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE10VHhid1FvbzVnOF9uZE9xR0ViVnlyMDFEdl9EQk9OSWN0eXVrRWNzZ29lY3EtV1BfV09JTkNKOVRodEstR0F0amJOTFJYSWM5TkY4aWlfLXhLWVdJbFIwT1ltQQ?oc=5",
+   "ms": 1796068714000,
+   "time": "12/01 03:58"
   },
   {
    "t": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ05Lb3d1U3BBTWhRWGhnanV5WTZybTNTVlAzdmlHN1FDNnJzaE9LNW9mMkpfQUxFSTJ6R0E5ajZiUUdETTIyZmo5RFNnb1RmeWFtQ21BV1V6OTZGQkR1blRRTTA3UHFERHBKWHE5cElZaWZiMXpFa2VlcFp0ZGwyYWZQdEU4bHBreXBZY3FZbTlJUWFiVTVIWHg2RTVtLXppWUdHc2FfMnM?oc=5",
    "ms": 1796058467000,
    "time": "12/01 01:07"
-  },
-  {
-   "t": "How much further can the US Dollar rally as Fed rate hike bets persist?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON0dKY2VDUEUydERKcnA3dFpRektvZG5vNTZkMTFpODdsSWh4NWZzZVRjcTU4d3dCRGZfSk1fSHBUZF9oS3BaYXlJU25mREtUdnFxTXUxdGhYbUVDNTJIZE9pdjJUUGl4WERudFNrdlBreDhpQ2NLaTNXZlg4NWhhN3FvSGhlTmFRQTk0UXZXOWtIc0NsVVNaaG9ZNWVEREVBcFVJSmZVXzlnZkdwTG5KS1Rvek42QQ?oc=5",
-   "ms": 1796057903000,
-   "time": "12/01 00:58"
-  },
-  {
-   "t": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSzV1dXA4TGQ4dzFBZzdmY2UzZnlHYUFvVzBUUk95eHMwQTNRcFhVRHExXzZiRHhfbzFwQXh0MnczNk5ndjN5emotMVlpX09PcDEzaklVWFJlYkVPRGlHWjlOQ3c1Uno5ZjlZckpJS1dYWVF0TGhrZG5PLWxhMkpfYWV6aHU3ZzV6eFhQdVdMMmlFQkNhdERnS1pxdVR2b0ZEMUJYZ2hfZDAzdVZpd0t5b3JJYVBSUDJX?oc=5",
-   "ms": 1796053809000,
-   "time": "11/30 23:50"
   }
  ]
 }
