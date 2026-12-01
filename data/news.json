@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 06:12 SGT",
+ "updated": "2026-12-02 06:39 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Faces Renewed Selling Pressure as US Job Openings Beat Forecasts",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-faces-renewed-selling-pressure-as-us-job-openings-beat-forecasts-200692658",
+   "ms": 1796162820000,
+   "time": "12/02 06:07"
+  },
   {
    "t": "Gold: First Bullish Signals",
    "src": "Investing.com",
@@ -33,6 +40,13 @@
    "url": "https://www.mining.com/gold-price-rebound-faces-a-test-of-investor-faith/",
    "ms": 1796151600000,
    "time": "12/02 03:00"
+  },
+  {
+   "t": "Gold tokenization is providing a lifeline to the precious metal as institutional demand builds – Gold Token CEO",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNa0xaUl96Smo2QVpaUzh0M1pZZFFaX3UtNmxheFIxMFJKbkdyek85YlRyaGxMNHA4WmZMbEhTeUNVZm9Jd3VWTm5SVm96aGtaazFEUWtyekM2QkdBVTdidkZYT0VfcEZqdTlBLXdjWkdSTGlsTHNoZkIwVVQ4YVk2RWpxbk9PT1I2ZE9wU3dZbjlGTzZrNHBtOGVrMU1XWXVmdjFoZWVsZHEyNFNMUllJNG5GREIxYlNYaVE?oc=5",
+   "ms": 1796150917000,
+   "time": "12/02 02:48"
   },
   {
    "t": "Gold price buckles as 10-year Treasury yields top 5%, NFP looms",
@@ -84,32 +98,18 @@
    "time": "12/01 23:44"
   },
   {
+   "t": "Earnings call transcript: TRX Gold misses Q4 2026 profit view as shares fall",
+   "src": "Investing.com UK",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPOHg5TEM0NXZPQm01ZHRHc0R6Z0hWRVAyZ0NjdC1HQlhGaFFXTElVVWhGZ2FmNVFXZlhSalk0dHRGczFUWWVUTmJhQzczQXlHVVdWbU5vblRJZlpoUGVieF9vYUNheksxbjh6UnVKVzVpY0ptUjdzX0xNbkhHdjZBYjIxSVJjWEJjalJoTzRMMUFDUnRCamFXQWRFZzNwN3d6VVJLUWpKZnk5T25XV2dBalNBUEFDa3hGU3hsOFp4eUk0bVNYdWpRUFBkUldHSGVXQkE?oc=5",
+   "ms": 1796139120000,
+   "time": "12/01 23:32"
+  },
+  {
    "t": "Gold slides toward $3,600 as upbeat US economic data lift US Dollar and Treasury yields",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
    "ms": 1796139032000,
    "time": "12/01 23:30"
-  },
-  {
-   "t": "Gold and Silver Rebound Sharply, but Rising Treasury Yields Threaten the Rally",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNEVlbHR2WXBvaUs3VVcxRVpqcVBteFVHMTdGeHNVMmVqcy15WUQ5WnVQNTlFV1QtRVBoUEoxQ0FRSEFkdjdmMTNDQ2J5Z2pURC1sMWJ1bzhkbnZJNkJURlN6S0R1Vy1oWDllMlloYkIzMlFtQkl6QkJUX0xfYTZrV2w1RUtiSGRTX3FaanZ5R3o5OTYwUkRWUUgzVWVQVGJSV3E5M1MwelBXV2oyY1lEbEF1V2lHQTZ5SEN1TXBwZw?oc=5",
-   "ms": 1796137665000,
-   "time": "12/01 23:07"
-  },
-  {
-   "t": "Gold price hit with more selling pressure as rise in job openings support rate hikes",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNTVqMmsyeXFkRGVJSldtSGNPR0FiM3FPOXR6UHNEdFlCc21TYlI4R0lqR19XYjJxY3cybm4wV1hHZktYY3F4X3JJUnM4Z1cyRTFrM0luRGVhN21nUGtYYWNBTFRxekVEUl8yMVNKNTZQMXlfTGxPSVhfQ2lmUThmODU1VFptcXl4VFFmYnZtQmRQUjdnNDVlZzBhbUdsZDJfMUhoS1k4cW0zcjR3Z3ZUeDVCb0dIbktHTUxj?oc=5",
-   "ms": 1796137629000,
-   "time": "12/01 23:07"
-  },
-  {
-   "t": "Gold price turns negative after ISM Manufacturing PMI dips to 55.4, prices moderate",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaG9fQVRBSEoxZElUdVNYTnFsWjB2X2dwMEJ5MEYtall6TDI0YnJPNXRCWHVfcG9GWmsyb0JKbko4RjZYcEd3QXZDVTZNTVNRZFVKS0l4dUtCYnl6UVAwZjlCcWhHS2JNckpNXzZIRVNNdmhOU3ROTmdEaDRPaEZRUU53cGd6WktXNmdwemZGOFI0ZGtMTHl5VXl0NUdqRE5ERTExaTVYYnRuLXcwMWNudWEzakJXdw?oc=5",
-   "ms": 1796137328000,
-   "time": "12/01 23:02"
   }
  ]
 }
