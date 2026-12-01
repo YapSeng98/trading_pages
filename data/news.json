@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 17:58 SGT",
+ "updated": "2026-12-01 18:14 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://www.investing.com/analysis/gold-holds-lower-anticipation-of-middle-east-developments-and-labor-market-data-200692593",
    "ms": 1796115480000,
    "time": "12/01 16:58"
+  },
+  {
+   "t": "Kitco Global Index (KGX)",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
+   "ms": 1796112360000,
+   "time": "12/01 16:06"
   },
   {
    "t": "Gold weakens ahead of the Fed meeting",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwQVFlbVB0b0hMb1hocVAwZFBIekpaWlpnS2t1NUFGQm5hUVBscmtuVUo5WERKWU11Zkc5UGFtSUlwblp2MFJJeFVFOXpxTnM5cnNTMzBlV2VrVTk3YTV5T282aWxpSTFIQUdJRk1xY3pna3oxR2JVV1FGRQ?oc=5",
    "ms": 1796090580000,
    "time": "12/01 10:03"
-  },
-  {
-   "t": "US banks tap Fed repo facility for $65 billion as month-end funding pressure weighs",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMURCekluWUJuYUpUUzh5VWJ6SDZueU82dXg1ejFJUUdQS3lXRVYyQzNrZndwYURHZnB6d2lBT052MThGOGhQdmluV25iNEFKRVJRMnhLUEV6OExOM2JzOW1nUmxEbXplTG1kRnVISTh0ZWpUUW1LNmw3dlVxVE9MNlhwNnNKY0VpUzRyeEQ2ZlVScG14LXl4M3lKU2Y5YkI4NXVuV3FHbzk1R0xFbUZoQXJzUS1PWl9qbFVV?oc=5",
-   "ms": 1796082637000,
-   "time": "12/01 07:50"
   }
  ]
 }
