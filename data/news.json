@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 22:45 SGT",
+ "updated": "2026-12-01 23:12 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold gives up early gains as US Dollar recovers, jobs data in focus",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
+   "ms": 1796135750000,
+   "time": "12/01 22:35"
+  },
   {
    "t": "Gold and Silver Rebound Sharply, but Rising Treasury Yields Threaten the Rally",
    "src": "Investing.com",
@@ -42,18 +49,11 @@
    "time": "12/01 20:54"
   },
   {
-   "t": "Gold edges higher as US Dollar retreats from 20-month high",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
-   "ms": 1796129644000,
-   "time": "12/01 20:54"
-  },
-  {
-   "t": "TSX futures gain as oil, gold prices advance By Investing.com",
-   "src": "Investing.com UK",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSE9JUnNOLWl3dTk0UjZ4Wk5wMWR5TWp4YWIxWmNWVk1YY2xLVElMTDlFbkhwTkptOTR1U2xBZlRxRGZhOVBaaC1UcjVXaG94NTc0QlFNb1l5eEJDcllPQ0k0bHVUY01ZM29VZ1ZOeXhQcVdpZldPSGc4WFpleGVPUHNnTU43MVdkcnpiTlROYXQxZHl3aEdrWDFTTGpXY3I2?oc=5",
-   "ms": 1796128320000,
-   "time": "12/01 20:32"
+   "t": "TSX futures gain as oil, gold prices advance",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUjhkV2xPR2x2TXJEN1hzc0psVlQwclh1MTF3d2hSbTRfSlZ5Q0N1RkdTMGNIRElwRl9RSmN1MXNEXy1ySXM1RGpjMHkxS3J3ajNMYVFUcHVaWExNVEVMLXloZzZ2VUt0b0s0bGVLZ1kyS1BlZEY3SU5mM3ZXY2VQNFNIUnlWemwtN2NYX0lfY3VyNDdxY0xuUUcza29IdHdYVHc?oc=5",
+   "ms": 1796128657000,
+   "time": "12/01 20:37"
   },
   {
    "t": "4 Reasons to Buy Gold ETFs Despite Fed Rate Hike Worries",
