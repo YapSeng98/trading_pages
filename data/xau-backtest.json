@@ -2213,5 +2213,317 @@
     "hitPct": 86.2
    }
   ]
+ },
+ "confirm": {
+  "tested": "2026-12-01",
+  "plan": "research/xau-replay/SIGNAL-PLAN.md",
+  "from": "2011-02-20",
+  "to": "2026-10-23",
+  "signals": 1395,
+  "rule": {
+   "target 3R": {
+    "n": 495,
+    "avgR": 0.182,
+    "rPerYear": 5.7,
+    "maxDD": 38,
+    "win": 30.9,
+    "segments": [
+     {
+      "label": "2011-2018",
+      "n": 224,
+      "avgR": 0.067
+     },
+     {
+      "label": "2019-2023",
+      "n": 169,
+      "avgR": 0.151
+     },
+     {
+      "label": "2024-2026",
+      "n": 102,
+      "avgR": 0.484
+     }
+    ]
+   },
+   "trailing stop": {
+    "n": 434,
+    "avgR": 0.249,
+    "rPerYear": 6.9,
+    "maxDD": 31.8,
+    "win": 31.8,
+    "segments": [
+     {
+      "label": "2011-2018",
+      "n": 206,
+      "avgR": 0.117
+     },
+     {
+      "label": "2019-2023",
+      "n": 144,
+      "avgR": 0.257
+     },
+     {
+      "label": "2024-2026",
+      "n": 84,
+      "avgR": 0.556
+     }
+    ]
+   }
+  },
+  "tests": [
+   {
+    "name": "C1 gold's 12-month trend",
+    "cover": 1395,
+    "keptSignals": 1086,
+    "exits": {
+     "target 3R": {
+      "n": 388,
+      "avgR": 0.241,
+      "rPerYear": 6,
+      "maxDD": 26.5,
+      "win": 32.5,
+      "segments": [
+       {
+        "label": "2011-2018",
+        "n": 173,
+        "avgR": 0.117
+       },
+       {
+        "label": "2019-2023",
+        "n": 124,
+        "avgR": 0.139
+       },
+       {
+        "label": "2024-2026",
+        "n": 91,
+        "avgR": 0.614
+       }
+      ],
+      "vsRule": 0.059,
+      "split": {
+       "kept": 374,
+       "dropped": 121,
+       "diff": 0.251,
+       "p": 0.1005
+      },
+      "marks": {
+       "everyPeriod": false,
+       "plus005": true,
+       "notChance": false,
+       "perYearAndDD": true
+      },
+      "pass": false
+     },
+     "trailing stop": {
+      "n": 350,
+      "avgR": 0.312,
+      "rPerYear": 7,
+      "maxDD": 29.2,
+      "win": 33.4,
+      "segments": [
+       {
+        "label": "2011-2018",
+        "n": 168,
+        "avgR": 0.16
+       },
+       {
+        "label": "2019-2023",
+        "n": 108,
+        "avgR": 0.279
+       },
+       {
+        "label": "2024-2026",
+        "n": 74,
+        "avgR": 0.706
+       }
+      ],
+      "vsRule": 0.063,
+      "split": {
+       "kept": 333,
+       "dropped": 101,
+       "diff": 0.32,
+       "p": 0.1215
+      },
+      "marks": {
+       "everyPeriod": true,
+       "plus005": true,
+       "notChance": false,
+       "perYearAndDD": true
+      },
+      "pass": false
+     }
+    },
+    "passed": false
+   },
+   {
+    "name": "C2 the dollar's trend",
+    "cover": 1395,
+    "keptSignals": 994,
+    "exits": {
+     "target 3R": {
+      "n": 373,
+      "avgR": 0.19,
+      "rPerYear": 4.5,
+      "maxDD": 39.7,
+      "win": 31.1,
+      "segments": [
+       {
+        "label": "2011-2018",
+        "n": 180,
+        "avgR": 0.183
+       },
+       {
+        "label": "2019-2023",
+        "n": 126,
+        "avgR": 0.056
+       },
+       {
+        "label": "2024-2026",
+        "n": 67,
+        "avgR": 0.462
+       }
+      ],
+      "vsRule": 0.008,
+      "split": {
+       "kept": 352,
+       "dropped": 143,
+       "diff": -0.103,
+       "p": 0.711
+      },
+      "marks": {
+       "everyPeriod": false,
+       "plus005": false,
+       "notChance": false,
+       "perYearAndDD": false
+      },
+      "pass": false
+     },
+     "trailing stop": {
+      "n": 327,
+      "avgR": 0.243,
+      "rPerYear": 5.1,
+      "maxDD": 32,
+      "win": 33,
+      "segments": [
+       {
+        "label": "2011-2018",
+        "n": 165,
+        "avgR": 0.197
+       },
+       {
+        "label": "2019-2023",
+        "n": 109,
+        "avgR": 0.169
+       },
+       {
+        "label": "2024-2026",
+        "n": 53,
+        "avgR": 0.537
+       }
+      ],
+      "vsRule": -0.006,
+      "split": {
+       "kept": 294,
+       "dropped": 140,
+       "diff": -0.025,
+       "p": 0.5685
+      },
+      "marks": {
+       "everyPeriod": false,
+       "plus005": false,
+       "notChance": false,
+       "perYearAndDD": false
+      },
+      "pass": false
+     }
+    },
+    "passed": false
+   },
+   {
+    "name": "C3 not in the 24 h before the Fed",
+    "cover": 1395,
+    "keptSignals": 1352,
+    "exits": {
+     "target 3R": {
+      "n": 481,
+      "avgR": 0.184,
+      "rPerYear": 5.6,
+      "maxDD": 35,
+      "win": 31,
+      "segments": [
+       {
+        "label": "2011-2018",
+        "n": 218,
+        "avgR": 0.061
+       },
+       {
+        "label": "2019-2023",
+        "n": 165,
+        "avgR": 0.155
+       },
+       {
+        "label": "2024-2026",
+        "n": 98,
+        "avgR": 0.505
+       }
+      ],
+      "vsRule": 0.002,
+      "split": {
+       "kept": 478,
+       "dropped": 17,
+       "diff": 0.293,
+       "p": 0.279
+      },
+      "marks": {
+       "everyPeriod": false,
+       "plus005": false,
+       "notChance": false,
+       "perYearAndDD": true
+      },
+      "pass": false
+     },
+     "trailing stop": {
+      "n": 424,
+      "avgR": 0.254,
+      "rPerYear": 6.9,
+      "maxDD": 32.9,
+      "win": 32.1,
+      "segments": [
+       {
+        "label": "2011-2018",
+        "n": 201,
+        "avgR": 0.106
+       },
+       {
+        "label": "2019-2023",
+        "n": 141,
+        "avgR": 0.269
+       },
+       {
+        "label": "2024-2026",
+        "n": 82,
+        "avgR": 0.594
+       }
+      ],
+      "vsRule": 0.005,
+      "split": {
+       "kept": 419,
+       "dropped": 15,
+       "diff": 0.189,
+       "p": 0.439
+      },
+      "marks": {
+       "everyPeriod": false,
+       "plus005": false,
+       "notChance": false,
+       "perYearAndDD": false
+      },
+      "pass": false
+     }
+    },
+    "passed": false
+   }
+  ],
+  "anyPassed": false
  }
 }

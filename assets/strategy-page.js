@@ -95,6 +95,18 @@
     var wr = bt.winrate, w33 = wr && wr.exits.filter(function (e) { return e.key === "fix0.33"; })[0];
     if (w33) row(tr("为了 70% 胜率把目标放近（0.33R）", "Taking profit early for a 70% win rate (0.33R target)"), w33.avgR, w33.n, EN ? pct(w33.win) + " won, and still lost; no reading at the signal raised the share going +1R before −1R above " + Math.round(wr.range1R.hi) + "% (all signals " + Math.round(wr.base1R.hit) + "%)"
       : "胜率 " + pct(w33.win) + "，照样亏；入场时能看到的条件，没有一个能让「先赚 1R 再亏 1R」超过 " + Math.round(wr.range1R.hi) + "%（全部信号 " + Math.round(wr.base1R.hit) + "%）");
+    // three confirmations written down before the run (research/xau-replay/SIGNAL-PLAN.md, owner 2026-12-01: "more strong
+    // and valid signal"): none passed; the closest is said as such, never as a filter to use
+    var cf = bt.confirm;
+    if (cf && cf.tests) cf.tests.forEach(function (t) {
+      var e = t.exits["target 3R"], k = t.name.slice(0, 2), sp2 = e && e.split; if (!e || !sp2) return;
+      var nm = { C1: tr("只做和金价一年趋势同向的信号", "Only signals with gold's 12-month trend"), C2: tr("只做和美元趋势反向的信号", "Only signals against the dollar's trend"), C3: tr("避开美联储声明前 24 小时的信号", "Skipping signals in the 24 hours before a Fed statement") }[k];
+      var why = k === "C1" ? (EN ? "the closest: " + R(e.vsRule) + " a trade and a shallower worst drawdown (" + e.maxDD + "R against " + g.maxDD + "R), but worse in 2019–2023 and within chance (p " + sp2.p + "): it failed the marks set beforehand"
+          : "最接近的一个：每笔多 " + R(e.vsRule) + "，最深回撤小一些（" + e.maxDD + "R 对 " + g.maxDD + "R），但 2019–2023 反而差，差异也在运气范围内（p " + sp2.p + "），没通过事先定好的标准")
+        : k === "C2" ? (EN ? "signals that agreed with the dollar did worse (" + R(sp2.diff) + " against the rest): no use" : "和美元走势「配合」的信号反而更差（比其余的 " + R(sp2.diff) + "），没有用")
+        : (EN ? "only " + sp2.dropped + " trades fewer; about no difference" : "只少了 " + sp2.dropped + " 笔，几乎没有区别");
+      if (nm) row(nm, e.avgR, e.n, why);
+    });
     if (st.ST1) row(tr("短线：15 分钟顺势", "Short-term: 15-minute with the trend"), st.ST1.avgR, st.ST1.n);
     if (st.ST2) row(tr("短线：亚洲盘区间突破", "Short-term: Asian-range breakout"), st.ST2.avgR, st.ST2.n);
     if (st.ST3) row(tr("短线：昨日高低点突破", "Short-term: yesterday's high/low break"), st.ST3.avgR, st.ST3.n);

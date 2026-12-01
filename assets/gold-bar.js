@@ -79,7 +79,7 @@
     if (ev) { $("gb-e").textContent = (EN ? ev.title || ev.zh : ev.zh || ev.title) + (ev.impact === "high" ? tx(" · 高影响", " · high impact") : ""); $("gb-ed").textContent = EN ? dayEn(ev) + " " + ev.time + " SGT · " + (ev.ms > now ? "in " + left(ev.ms - now) : "just out") + (ev.forecast ? " · forecast " + ev.forecast : "") : ev.date + "（" + ev.weekday + "）" + ev.time + " SGT · " + (ev.ms > now ? "还有 " + left(ev.ms - now) : "刚公布") + (ev.forecast ? " · 预期 " + ev.forecast : ""); }
     else { $("gb-e").textContent = tx("本周没有了", "None left this week"); $("gb-ed").textContent = tx("日历上本周剩下没有中高影响的美国数据", "No medium- or high-impact US release left on this week's calendar"); }
     $("gb-foot").innerHTML = "";
-    var howTxt = S.how === "spot" ? tx("现价实时，按现货 1 分钟 K 线校准（买价）", "live price, matched to spot 1-minute candles (bid)") : S.how === "closed" ? tx("休市中，现价是最后收盘价", "market closed; the price is the last close") : tx("现价每 30 秒更新（gold-api，可能差 1–2 美元）", "price every 30 s (gold-api, may be $1–2 off)");
+    var howTxt = S.how === "spot" ? tx("现价实时，按现货 1 分钟 K 线校准（买价）", "live price, matched to spot 1-minute candles (bid)") : S.how === "closed" ? tx("休市中，现价是最后收盘价", "market closed; the price is the last close") : S.how === "state" ? tx("现价实时，按服务器最近一根现货 15 分钟收盘校准", "live price, matched to the server's last spot 15-minute close") : tx("现价实时，按 gold-api 现货报价校准（已和 PAXG 对过）", "live price, matched to the gold-api spot quote (checked against PAXG)");
     $("gb-foot").appendChild(document.createTextNode(EN ? "Answer from the data of " + (s.updated || "").slice(5) + " (the server's scheduled job often runs late, about every 4–5 hours) · " + howTxt + " · " + (W.stale ? "the text below was written " + ago(W.ageH) + " ago and is folded" : "the written brief below is written daily at 10:10, in Chinese") + " · " : "结论按 " + (s.updated || "").slice(5) + " 的数据（服务器的定时任务常常晚，大约 4–5 小时才算一次）· " + howTxt + " · " + (W.stale ? "下面的文字是 " + ago(W.ageH) + "前写的，已收起" : "下面的文字解读是每天 10:10 写的") + " · "));
     var a = document.createElement("a"); a.href = "report.html"; a.textContent = tx("实时结论和交易计划看 4H 报告 →", "Live answer and plan on the gold page →"); $("gb-foot").appendChild(a);
     $("gb-foot").appendChild(document.createTextNode(" · "));
@@ -89,7 +89,7 @@
     if (px !== null) {
       var d = new Date(Date.now() + 8 * 3600000), hm = ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + ":" + ("0" + d.getUTCSeconds()).slice(-2);
       [].forEach.call(document.querySelectorAll(".js-live-price"), function (e) { e.textContent = "$" + fmt(px); });
-      [].forEach.call(document.querySelectorAll(".js-live-time"), function (e) { e.textContent = hm + " SGT" + (S.how === "spot" ? tx(" · 按现货校准", " · matched to spot") : S.how === "closed" ? tx(" · 休市", " · closed") : num(S.live) !== null ? "" : tx("（服务器价格）", " (server price)")); });
+      [].forEach.call(document.querySelectorAll(".js-live-time"), function (e) { e.textContent = hm + " SGT" + (S.how === "spot" || S.how === "state" ? tx(" · 按现货校准", " · matched to spot") : S.how === "closed" ? tx(" · 休市", " · closed") : num(S.live) !== null ? "" : tx("（服务器价格）", " (server price)")); });
     }
     try { document.dispatchEvent(new CustomEvent("goldbar:update", { detail: { state: s, price: px, live: num(S.live) !== null } })); } catch (e) {}
     if (W.stale && (Date.now() - (S.factsAt || 0) > 60000 || S.factsLive !== (num(S.live) !== null))) { S.factsAt = Date.now(); S.factsLive = num(S.live) !== null; staleFacts(); }

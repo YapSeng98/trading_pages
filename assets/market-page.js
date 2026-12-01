@@ -128,9 +128,27 @@
   function calibrate() {
     if (!M.calibrate) { S.gap = 0; S.gapOk = true; setLive(); return; }
     if (S.basisAt && Date.now() - S.basisAt < 20 * 60000) return;              // the minute-by-minute calibration below is better
-    if (num(S.spot) === null || num(S.raw) === null || !marketOpen() || Date.now() - S.spotAt > 3 * 60000) return;
-    var g = S.spot - S.raw; if (Math.abs(g) > 80) return;                       // a gap this large means a bad quote, not a basis
+    if (num(S.raw) === null || !marketOpen()) return;
+    // Until that is in: gold-api's quote, but only when it agrees within $6 with the gap measured at the state file's
+    // last spot close (S.anchor), or, without that, when it lies where PAXG's premium normally does (from PAXG $15 below
+    // spot to $40 above; it was $10-15 above in October and $5 below on 2026-12-01). On 2026-12-01 gold-api stood $45 above spot, and taking its gap put the page's price $45 too high.
+    var api = num(S.spot) !== null && Date.now() - S.spotAt <= 3 * 60000 ? S.spot - S.raw : null, a = S.anchor && Date.now() - S.anchor.at < 8 * 3600000 ? S.anchor.gap : null, g = null;
+    if (api !== null && Math.abs(api) <= 80 && (a !== null ? Math.abs(api - a) <= 6 : api >= -40 && api <= 15)) { g = api; S.gapSrc = "api"; }
+    else if (a !== null) { g = a; S.gapSrc = "state"; }
+    if (g === null) return;
     S.gap = Math.round(g * 100) / 100; S.gapOk = true; setLive();
+  }
+  // the gap at the state file's last spot close: that 15-minute candle's spot close against PAXG's close of the same
+  // 15 minutes on Binance (the file's priceTime is the candle's close)
+  function anchorGap(st) {
+    if (!M.calibrate || !st || num(st.price) === null) return;
+    var m = String(st.priceTime || "").match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if (!m) return;
+    var end = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5]); if (Date.now() - end > 8 * 3600000) return;
+    fetch("https://data-api.binance.vision/api/v3/klines?symbol=" + M.tick + "&interval=15m&startTime=" + (end - 900000) + "&limit=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (k) {
+      if (!k || !k[0] || k[0][0] !== end - 900000) return;
+      var g = st.price - parseFloat(k[0][4]); if (!isFinite(g) || Math.abs(g) > 80) return;
+      S.anchor = { gap: g, at: end }; calibrate(); if (S.E) paintLive();
+    }).catch(function () {});
   }
   // The gap between PAXG and spot, measured properly: the last ~20 finished one-minute closes of spot (Dukascopy, bid)
   // matched minute by minute with PAXG's one-minute closes on Binance, and the middle value taken. api.gold-api.com
@@ -326,7 +344,7 @@
     pe.textContent = fmt(shown, 2);
     if (S.lastShown !== null && shown !== S.lastShown) { pe.classList.remove("up", "dn"); void pe.offsetWidth; pe.classList.add(shown > S.lastShown ? "up" : "dn"); }
     S.lastShown = shown;
-    $("price-sub").textContent = !open ? (EN ? "Market closed; opens " + openWords() : "休市中，" + openWords() + "开盘") : S.gapOk && num(S.raw) !== null ? (!M.calibrate ? tx("实时成交价 · ", "Live trade price · ") + M.liveName : tx("实时推送 · ", "Live stream · ") + (S.basisAt && Date.now() - S.basisAt < 20 * 60000 ? tx("按现货 1 分钟 K 线校准（买价，和 MT5 图表同一种价）", "matched to spot 1-minute candles (bid, the same price as MT5 charts)") : tx("按 gold-api 现货报价校准", "matched to the gold-api spot quote")) + (paxg ? tx("（备用数据源）", " (backup feed)") : "")) : tx("最近一根 15 分钟 K 线的收盘价，实时报价连接中", "Last 15-minute close; connecting to the live price");
+    $("price-sub").textContent = !open ? (EN ? "Market closed; opens " + openWords() : "休市中，" + openWords() + "开盘") : S.gapOk && num(S.raw) !== null ? (!M.calibrate ? tx("实时成交价 · ", "Live trade price · ") + M.liveName : tx("实时推送 · ", "Live stream · ") + (S.basisAt && Date.now() - S.basisAt < 20 * 60000 ? tx("按现货 1 分钟 K 线校准（买价，和 MT5 图表同一种价）", "matched to spot 1-minute candles (bid, the same price as MT5 charts)") : (S.gapSrc === "state" ? tx("按服务器最近一根现货 15 分钟收盘校准", "matched to the server's last spot 15-minute close") : tx("按 gold-api 现货报价校准", "matched to the gold-api spot quote"))) + (paxg ? tx("（备用数据源）", " (backup feed)") : "")) : tx("最近一根 15 分钟 K 线的收盘价，实时报价连接中", "Last 15-minute close; connecting to the live price");
     // where price sits between the nearest support and resistance
     var nr = P.nearest(E), vr = $("v-range"); vr.hidden = !(nr.sup && nr.res);
     if (nr.sup && nr.res) {
@@ -1315,6 +1333,7 @@
   }
   function loadContext() {
     (M.state ? fetch(M.state, { cache: "no-cache" }) : Promise.reject(new Error("no state"))).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
+      anchorGap(st);
       if (st && st.verdict) { S.srv = { updated: st.updated || "", tag: st.verdict.tag, level: st.verdict.level, side: st.plan ? (st.plan.side === "做多" ? "long" : "short") : st.verdict.level === "none" ? "none" : null, source: st.source || "" }; if (S.E) renderVerdict(); }
     }).catch(function () {});
     // 1. the calendar file a scheduled job refreshes several times a day; 2. the risk page's table

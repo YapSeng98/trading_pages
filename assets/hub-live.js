@@ -411,7 +411,7 @@
     S.live = p.price;
     [].forEach.call(document.querySelectorAll(".js-live-price"), function (e) { e.textContent = "$" + fmt(p.price, 0); });
     var t = new Date().toLocaleString(EN ? "en-GB" : "zh-CN", { timeZone: "Asia/Singapore", hour12: false });
-    [].forEach.call(document.querySelectorAll(".js-live-time"), function (e) { e.textContent = t + " (SGT)" + (p.how === "spot" ? tr(" · 按现货校准", " · calibrated to spot") : p.how === "closed" ? tr(" · 休市", " · market closed") : ""); });
+    [].forEach.call(document.querySelectorAll(".js-live-time"), function (e) { e.textContent = t + " (SGT)" + (p.how === "spot" || p.how === "state" ? tr(" · 按现货校准", " · calibrated to spot") : p.how === "closed" ? tr(" · 休市", " · market closed") : ""); });
     if (Date.now() - lastPaint > 10000) { lastPaint = Date.now(); paint(); }
   }
   // Bitcoin tile: its answer from data/btc-state.json (scripts/update_btc.js), its price straight from Binance

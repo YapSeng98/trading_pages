@@ -3,10 +3,12 @@
 //   spot gold;
 // - the gap to spot: spot's last ~20 finished one-minute closes (Dukascopy, bid, through assets/xau-feed.js) matched
 //   minute by minute with PAXG's one-minute closes, middle value taken; measured again every 15 minutes;
-// - fallback: api.gold-api.com (moves only every 30 seconds and was found up to $2 off spot on 2026-10-23) when the
-//   spot minutes cannot be read;
+// - fallback, when the spot minutes cannot be read: the gap at the state file's last spot close (that 15-minute candle's
+//   spot close against PAXG's close of the same 15 minutes); api.gold-api.com only where it agrees with that gap within
+//   $6, or, with no state file, where PAXG's premium normally lies (it stood $45 above spot on 2026-12-01, and its gap
+//   used to be taken whenever it was under $80);
 // - while gold is shut (Friday 17:00 to Sunday 18:00 New York) PAXG keeps trading: the price is then spot's last close.
-// Pages listen with GoldLive.on(function (p) { p.price, p.at, p.how ("spot" | "gold-api" | "closed"), p.closed }).
+// Pages listen with GoldLive.on(function (p) { p.price, p.at, p.how ("spot" | "state" | "gold-api" | "closed"), p.closed }).
 (function () {
   "use strict";
   if (window.GoldLive) return;
@@ -29,7 +31,7 @@
   function current() {
     if (shut()) { var c = num(S.closedPx) !== null ? S.closedPx : S.spot; return c === null ? null : { price: c, at: Date.now(), how: "closed", closed: true }; }
     if (num(S.raw) !== null && num(S.gap) !== null && Date.now() - S.gapAt < 40 * 60000) return { price: Math.round((S.raw + S.gap) * 100) / 100, at: Date.now(), how: S.gapHow, closed: false };
-    if (num(S.spot) !== null) return { price: S.spot, at: S.spotAt, how: "gold-api", closed: false };
+    if (num(S.spot) !== null && S.spotOk) return { price: S.spot, at: S.spotAt, how: "gold-api", closed: false };   // only a quote that agreed with PAXG
     return null;
   }
   function emit() {
@@ -40,6 +42,23 @@
     return fetch("https://api.gold-api.com/price/XAU", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
       if (d && num(d.price) !== null && d.price > 0) { S.spot = d.price; S.spotAt = Date.now(); }
     }).catch(function () {});
+  }
+  // the gap at the state file's last spot close: that 15-minute candle's spot close (priceTime is its close) against
+  // PAXG's close of the same 15 minutes on Binance; also the last spot close while the minutes cannot be read
+  function anchor() {
+    if (S.anchor && Date.now() - S.anchor.at < 8 * 3600000) return Promise.resolve(S.anchor);
+    return fetch("data/xau-state.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
+      if (!st || num(st.price) === null) return null;
+      var m = String(st.priceTime || "").match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if (!m) return null;
+      var end = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5]);
+      if (num(S.closedPx) === null) S.closedPx = st.price;
+      if (Date.now() - end > 8 * 3600000) return null;
+      return fetch("https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=15m&startTime=" + (end - 900000) + "&limit=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (k) {
+        if (!k || !k[0] || k[0][0] !== end - 900000) return null;
+        var g = st.price - parseFloat(k[0][4]); if (!isFinite(g) || Math.abs(g) > 80) return null;
+        S.anchor = { gap: g, at: end }; return S.anchor;
+      });
+    }).catch(function () { return null; });
   }
   function tickOnce() { return fetch("https://data-api.binance.vision/api/v3/ticker/price?symbol=PAXGUSDT", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { var p = d && parseFloat(d.price); if (isFinite(p) && p > 0) S.raw = p; }).catch(function () {}); }
   // the gap, from matched minutes; when spot minutes are not available, from gold-api (rough)
@@ -54,8 +73,11 @@
         var d = rows.filter(function (q) { return isFinite(px[q[0]]); }).map(function (q) { return q[4] - px[q[0]]; }).sort(function (a, b) { return a - b; });
         if (d.length >= 5 && Math.abs(d[Math.floor(d.length / 2)]) < 80) { S.gap = d[Math.floor(d.length / 2)]; S.gapAt = Date.now(); S.gapHow = "spot"; return; }
       }
-      return Promise.all([goldApi(), tickOnce()]).then(function () {
-        if (num(S.spot) !== null && num(S.raw) !== null && Math.abs(S.spot - S.raw) < 80) { S.gap = S.spot - S.raw; S.gapAt = Date.now(); S.gapHow = "gold-api"; }
+      return Promise.all([anchor(), goldApi(), tickOnce()]).then(function (r) {
+        var a = r[0], api = num(S.spot) !== null && num(S.raw) !== null ? S.spot - S.raw : null;
+        S.spotOk = api !== null && Math.abs(api) < 80 && (a ? Math.abs(api - a.gap) <= 6 : api >= -40 && api <= 15);
+        if (S.spotOk) { S.gap = api; S.gapAt = Date.now(); S.gapHow = "gold-api"; }
+        else if (a) { S.gap = a.gap; S.gapAt = Date.now(); S.gapHow = "state"; }
       });
     }).then(emit);
   }
@@ -77,8 +99,7 @@
     on: function (f) { subs.push(f); if (S.last) try { f(S.last); } catch (e) {} },
     now: function () { return current(); }
   };
-  goldApi().then(function () { emit(); });                                      // something to show at once
-  tickOnce().then(calibrate);
+  tickOnce().then(calibrate);                                                   // nothing is shown before a checked gap: gold-api's raw quote was once $45 off
   connect();
   setInterval(function () { if (document.visibilityState === "visible") calibrate(); }, 15 * 60000);
   setInterval(function () { if (document.visibilityState === "visible" && !(ws && ws.readyState === 1)) tickOnce().then(emit); }, 30000);   // no socket: poll
