@@ -1,18 +1,11 @@
 {
- "updated": "2026-12-02 03:57 SGT",
+ "updated": "2026-12-02 04:10 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "Gold tokenization is providing a lifeline to the precious metal as institutional demand builds – Gold Token CEO",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNa0xaUl96Smo2QVpaUzh0M1pZZFFaX3UtNmxheFIxMFJKbkdyek85YlRyaGxMNHA4WmZMbEhTeUNVZm9Jd3VWTm5SVm96aGtaazFEUWtyekM2QkdBVTdidkZYT0VfcEZqdTlBLXdjWkdSTGlsTHNoZkIwVVQ4YVk2RWpxbk9PT1I2ZE9wU3dZbjlGTzZrNHBtOGVrMU1XWXVmdjFoZWVsZHEyNFNMUllJNG5GREIxYlNYaVE?oc=5",
-   "ms": 1796150917000,
-   "time": "12/02 02:48"
-  },
   {
    "t": "Gold price buckles as 10-year Treasury yields top 5%, NFP looms",
    "src": "FXStreet",
@@ -49,13 +42,6 @@
    "time": "12/02 02:00"
   },
   {
-   "t": "Precious Metals Prices Canada | Gold, Silver, Platinum, Palladium, Rhodium in CAD",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqalFQMEJZcTRGQUUtck45dzl5MEtzYmFhZURNVVU1NnFwcXZuNG9MQnhoenNBc28yV2RHU18wM3BuT3RpRnJPQ0FKbkNzMmlLbWxUUmduQjdPUFpGSkt3?oc=5",
-   "ms": 1796145910000,
-   "time": "12/02 01:25"
-  },
-  {
    "t": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaGQxNHo5TnpSVERDa0sxNlduUnR0RUN0ZnNlaVN5dTBORi1ybzFQa2o5VHo5TDlUNzR2dnRrb2VnamdjcUFXS2pQVlA2Zkt1RXVpdjgtOVUxZzMwak1fQkt5bS1EdDhTLUZYQzVBVUpUeEtlNFlJN091NjdmSkdoTkY1QXhCQVVfT0xkUXF4QzhEbjdYdlJ3VHdYVTZZcWlpRWRJc3NkOGhWaW91RHdTdjJFY251NklH?oc=5",
@@ -75,6 +61,13 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5MU1dENENoUHQzcHBvMTB6aXJKRVJBLWZid1NOTFVKaUVrVXRhNG5rdnhaOUhhSGVIRS1XNWl5M1VtQ094Zlo3WDlVOE5GQlV4VzhBTUxrV3lYSUZfUU5zdGU1RVJ6clo1Z3R0N2tpU25MTWRFeWgzSFJvQQ?oc=5",
    "ms": 1796140657000,
    "time": "12/01 23:57"
+  },
+  {
+   "t": "TRX Gold Q4 2026 slides: record EBITDA, expansion on track, EPS miss",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOelgxZGFQTGt2NVo5amhKazMybnk4Z2cydmZhVEFEeVBQenZfY0hraGhseFE2UmVraU13Qk1WTmI0dUUtTnZTRGFySWtZdFFHTHNDUVlUbEt1ZjNFamM1bllzc2haXzFJbmF2V2RmdjNHV1FOWWljY01qZUt3aE9SbFREZ19JTTBqVEQ3LU4zNVYyOWN6NmpqVFV1bV9WZkZlTG5waWRiTjd0OXM4STRvSTN2cFRvVUxEWnlvTGphdw?oc=5",
+   "ms": 1796139893000,
+   "time": "12/01 23:44"
   },
   {
    "t": "Gold slides toward $3,600 as upbeat US economic data lift US Dollar and Treasury yields",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xQU1ycHdUbDFJeHBLajdCMkh3cGhZQUl6a05WVFJuZ0F6VHBKNl8xNFM2emRoNFhQUXNXWGdQS0p6OF9YYnJyNkc3WnRFTkxCVlZUTFlvX1BDY2NlTHpseVdZdWd1NTFjVE1hbnlCcVTSAXZBVV95cUxOa0JuMV81M1ZVbFR0UFhHdUlBM3J5LURZWW1WcG4wZDk1ajd6My00THNMMXJiUTJldWcxSmE3Y21mSXF3Tk5YNEJjREFnT1R4UFh5SW1CcVFvcGJrbVhLcDlCVUJCVlNZR0ZOSVhybjZUbGZxNDZ3?oc=5",
    "ms": 1796134763000,
    "time": "12/01 22:19"
+  },
+  {
+   "t": "Current price of gold as of December 1, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XZVVxUlRGbzFHUzRLZWpyY0NXcERXNDRKbGlPeGs0a2xxYXpzSGpPNkZCRWk2NHRsSG43ZXBCWkt6YWxYV2FXdF84M1hqVG5WdzBaai1heEVqdlJ5ZVdnbV8tdUlDWEhWYjZiQVJ3?oc=5",
+   "ms": 1796133900000,
+   "time": "12/01 22:05"
   }
  ]
 }

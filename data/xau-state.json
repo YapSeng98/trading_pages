@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-02 03:16 SGT",
+ "updated": "2026-12-02 04:10 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3609.4,
- "priceTime": "2026-12-02 03:15 SGT",
+ "price": 3616.9,
+ "priceTime": "2026-12-02 04:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3625.1,
   "high": 3677.2,
   "low": 3587.2,
-  "changeFromPrevClose": -17.7,
-  "changePct": -0.49,
+  "changeFromPrevClose": -10.1,
+  "changePct": -0.28,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -93,7 +93,7 @@
   }
  ],
  "odds": null,
- "score": -6,
+ "score": -4,
  "timeframes": [
   {
    "tf": "W",
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-11-30 21:00 SGT",
-   "rsi": 41.8,
-   "atr": 20.63,
-   "ema20": 3631.2,
-   "ema50": 3632,
-   "ema200": 3656.1,
+   "rsi": 45,
+   "atr": 19.86,
+   "ema20": 3629.8,
+   "ema50": 3631.4,
+   "ema200": 3655.7,
    "emaOrder": "空头排列",
    "range": {
     "top": 3677.2,
     "bottom": 3587.2,
-    "positionPct": 23
+    "positionPct": 33
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
     "level": 3608.4,
-    "barsAgo": 17
+    "barsAgo": 18
    },
    "turnsUpAbove": 3677.2,
    "turnsDownBelow": 3587.2
@@ -198,27 +198,27 @@
   {
    "tf": "15M",
    "name": "15 分钟",
-   "trend": "向下",
-   "since": "2026-12-01 22:00 SGT",
-   "rsi": 42.2,
-   "atr": 8.89,
+   "trend": "向上",
+   "since": "2026-12-02 04:00 SGT",
+   "rsi": 49.5,
+   "atr": 8.12,
    "ema20": 3613.9,
-   "ema50": 3626.3,
-   "ema200": 3631.3,
-   "emaOrder": "空头排列",
+   "ema50": 3624.9,
+   "ema200": 3630.8,
+   "emaOrder": "交错",
    "range": {
-    "top": 3613.4,
+    "top": 3617.8,
     "bottom": 3595.7,
-    "positionPct": 77
+    "positionPct": 96
    },
    "lastBreak": {
-    "kind": "延续",
-    "direction": "向下",
-    "level": 3597.2,
-    "barsAgo": 5
+    "kind": "转折",
+    "direction": "向上",
+    "level": 3613.4,
+    "barsAgo": 0
    },
-   "turnsUpAbove": 3613.4,
-   "turnsDownBelow": null
+   "turnsUpAbove": null,
+   "turnsDownBelow": 3595.7
   }
  ],
  "resistance": [
