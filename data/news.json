@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 19:08 SGT",
+ "updated": "2026-12-01 19:22 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "UBS cuts gold price forecasts to reflect \"a disappointing year\" By Investing.com",
+   "src": "Investing.com Canada",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX3YwQi1VYTlMeHMzdkhIc0U1VGEtdVhyUjk2U2JRSUZuTGtHb3pJUUtLSzVZbGNkeHRzWGxVOXc2WHJfVmxNU25XWktfMS16NnlwZy1TMlJCNzRkazJ3bFgzUEpHaXF1NXM4Z245Z0M5b1h6WGppVm5LeE1acldCZkNEUzBvcDNVTlJBMHN4Z3dETGFsYWFMVkprSUNseFpIUVhrYVJuZ1g5YXcxdUtaZXFXUU1SYTg?oc=5",
+   "ms": 1796123615000,
+   "time": "12/01 19:13"
+  },
   {
    "t": "Gold edges higher as US Dollar retreats from 20-month high",
    "src": "FXStreet",
@@ -63,6 +70,13 @@
    "time": "12/01 15:10"
   },
   {
+   "t": "Gold Flashes Bullish Signals, But Bond Yields Warn Otherwise",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMzVKb3k4czZsX1JyWms1WWVaWkszVXVJcTlGLVpQLWVNc2dhN1QtSVRpWEU1ZmwzQXktclpwY3NYUWFSdFRoQWJBQzUxRDdrY2U0cEZ2bW9OQ1Q5U0tyX1kwM183S1lJd3Y4ZXU1ekQ5aTFUd3ZMXzVqZTdxUmRkSnkzYktPRFNPUTkxOS1BNm9ERGNzM0poX3U5MGhLWjdBcHQ3d3Fjaw?oc=5",
+   "ms": 1796108857000,
+   "time": "12/01 15:07"
+  },
+  {
    "t": "Gold Tests Technical Support as Investors Await Employment Data and Fed’s Clue",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-tests-technical-support-as-investors-await-employment-data-and-feds-clue-200692582",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHdReHcwVjNwQm4wcFo1MjdFMlVGMUZSYzNSdG1xOVRENjFWUVNSMGVUbl9CanhHcTAxOHVEYUluTldPSlpnNERTSzJnLTNlVWd2YnF0eHp3dUEyS3Y0U3FtbWMxdGYyX0paVEFlckhyM3pBQTl0ZlBFRF9xZFdsTTJ5YmJWb1dobjIxVXRFRUU3dw?oc=5",
    "ms": 1796100660000,
    "time": "12/01 12:51"
-  },
-  {
-   "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTVaWlF5b2JQLUpGbXlpRnJ2dWF1aXlSQXBhRUdIaHplaEI2ancxRnBoUEdyZWZ5YkE3NnBaYy1GNzlwWXcwZm1MX1BNNF9JWFBmZ0lnTmJPUEFOdFM5SmNwQXk3VVMzSnpfMFlXcHVySXZfSXcwX1VTSGhIbjJHSU0yMU9mZUpwYUlXbTJHLVRBWGVSemtoVk5OTDd0bnhGaUtOQzAzVUpTVllEX1NHUFpkb0Y?oc=5",
-   "ms": 1796098500000,
-   "time": "12/01 12:15"
-  },
-  {
-   "t": "Gold Reserve Proposes $12B Citgo Bid in Challenge to Elliott",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWmtsODFSV1dNMW1XTUdabmZ1dHFrMW5jeXFBakp0VWE3ZE93cGRSeVVaMi1LVUU5M0lJUTUzckpGWDR4aVc5X3pjajItX3EzZUt5dTBVRWlvdXNJUG9DWmI5OVJ2LWQ3bmZKaUEwM2ljUHZPX2RXdzVfVEFpWTAzcG5saHp5dWxhYWd5X3FHTzg0WEFpX0NrM3hyMjBYcXBybWJxT25jYkdrcXA5ekpR?oc=5",
-   "ms": 1796094120000,
-   "time": "12/01 11:02"
   }
  ]
 }
