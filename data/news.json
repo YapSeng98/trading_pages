@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 21:10 SGT",
+ "updated": "2026-12-01 21:24 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -14,11 +14,11 @@
    "time": "12/01 20:57"
   },
   {
-   "t": "TSX futures gain as oil, gold prices advance By Investing.com",
-   "src": "Investing.com UK",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSE9JUnNOLWl3dTk0UjZ4Wk5wMWR5TWp4YWIxWmNWVk1YY2xLVElMTDlFbkhwTkptOTR1U2xBZlRxRGZhOVBaaC1UcjVXaG94NTc0QlFNb1l5eEJDcllPQ0k0bHVUY01ZM29VZ1ZOeXhQcVdpZldPSGc4WFpleGVPUHNnTU43MVdkcnpiTlROYXQxZHl3aEdrWDFTTGpXY3I2?oc=5",
-   "ms": 1796128320000,
-   "time": "12/01 20:32"
+   "t": "What three Fed hikes by March 2027 would mean for Gold",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUHJVb1ZsZHFYTk1NMXVQNkxaWDB4bkxQUmMxa3FqZmlQQzF3NW1PM0tITnhrNFVLWlBoVjRKQktBMFpaVFlaYVFtbzFRWWFYVHdBTTNiUUU1dHhWRGpxYXVXazZKU29UcGtBcUI5d09oQ2xaWXdJVWk4MXQ2dEdGY0x5UlNTWkdtbGFfTENEczl4ai1DQzdYeWxkZjliWWljT05F?oc=5",
+   "ms": 1796129699000,
+   "time": "12/01 20:54"
   },
   {
    "t": "Gold Faces Fresh Selling Risk as $3,662 Support Comes Under Pressure",
@@ -26,13 +26,6 @@
    "url": "https://www.investing.com/analysis/gold-faces-fresh-selling-risk-as-3662-support-comes-under-pressure-200692614",
    "ms": 1796125860000,
    "time": "12/01 19:51"
-  },
-  {
-   "t": "UBS cuts gold price forecasts to reflect \"a disappointing year\"",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM2NoN25pbHNuSEdCX1d1ZDJrdVhlb1NJQ2g4QVBlQlZWSHFvMGF2cFp0YWx1UGF1TjJWM0FDMGxlTVRTRlIwdVdxSkJrWU9FQkdNdHNiZHZIUUlIeWRSaVd6NzJEeVNHN0lpMlNqVzZuUDgwMWVnZTFBVEw1aG5xXzVmRHBfSlhJWGFkNWRRNllKdGNpQnpMN3JtQU5ybGlndjhvTHNzNUczSWlxb1hQZUFnTmRwYThn?oc=5",
-   "ms": 1796124474000,
-   "time": "12/01 19:27"
   },
   {
    "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
@@ -56,20 +49,6 @@
    "time": "12/01 19:00"
   },
   {
-   "t": "Gold Trades Mixed as Rising Treasury Yields and Federal Reserve Rate Expectations Limit Recovery",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZVluNllpRHlOdGlTUHZLYlNscDA1djliNTl6d1FwbUhDN1RvcWhzRVkzYnZhOEdnZmJyMVpZLXNnbFh4VlpCTDE4eVM5WUpSaTl6Tmc0X3VneU13d01ETWVQYWJTNlVpTV9fVVI2bUJfM2xsemt0VjRFUldkRVQ1eXhKWUtIV1FQMVE?oc=5",
-   "ms": 1796120803000,
-   "time": "12/01 18:26"
-  },
-  {
-   "t": "USD continues to rise in the FX market",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaWdseHFVSzZWbkswUzFZcG8zLWJLUHRHUXQtOUVnSmpRZWVaaE5DajM3cF9yYlE3ZHdENmFpVHB1QlBFWE9zM3BRZ3FzVmN5T3ptYjVCUzhrLWxjeG9OczNsVXBGcW5TV1RNem9CVTYtQWRmOXROTVhBeDJ1SmgwTHFfQ2tXNUJsUHFXUWR3?oc=5",
-   "ms": 1796117661000,
-   "time": "12/01 17:34"
-  },
-  {
    "t": "Gold Holds Lower Anticipation of Middle East Developments and Labor Market Data",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-holds-lower-anticipation-of-middle-east-developments-and-labor-market-data-200692593",
@@ -82,13 +61,6 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNa1dxRjVjME5tQ3NBT3RHN0xtaWRzZy1JQ2RpYkYzRkYyTUpoNnpzUXVaQkpEZWNOMDA3OUl5QTJxWlBScXN4UGVqZ3AtU2N6SjgteXRsY1lXNERSZHR3Ti1SU1ZxeURFOGhZeEpGQXBWLWx2c0M0ZVdPcTNWa2FESWhiUGo5blhmN1I2TS1iazc4ZDl0VHJHblozMVJJa001aGVxbFF1X3dXTklydEN4T0RZVzNIYmVYUks1bWFhRQ?oc=5",
    "ms": 1796115060000,
    "time": "12/01 16:51"
-  },
-  {
-   "t": "Kitco Global Index (KGX)",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOVEVGTlRFSnpoSVBERmQ1T2FqR3FqV21hNW5zakNweC1UYURBZGJsSUtIbURheHFwSkhhV2VJaU9kR1p3WVdmbWhIcVVfbHpTenE2Sy13RlQya0hQVmwyRWxxaEo3UE1vekNDZGROU1dPRmJHMHFlVm1BMXZYZlZlRnk4WnpmZ2tIVURHVjA1eDFQYVZsUmlhR1EtNTF5elNuQzNZbzVrODNMbFktckNJS2FjSXg5MjNJXzRHR2FxdGdITGZRLVpVU2VMR3J0VmhZbl9icDVVSkRIN2JZekFmZW9sel9vazlnUVpnTEVjQ0hTRUhWcE9VUTFrZGJ6ZlBlOENLeU9maE5VOTlrTERtSzY1ekhBa0plZi1tbXh0Z3dNRmp6dzBVZTdUYzA?oc=5",
-   "ms": 1796112360000,
-   "time": "12/01 16:06"
   },
   {
    "t": "Gold weakens ahead of the Fed meeting",
@@ -110,6 +82,34 @@
    "url": "https://www.investing.com/analysis/gold-tests-technical-support-as-investors-await-employment-data-and-feds-clue-200692582",
    "ms": 1796104620000,
    "time": "12/01 13:57"
+  },
+  {
+   "t": "How Do Gold Imports and Exports in Trade Data Impact GDP Estimates?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/how-do-gold-imports-and-exports-in-trade-data-impact-gdp-estimates-200692580",
+   "ms": 1796103540000,
+   "time": "12/01 13:39"
+  },
+  {
+   "t": "Gold Drops As A Stronger Dollar And Rising US Interest Rate Expectations Weigh By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNbGJIQ2h2c1hfWXhMNC1fd2Y5T2lPcGxPMFlQY1VZX2VtSS1aemlUMWk3ajY5d1I2dGluY2xWSUd0UE9uSUUzS0toRDVEU3NmNHBPMWpQc3lWTWNwcXdSeWtKUVhIa2NpNk9URC1YZ09pdjEway1yeXAtTERnMUtZQmVTWUZkZFdUUFhneWgyMDI4cWZsdFFyaXNIQWI3cFlKTHV2Q1hkWFNhajNwcXNJMTExMmgtUzlJeE9wQlQyRzBiUjhYd21DaVdITUpwdw?oc=5",
+   "ms": 1796101145000,
+   "time": "12/01 12:59"
+  },
+  {
+   "t": "Gold prices slip as strong dollar, Fed hike bets weigh",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSlZkUWJTNkhRa1ZILUZSQkZzQjI1azRJMlViWlNWUnQ2QmlLRU5ZUnY5LUJmcUswVFJyak9tWTJmTzJYWFBNMTIyZF9GbkpYX3JWck9nRUctcGdMR3JJXzI1b2tobnBwbTRQc2RZOVJqWEJ1S0J6WGt0cEpWeHBXeDFnMNIBiAFBVV95cUxOS0pVLVBaeHd1b05FTDFoOXB6aWxJMVk5S3RQLUVIVFBKSi1EOUpKNUt6Yk8wWGpCS0lXYUYwbjh6SVc4N1MxeDhRLWpwOHpnOGc3aDU0Q0lRWjRzcFFUMVpzU3lsNl8yWGU3VVlvOC1wNVhYS3R3ZVk2S3VNY19BblA5LXhRSk9F?oc=5",
+   "ms": 1796100900000,
+   "time": "12/01 12:55"
+  },
+  {
+   "t": "Gold recoups losses as dollar rally pauses ahead of US jobs data",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHdReHcwVjNwQm4wcFo1MjdFMlVGMUZSYzNSdG1xOVRENjFWUVNSMGVUbl9CanhHcTAxOHVEYUluTldPSlpnNERTSzJnLTNlVWd2YnF0eHp3dUEyS3Y0U3FtbWMxdGYyX0paVEFlckhyM3pBQTl0ZlBFRF9xZFdsTTJ5YmJWb1dobjIxVXRFRUU3dw?oc=5",
+   "ms": 1796100660000,
+   "time": "12/01 12:51"
   }
  ]
 }
