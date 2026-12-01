@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-01 20:29 SGT",
+ "updated": "2026-12-01 20:43 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "TSX futures gain as oil, gold prices advance By Investing.com",
+   "src": "Investing.com UK",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSE9JUnNOLWl3dTk0UjZ4Wk5wMWR5TWp4YWIxWmNWVk1YY2xLVElMTDlFbkhwTkptOTR1U2xBZlRxRGZhOVBaaC1UcjVXaG94NTc0QlFNb1l5eEJDcllPQ0k0bHVUY01ZM29VZ1ZOeXhQcVdpZldPSGc4WFpleGVPUHNnTU43MVdkcnpiTlROYXQxZHl3aEdrWDFTTGpXY3I2?oc=5",
+   "ms": 1796128320000,
+   "time": "12/01 20:32"
+  },
   {
    "t": "UBS cuts gold price forecasts to reflect \"a disappointing year\"",
    "src": "Investing.com",
@@ -47,6 +54,13 @@
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaWdseHFVSzZWbkswUzFZcG8zLWJLUHRHUXQtOUVnSmpRZWVaaE5DajM3cF9yYlE3ZHdENmFpVHB1QlBFWE9zM3BRZ3FzVmN5T3ptYjVCUzhrLWxjeG9OczNsVXBGcW5TV1RNem9CVTYtQWRmOXROTVhBeDJ1SmgwTHFfQ2tXNUJsUHFXUWR3?oc=5",
    "ms": 1796117661000,
    "time": "12/01 17:34"
+  },
+  {
+   "t": "Precious Metals Prices Canada | Gold, Silver, Platinum, Palladium, Rhodium in CAD",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqalFQMEJZcTRGQUUtck45dzl5MEtzYmFhZURNVVU1NnFwcXZuNG9MQnhoenNBc28yV2RHU18wM3BuT3RpRnJPQ0FKbkNzMmlLbWxUUmduQjdPUFpGSkt3?oc=5",
+   "ms": 1796116010000,
+   "time": "12/01 17:06"
   },
   {
    "t": "Gold Holds Lower Anticipation of Middle East Developments and Labor Market Data",
@@ -96,20 +110,6 @@
    "url": "https://www.investing.com/analysis/how-do-gold-imports-and-exports-in-trade-data-impact-gdp-estimates-200692580",
    "ms": 1796103540000,
    "time": "12/01 13:39"
-  },
-  {
-   "t": "Gold Drops As A Stronger Dollar And Rising US Interest Rate Expectations Weigh By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNbGJIQ2h2c1hfWXhMNC1fd2Y5T2lPcGxPMFlQY1VZX2VtSS1aemlUMWk3ajY5d1I2dGluY2xWSUd0UE9uSUUzS0toRDVEU3NmNHBPMWpQc3lWTWNwcXdSeWtKUVhIa2NpNk9URC1YZ09pdjEway1yeXAtTERnMUtZQmVTWUZkZFdUUFhneWgyMDI4cWZsdFFyaXNIQWI3cFlKTHV2Q1hkWFNhajNwcXNJMTExMmgtUzlJeE9wQlQyRzBiUjhYd21DaVdITUpwdw?oc=5",
-   "ms": 1796101145000,
-   "time": "12/01 12:59"
-  },
-  {
-   "t": "Gold prices slip as strong dollar, Fed hike bets weigh",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSlZkUWJTNkhRa1ZILUZSQkZzQjI1azRJMlViWlNWUnQ2QmlLRU5ZUnY5LUJmcUswVFJyak9tWTJmTzJYWFBNMTIyZF9GbkpYX3JWck9nRUctcGdMR3JJXzI1b2tobnBwbTRQc2RZOVJqWEJ1S0J6WGt0cEpWeHBXeDFnMNIBiAFBVV95cUxOS0pVLVBaeHd1b05FTDFoOXB6aWxJMVk5S3RQLUVIVFBKSi1EOUpKNUt6Yk8wWGpCS0lXYUYwbjh6SVc4N1MxeDhRLWpwOHpnOGc3aDU0Q0lRWjRzcFFUMVpzU3lsNl8yWGU3VVlvOC1wNVhYS3R3ZVk2S3VNY19BblA5LXhRSk9F?oc=5",
-   "ms": 1796100900000,
-   "time": "12/01 12:55"
   }
  ]
 }
