@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-02 05:05 SGT",
+ "updated": "2026-12-02 05:59 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 60490,
- "priceTime": "2026-12-02 05:00 SGT",
+ "price": 60328.3,
+ "priceTime": "2026-12-02 05:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 59612.8,
   "high": 61500,
   "low": 59266.7,
-  "changeFromPrevClose": 877.2,
-  "changePct": 1.47,
+  "changeFromPrevClose": 715.5,
+  "changePct": 1.2,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -80,7 +80,7 @@
    "text": "4 小时收盘跌破这里，就三周期同向向下"
   }
  ],
- "score": -2,
+ "score": -4,
  "timeframes": [
   {
    "tf": "W",
@@ -125,15 +125,20 @@
   {
    "tf": "15M",
    "name": "15 分钟",
-   "trend": "向上",
-   "since": "2026-12-01 07:15 SGT",
-   "rsi": 42.2,
-   "atr": 216.82,
+   "trend": "向下",
+   "since": "2026-12-02 05:15 SGT",
+   "rsi": 38.6,
+   "atr": 206.94,
    "turnsUpAbove": 60982.2,
-   "turnsDownBelow": 60352.5
+   "turnsDownBelow": null
   }
  ],
  "resistance": [
+  {
+   "price": 60352.5,
+   "what": "1小时近期小低点",
+   "strength": 1
+  },
   {
    "price": 60652,
    "what": "昨日高点、1小时向上转折位",
@@ -153,19 +158,9 @@
    "price": 64603.1,
    "what": "上周高点",
    "strength": 4
-  },
-  {
-   "price": 66825.6,
-   "what": "4小时 200 均线",
-   "strength": 2
   }
  ],
  "support": [
-  {
-   "price": 60352.5,
-   "what": "1小时近期小低点",
-   "strength": 1
-  },
   {
    "price": 60136.8,
    "what": "1小时前低",
@@ -185,6 +180,11 @@
    "price": 57300.4,
    "what": "上周低点",
    "strength": 4
+  },
+  {
+   "price": 56855.1,
+   "what": "4小时头肩顶关键位",
+   "strength": 2
   }
  ],
  "record": {
