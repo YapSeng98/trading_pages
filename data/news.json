@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 08:20 SGT",
+ "updated": "2026-12-01 08:33 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -40,6 +40,13 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQT1FRcnZidVBsaWFJemZESk9meU80RGZhWllManFVbkFMWFJET2JncFpGOURtU2tpVWJ1S2JfMkFoQ2pkNDU5VWJnTFAzamlra0wwbW9PM3JMVlpQTkptdi1ZYmUyY0RuYzBOSFNxV0JWQ0xKcXI2Ylg4OHhFLUtsVWstUGNxU1k2STRMOEFnVlhteVlrNElPWUNwa01uQmstNmEyU1ZhOTlhQQ?oc=5",
    "ms": 1796079796000,
    "time": "12/01 07:03"
+  },
+  {
+   "t": "Gold, silver end November lower despite Hormuz tensions, technology-led stock gains - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMGFtSVJFLVlpVlp5cGFIUXFFT2hnSmg2RUVPTDZXbUh2SzdoTkZDNi15eUZjcXNCZ2wyRG4tUGNYNjZQSzNWM2lONnBxTWl3eVByS1NGMWlLV04zT1pWeDlydUlDMnV2WVltcHh4NFM2Rk5xa25VMGxuZWZEenpyXzB2ekJZREVQM0R3OUQ0blJIWVNLbENRLXNPRHRydUZCLXBzME9tY1hpR1lSSXY5TkxvNUwwWmFRaFJYcVNB?oc=5",
+   "ms": 1796077305000,
+   "time": "12/01 06:21"
   },
   {
    "t": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVWZILVg3SW1lOHU2SXV6aGh0WWlac1RIR2RUUENvRi1XNVRQWjBYX0dBeFRhM0N3bFp3dWtjUTgxeXE3WTlJMGxHRmlTR0lhck9wclEwbUZVLURwX1BYMlYyRlFDTFpHWU9lLUJKclZhdzVrSUI4blpPeWhEQWhtS3FCQ3Bmc185V1ZQbFFjTzVkTmxfM0ZLeDI2NWt6cENP?oc=5",
    "ms": 1796063476000,
    "time": "12/01 02:31"
-  },
-  {
-   "t": "Was Gold’s Recent Surge a Dead Cat Bounce?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-recovery-a-deadcat-bounce-200692542",
-   "ms": 1796062080000,
-   "time": "12/01 02:08"
   }
  ]
 }
