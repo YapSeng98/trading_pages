@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 21:32 SGT",
+ "updated": "2026-12-02 21:46 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,11 @@
  ],
  "items": [
   {
-   "t": "USD/JPY eyes 164, Dollar Index breaks higher – Gold and Silver rebound [Video]",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOGRfLVl1Ty1pVjJwUjlkRmpaVTdiNk9oSjJhUnlPcTFseG9CX0xGTWVmcFkxQ0l4NUl5RWhGdUtJV1llUlVMSTR6cS1kZUdjTkhvMHFUVWhqQjVDR1p4aUIwS2JaZ0JiNng0LXNTQnZuQS1UejQ0STByYzE3akxmS3dqOS03bk5vWm8wd1FOUzJwSnNvVGtNaHdxVlZ4d21vdFBRRzdCYmhhNXloRlFzb3pTa2gtZGZ6NFVOZA?oc=5",
-   "ms": 1796218085000,
-   "time": "12/02 21:28"
+   "t": "Gold prices trading near session highs as ADP says 76k jobs created in November",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWVhoYTMxdlp6SDZlb21wZGFSSE9zUVJQT2xGbWZwYU5UaWlwYkhSckFweXpabE1INTMyN0czSnBpZkFWeWdGeHpNa0g3MWRsN3BMYVU2ckdqQ2NpWHMwaTdLdXNjRzBmbjBWSGhwSlpfUV9QTHRGT194UlFRMGtfOWFQQ2hjb2x2anc3a3dmWVJKS1hiN3VJdG5NdlVmNVNQcGR3WHpjRlpJbnJFLVppWDhUaVBISjhSZ0VJ?oc=5",
+   "ms": 1796217716000,
+   "time": "12/02 21:21"
   },
   {
    "t": "Silver price today, Wednesday, December 2, 2026: Silver prices up 8.2% week-over-week",
@@ -63,18 +63,18 @@
    "time": "12/02 18:42"
   },
   {
-   "t": "Gold Stabilises Above $3,600 as Strong US Employment Data Reinforces Fed Rate Hike Expectations",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdE1LUWRGSk5pd3NxcE1JWVJxOFhtemU1LTVobzZ5bUtUeHAzTTItVUtIVHY3cXlGMUx2SXZaZVl2T1FUa1hPUTBvZExfUGNrVTRsSkVVSTFXaW9tWGNGeFhfaGJkSzhEaTBxSTBsV1FsUVpacUhCVGV2YnZqS3NPbVB0ZldacHFOdEVfV0RxWTAwWnNhM2RMaTFULUxldw?oc=5",
-   "ms": 1796206619000,
-   "time": "12/02 18:16"
-  },
-  {
    "t": "Northern Star Is Said to Mull Rejecting Gold Fields’ New Offer",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVlNxd2F2VGI4UWZscWFvY204LUxiMGVfRGFxNlI5c3BlNGdGVGlHQnFBUk9UcnFNNXJFc2p2VUtIN1kzQ3h4aEk1X3M3SFZUTFEtZjZaT3BMUm10eUlmQ2lRdDBfMTA3WlJKMTA0TzlFQ2pOdzVGT0hYN1d3X0FCVE5ZOENFNzFlMDZzQ1EzT1BWSmhoeUl5bnNpWC13UDNjdW1XUXhtS253RDdlbzdWVEZB?oc=5",
    "ms": 1796205892000,
    "time": "12/02 18:04"
+  },
+  {
+   "t": "China vows to end 'gold-medal supremacy' in elite sports reform plan",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQazdUQVE5eElncEtLajM5aERKS3FLNDQ1dnhZeEphRlY5TnZRa2lhSXVBZHZBUlFZWWhqaGNMQl93LWpvdEQzOGR5a1JhX3dJdmZfT19ab1I5enhBTW54STcwdlE5NWRGUHlTSlJnMWt2RFZpYzQyX3g5LXJ2VjF1aWtKZHVPYlducnpEdzhsYmNZSjlQZDlZZHpMUmlPYTlGbkRXSVln?oc=5",
+   "ms": 1796203423000,
+   "time": "12/02 17:23"
   },
   {
    "t": "Gold extends fragile recovery beyond $3,600 on softer USD; not out of the woods yet",
@@ -91,6 +91,13 @@
    "time": "12/02 16:38"
   },
   {
+   "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
+   "ms": 1796199313000,
+   "time": "12/02 16:15"
+  },
+  {
    "t": "Gold Bears May Target $3,550 as Strong Labor Market Lifts Fed Rate Expectations",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-tests-3550-support-as-strong-us-jobs-data-fuels-rate-hike-bets-200692671",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU2Nnb3RnM1Jwd3h5LXhWTnpxcm9KR0d6Z1JIZlhQSzIzdkN6bW8yVDlRVkhTUUNJUjdXTUNuMWt6WlJlRzFGRnB4VzNoZlFtTkk4OERXc0pXSGo4MkxsZjUxOFk4VVl6TEFFVXpHVEVaYTYzOXdYQ1ZFZU84YnVFekZFLXhaQm5reE5SR18wVGZZbTlscW80Ml9yQkJpcXdXanNr?oc=5",
    "ms": 1796193060000,
    "time": "12/02 14:31"
-  },
-  {
-   "t": "Gold firms with U.S. payrolls in focus; strong dollar limits gains",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WRDJVWkp1YWRfdk1FSVh0TFJRRzM3ZE1KblRsY0xiQk9LbUVCdEpHUTI2dnZfV3VOdjU5S3JlY2hqUENCWW9PVGdNUnlzT0ZRTC12azNSQnFKcnlqdlBtSDFmMUpNUXhLWU5rVnNZajJuWXdYMDNnS0wtZzPSAYIBQVVfeXFMT0ZmanJnNlczZnZOcWpGVmJiTWN1b0hrb0gyenNZRGo0Y1dpS0I0dVIyYlFKbjdMSmdaNlMtd2NJLXRLRTRHYXhFNkdJb1JkUVFqRS1IVWpMMHQ4cFE0V0ltSDJVVHR3NjZ6cE10ak15MmMwall0UFgyMlBTdXBObEpJdw?oc=5",
-   "ms": 1796186340000,
-   "time": "12/02 12:39"
   }
  ]
 }
