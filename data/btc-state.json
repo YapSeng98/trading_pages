@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-03 02:44 SGT",
+ "updated": "2026-12-03 03:38 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 59436.5,
- "priceTime": "2026-12-03 02:30 SGT",
+ "price": 59772,
+ "priceTime": "2026-12-03 03:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 59696.3,
   "high": 60751.1,
   "low": 59224.3,
-  "changeFromPrevClose": -259.8,
-  "changePct": -0.44,
+  "changeFromPrevClose": 75.7,
+  "changePct": 0.13,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -117,69 +117,74 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 41.8,
-   "atr": 467.13,
+   "rsi": 39.2,
+   "atr": 453.15,
    "turnsUpAbove": 60751.1,
-   "turnsDownBelow": 59501.2
+   "turnsDownBelow": null
   },
   {
    "tf": "15M",
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-02 18:15 SGT",
-   "rsi": 42.8,
-   "atr": 237.92,
+   "rsi": 55,
+   "atr": 225.8,
    "turnsUpAbove": 60199.3,
    "turnsDownBelow": 59366.2
   }
  ],
  "resistance": [
   {
-   "price": 59501.2,
-   "what": "1小时前低、4小时近期小低点",
+   "price": 60199.3,
+   "what": "1小时近期小高点",
+   "strength": 1
+  },
+  {
+   "price": 60751.1,
+   "what": "1小时前高、1小时区间顶",
    "strength": 2
   },
+  {
+   "price": 61000,
+   "what": "4小时向上转折位",
+   "strength": 1
+  },
+  {
+   "price": 61500,
+   "what": "昨日高点、4小时前高、4小时区间顶、4小时近期小高点",
+   "strength": 8
+  },
+  {
+   "price": 61622.4,
+   "what": "4小时等高点（止损密集）",
+   "strength": 2
+  }
+ ],
+ "support": [
   {
    "price": 59686.5,
    "what": "4小时区间中点",
    "strength": 1
   },
   {
-   "price": 60136.8,
-   "what": "1小时向下转折位、1小时近期小高点",
+   "price": 59501.2,
+   "what": "4小时近期小低点、1小时向下突破位",
    "strength": 2
   },
   {
-   "price": 60751.1,
-   "what": "1小时双底关键位、1小时前高",
-   "strength": 3
+   "price": 59343.5,
+   "what": "1小时区间底",
+   "strength": 1
   },
   {
-   "price": 61000,
-   "what": "4小时向上转折位",
-   "strength": 1
-  }
- ],
- "support": [
-  {
    "price": 59266.7,
-   "what": "昨日低点、1小时区间底、1小时近期小低点",
-   "strength": 5
+   "what": "昨日低点、1小时近期小低点",
+   "strength": 4
   },
   {
    "price": 57873,
    "what": "4小时前低、4小时区间底",
    "strength": 4
-  },
-  {
-   "price": 57300.4,
-   "what": "上周低点",
-   "strength": 4
-  },
-  {
-   "price": 55130,
-   "what": "日线前低、周线区间底、日线区间底",
-   "strength": 9
   }
  ],
  "record": {
