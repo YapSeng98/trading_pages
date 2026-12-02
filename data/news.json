@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 15:40 SGT",
+ "updated": "2026-12-02 15:51 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,13 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk9nVkhPY25TZERJT1hiT3JwbENQbUVyS3JfMVVmTXIwdS0yekthVnZ2NGtSS3FFNFdBVm9vQ3MxU3o3VkxNTW9NLTlDeUFCN2MxS2h4aVE3RHJfMGRjY1hldDFJeEVsOTZ1ZjhfSjNOdmVydWJ3TXpNenAyWmRheTZUb1lyaFBqR0hqNmU3X1RsRXZq?oc=5",
    "ms": 1796194740000,
    "time": "12/02 14:59"
+  },
+  {
+   "t": "Gold Bears May Target $3,550 as Strong Labor Market Lifts Fed Rate Expectations",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-tests-3550-support-as-strong-us-jobs-data-fuels-rate-hike-bets-200692671",
+   "ms": 1796193420000,
+   "time": "12/02 14:37"
   },
   {
    "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
@@ -98,18 +105,11 @@
    "time": "12/02 06:07"
   },
   {
-   "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTVaWlF5b2JQLUpGbXlpRnJ2dWF1aXlSQXBhRUdIaHplaEI2ancxRnBoUEdyZWZ5YkE3NnBaYy1GNzlwWXcwZm1MX1BNNF9JWFBmZ0lnTmJPUEFOdFM5SmNwQXk3VVMzSnpfMFlXcHVySXZfSXcwX1VTSGhIbjJHSU0yMU9mZUpwYUlXbTJHLVRBWGVSemtoVk5OTDd0bnhGaUtOQzAzVUpTVllEX1NHUFpkb0Y?oc=5",
-   "ms": 1796160768000,
-   "time": "12/02 05:32"
-  },
-  {
-   "t": "RBI GarZ/LBMA Gold Price PM-31 (AT0000A3V1Z1.VI) company profile and facts",
+   "t": "RBI GarZ/LBMA Gold Price PM-31 (AT0000A3V1Z1.VI) options chain",
    "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9OLS0ydFRaYmFPeXg2b0NRYTFxMlM2TmFaMmpfX0d1V0stSzJFUmEySnR6a3ZpN3dVQkgxVVR0YjNjV0xKdTJIRnUxaUpzWHVoWU9Yc2R1RFJQU2ZwbjVSNHY2djdqLVRYR2dB?oc=5",
-   "ms": 1796157915000,
-   "time": "12/02 04:45"
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yY3M0eWhQUlU2ZFowRk9ZU29CNjdXZS1SZFVBVEZnaktXNHI4ak9mOEZiczZWTUVnek95N2ZWMkFTTmU2NWk5VFFGUzFKY1JjWjB6TldOQkFyY09PWFNLbTFvaTlWTzR5MnhZ?oc=5",
+   "ms": 1796161903000,
+   "time": "12/02 05:51"
   }
  ]
 }
