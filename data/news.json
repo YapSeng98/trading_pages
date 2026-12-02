@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 00:55 SGT",
+ "updated": "2026-12-03 01:09 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -14,11 +14,18 @@
    "time": "12/03 00:32"
   },
   {
-   "t": "The price of gold today, Dec. 2, 2026 — and the best places to buy",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0tbGp4VjZkZTBnb09QWnZacGFOWUxvMnJxbmllVWp4ZHV5X01GU1hHZENWZG1Pbk9ZdndNdzhTWGZmRVlGUGVoY0FGekdUNWliYUlmLWp2V2NTTU9aVXluMWdTNW1pWUxxeUdyM2Y5eXHSAXZBVV95cUxPb3JLRDVtSVVlbndKZ0V3SUROQ2dyV2Fwc29GWXk1bk9ESG4yV3E0Vnp6bHVjT21QWDViamVXeTBtU0llMjVaaDFIMDNCaXVacEJnVUtRTVg3ZHBQbzRKNF93aW44aUlyRjN0LWNJUHA1SkxGNjB3?oc=5",
-   "ms": 1796223485000,
-   "time": "12/02 22:58"
+   "t": "Northern Star Is Said to Mull Rejecting Gold Fields’ New Offer",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVlNxd2F2VGI4UWZscWFvY204LUxiMGVfRGFxNlI5c3BlNGdGVGlHQnFBUk9UcnFNNXJFc2p2VUtIN1kzQ3h4aEk1X3M3SFZUTFEtZjZaT3BMUm10eUlmQ2lRdDBfMTA3WlJKMTA0TzlFQ2pOdzVGT0hYN1d3X0FCVE5ZOENFNzFlMDZzQ1EzT1BWSmhoeUl5bnNpWC13UDNjdW1XUXhtS253RDdlbzdWVEZB?oc=5",
+   "ms": 1796228750000,
+   "time": "12/03 00:25"
+  },
+  {
+   "t": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVkJBZG1RSm5XZGdmQkRWeGlxdkcxWW14WTJCTU15RlF2UGpoMHNHYjcwMUVxZVdfR21kZkJsYUViOGNjQ2ZsWmxzYTdxU0l2dGVyRmQxVktBMFp5WGI4bUxZX3pmVDI5bTFoSHBKVFJUTTFLWHFkWHQzU3JMTldOZE1xZVBWeFlRVV9mbi1INEZTRmVVelJENWlpaUxUNF9VSHJxT1BvcDJDTF9wNnRiWnVSdGRSLXc?oc=5",
+   "ms": 1796224299000,
+   "time": "12/02 23:11"
   },
   {
    "t": "Fed: Three rate hikes expected as inflation stays in focus - TD Securities",
@@ -98,18 +105,11 @@
    "time": "12/02 18:16"
   },
   {
-   "t": "Northern Star Is Said to Mull Rejecting Gold Fields’ New Offer",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVlNxd2F2VGI4UWZscWFvY204LUxiMGVfRGFxNlI5c3BlNGdGVGlHQnFBUk9UcnFNNXJFc2p2VUtIN1kzQ3h4aEk1X3M3SFZUTFEtZjZaT3BMUm10eUlmQ2lRdDBfMTA3WlJKMTA0TzlFQ2pOdzVGT0hYN1d3X0FCVE5ZOENFNzFlMDZzQ1EzT1BWSmhoeUl5bnNpWC13UDNjdW1XUXhtS253RDdlbzdWVEZB?oc=5",
-   "ms": 1796204555000,
-   "time": "12/02 17:42"
-  },
-  {
-   "t": "China vows to end 'gold-medal supremacy' in elite sports reform plan",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQazdUQVE5eElncEtLajM5aERKS3FLNDQ1dnhZeEphRlY5TnZRa2lhSXVBZHZBUlFZWWhqaGNMQl93LWpvdEQzOGR5a1JhX3dJdmZfT19ab1I5enhBTW54STcwdlE5NWRGUHlTSlJnMWt2RFZpYzQyX3g5LXJ2VjF1aWtKZHVPYlducnpEdzhsYmNZSjlQZDlZZHpMUmlPYTlGbkRXSVln?oc=5",
-   "ms": 1796203423000,
-   "time": "12/02 17:23"
+   "t": "Euro languishes at 20-month lows as Fed hiking bets keep driving markets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZTA2ZjJZSXRiVlRsc1pNQTFVdFNCY0ZFZEFTaUl2c1NOYzdrM1pMRy1KaE1XSVY1Nm5ueTlPbXQ2UDNpclFVeXNXb3ZEeTgtZjJjZ2pfa21CRnVveVo0ZUNzTFNTblpiQmlFVllpRzh1M18zWjJjMl9XcG4zUC1iOG4weHBzR1E4V1lvdzlPX2FJeGYxb3NlLXFLRXhhN2o3dXlaT3NZOV8yZTA3NV94bDV6VThNUQ?oc=5",
+   "ms": 1796202959000,
+   "time": "12/02 17:15"
   }
  ]
 }
