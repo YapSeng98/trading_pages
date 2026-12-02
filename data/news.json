@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 06:07 SGT",
+ "updated": "2026-12-03 06:21 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "‘We haven't found the bottom': Banyan's Tara Christie says this year's drilling isn't in AurMac's C$3.3 billion study yet",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN2N2ZHVEbXhySE1kUWlZdUlWeVBJUlVCWU5ORDV3Z0czcnBRMXROamE0UGdOdkNKUk5KRHEyaUg4bnYwSlBjZmpZMm5qYW1KWFZkRGM2ZFpsN1A4dGNKdUp2blJ5bVVHd2JYd2M0QVpJMnFFbGktaGhDcUZ0TTRmZ1puY1VaZmpxSmJRc3Q4djVBNEhlVl9aaEhDN1UzckR6Uk4xN0Zrcy13eExMMVRsRDBPQ0RqQQ?oc=5",
+   "ms": 1796248364000,
+   "time": "12/03 05:52"
+  },
   {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
    "src": "Bloomberg.com",
@@ -77,6 +84,13 @@
    "time": "12/03 00:24"
   },
   {
+   "t": "Silver Price Today | Price of Silver Per Ounce | 24 Hour Spot Chart",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8yMEZVZlBMcVNiamZhXy0zc09ncWhlZDByYTFoUnhVWTBZUExUVXdKYzFGNkUzdGg5cG9EUXZUVXJuaVRITHE1bnhtbw?oc=5",
+   "ms": 1796227160000,
+   "time": "12/02 23:59"
+  },
+  {
    "t": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVkJBZG1RSm5XZGdmQkRWeGlxdkcxWW14WTJCTU15RlF2UGpoMHNHYjcwMUVxZVdfR21kZkJsYUViOGNjQ2ZsWmxzYTdxU0l2dGVyRmQxVktBMFp5WGI4bUxZX3pmVDI5bTFoSHBKVFJUTTFLWHFkWHQzU3JMTldOZE1xZVBWeFlRVV9mbi1INEZTRmVVelJENWlpaUxUNF9VSHJxT1BvcDJDTF9wNnRiWnVSdGRSLXc?oc=5",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWi1Fek1mUlp5T3NFWDVMNVNyTFZadjV1bnU1a0ZydjA4ejhxYTR5d2pDd2t2T2cwcEhMQXl2NldTVEVfa3RLeHBncWlYTGpzNkRZU3B1Ql92Zm9CTUVJTFVHWWtSSkJGSTFCV1hBV1NfV21uZTZZaThjYUV4LW50MlFhSlh3MWpoVHppQk5OaDk5MHdfdDhkVkFtVFhseXlRb1gxRHpQMA?oc=5",
    "ms": 1796221178000,
    "time": "12/02 22:19"
-  },
-  {
-   "t": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYkNjZVFEZVQ4VDhuZDFpQ1M0VDhMZ0xvcU5MT1U2a1hxaDYzaDdSSzBKOGV1ZTJKa1dabTJQRlJtcXQxdHJHaXo0eW94Mlp3OVVQTTZIMkRxbFZRTkZkWDJNc212S05DWXhLbFZ6MzA3TnRqckZ0UjFHRzlmSDRWTU5zeHQwWTBGWHdJS1JEOHFEVHNMdzNXZGk3YlFETHRXSkVjNGFZbU5ud0dMX3YxMzZjRjZJamFsOWc?oc=5",
-   "ms": 1796220797000,
-   "time": "12/02 22:13"
-  },
-  {
-   "t": "Current price of gold as of December 2, 2026",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FcEhEV0JuUmpPTnZ5U0o0aU16RGJjWTJsQkp1dWhpSTJyU0FOSWpYamYwRFZYamF2LUt2RzBjcjdRb0ctX3FEZFBYbkM5VlQ0MzBmaEhvYmpQdDNjQmNzcGlMcllNRm44MkhwSHVn?oc=5",
-   "ms": 1796220660000,
-   "time": "12/02 22:11"
   }
  ]
 }
