@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 21:05 SGT",
+ "updated": "2026-12-02 21:19 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Silver price today, Wednesday, December 2, 2026: Silver prices up 8.2% week-over-week",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNVDl3ZW94TW5IeWV6U3psRmdvTzZwQWI2RjBEdVcyWkxJa3g5N2NPNzE4SjlTY01kbUE2MUc3aHhIN1YzQVY4Qk1XTXlEeDUwVGYxbFVnU0p6RnF1cDlhZHBVSTZqZzdvWXNkYXUxTGo3bmxjUlk2TGNDRm5KTnlsZEVhVDNLc09uYTNOWnRqUUhPdEE0eEdRbFBoS1d4ZTJWaDM0WXRmcHdoc3YxdkVoS2w0MkRqQnhyV0E5Q3hyejZyakt6MkFsU21zLW90OVBxTm0xYldEU2VvcGRmYU1jRmNXemdaTHlDWjdJ?oc=5",
+   "ms": 1796215567000,
+   "time": "12/02 20:46"
+  },
   {
    "t": "Gold price today, Wednesday, December 2, 2026: Gold prices hold onto weekly gains for third straight day",
    "src": "Yahoo Finance",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU2Nnb3RnM1Jwd3h5LXhWTnpxcm9KR0d6Z1JIZlhQSzIzdkN6bW8yVDlRVkhTUUNJUjdXTUNuMWt6WlJlRzFGRnB4VzNoZlFtTkk4OERXc0pXSGo4MkxsZjUxOFk4VVl6TEFFVXpHVEVaYTYzOXdYQ1ZFZU84YnVFekZFLXhaQm5reE5SR18wVGZZbTlscW80Ml9yQkJpcXdXanNr?oc=5",
    "ms": 1796193060000,
    "time": "12/02 14:31"
-  },
-  {
-   "t": "Gold firms with U.S. payrolls in focus; strong dollar limits gains",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WRDJVWkp1YWRfdk1FSVh0TFJRRzM3ZE1KblRsY0xiQk9LbUVCdEpHUTI2dnZfV3VOdjU5S3JlY2hqUENCWW9PVGdNUnlzT0ZRTC12azNSQnFKcnlqdlBtSDFmMUpNUXhLWU5rVnNZajJuWXdYMDNnS0wtZzPSAYIBQVVfeXFMT0ZmanJnNlczZnZOcWpGVmJiTWN1b0hrb0gyenNZRGo0Y1dpS0I0dVIyYlFKbjdMSmdaNlMtd2NJLXRLRTRHYXhFNkdJb1JkUVFqRS1IVWpMMHQ4cFE0V0ltSDJVVHR3NjZ6cE10ak15MmMwall0UFgyMlBTdXBObEpJdw?oc=5",
-   "ms": 1796186340000,
-   "time": "12/02 12:39"
   }
  ]
 }
