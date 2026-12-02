@@ -1,18 +1,11 @@
 {
- "updated": "2026-12-02 08:00 SGT",
+ "updated": "2026-12-02 08:14 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "Gold and silver ALERT: Buyers are coming back, will price follow?",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVnRtOXFJWE9uakxKbHVrZlJjQ0UyWjRfcU8tVXoxVWtuUnYyWF9GdUlIWnlVbFh1eWotYXdoOUZLM3F4ZnJZdlozU1ZOMXZSMEUwYWdobW9mdTdhRXlxLU1kZnQ3cjdwdVhqd1lrcTA2Vzh1SDBQcnlBSFpHY3ctc2VCdGRyamh5eTFFM0lhT2NJeDl5VWRZUnh6N2ZWQlY0ME9mSDFR?oc=5",
-   "ms": 1796167596000,
-   "time": "12/02 07:26"
-  },
   {
    "t": "Gold declines to near $3,600 on stronger US jobs data",
    "src": "FXStreet",
@@ -77,11 +70,11 @@
    "time": "12/02 02:39"
   },
   {
-   "t": "Gold’s Biggest Enemy Isn’t Inflation — It’s the Return of High Real Yields",
+   "t": "Why the US Dollar’s Failed Breakout Could Signal More Upside for Gold",
    "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZ1pYcTZQTnFvaV8wZlc4TVVwTkZXdzNwMG54WVZhQmw3RGxFc0JkNWZiMnJ1RzEwUUQ1RzU0TmRpenBlSHc5aVQyeVlIazR2aEFGRDE1ZFhWd0owZk9uXzBTVTZPOXFoakgtMnlTUzFDQ3BNRjFsaG5rZG4zY0V3X0k4RUpIRnJhMWxVTlZFSkluVkpSdkVSMzhFelh2QzQ3aERYMnlnb21FcVg3Ti1UTUJZUVZSQQ?oc=5",
-   "ms": 1796148467000,
-   "time": "12/02 02:07"
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOTRNWGFHeldIMEtIbnlpVHF0M180XzZVTC0wYlk1VzZYV1N4Rzh0b0xvWnE0N2VZb0NsVVZlNVBCZ0VqOFhiRktqUDNoLVVaUVltVzh5YmhpWjNCd0R3V21QVWZONFh2QlRRcmk2cE81NHJIaGlNTHlzQ0JraHFBUF9vRnlQWTFlUFpLRUhwY3JyTjQxTTBNYk16NktldEw2SzYzNlRpczRWeFpJMnFxV2ZkSQ?oc=5",
+   "ms": 1796149597000,
+   "time": "12/02 02:26"
   },
   {
    "t": "West Red Lake Gold leans on Rowan for 100,000-ounce years as Madsen works through low-grade ore - Shane Williams",
@@ -96,6 +89,13 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNN2RGQ2RzRXg2ZWlZb3g1T2xSd1c3TXo4dTFzazRYbVJYM05PdGktMHJQUFB4dXpmOWZCM2JZTkViOXBxUk9yLTJKNnF1MGN4UVpyRDVPenZLSUFKMnRuOWJTVHE0OWVvYnNERkJFMmVPVUYxNXJsOUZQYnlQUGJ6Ymt6T3prSm8xeUoyLUhJR2VoSzUxU3FFUFJrZGxiX0JsWmVwSHRB?oc=5",
    "ms": 1796148000000,
    "time": "12/02 02:00"
+  },
+  {
+   "t": "Gold’s Biggest Enemy Isn’t Inflation — It’s the Return of High Real Yields",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-biggest-enemy-isnt-inflation--its-the-return-of-high-real-yields-200692642",
+   "ms": 1796146080000,
+   "time": "12/02 01:28"
   },
   {
    "t": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz",
