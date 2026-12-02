@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 21:19 SGT",
+ "updated": "2026-12-02 21:32 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "USD/JPY eyes 164, Dollar Index breaks higher – Gold and Silver rebound [Video]",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOGRfLVl1Ty1pVjJwUjlkRmpaVTdiNk9oSjJhUnlPcTFseG9CX0xGTWVmcFkxQ0l4NUl5RWhGdUtJV1llUlVMSTR6cS1kZUdjTkhvMHFUVWhqQjVDR1p4aUIwS2JaZ0JiNng0LXNTQnZuQS1UejQ0STByYzE3akxmS3dqOS03bk5vWm8wd1FOUzJwSnNvVGtNaHdxVlZ4d21vdFBRRzdCYmhhNXloRlFzb3pTa2gtZGZ6NFVOZA?oc=5",
+   "ms": 1796218085000,
+   "time": "12/02 21:28"
+  },
   {
    "t": "Silver price today, Wednesday, December 2, 2026: Silver prices up 8.2% week-over-week",
    "src": "Yahoo Finance",
@@ -84,20 +91,6 @@
    "time": "12/02 16:38"
   },
   {
-   "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
-   "ms": 1796199313000,
-   "time": "12/02 16:15"
-  },
-  {
-   "t": "Gold Holds Drop as Strong US Jobs Data Bolster Rate-Hike Bets",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796198593000,
-   "time": "12/02 16:03"
-  },
-  {
    "t": "Gold Bears May Target $3,550 as Strong Labor Market Lifts Fed Rate Expectations",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-tests-3550-support-as-strong-us-jobs-data-fuels-rate-hike-bets-200692671",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU2Nnb3RnM1Jwd3h5LXhWTnpxcm9KR0d6Z1JIZlhQSzIzdkN6bW8yVDlRVkhTUUNJUjdXTUNuMWt6WlJlRzFGRnB4VzNoZlFtTkk4OERXc0pXSGo4MkxsZjUxOFk4VVl6TEFFVXpHVEVaYTYzOXdYQ1ZFZU84YnVFekZFLXhaQm5reE5SR18wVGZZbTlscW80Ml9yQkJpcXdXanNr?oc=5",
    "ms": 1796193060000,
    "time": "12/02 14:31"
+  },
+  {
+   "t": "Gold firms with U.S. payrolls in focus; strong dollar limits gains",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WRDJVWkp1YWRfdk1FSVh0TFJRRzM3ZE1KblRsY0xiQk9LbUVCdEpHUTI2dnZfV3VOdjU5S3JlY2hqUENCWW9PVGdNUnlzT0ZRTC12azNSQnFKcnlqdlBtSDFmMUpNUXhLWU5rVnNZajJuWXdYMDNnS0wtZzPSAYIBQVVfeXFMT0ZmanJnNlczZnZOcWpGVmJiTWN1b0hrb0gyenNZRGo0Y1dpS0I0dVIyYlFKbjdMSmdaNlMtd2NJLXRLRTRHYXhFNkdJb1JkUVFqRS1IVWpMMHQ4cFE0V0ltSDJVVHR3NjZ6cE10ak15MmMwall0UFgyMlBTdXBObEpJdw?oc=5",
+   "ms": 1796186340000,
+   "time": "12/02 12:39"
   }
  ]
 }
