@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 02:03 SGT",
+ "updated": "2026-12-03 02:16 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,25 @@
  ],
  "items": [
   {
+   "t": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ0lnbTlUODJyLXV6c1FQcHdpTjRjeHRWSUFVbXZsOUEtMFhzSmpSUDRvYzU5SllLR3NrR0RCN1lCdUpuZi1NV0l0RW0zS1gtcmhMMVY2T1pPdHNCTkFWQlM3V0pqMUdxc0tra3pURjZuZFM4N25kRERyYmdEdVczM1QtTURnd180dGlNZ2tDX2VmcEpnNnRnTHRrQzQyYnFKU0UzYUpEdEtBVjdhcHRfSm5SQ0dBTjNj?oc=5",
+   "ms": 1796234368000,
+   "time": "12/03 01:59"
+  },
+  {
    "t": "Gold price gains as soft jobs data eases higher-for-longer rates outlook",
    "src": "mining.com",
    "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
    "ms": 1796233896000,
    "time": "12/03 01:51"
+  },
+  {
+   "t": "US private payroll gains below expectations in November, October data revised lower",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeVZNcGFkRklyVDA3Q1QyLWpKNnFNQUs3X19TQkxEUHVFbHBta25SZXJkVWVfeUVYUzRudmJyNHVtRDNfd3NXTkN6bU1OM21CaXdadGlvOTNvTUgzUlpWYno0d05RRm4zbTJDa0c2QjBKSFhHRzFpb2ZIR3lMSmdLR1RyYjc3cWZiZFhHWksyMUYwRkkxWkkzRUhEM2VNN2RSa3JlR091b3hSUmpnTl9YT0xvaUxSdVk?oc=5",
+   "ms": 1796233138000,
+   "time": "12/03 01:38"
   },
   {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0dLTlRtTzVHT0NiMld0b0lUTEs5WGtEZExsY1VXV25IRHh4QWxZVlZhNTBKOE9nM0FVNzM3TXQ4V21OMkhDYXdMcVdjbDhuNTdKQlJ6dmR4ZVBNTlk5VFJCSktvdjVEc09kTFZNRm9OOHpwWDhRX052aDlnWGU5anl1dENkbE1UM1NweUFJMjZ1bU1Ed0tBODgycTdORU9OVXpmUGpseG9GUWZP?oc=5",
    "ms": 1796213626000,
    "time": "12/02 20:13"
-  },
-  {
-   "t": "Private Investors Reload Gold Holdings as Prices Crash",
-   "src": "BullionVault",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYjM0X2cyZmxqM25zN1FjSjR1TC1MbGhUY2M4VEhxRTN1Ui1jQkgyWVJVaURRa3hRc2VJcnVoR1VNWUw4ZXJCNXBzQk1VY0JjZFN3d3VMamVPUmhmMjF3T3RwX0UzLVdZcFlmU3VNNEFqRUxWbEFSa3VkcmxqV0FuZk1tdmtRZS1abTBVNkdxSzlFaml5Z1Vn?oc=5",
-   "ms": 1796209245000,
-   "time": "12/02 19:00"
-  },
-  {
-   "t": "Gold Stabilises Above $3,600 as Strong US Employment Data Reinforces Fed Rate Hike Expectations",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdE1LUWRGSk5pd3NxcE1JWVJxOFhtemU1LTVobzZ5bUtUeHAzTTItVUtIVHY3cXlGMUx2SXZaZVl2T1FUa1hPUTBvZExfUGNrVTRsSkVVSTFXaW9tWGNGeFhfaGJkSzhEaTBxSTBsV1FsUVpacUhCVGV2YnZqS3NPbVB0ZldacHFOdEVfV0RxWTAwWnNhM2RMaTFULUxldw?oc=5",
-   "ms": 1796206619000,
-   "time": "12/02 18:16"
   }
  ]
 }
