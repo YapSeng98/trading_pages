@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 20:11 SGT",
+ "updated": "2026-12-02 20:24 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -26,6 +26,13 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYjM0X2cyZmxqM25zN1FjSjR1TC1MbGhUY2M4VEhxRTN1Ui1jQkgyWVJVaURRa3hRc2VJcnVoR1VNWUw4ZXJCNXBzQk1VY0JjZFN3d3VMamVPUmhmMjF3T3RwX0UzLVdZcFlmU3VNNEFqRUxWbEFSa3VkcmxqV0FuZk1tdmtRZS1abTBVNkdxSzlFaml5Z1Vn?oc=5",
    "ms": 1796209245000,
    "time": "12/02 19:00"
+  },
+  {
+   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
+   "ms": 1796208129000,
+   "time": "12/02 18:42"
   },
   {
    "t": "Gold Stabilises Above $3,600 as Strong US Employment Data Reinforces Fed Rate Hike Expectations",
@@ -70,13 +77,6 @@
    "time": "12/02 16:15"
   },
   {
-   "t": "Gold Holds Drop as Strong US Jobs Data Bolster Rate-Hike Bets",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796198593000,
-   "time": "12/02 16:03"
-  },
-  {
    "t": "Gold Bears May Target $3,550 as Strong Labor Market Lifts Fed Rate Expectations",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-tests-3550-support-as-strong-us-jobs-data-fuels-rate-hike-bets-200692671",
@@ -91,14 +91,14 @@
    "time": "12/02 14:31"
   },
   {
-   "t": "Gold drops as dollar firms; U.S. jobs data in focus",
+   "t": "Gold firms with U.S. payrolls in focus; strong dollar limits gains",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRmZqcmc2VzNmdk5xakZWYmJNY3VvSGtvSDJ6c1lEajRjV2lLQjR1UjJiUUpuN0xKZ1o2Uy13Y0ktdEtFNEdheEU2R0lvUmRRUWpFLUhVakwwdDhwUTRXSW1IMlVUdHc2NnpwTXRqTXkyYzBqWXRQWDIyUFN1cE5sSkl30gGCAUFVX3lxTE9GZmpyZzZXM2Z2TnFqRlZiYk1jdW9Ia29IMnpzWURqNGNXaUtCNHVSMmJRSm43TEpnWjZTLXdjSS10S0U0R2F4RTZHSW9SZFFRakUtSFVqTDB0OHBRNFdJbUgyVVR0dzY2enBNdGpNeTJjMGpZdFBYMjJQU3VwTmxKSXc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WRDJVWkp1YWRfdk1FSVh0TFJRRzM3ZE1KblRsY0xiQk9LbUVCdEpHUTI2dnZfV3VOdjU5S3JlY2hqUENCWW9PVGdNUnlzT0ZRTC12azNSQnFKcnlqdlBtSDFmMUpNUXhLWU5rVnNZajJuWXdYMDNnS0wtZzPSAYIBQVVfeXFMT0ZmanJnNlczZnZOcWpGVmJiTWN1b0hrb0gyenNZRGo0Y1dpS0I0dVIyYlFKbjdMSmdaNlMtd2NJLXRLRTRHYXhFNkdJb1JkUVFqRS1IVWpMMHQ4cFE0V0ltSDJVVHR3NjZ6cE10ak15MmMwall0UFgyMlBTdXBObEpJdw?oc=5",
    "ms": 1796186340000,
    "time": "12/02 12:39"
   },
   {
-   "t": "Gold firms with US payrolls in focus; strong dollar limits gains",
+   "t": "Gold rises with US payrolls in focus; strong dollar limits gains",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR1NLQnZqSmVvbDNiZWlqVG9SaEdka0U4U2JneW14dGNMNU5DNXczZFhWam9QR0o2cVkybXVCYUpzU1pIbTJwb05aYTllXzRmN296Z0VyWTQ4dlVaNVk5Y2xIQUhqZF9xV3Nra0JKT0NvUk1tQUxxM0tiUWZqOGVfZzFLLUI4TExnOGVXYTVhSk1fa2lh?oc=5",
    "ms": 1796181240000,
