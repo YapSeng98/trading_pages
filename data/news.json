@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 08:55 SGT",
+ "updated": "2026-12-02 09:22 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
+   "ms": 1796169960000,
+   "time": "12/02 08:06"
+  },
   {
    "t": "Gold and silver ALERT: Buyers are coming back, will price follow?",
    "src": "Kitco",
@@ -82,13 +89,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPX0ZBQUxCZDJFMjBQMS1Xa0E5aVUxZmNJQTBBZWtqZ3QxQ1dEbTFqemZXNE9Ka0RNaVBUaDlMQjhySEExUU5WU2ZneUUwZUctQktEX3IySExnU3J4YmwzZ2YzWFJ1MVVDUDRmVnd6VVVwcERjNFRJTktHd2hDVVJJZzAwTVViekpuVkpXQ2s0M3ZLTmEyWXZNc2lCdXRHSUxmNTA5SE4xcw?oc=5",
    "ms": 1796150361000,
    "time": "12/02 02:39"
-  },
-  {
-   "t": "Why the US Dollar’s Failed Breakout Could Signal More Upside for Gold",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOTRNWGFHeldIMEtIbnlpVHF0M180XzZVTC0wYlk1VzZYV1N4Rzh0b0xvWnE0N2VZb0NsVVZlNVBCZ0VqOFhiRktqUDNoLVVaUVltVzh5YmhpWjNCd0R3V21QVWZONFh2QlRRcmk2cE81NHJIaGlNTHlzQ0JraHFBUF9vRnlQWTFlUFpLRUhwY3JyTjQxTTBNYk16NktldEw2SzYzNlRpczRWeFpJMnFxV2ZkSQ?oc=5",
-   "ms": 1796149597000,
-   "time": "12/02 02:26"
   },
   {
    "t": "West Red Lake Gold leans on Rowan for 100,000-ounce years as Madsen works through low-grade ore - Shane Williams",
