@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 17:02 SGT",
+ "updated": "2026-12-02 17:15 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -33,6 +33,13 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
    "ms": 1796199313000,
    "time": "12/02 16:15"
+  },
+  {
+   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
+   "ms": 1796198593000,
+   "time": "12/02 16:03"
   },
   {
    "t": "Gold steadies above $3,600 as retreating USD lends support and Fed hike bets cap upside",
@@ -77,11 +84,18 @@
    "time": "12/02 10:59"
   },
   {
-   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796174100000,
-   "time": "12/02 09:15"
+   "t": "Stocks wobble while dollar climbs on hawkish Fed bets",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5",
+   "ms": 1796179980000,
+   "time": "12/02 10:53"
+  },
+  {
+   "t": "Oil prices rise about 1% on shipping attacks in Strait of Hormuz",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcEVoM21IS29VaHgzLVJ1Z1VtWUdrOE5RcnVCN21JMkw3bUxESmwtdVZzYzNuYnladW1icDZjQlhCVWVSQjdSYndoNkQ3RUxYX0tCOGZnZnAwSWRHN1NabF9tQXNfTnluNWFPXzVfdnk5STlKcW5VcEQzRHE1WmNHT1F5NUVMZ2pPa3djcEhtcEZ1Z0k3QV9CaGZCeDg2NHd4dURQRlpHQXBsZw?oc=5",
+   "ms": 1796178060000,
+   "time": "12/02 10:21"
   },
   {
    "t": "Gold and silver ALERT: Buyers are coming back, will price follow?",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNamVaRUhLMzdEX0lRN2ladTZHcUFCeG1Kd0tyVXpibjI5OU14Vy13RzV6QmxEcy1leXRfOVNKNkYwd1VaeWd0SUNHU2VUSUthRHBzNTZQNF9FbkhTUmlMTzYxX085NlAzN0RwWkdrYU5CdDY5cTJ4U0Zjd2NhU1ZDcFRvZXZlak5EVklGb1lxdmJ0X2ZzWDh3Unpndw?oc=5",
    "ms": 1796167247000,
    "time": "12/02 07:20"
-  },
-  {
-   "t": "Gold retreats toward $3,600 as yields rise, silver holds gains amid Wall Street rally - Kitco PM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWdlOU5jR2ZfcjB4NHQyYjh2eHNqdXNDWVJaclRUZXlSQmE1V2REb1dqc21QbURiQ2pqZXhMXzhJQUFyeC1EUzZfY3A5UnFBZjh1MWZRMWZ0cTRCZGQtYXpzdE1rcFptUHRSNnYtMUxvNzBQUlBWY3ZaVzh6TW5WZ3VJc0FwN284Sm9XMkJWV3N4ZnlWUlkyOUdQN1BXdlJLWHlnenV1N3cxZmxVd3ZlVmJYTTZNLU9yMEtr?oc=5",
-   "ms": 1796165218000,
-   "time": "12/02 06:46"
-  },
-  {
-   "t": "Gold Faces Renewed Selling Pressure as US Job Openings Beat Forecasts",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-faces-renewed-selling-pressure-as-us-job-openings-beat-forecasts-200692658",
-   "ms": 1796162820000,
-   "time": "12/02 06:07"
   }
  ]
 }
