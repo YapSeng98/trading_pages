@@ -1,18 +1,11 @@
 {
- "updated": "2026-12-02 15:00 SGT",
+ "updated": "2026-12-02 15:13 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "South Africa's Gold Fields sweetens bid for Northern Star",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU2Nnb3RnM1Jwd3h5LXhWTnpxcm9KR0d6Z1JIZlhQSzIzdkN6bW8yVDlRVkhTUUNJUjdXTUNuMWt6WlJlRzFGRnB4VzNoZlFtTkk4OERXc0pXSGo4MkxsZjUxOFk4VVl6TEFFVXpHVEVaYTYzOXdYQ1ZFZU84YnVFekZFLXhaQm5reE5SR18wVGZZbTlscW80Ml9yQkJpcXdXanNr?oc=5",
-   "ms": 1796193060000,
-   "time": "12/02 14:31"
-  },
   {
    "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
    "src": "Bloomberg.com",
@@ -63,6 +56,13 @@
    "time": "12/02 10:53"
   },
   {
+   "t": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcEVoM21IS29VaHgzLVJ1Z1VtWUdrOE5RcnVCN21JMkw3bUxESmwtdVZzYzNuYnladW1icDZjQlhCVWVSQjdSYndoNkQ3RUxYX0tCOGZnZnAwSWRHN1NabF9tQXNfTnluNWFPXzVfdnk5STlKcW5VcEQzRHE1WmNHT1F5NUVMZ2pPa3djcEhtcEZ1Z0k3QV9CaGZCeDg2NHd4dURQRlpHQXBsZw?oc=5",
+   "ms": 1796178060000,
+   "time": "12/02 10:21"
+  },
+  {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
@@ -98,18 +98,18 @@
    "time": "12/02 06:07"
   },
   {
-   "t": "Gold: First Bullish Signals",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5MU1dENENoUHQzcHBvMTB6aXJKRVJBLWZid1NOTFVKaUVrVXRhNG5rdnhaOUhhSGVIRS1XNWl5M1VtQ094Zlo3WDlVOE5GQlV4VzhBTUxrV3lYSUZfUU5zdGU1RVJ6clo1Z3R0N2tpU25MTWRFeWgzSFJvQQ?oc=5",
-   "ms": 1796161858000,
-   "time": "12/02 05:50"
-  },
-  {
    "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeTVaWlF5b2JQLUpGbXlpRnJ2dWF1aXlSQXBhRUdIaHplaEI2ancxRnBoUEdyZWZ5YkE3NnBaYy1GNzlwWXcwZm1MX1BNNF9JWFBmZ0lnTmJPUEFOdFM5SmNwQXk3VVMzSnpfMFlXcHVySXZfSXcwX1VTSGhIbjJHSU0yMU9mZUpwYUlXbTJHLVRBWGVSemtoVk5OTDd0bnhGaUtOQzAzVUpTVllEX1NHUFpkb0Y?oc=5",
    "ms": 1796160768000,
    "time": "12/02 05:32"
+  },
+  {
+   "t": "Galantas Gold at precious metals conference: Andacollo push advances",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQa3Vob01jTkI1NDJWWVFzM2FBUWdTV1BqMVBEaWJVX2MweG5aaVYxOWFJbERPSTZYb0p1RG4yZEk3bmJQbVFENlN4cTg4TXlvUGZhVW9BT3IzNXZyeDNBRGp1WC1XdkxuX1RSemVKekpWam02dlpHMjlnQ1JpSmhWa0xCampGb05zNFc1S2szT0NwNWNLWm0zQThjMDNPUUNpMTItRDJqdTVDTU5GNFZ3QzNIQU5ra0JQM0lvSzJFR1M?oc=5",
+   "ms": 1796158792000,
+   "time": "12/02 04:59"
   }
  ]
 }
