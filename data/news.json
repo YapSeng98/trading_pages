@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 23:34 SGT",
+ "updated": "2026-12-02 23:47 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Fed: Three rate hikes expected as inflation stays in focus - TD Securities",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdnR0VmlFSWk1NmdGUUl2LWxtcGo3dndmVHNWbElsWXJTMTE3QzdPY3h5OFdCV09wY1FtS29sRmRMT09kWWpidXJtdnlOZ3NsNXV4eU5rSExjc1dDcDZzaUFpdTVrZzg2X25uNFhRR0hhaFVMRjMxcm03NFZhbEQ2VVlOb3I3a2ZBNF9VVEVPRHZPSXJDUHpwTGlPSTYwZS1YbUhsQzFuMm56NF9JOFlGZW9saUo?oc=5",
+   "ms": 1796222383000,
+   "time": "12/02 22:39"
+  },
   {
    "t": "Gold gains ground ahead of US jobs data, Fed rate hike bets limit upside",
    "src": "FXStreet",
@@ -21,7 +28,7 @@
    "time": "12/02 22:13"
   },
   {
-   "t": "Current price of gold: Month Day, Year",
+   "t": "Current price of gold as of December 2, 2026",
    "src": "Fortune",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FcEhEV0JuUmpPTnZ5U0o0aU16RGJjWTJsQkp1dWhpSTJyU0FOSWpYamYwRFZYamF2LUt2RzBjcjdRb0ctX3FEZFBYbkM5VlQ0MzBmaEhvYmpQdDNjQmNzcGlMcllNRm44MkhwSHVn?oc=5",
    "ms": 1796220660000,
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZTA2ZjJZSXRiVlRsc1pNQTFVdFNCY0ZFZEFTaUl2c1NOYzdrM1pMRy1KaE1XSVY1Nm5ueTlPbXQ2UDNpclFVeXNXb3ZEeTgtZjJjZ2pfa21CRnVveVo0ZUNzTFNTblpiQmlFVllpRzh1M18zWjJjMl9XcG4zUC1iOG4weHBzR1E4V1lvdzlPX2FJeGYxb3NlLXFLRXhhN2o3dXlaT3NZOV8yZTA3NV94bDV6VThNUQ?oc=5",
    "ms": 1796202959000,
    "time": "12/02 17:15"
-  },
-  {
-   "t": "Gold extends fragile recovery beyond $3,600 on softer USD; not out of the woods yet",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXlCbXpMdWdtVGpVaE9nSGdxMWl4aGhzZ1VnTjFBdnoyTVZjRlJ0Y2o1U3hrN05iMVUxR3JmUkh6dTdYQjRSa2UxQTk3WWNuaUN5WGZvbW14ekptSEpsS1ptaUdKY0Y2bTlsNXNNQVZtOGcxSkNKT243alRZSFZEQ2NYYzB6aHpYUXN5akhhc1NkeG9fdjlvSDFfdGVLb2toWmdtYUFfUlFCTHgxTlItS2NSNEY?oc=5",
-   "ms": 1796201639000,
-   "time": "12/02 16:53"
   }
  ]
 }
