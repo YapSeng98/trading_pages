@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 19:57 SGT",
+ "updated": "2026-12-02 20:11 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold holds up as the Dollar's breakout waits for confirmation",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMTY0SUFncmNYRWRITWppTk5iMnhrZnY4aGVTbmxja1JxRFIyV2k4RTNaTUxYQ1pxbDFIN05FeVJKZWhlbDdsTWJrcVQtamI0OUNVZFVTdEZyZnR5ejRQYmoxcjR4cHpiV1VvUHdGRGdaQVd6SnRrRFNqYkpNT2hqYUxXM1VZNjdwb2pIQWNEUDNualhxbXduRHIzVGh1UjRjbUFHSjN2VmFqS1U?oc=5",
+   "ms": 1796212079000,
+   "time": "12/02 19:47"
+  },
   {
    "t": "Gold holds above $3,600, Fed rate hike bets keep gains in check",
    "src": "FXStreet",
@@ -86,7 +93,7 @@
   {
    "t": "Gold drops as dollar firms; U.S. jobs data in focus",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WRDJVWkp1YWRfdk1FSVh0TFJRRzM3ZE1KblRsY0xiQk9LbUVCdEpHUTI2dnZfV3VOdjU5S3JlY2hqUENCWW9PVGdNUnlzT0ZRTC12azNSQnFKcnlqdlBtSDFmMUpNUXhLWU5rVnNZajJuWXdYMDNnS0wtZzPSAYIBQVVfeXFMT0ZmanJnNlczZnZOcWpGVmJiTWN1b0hrb0gyenNZRGo0Y1dpS0I0dVIyYlFKbjdMSmdaNlMtd2NJLXRLRTRHYXhFNkdJb1JkUVFqRS1IVWpMMHQ4cFE0V0ltSDJVVHR3NjZ6cE10ak15MmMwall0UFgyMlBTdXBObEpJdw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRmZqcmc2VzNmdk5xakZWYmJNY3VvSGtvSDJ6c1lEajRjV2lLQjR1UjJiUUpuN0xKZ1o2Uy13Y0ktdEtFNEdheEU2R0lvUmRRUWpFLUhVakwwdDhwUTRXSW1IMlVUdHc2NnpwTXRqTXkyYzBqWXRQWDIyUFN1cE5sSkl30gGCAUFVX3lxTE9GZmpyZzZXM2Z2TnFqRlZiYk1jdW9Ia29IMnpzWURqNGNXaUtCNHVSMmJRSm43TEpnWjZTLXdjSS10S0U0R2F4RTZHSW9SZFFRakUtSFVqTDB0OHBRNFdJbUgyVVR0dzY2enBNdGpNeTJjMGpZdFBYMjJQU3VwTmxKSXc?oc=5",
    "ms": 1796186340000,
    "time": "12/02 12:39"
   },
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU01PSDhCb0FYZWxzOWxjTl8teWxaR0RmcTg1SGNCNVMyRVQ5LXRpbHdiOFc4aHU3eU5lYlp1ZkM2RXBTY09iT0dDSE84c1ppTGdja2U3cW5JSHN2ZXhtRnNwbUFsTl9HMEx6cTBLTFg5ZnBtblJLbW9LYW1KbUZDdDZYOEV5dkRvMXJlUTAza201TVFnQTdzZXozUndLbFNXaEdvY0tYaWN1cnZPYktCV3ZLblB2WU4tVXI3WGVHVXo?oc=5",
    "ms": 1796180355000,
    "time": "12/02 10:59"
-  },
-  {
-   "t": "Stocks mixed as dollar holds gains on hawkish Fed bets",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5",
-   "ms": 1796179980000,
-   "time": "12/02 10:53"
   }
  ]
 }
