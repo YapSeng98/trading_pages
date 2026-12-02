@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 13:52 SGT",
+ "updated": "2026-12-02 14:06 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -42,13 +42,6 @@
    "time": "12/02 10:53"
   },
   {
-   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796174100000,
-   "time": "12/02 09:15"
-  },
-  {
    "t": "Gold and silver ALERT: Buyers are coming back, will price follow?",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVnRtOXFJWE9uakxKbHVrZlJjQ0UyWjRfcU8tVXoxVWtuUnYyWF9GdUlIWnlVbFh1eWotYXdoOUZLM3F4ZnJZdlozU1ZOMXZSMEUwYWdobW9mdTdhRXlxLU1kZnQ3cjdwdVhqd1lrcTA2Vzh1SDBQcnlBSFpHY3ctc2VCdGRyamh5eTFFM0lhT2NJeDl5VWRZUnh6N2ZWQlY0ME9mSDFR?oc=5",
@@ -77,11 +70,11 @@
    "time": "12/02 06:07"
   },
   {
-   "t": "RBI GarZ/LBMA Gold Price PM-31 (AT0000A3V1Z1.VI) options chain",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yY3M0eWhQUlU2ZFowRk9ZU29CNjdXZS1SZFVBVEZnaktXNHI4ak9mOEZiczZWTUVnek95N2ZWMkFTTmU2NWk5VFFGUzFKY1JjWjB6TldOQkFyY09PWFNLbTFvaTlWTzR5MnhZ?oc=5",
-   "ms": 1796161903000,
-   "time": "12/02 05:51"
+   "t": "Gold: First Bullish Signals",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5MU1dENENoUHQzcHBvMTB6aXJKRVJBLWZid1NOTFVKaUVrVXRhNG5rdnhaOUhhSGVIRS1XNWl5M1VtQ094Zlo3WDlVOE5GQlV4VzhBTUxrV3lYSUZfUU5zdGU1RVJ6clo1Z3R0N2tpU25MTWRFeWgzSFJvQQ?oc=5",
+   "ms": 1796161858000,
+   "time": "12/02 05:50"
   },
   {
    "t": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
@@ -91,18 +84,11 @@
    "time": "12/02 05:32"
   },
   {
-   "t": "RBI GarZ/LBMA Gold Price PM-31 (AT0000A3V1Z1.VI) interactive stock chart",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5DTGhmNmxoS0hsOTlFck9rNHZLZ1c3cVZRc3FTd0Z0NXdMTUdiX1VDdGRuY19feGJZRUE2dTFyakQ1a3RCTGJua1BTcmNnVzNWTHhoVDVNRWFOblpxVUVzWUlQZnJhY2Ut?oc=5",
-   "ms": 1796160354000,
-   "time": "12/02 05:25"
-  },
-  {
-   "t": "NFP is a rough draft and traders treat it like the final copy",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0dNcWVZSWhvSVdZcXdkSnZqc2hIMHNzWDk1aDctanM5Z2VmM1VPMnp5cnFrUk5vd2o5c21MZ3hiU2stLWRvZnRMdFptWWhYckkyVGVSLVJoUG5ydGduM1NlRkp5OUpzWWk0cURNakpJQUFTZUVfTnVJMW5jTEhvZzVQSkpKZUlwR3FWeTZuSmpOcVNGZ1RuVTRUdDhkS1M0TERpRDVheHAxOGpl?oc=5",
-   "ms": 1796152285000,
-   "time": "12/02 03:11"
+   "t": "Galantas Gold at precious metals conference: Andacollo push advances",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQa3Vob01jTkI1NDJWWVFzM2FBUWdTV1BqMVBEaWJVX2MweG5aaVYxOWFJbERPSTZYb0p1RG4yZEk3bmJQbVFENlN4cTg4TXlvUGZhVW9BT3IzNXZyeDNBRGp1WC1XdkxuX1RSemVKekpWam02dlpHMjlnQ1JpSmhWa0xCampGb05zNFc1S2szT0NwNWNLWm0zQThjMDNPUUNpMTItRDJqdTVDTU5GNFZ3QzNIQU5ra0JQM0lvSzJFR1M?oc=5",
+   "ms": 1796158792000,
+   "time": "12/02 04:59"
   },
   {
    "t": "Gold price rebound faces a test of investor faith",
@@ -110,6 +96,20 @@
    "url": "https://www.mining.com/gold-price-rebound-faces-a-test-of-investor-faith/",
    "ms": 1796151600000,
    "time": "12/02 03:00"
+  },
+  {
+   "t": "Gold price buckles as 10-year Treasury yields top 5%, NFP looms",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPX0ZBQUxCZDJFMjBQMS1Xa0E5aVUxZmNJQTBBZWtqZ3QxQ1dEbTFqemZXNE9Ka0RNaVBUaDlMQjhySEExUU5WU2ZneUUwZUctQktEX3IySExnU3J4YmwzZ2YzWFJ1MVVDUDRmVnd6VVVwcERjNFRJTktHd2hDVVJJZzAwTVViekpuVkpXQ2s0M3ZLTmEyWXZNc2lCdXRHSUxmNTA5SE4xcw?oc=5",
+   "ms": 1796150361000,
+   "time": "12/02 02:39"
+  },
+  {
+   "t": "Why the US Dollar’s Failed Breakout Could Signal More Upside for Gold",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOTRNWGFHeldIMEtIbnlpVHF0M180XzZVTC0wYlk1VzZYV1N4Rzh0b0xvWnE0N2VZb0NsVVZlNVBCZ0VqOFhiRktqUDNoLVVaUVltVzh5YmhpWjNCd0R3V21QVWZONFh2QlRRcmk2cE81NHJIaGlNTHlzQ0JraHFBUF9vRnlQWTFlUFpLRUhwY3JyTjQxTTBNYk16NktldEw2SzYzNlRpczRWeFpJMnFxV2ZkSQ?oc=5",
+   "ms": 1796149597000,
+   "time": "12/02 02:26"
   }
  ]
 }
