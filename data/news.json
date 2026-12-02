@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 02:16 SGT",
+ "updated": "2026-12-03 02:43 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,13 +19,6 @@
    "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
    "ms": 1796233896000,
    "time": "12/03 01:51"
-  },
-  {
-   "t": "US private payroll gains below expectations in November, October data revised lower",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeVZNcGFkRklyVDA3Q1QyLWpKNnFNQUs3X19TQkxEUHVFbHBta25SZXJkVWVfeUVYUzRudmJyNHVtRDNfd3NXTkN6bU1OM21CaXdadGlvOTNvTUgzUlpWYno0d05RRm4zbTJDa0c2QjBKSFhHRzFpb2ZIR3lMSmdLR1RyYjc3cWZiZFhHWksyMUYwRkkxWkkzRUhEM2VNN2RSa3JlR091b3hSUmpnTl9YT0xvaUxSdVk?oc=5",
-   "ms": 1796233138000,
-   "time": "12/03 01:38"
   },
   {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0dLTlRtTzVHT0NiMld0b0lUTEs5WGtEZExsY1VXV25IRHh4QWxZVlZhNTBKOE9nM0FVNzM3TXQ4V21OMkhDYXdMcVdjbDhuNTdKQlJ6dmR4ZVBNTlk5VFJCSktvdjVEc09kTFZNRm9OOHpwWDhRX052aDlnWGU5anl1dENkbE1UM1NweUFJMjZ1bU1Ed0tBODgycTdORU9OVXpmUGpseG9GUWZP?oc=5",
    "ms": 1796213626000,
    "time": "12/02 20:13"
+  },
+  {
+   "t": "Current price of silver as of Wednesday, Dec. 2, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DTE12SFo0dWdxYnZqeDEtQXdyQTRWVUFIQ09yV0lDcTBzeGoxUU9sc0dSZVVDM3M5NjhNSFpxZGlVb3cwaGpWMnFYYTAwdnJENVd5bXM1eUpHOW5KODhhVFR1V3F2dXZWQW5aLTlnWQ?oc=5",
+   "ms": 1796212800000,
+   "time": "12/02 20:00"
   }
  ]
 }
