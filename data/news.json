@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 05:40 SGT",
+ "updated": "2026-12-03 06:07 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
+   "ms": 1796246138000,
+   "time": "12/03 05:15"
+  },
   {
    "t": "Gold’s Hormuz Haven Rally Faces a Major Test From Rising Treasury Yields",
    "src": "Investing.com",
@@ -54,13 +61,6 @@
    "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
    "ms": 1796233896000,
    "time": "12/03 01:51"
-  },
-  {
-   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796229163000,
-   "time": "12/03 00:32"
   },
   {
    "t": "Northern Star Is Said to Mull Rejecting Gold Fields’ New Offer",
