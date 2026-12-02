@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 16:48 SGT",
+ "updated": "2026-12-02 17:02 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,25 @@
  ],
  "items": [
   {
+   "t": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk9nVkhPY25TZERJT1hiT3JwbENQbUVyS3JfMVVmTXIwdS0yekthVnZ2NGtSS3FFNFdBVm9vQ3MxU3o3VkxNTW9NLTlDeUFCN2MxS2h4aVE3RHJfMGRjY1hldDFJeEVsOTZ1ZjhfSjNOdmVydWJ3TXpNenAyWmRheTZUb1lyaFBqR0hqNmU3X1RsRXZq?oc=5",
+   "ms": 1796201168000,
+   "time": "12/02 16:46"
+  },
+  {
    "t": "Oil Prices Climb as Iran Intensifies Threats to Gulf Oil Exports",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/oil-prices-climb-as-iran-intensifies-threats-to-gulf-oil-exports-200692680",
    "ms": 1796200680000,
    "time": "12/02 16:38"
+  },
+  {
+   "t": "Gold steadies after slide as strong U.S. jobs data sustain Fed hike bets",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPa25XQmIxbjNUN1JmTVJ1UXMtVzhBSzFrQ0Jvb1FKVnF0N01XQTZvZzRySTBzUnZWeVBqZXZFd2gwV0lrXzBrUXBOQ25GTHEwcnk2cEQwY3RIcXllVjhsX01Odm5pakJZR05JWVpOYmpoUGc1MkJEUGZteG5rNHcyZHZXTWJmMVJNZlFnWlhaUzV0NXJoOWdoWDBheXhTRzZRUG9OVUlPN0FsLXFyOFNJSXdJOVh3cVVVVURRZHowX1ZkSFJIZUJBU1dENmNndw?oc=5",
+   "ms": 1796199837000,
+   "time": "12/02 16:23"
   },
   {
    "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
@@ -44,7 +58,7 @@
   {
    "t": "Gold drops as dollar firms; U.S. jobs data in focus",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRmZqcmc2VzNmdk5xakZWYmJNY3VvSGtvSDJ6c1lEajRjV2lLQjR1UjJiUUpuN0xKZ1o2Uy13Y0ktdEtFNEdheEU2R0lvUmRRUWpFLUhVakwwdDhwUTRXSW1IMlVUdHc2NnpwTXRqTXkyYzBqWXRQWDIyUFN1cE5sSkl30gGCAUFVX3lxTE9GZmpyZzZXM2Z2TnFqRlZiYk1jdW9Ia29IMnpzWURqNGNXaUtCNHVSMmJRSm43TEpnWjZTLXdjSS10S0U0R2F4RTZHSW9SZFFRakUtSFVqTDB0OHBRNFdJbUgyVVR0dzY2enBNdGpNeTJjMGpZdFBYMjJQU3VwTmxKSXc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WRDJVWkp1YWRfdk1FSVh0TFJRRzM3ZE1KblRsY0xiQk9LbUVCdEpHUTI2dnZfV3VOdjU5S3JlY2hqUENCWW9PVGdNUnlzT0ZRTC12azNSQnFKcnlqdlBtSDFmMUpNUXhLWU5rVnNZajJuWXdYMDNnS0wtZzPSAYIBQVVfeXFMT0ZmanJnNlczZnZOcWpGVmJiTWN1b0hrb0gyenNZRGo0Y1dpS0I0dVIyYlFKbjdMSmdaNlMtd2NJLXRLRTRHYXhFNkdJb1JkUVFqRS1IVWpMMHQ4cFE0V0ltSDJVVHR3NjZ6cE10ak15MmMwall0UFgyMlBTdXBObEpJdw?oc=5",
    "ms": 1796186340000,
    "time": "12/02 12:39"
   },
@@ -61,20 +75,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU01PSDhCb0FYZWxzOWxjTl8teWxaR0RmcTg1SGNCNVMyRVQ5LXRpbHdiOFc4aHU3eU5lYlp1ZkM2RXBTY09iT0dDSE84c1ppTGdja2U3cW5JSHN2ZXhtRnNwbUFsTl9HMEx6cTBLTFg5ZnBtblJLbW9LYW1KbUZDdDZYOEV5dkRvMXJlUTAza201TVFnQTdzZXozUndLbFNXaEdvY0tYaWN1cnZPYktCV3ZLblB2WU4tVXI3WGVHVXo?oc=5",
    "ms": 1796180355000,
    "time": "12/02 10:59"
-  },
-  {
-   "t": "Gold extends losses as strong U.S. jobs data bolsters Fed rate-hike expectations",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPa25XQmIxbjNUN1JmTVJ1UXMtVzhBSzFrQ0Jvb1FKVnF0N01XQTZvZzRySTBzUnZWeVBqZXZFd2gwV0lrXzBrUXBOQ25GTHEwcnk2cEQwY3RIcXllVjhsX01Odm5pakJZR05JWVpOYmpoUGc1MkJEUGZteG5rNHcyZHZXTWJmMVJNZlFnWlhaUzV0NXJoOWdoWDBheXhTRzZRUG9OVUlPN0FsLXFyOFNJSXdJOVh3cVVVVURRZHowX1ZkSFJIZUJBU1dENmNndw?oc=5",
-   "ms": 1796180033000,
-   "time": "12/02 10:53"
-  },
-  {
-   "t": "Stocks wobble while dollar climbs on hawkish Fed bets",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5",
-   "ms": 1796179980000,
-   "time": "12/02 10:53"
   },
   {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
