@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 04:32 SGT",
+ "updated": "2026-12-03 04:46 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -8,17 +8,10 @@
  "items": [
   {
    "t": "First Mining Gold at precious metals conference: permits, plans and upside",
-   "src": "Investing.com UK",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNLVdsaGRSckRUTkxBSUN3TVhTejZvM1RMZV9ycUZjSDNUNGxGb1VmdHRsTUlDbjRQVlJWbm5EYVJldXJVeWlyZDdGNmtwUzVucmVmcU1wNDBmNnlZdXk3a2JNNTc1dndqZFBNU0FlN0x5amVnZTZ3NXFpNWFSUlg0eWZfRm45c3p0UU05dzQzZDJITGM3Yk1PZVl4Y1FCTWZ5TGpGS1V1ZEl2aHRRMkZNMWFPRzhuWGV4c3VxcTU5UnRGTm13SUZmNjVXLVRQUQ?oc=5",
-   "ms": 1796242320000,
-   "time": "12/03 04:12"
-  },
-  {
-   "t": "Gold defies 5% US Treasury yields as ADP miss lifts Bullion",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeklUMDk0cUZBR1NRSnM2WDMwamluX1AxR0RLWFZSWjFncUNqMEFyN0ZKb1Q0VEtUSGdiT0txand6eHBMQkVKQnljci03RFNha3IyYzcwSi12Q2dLRGNBR3NKenE2Z1p5ZjIxalZPdmtpS2lxeWFmWVpRSVF5MnFlRlJBZlBRTDRhQk1ULWFPQ1pVa3hZeDZjSEJNVkwyU2p5d0lB?oc=5",
-   "ms": 1796238586000,
-   "time": "12/03 03:09"
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdG1zVEVFajVDTGZ2WnBZQ3ZXNmg4ZEZsRW4yUGY4RkxoWUljWnRvcmJSZzdMdW5VckZqMkRpN2h3QmVOV3liZjVJWHItMHFnbzc1WndPcWlkSlprVjl2LTJKdFlXSTFKTHVkM0JVX0hRdzY4SVh6RU03NzFGZWZmc1Y0NS1EVkNoTEtLbk44NjNkY0hqSUdIVGRDZGtEbndQSzR0Q0dmajNTR2NaMFZWX0JtS2xHTUozWndwTmZwRUgxR1paTGZz?oc=5",
+   "ms": 1796243884000,
+   "time": "12/03 04:38"
   },
   {
    "t": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
@@ -91,13 +84,6 @@
    "time": "12/02 22:11"
   },
   {
-   "t": "USD/JPY eyes 164, Dollar Index breaks higher – Gold and Silver rebound [Video]",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOGRfLVl1Ty1pVjJwUjlkRmpaVTdiNk9oSjJhUnlPcTFseG9CX0xGTWVmcFkxQ0l4NUl5RWhGdUtJV1llUlVMSTR6cS1kZUdjTkhvMHFUVWhqQjVDR1p4aUIwS2JaZ0JiNng0LXNTQnZuQS1UejQ0STByYzE3akxmS3dqOS03bk5vWm8wd1FOUzJwSnNvVGtNaHdxVlZ4d21vdFBRRzdCYmhhNXloRlFzb3pTa2gtZGZ6NFVOZA?oc=5",
-   "ms": 1796218085000,
-   "time": "12/02 21:28"
-  },
-  {
    "t": "Gold prices trading near session highs as ADP says 76k jobs created in November",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWVhoYTMxdlp6SDZlb21wZGFSSE9zUVJQT2xGbWZwYU5UaWlwYkhSckFweXpabE1INTMyN0czSnBpZkFWeWdGeHpNa0g3MWRsN3BMYVU2ckdqQ2NpWHMwaTdLdXNjRzBmbjBWSGhwSlpfUV9QTHRGT194UlFRMGtfOWFQQ2hjb2x2anc3a3dmWVJKS1hiN3VJdG5NdlVmNVNQcGR3WHpjRlpJbnJFLVppWDhUaVBISjhSZ0VJ?oc=5",
@@ -110,6 +96,20 @@
    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNVDl3ZW94TW5IeWV6U3psRmdvTzZwQWI2RjBEdVcyWkxJa3g5N2NPNzE4SjlTY01kbUE2MUc3aHhIN1YzQVY4Qk1XTXlEeDUwVGYxbFVnU0p6RnF1cDlhZHBVSTZqZzdvWXNkYXUxTGo3bmxjUlk2TGNDRm5KTnlsZEVhVDNLc09uYTNOWnRqUUhPdEE0eEdRbFBoS1d4ZTJWaDM0WXRmcHdoc3YxdkVoS2w0MkRqQnhyV0E5Q3hyejZyakt6MkFsU21zLW90OVBxTm0xYldEU2VvcGRmYU1jRmNXemdaTHlDWjdJ?oc=5",
    "ms": 1796215567000,
    "time": "12/02 20:46"
+  },
+  {
+   "t": "Gold price today, Wednesday, December 2, 2026: Gold prices hold onto weekly gains for third straight day",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQblk2ZEtucjVhMXVubnVaUEZDWXNQU2pUbVhoMGR1Z2ppcEFfRi03bEwxT0NnSk11ZEFLTUowSEJxNER4bTE1MEpqZ0NjcnJpWkczamJhcVIySW1JWWl4aEFtQnBkVVZNLWhKSEZGeUZfRDlIYmtOZGVoQnhST3dyMW5QRmJORENvdXBETkRxY3BMQVFuRElBUnBhOWVDR043S1NNWG1yTXhpSTNXS0ZXWnFacjRhUlBBMzRkZmNuUngta2x2QmFpOVVnZlMxRzVqaF9ENEdUcGM2RlgyU1J6eFRUZW5WdUlVbXFXY1BtSTZFSmdZWXQta19DUWdDY25qR2hWRE0zMA?oc=5",
+   "ms": 1796214884000,
+   "time": "12/02 20:34"
+  },
+  {
+   "t": "Gold Holds Up as the US Dollar’s Breakout Waits for Confirmation",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0dLTlRtTzVHT0NiMld0b0lUTEs5WGtEZExsY1VXV25IRHh4QWxZVlZhNTBKOE9nM0FVNzM3TXQ4V21OMkhDYXdMcVdjbDhuNTdKQlJ6dmR4ZVBNTlk5VFJCSktvdjVEc09kTFZNRm9OOHpwWDhRX052aDlnWGU5anl1dENkbE1UM1NweUFJMjZ1bU1Ed0tBODgycTdORU9OVXpmUGpseG9GUWZP?oc=5",
+   "ms": 1796213626000,
+   "time": "12/02 20:13"
   }
  ]
 }
