@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 06:21 SGT",
+ "updated": "2026-12-03 06:34 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -91,6 +91,13 @@
    "time": "12/02 23:59"
   },
   {
+   "t": "Is this the floor price finally?",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQ1RFeDMwaDlsZGx6ZjE3MmZ5VXg1dDlnTEd4bnVFSHZHX19GUVlQSHRnY1QwbHZmbE1ZSU5uWjZIZ0xvOUt3aXd0Z0NhYXhnNVhrWlNQZTh2a0hscGkxeE1fT3hrRTE1VGZTMThaWlBQdVZhV1liWmxUcEJTZWNPUEgxOU1BNVJOSHR1ajV5MDN6ZVYxM3d4ZlFUWDd3RHgtWU1iaEs2RHJ2MWhldkktU3dfdl9OZTNhRkV3Q214dVRRMmY1MXd0VUhjX2VfZWtranNibDF3SUppVGc?oc=5",
+   "ms": 1796225079000,
+   "time": "12/02 23:24"
+  },
+  {
    "t": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVkJBZG1RSm5XZGdmQkRWeGlxdkcxWW14WTJCTU15RlF2UGpoMHNHYjcwMUVxZVdfR21kZkJsYUViOGNjQ2ZsWmxzYTdxU0l2dGVyRmQxVktBMFp5WGI4bUxZX3pmVDI5bTFoSHBKVFJUTTFLWHFkWHQzU3JMTldOZE1xZVBWeFlRVV9mbi1INEZTRmVVelJENWlpaUxUNF9VSHJxT1BvcDJDTF9wNnRiWnVSdGRSLXc?oc=5",
@@ -98,18 +105,11 @@
    "time": "12/02 23:11"
   },
   {
-   "t": "Fed: Three rate hikes expected as inflation stays in focus - TD Securities",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdnR0VmlFSWk1NmdGUUl2LWxtcGo3dndmVHNWbElsWXJTMTE3QzdPY3h5OFdCV09wY1FtS29sRmRMT09kWWpidXJtdnlOZ3NsNXV4eU5rSExjc1dDcDZzaUFpdTVrZzg2X25uNFhRR0hhaFVMRjMxcm03NFZhbEQ2VVlOb3I3a2ZBNF9VVEVPRHZPSXJDUHpwTGlPSTYwZS1YbUhsQzFuMm56NF9JOFlGZW9saUo?oc=5",
-   "ms": 1796222383000,
-   "time": "12/02 22:39"
-  },
-  {
-   "t": "Gold gains ground ahead of US jobs data, Fed rate hike bets limit upside",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWi1Fek1mUlp5T3NFWDVMNVNyTFZadjV1bnU1a0ZydjA4ejhxYTR5d2pDd2t2T2cwcEhMQXl2NldTVEVfa3RLeHBncWlYTGpzNkRZU3B1Ql92Zm9CTUVJTFVHWWtSSkJGSTFCV1hBV1NfV21uZTZZaThjYUV4LW50MlFhSlh3MWpoVHppQk5OaDk5MHdfdDhkVkFtVFhseXlRb1gxRHpQMA?oc=5",
-   "ms": 1796221178000,
-   "time": "12/02 22:19"
+   "t": "The price of gold today, Dec. 2, 2026 — and the best places to buy",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0tbGp4VjZkZTBnb09QWnZacGFOWUxvMnJxbmllVWp4ZHV5X01GU1hHZENWZG1Pbk9ZdndNdzhTWGZmRVlGUGVoY0FGekdUNWliYUlmLWp2V2NTTU9aVXluMWdTNW1pWUxxeUdyM2Y5eXHSAXZBVV95cUxPb3JLRDVtSVVlbndKZ0V3SUROQ2dyV2Fwc29GWXk1bk9ESG4yV3E0Vnp6bHVjT21QWDViamVXeTBtU0llMjVaaDFIMDNCaXVacEJnVUtRTVg3ZHBQbzRKNF93aW44aUlyRjN0LWNJUHA1SkxGNjB3?oc=5",
+   "ms": 1796223663000,
+   "time": "12/02 23:01"
   }
  ]
 }
