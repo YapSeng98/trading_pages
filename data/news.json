@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 12:31 SGT",
+ "updated": "2026-12-02 12:44 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold seems vulnerable below $3,600 amid hawkish Fed bets and bullish USD",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXlCbXpMdWdtVGpVaE9nSGdxMWl4aGhzZ1VnTjFBdnoyTVZjRlJ0Y2o1U3hrN05iMVUxR3JmUkh6dTdYQjRSa2UxQTk3WWNuaUN5WGZvbW14ekptSEpsS1ptaUdKY0Y2bTlsNXNNQVZtOGcxSkNKT243alRZSFZEQ2NYYzB6aHpYUXN5akhhc1NkeG9fdjlvSDFfdGVLb2toWmdtYUFfUlFCTHgxTlItS2NSNEY?oc=5",
+   "ms": 1796186016000,
+   "time": "12/02 12:33"
+  },
   {
    "t": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
    "src": "Bloomberg.com",
@@ -33,6 +40,13 @@
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPa25XQmIxbjNUN1JmTVJ1UXMtVzhBSzFrQ0Jvb1FKVnF0N01XQTZvZzRySTBzUnZWeVBqZXZFd2gwV0lrXzBrUXBOQ25GTHEwcnk2cEQwY3RIcXllVjhsX01Odm5pakJZR05JWVpOYmpoUGc1MkJEUGZteG5rNHcyZHZXTWJmMVJNZlFnWlhaUzV0NXJoOWdoWDBheXhTRzZRUG9OVUlPN0FsLXFyOFNJSXdJOVh3cVVVVURRZHowX1ZkSFJIZUJBU1dENmNndw?oc=5",
    "ms": 1796180033000,
    "time": "12/02 10:53"
+  },
+  {
+   "t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
+   "ms": 1796177317000,
+   "time": "12/02 10:08"
   },
   {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
@@ -96,20 +110,6 @@
    "url": "https://www.mining.com/gold-price-rebound-faces-a-test-of-investor-faith/",
    "ms": 1796151600000,
    "time": "12/02 03:00"
-  },
-  {
-   "t": "Gold tokenization is providing a lifeline to the precious metal as institutional demand builds – Gold Token CEO",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNa0xaUl96Smo2QVpaUzh0M1pZZFFaX3UtNmxheFIxMFJKbkdyek85YlRyaGxMNHA4WmZMbEhTeUNVZm9Jd3VWTm5SVm96aGtaazFEUWtyekM2QkdBVTdidkZYT0VfcEZqdTlBLXdjWkdSTGlsTHNoZkIwVVQ4YVk2RWpxbk9PT1I2ZE9wU3dZbjlGTzZrNHBtOGVrMU1XWXVmdjFoZWVsZHEyNFNMUllJNG5GREIxYlNYaVE?oc=5",
-   "ms": 1796150917000,
-   "time": "12/02 02:48"
-  },
-  {
-   "t": "Gold price buckles as 10-year Treasury yields top 5%, NFP looms",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPX0ZBQUxCZDJFMjBQMS1Xa0E5aVUxZmNJQTBBZWtqZ3QxQ1dEbTFqemZXNE9Ka0RNaVBUaDlMQjhySEExUU5WU2ZneUUwZUctQktEX3IySExnU3J4YmwzZ2YzWFJ1MVVDUDRmVnd6VVVwcERjNFRJTktHd2hDVVJJZzAwTVViekpuVkpXQ2s0M3ZLTmEyWXZNc2lCdXRHSUxmNTA5SE4xcw?oc=5",
-   "ms": 1796150361000,
-   "time": "12/02 02:39"
   }
  ]
 }
