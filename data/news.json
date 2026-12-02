@@ -1,18 +1,11 @@
 {
- "updated": "2026-12-02 18:23 SGT",
+ "updated": "2026-12-02 18:36 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk9nVkhPY25TZERJT1hiT3JwbENQbUVyS3JfMVVmTXIwdS0yekthVnZ2NGtSS3FFNFdBVm9vQ3MxU3o3VkxNTW9NLTlDeUFCN2MxS2h4aVE3RHJfMGRjY1hldDFJeEVsOTZ1ZjhfSjNOdmVydWJ3TXpNenAyWmRheTZUb1lyaFBqR0hqNmU3X1RsRXZq?oc=5",
-   "ms": 1796201168000,
-   "time": "12/02 16:46"
-  },
   {
    "t": "Oil Prices Climb as Iran Intensifies Threats to Gulf Oil Exports",
    "src": "Investing.com",
@@ -56,7 +49,7 @@
    "time": "12/02 14:37"
   },
   {
-   "t": "South Africa's Gold Fields boosts cash component in Northern Star bid",
+   "t": "South Africa's Gold Fields lifts cash in Northern Star bid",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU2Nnb3RnM1Jwd3h5LXhWTnpxcm9KR0d6Z1JIZlhQSzIzdkN6bW8yVDlRVkhTUUNJUjdXTUNuMWt6WlJlRzFGRnB4VzNoZlFtTkk4OERXc0pXSGo4MkxsZjUxOFk4VVl6TEFFVXpHVEVaYTYzOXdYQ1ZFZU84YnVFekZFLXhaQm5reE5SR18wVGZZbTlscW80Ml9yQkJpcXdXanNr?oc=5",
    "ms": 1796193060000,
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNamVaRUhLMzdEX0lRN2ladTZHcUFCeG1Kd0tyVXpibjI5OU14Vy13RzV6QmxEcy1leXRfOVNKNkYwd1VaeWd0SUNHU2VUSUthRHBzNTZQNF9FbkhTUmlMTzYxX085NlAzN0RwWkdrYU5CdDY5cTJ4U0Zjd2NhU1ZDcFRvZXZlak5EVklGb1lxdmJ0X2ZzWDh3Unpndw?oc=5",
    "ms": 1796167247000,
    "time": "12/02 07:20"
+  },
+  {
+   "t": "Gold retreats toward $3,600 as yields rise, silver holds gains amid Wall Street rally - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNWdlOU5jR2ZfcjB4NHQyYjh2eHNqdXNDWVJaclRUZXlSQmE1V2REb1dqc21QbURiQ2pqZXhMXzhJQUFyeC1EUzZfY3A5UnFBZjh1MWZRMWZ0cTRCZGQtYXpzdE1rcFptUHRSNnYtMUxvNzBQUlBWY3ZaVzh6TW5WZ3VJc0FwN284Sm9XMkJWV3N4ZnlWUlkyOUdQN1BXdlJLWHlnenV1N3cxZmxVd3ZlVmJYTTZNLU9yMEtr?oc=5",
+   "ms": 1796165218000,
+   "time": "12/02 06:46"
   }
  ]
 }
