@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 02:43 SGT",
+ "updated": "2026-12-03 02:57 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -33,6 +33,13 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVlNxd2F2VGI4UWZscWFvY204LUxiMGVfRGFxNlI5c3BlNGdGVGlHQnFBUk9UcnFNNXJFc2p2VUtIN1kzQ3h4aEk1X3M3SFZUTFEtZjZaT3BMUm10eUlmQ2lRdDBfMTA3WlJKMTA0TzlFQ2pOdzVGT0hYN1d3X0FCVE5ZOENFNzFlMDZzQ1EzT1BWSmhoeUl5bnNpWC13UDNjdW1XUXhtS253RDdlbzdWVEZB?oc=5",
    "ms": 1796228750000,
    "time": "12/03 00:25"
+  },
+  {
+   "t": "XAU/USD Reclaims $3,600 but Stays Under Fundamental Pressure",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/xauusd-reclaims-3600-but-stays-under-fundamental-pressure-200692750",
+   "ms": 1796228640000,
+   "time": "12/03 00:24"
   },
   {
    "t": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0dLTlRtTzVHT0NiMld0b0lUTEs5WGtEZExsY1VXV25IRHh4QWxZVlZhNTBKOE9nM0FVNzM3TXQ4V21OMkhDYXdMcVdjbDhuNTdKQlJ6dmR4ZVBNTlk5VFJCSktvdjVEc09kTFZNRm9OOHpwWDhRX052aDlnWGU5anl1dENkbE1UM1NweUFJMjZ1bU1Ed0tBODgycTdORU9OVXpmUGpseG9GUWZP?oc=5",
    "ms": 1796213626000,
    "time": "12/02 20:13"
-  },
-  {
-   "t": "Current price of silver as of Wednesday, Dec. 2, 2026",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DTE12SFo0dWdxYnZqeDEtQXdyQTRWVUFIQ09yV0lDcTBzeGoxUU9sc0dSZVVDM3M5NjhNSFpxZGlVb3cwaGpWMnFYYTAwdnJENVd5bXM1eUpHOW5KODhhVFR1V3F2dXZWQW5aLTlnWQ?oc=5",
-   "ms": 1796212800000,
-   "time": "12/02 20:00"
   }
  ]
 }
