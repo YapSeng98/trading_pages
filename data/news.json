@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 15:51 SGT",
+ "updated": "2026-12-02 16:08 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -70,6 +70,13 @@
    "time": "12/02 10:53"
   },
   {
+   "t": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcEVoM21IS29VaHgzLVJ1Z1VtWUdrOE5RcnVCN21JMkw3bUxESmwtdVZzYzNuYnladW1icDZjQlhCVWVSQjdSYndoNkQ3RUxYX0tCOGZnZnAwSWRHN1NabF9tQXNfTnluNWFPXzVfdnk5STlKcW5VcEQzRHE1WmNHT1F5NUVMZ2pPa3djcEhtcEZ1Z0k3QV9CaGZCeDg2NHd4dURQRlpHQXBsZw?oc=5",
+   "ms": 1796178060000,
+   "time": "12/02 10:21"
+  },
+  {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-faces-renewed-selling-pressure-as-us-job-openings-beat-forecasts-200692658",
    "ms": 1796162820000,
    "time": "12/02 06:07"
-  },
-  {
-   "t": "RBI GarZ/LBMA Gold Price PM-31 (AT0000A3V1Z1.VI) options chain",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yY3M0eWhQUlU2ZFowRk9ZU29CNjdXZS1SZFVBVEZnaktXNHI4ak9mOEZiczZWTUVnek95N2ZWMkFTTmU2NWk5VFFGUzFKY1JjWjB6TldOQkFyY09PWFNLbTFvaTlWTzR5MnhZ?oc=5",
-   "ms": 1796161903000,
-   "time": "12/02 05:51"
   }
  ]
 }
