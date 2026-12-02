@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 07:01 SGT",
+ "updated": "2026-12-03 07:15 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold gains $54, silver jumps over 3% despite rising yields, hawkish Fed expectations - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
+   "ms": 1796252045000,
+   "time": "12/03 06:54"
+  },
   {
    "t": "‘We haven't found the bottom': Banyan's Tara Christie says this year's drilling isn't in AurMac's C$3.3 billion study yet",
    "src": "Kitco",
@@ -89,13 +96,6 @@
    "url": "https://www.investing.com/analysis/xauusd-reclaims-3600-but-stays-under-fundamental-pressure-200692750",
    "ms": 1796228640000,
    "time": "12/03 00:24"
-  },
-  {
-   "t": "Is this the floor price finally?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQ1RFeDMwaDlsZGx6ZjE3MmZ5VXg1dDlnTEd4bnVFSHZHX19GUVlQSHRnY1QwbHZmbE1ZSU5uWjZIZ0xvOUt3aXd0Z0NhYXhnNVhrWlNQZTh2a0hscGkxeE1fT3hrRTE1VGZTMThaWlBQdVZhV1liWmxUcEJTZWNPUEgxOU1BNVJOSHR1ajV5MDN6ZVYxM3d4ZlFUWDd3RHgtWU1iaEs2RHJ2MWhldkktU3dfdl9OZTNhRkV3Q214dVRRMmY1MXd0VUhjX2VfZWtranNibDF3SUppVGc?oc=5",
-   "ms": 1796225079000,
-   "time": "12/02 23:24"
   },
   {
    "t": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge",
