@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-02 11:10 SGT",
+ "updated": "2026-12-02 11:23 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold drops as dollar firms; US jobs data in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR1NLQnZqSmVvbDNiZWlqVG9SaEdka0U4U2JneW14dGNMNU5DNXczZFhWam9QR0o2cVkybXVCYUpzU1pIbTJwb05aYTllXzRmN296Z0VyWTQ4dlVaNVk5Y2xIQUhqZF9xV3Nra0JKT0NvUk1tQUxxM0tiUWZqOGVfZzFLLUI4TExnOGVXYTVhSk1fa2lh?oc=5",
+   "ms": 1796181240000,
+   "time": "12/02 11:14"
+  },
   {
    "t": "Gold Price Forecast: XAU/USD stays vulnerable amid bullish US Dollar; ADP eyed",
    "src": "FXStreet",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPX0ZBQUxCZDJFMjBQMS1Xa0E5aVUxZmNJQTBBZWtqZ3QxQ1dEbTFqemZXNE9Ka0RNaVBUaDlMQjhySEExUU5WU2ZneUUwZUctQktEX3IySExnU3J4YmwzZ2YzWFJ1MVVDUDRmVnd6VVVwcERjNFRJTktHd2hDVVJJZzAwTVViekpuVkpXQ2s0M3ZLTmEyWXZNc2lCdXRHSUxmNTA5SE4xcw?oc=5",
    "ms": 1796150361000,
    "time": "12/02 02:39"
-  },
-  {
-   "t": "Why the US Dollar’s Failed Breakout Could Signal More Upside for Gold",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOTRNWGFHeldIMEtIbnlpVHF0M180XzZVTC0wYlk1VzZYV1N4Rzh0b0xvWnE0N2VZb0NsVVZlNVBCZ0VqOFhiRktqUDNoLVVaUVltVzh5YmhpWjNCd0R3V21QVWZONFh2QlRRcmk2cE81NHJIaGlNTHlzQ0JraHFBUF9vRnlQWTFlUFpLRUhwY3JyTjQxTTBNYk16NktldEw2SzYzNlRpczRWeFpJMnFxV2ZkSQ?oc=5",
-   "ms": 1796149597000,
-   "time": "12/02 02:26"
   }
  ]
 }
