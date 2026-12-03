@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 20:46 SGT",
+ "updated": "2026-12-03 20:59 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Tests Key Resistance as Traders Watch for Renewed Selling Pressure",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-tests-key-resistance-as-traders-watch-for-renewed-selling-pressure-200692842",
+   "ms": 1796301060000,
+   "time": "12/03 20:31"
+  },
   {
    "t": "Gold Is Rising Again, but Could the Fed Trigger Another Major Selloff?",
    "src": "Investing.com",
@@ -33,6 +40,13 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
    "ms": 1796295710000,
    "time": "12/03 19:01"
+  },
+  {
+   "t": "Stablecoin demand bolsters dollar, lowers Treasury yields, BIS study shows",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQmlhTmJZZWFsN21IcnhIcTNuQnYzTHJaT1djSndUWVB3N1p3T3pmNEdRVjFhd0VhQ1lFenlWdFhnMk5rdzR3cGhCRGF4WmtGVDctd0tnaHRUVVp4NS1tYVA4V2hhQ0ItdzhoU1AwQ0F6Mm5ESm5pUEVhZXd6OExRTmRyQzhsazZoUzhXY0pmYU5qTGpvd0hhTHJsU01QQzl3VXFOSGJmaDBqc25iVXBMM19ha3k4VE1L?oc=5",
+   "ms": 1796292450000,
+   "time": "12/03 18:07"
   },
   {
    "t": "Gold: Break above $3,700 could unlock $3,840 - Societe Generale",
@@ -70,13 +84,6 @@
    "time": "12/03 14:34"
   },
   {
-   "t": "Northern Star Says Hasn’t Formed View on Latest Gold Fields Bid",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMWFTTDVWaXdFbWVJTE5MUHBoS1Y1OVVHUXZBSks3Q25fZnl1ekp2SVFiQ2V2VUFLbUlWODM3anRvREQxX2NVTlY0bE5OTXl4ejlRZXEyLVl2T2YtYWFRUmdpNlhmUVVLbGQ4cFBtRGFCckM2eHJBYzB0clJyMnZHcms3ZTJVbDRNN2FBejFTNTVBemJqeWowWUVOelM4R0NwUVVXVGU1dWRyUlFhOHlDSVkwdmU?oc=5",
-   "ms": 1796278920000,
-   "time": "12/03 14:22"
-  },
-  {
    "t": "Gold Price Forecast: XAU/USD bulls lack conviction ahead of more US economic data",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUGFhUXFmMTJRbFlnWHpjWTRNeUhGc1lncWN5aGVDU0lYQjBPaGlhNy1xQnZEUWkxUFpPQm5odEIyb1pMNGcxanktekJadkNvcVE3ZGtla09mMUdvT2ctN1l4blZqdkhaRnltOTc4MjdBd0dJcjZ1d1FVcEctRHoxdkZ3UV84R1VaWGJKUjl1LXlYOC05dFJyMWxrNGltUzV6cHRheWw2Z0N3cmhjZE42QVlFTHNlWno5bENHVGU4cTAtTDVWX0E?oc=5",
@@ -98,18 +105,11 @@
    "time": "12/03 09:51"
   },
   {
-   "t": "Gold rebounds above $3,650 as weak US ADP payrolls data tempers rate hike bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeUhiSjB2T29VeThjeTdJbzJQUmpzWVpmNkRvcUNTRlVCdUc0NG1PeXlXMlNtUko4VXNIbzM5SldLRlZYR29MeC1Cc0V3UTJXd0drNFc1dGl1dEF0a0c0REZZb1F5aW42dnlFRGpzVENjbTJEQWJzTkdnUThFWHRkTkVaVTlhSFk5aUpZMmRNd3N3MjNTamY1VFFITXgwMHpxTXhZOTQxbnFMcU9KbVRlZWxrY1pSemZ5Q2IzZA?oc=5",
-   "ms": 1796253357000,
-   "time": "12/03 07:15"
-  },
-  {
-   "t": "Gold gains $54, silver jumps over 3% despite rising yields, hawkish Fed expectations - Kitco PM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
-   "ms": 1796252045000,
-   "time": "12/03 06:54"
+   "t": "Dollar rallies on Fed rate hike bets; holds above 160 yen",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbl90aTdhRXRfaEFDQWdVZjlaN2FxLWcxVU9lOGg5UkItLUVIQUc1OHRkSFlsRDZGVGZSUHU2S1BMYWN4RjRCY0hCWHRYUTNCN2U1T2lka3p3VXRIMmJYUDZYakV2MVZiVHFIVWF2S3N1QlI5SVBjNWk1cWRiM0NkcHZ0a3otQWt0X0c5dEJsVmV0ZlNNQ0ctRVVEeVlIa01OOFYwakNZWQ?oc=5",
+   "ms": 1796258400000,
+   "time": "12/03 08:40"
   }
  ]
 }
