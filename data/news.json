@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 00:50 SGT",
+ "updated": "2026-12-04 01:03 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold rises for a second day even as the US Dollar hits a 21-month high",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSmhyVWFXNWtmbW9xWlJYejdieGdjLUNFSzhISXJiRjZiRWRZZG9IXzJzVkR3dzBLeDVNdzI4ME9oeDNwTjV5eVBXelJNclQxLU1VSmh0STF4by03RFkzcHBkUnE5SWZRLXhFbndXalhNM3hHdFB3NWRDT0xla3VNWXd1akV4TzFqUW8tS2lhUmItV1h0TkVBUF9nak41elZOV24yd1Q0XzRGTTRKZm1GMTJhZXltWUFl?oc=5",
+   "ms": 1796315143000,
+   "time": "12/04 00:25"
+  },
   {
    "t": "The price of gold today, Dec. 3, 2026 — and the best places to buy",
    "src": "CNBC",
@@ -63,13 +70,6 @@
    "time": "12/03 21:39"
   },
   {
-   "t": "US Dollar: Fed data support keeps DXY elevated – BBH",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX08waGloVlQ1dkxpV1NGLVVvZk1OMDZjYmVnUXhmOUxWN2lfVVhlX3hqOVdCUFE5NmJxS2h5TEUwNElhRTA0bjVOaWttbTBDalZmOHlDR2JtUGhqdmdlUDkxSnFyMk8tU293RGVrbjNBT2tpTUdOMERZRjlPRFphTEVqaUdvc1lmT0V5dld6bmVUTjVTV0tj?oc=5",
-   "ms": 1796304316000,
-   "time": "12/03 21:25"
-  },
-  {
    "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-silver-rally-sharply-but-profittaking-risks-threaten-further-gains-200692844",
@@ -98,10 +98,10 @@
    "time": "12/03 20:04"
   },
   {
-   "t": "Four reasons for the rise in Gold: Will it last? Silver outpacing Gold – US NFPs tomorrow [Video]",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPM2lRSjg1U0R5T2I5V0M0ZHVsWkVVemhCbmUxWDZOYWJ0RFZaX2p2UFRMeXQ1TVRvRkhtVEZjZ19neEk3eWY1N1NkQXRnMldfckEtVmFweGJUU0NYV09CSzFPU0ItX2tZUU0zNm5zaTM1YXhsZGU4MEFWLS0wS1RQQ1I3MVVOR2N0RVBZTXRSbS1uZHFpMkdhYmswa3lSWm5kY2JESkVHUjZmTzNPX084WEw4N3U5bFJfN3BTdVBzYzJBTFZYQ3VJRGVBbktFWkYxZ2hoaQ?oc=5",
-   "ms": 1796292049000,
+   "t": "Trump’s AI Rebrand Has Created a New Domain-Name Gold Rush",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalhCUnNaYUlOVDVyWVJJMGxRbUFyMkRUTDl6R3VrQTcycGxfeklrZ2pwV211N1JZYUkyQW9MaHduYVNmSUNZRlJPTEdSNnRhY1BTMlFBLTlxZmRDdTAwekRUTFR5aC1FLVRId2p0SjRJU2JGNVdXYW1yeU1uZ2M3YUgxVW43bl83Z2ZVOG5IWWYydDlIZ3BTcnpWeVpLZ3BiS18zRFFTRDJvQk9vTGJaRHNENA?oc=5",
+   "ms": 1796292002000,
    "time": "12/03 18:00"
   },
   {

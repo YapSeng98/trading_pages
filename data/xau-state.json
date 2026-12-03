@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 00:09 SGT",
+ "updated": "2026-12-04 01:03 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3749.6,
- "priceTime": "2026-12-04 00:00 SGT",
+ "price": 3738.6,
+ "priceTime": "2026-12-04 01:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3655.1,
   "high": 3778,
   "low": 3637.6,
-  "changeFromPrevClose": 90,
-  "changePct": 2.46,
+  "changeFromPrevClose": 79,
+  "changePct": 2.16,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-03 15:00 SGT",
-   "rsi": 68.3,
-   "atr": 25.21,
-   "ema20": 3698.7,
-   "ema50": 3665.7,
-   "ema200": 3656.4,
+   "rsi": 64.2,
+   "atr": 25.61,
+   "ema20": 3702.5,
+   "ema50": 3668.6,
+   "ema200": 3657.2,
    "emaOrder": "多头排列",
    "range": {
     "top": 3778,
     "bottom": 3630.3,
-    "positionPct": 81
+    "positionPct": 73
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3679.7,
-    "barsAgo": 9
+    "barsAgo": 10
    },
    "turnsUpAbove": null,
    "turnsDownBelow": 3637.6
@@ -200,28 +200,33 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-02 16:30 SGT",
-   "rsi": 56.2,
-   "atr": 15.37,
-   "ema20": 3746,
-   "ema50": 3715.7,
-   "ema200": 3664.2,
-   "emaOrder": "多头排列",
+   "rsi": 49.2,
+   "atr": 14.74,
+   "ema20": 3746.3,
+   "ema50": 3720.4,
+   "ema200": 3667.5,
+   "emaOrder": "交错",
    "range": {
     "top": 3778,
     "bottom": 3647.7,
-    "positionPct": 78
+    "positionPct": 70
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向上",
     "level": 3690.2,
-    "barsAgo": 24
+    "barsAgo": 28
    },
-   "turnsUpAbove": 3778,
+   "turnsUpAbove": 3771.9,
    "turnsDownBelow": 3735.2
   }
  ],
  "resistance": [
+  {
+   "price": 3742.7,
+   "what": "1小时双底目标",
+   "strength": 1
+  },
   {
    "price": 3778,
    "what": "4小时区间顶、1小时区间顶、1小时近期小高点",
@@ -240,11 +245,6 @@
   {
    "price": 3869.1,
    "what": "日线向下突破位",
-   "strength": 1
-  },
-  {
-   "price": 3941.5,
-   "what": "周线向下突破位",
    "strength": 1
   }
  ],
