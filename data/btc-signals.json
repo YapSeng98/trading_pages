@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796281200000,
- "a3": 0,
- "a5": 0,
- "open": null,
- "nextId": 18,
+ "lastChecked": 1796284800000,
+ "a3": -1,
+ "a5": -1,
+ "open": 18,
+ "nextId": 19,
  "signals": [
   {
    "id": 1,
@@ -269,6 +269,19 @@
    "exitPrice": 59778.64,
    "nights": 0,
    "R": -1
+  },
+  {
+   "id": 18,
+   "time": "2026-12-03 16:00 SGT",
+   "ms": 1796284800000,
+   "side": "做空",
+   "entry": 56173.55,
+   "stop": 58178.24,
+   "target": 50159.48,
+   "risk": 2004.69,
+   "atr": 668.23,
+   "spread": 16.85,
+   "status": "open"
   }
  ],
  "events": [
@@ -427,16 +440,22 @@
    "time": "2026-12-01 20:00 SGT",
    "type": "ended",
    "text": "三个大周期不再同向"
+  },
+  {
+   "ms": 1796284800000,
+   "time": "2026-12-03 16:00 SGT",
+   "type": "go",
+   "text": "信号 #18：做空 56,173.6"
   }
  ],
  "summary": {
-  "signals": 17,
-  "taken": 6,
+  "signals": 18,
+  "taken": 7,
   "closed": 6,
   "wins": 3,
   "totalR": 5.79,
   "avgR": 0.97,
-  "open": 0
+  "open": 1
  },
  "changes": [
   {
@@ -1912,12 +1931,23 @@
    "level": 59679.06,
    "a3": 0,
    "a5": 0
+  },
+  {
+   "ms": 1796284800000,
+   "time": "2026-12-03 16:00 SGT",
+   "tf": "4H",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 56173.55,
+   "level": 57873,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
   "W": "bearish",
   "D": "bearish",
-  "4H": "bullish",
+  "4H": "bearish",
   "1H": "bearish",
   "15M": "bearish"
  },
@@ -1927,10 +1957,10 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": null,
-    "nextId": 6,
+    "open": 6,
+    "nextId": 7,
     "skipped": 12,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2031,23 +2061,38 @@
       "exitPrice": 59778.64,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 6,
+      "time": "2026-12-03 16:00 SGT",
+      "ms": 1796284800000,
+      "side": "做空",
+      "entry": 56173.55,
+      "stop": 58178.24,
+      "initStop": 58178.24,
+      "target": null,
+      "risk": 2004.69,
+      "spread": 16.85,
+      "best": 56173.55,
+      "day": 20790,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 5,
+     "taken": 6,
      "closed": 5,
      "wins": 2,
      "totalR": 6.59,
      "avgR": 1.32,
-     "open": 0
+     "open": 1
     }
    },
    "noW": {
     "name": "不看周线，目标 3R",
-    "open": null,
-    "nextId": 8,
+    "open": 8,
+    "nextId": 9,
     "skipped": 11,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2188,23 +2233,38 @@
       "exitPrice": 59778.64,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 8,
+      "time": "2026-12-03 16:00 SGT",
+      "ms": 1796284800000,
+      "side": "做空",
+      "entry": 56173.55,
+      "stop": 58178.24,
+      "initStop": 58178.24,
+      "target": 50159.48,
+      "risk": 2004.69,
+      "spread": 16.85,
+      "best": 56173.55,
+      "day": 20790,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 7,
+     "taken": 8,
      "closed": 7,
      "wins": 4,
      "totalR": 8.73,
      "avgR": 1.25,
-     "open": 0
+     "open": 1
     }
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": null,
-    "nextId": 7,
+    "open": 7,
+    "nextId": 8,
     "skipped": 12,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2325,15 +2385,30 @@
       "exitPrice": 59778.64,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 7,
+      "time": "2026-12-03 16:00 SGT",
+      "ms": 1796284800000,
+      "side": "做空",
+      "entry": 56173.55,
+      "stop": 58178.24,
+      "initStop": 58178.24,
+      "target": null,
+      "risk": 2004.69,
+      "spread": 16.85,
+      "best": 56173.55,
+      "day": 20790,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 6,
+     "taken": 7,
      "closed": 6,
      "wins": 3,
      "totalR": 6.71,
      "avgR": 1.12,
-     "open": 0
+     "open": 1
     }
    }
   }
