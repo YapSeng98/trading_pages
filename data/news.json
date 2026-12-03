@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 15:07 SGT",
+ "updated": "2026-12-03 15:21 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,18 @@
  ],
  "items": [
   {
-   "t": "EXCLUSIVE: Indian lenders seek RBI relief as gold price slump strains borrowers, sources say",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbHdVQ19PREV2WUUyNlR2TTBfM3hWbXhMTTNoSXRyMUJZNkJJMUdqd0Q5OHpiV1dGQ2xSWFVpVWpMaExpajFxZ3c3eGV4aHU4ZlBNYVdwMGJzNG1reE1oSnhoXy1OX0hvRmU2NTRCcTVxUW9pb3l3UDczeEZQUjhlVTY0dFhjUmZVVlVMVFVOVHBVLXg1ZW9pdWNCcXpfMHdxYkpnN3RKTmI2ZGRqRFNRbEtUSDcxN1BFVVdsS2FtUFpTWjQ?oc=5",
-   "ms": 1796279640000,
-   "time": "12/03 14:34"
+   "t": "Gold’s Rebound Faces a $3,746 Test Ahead of the Fed",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-rebound-faces-a-3746-test-ahead-of-the-fed-200692805",
+   "ms": 1796281620000,
+   "time": "12/03 15:07"
+  },
+  {
+   "t": "Gold slips after gains as investors await fresh U.S. jobs data By Investing.com",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdlk0eUJTZExUQkpKQVhpNkhJdVAzR3pjRmNlekcwcVU3dkVQX2dmeHpNM2Z2Y0JnbnBMMmNjc041d0h6bmJNS3NqMGRJcWNTQ1Rzci03ZktuWjIxZ2RqVDNadHZaWFpzVFVCSUItd24tdi1vRnRJS1RmZGU1Nkk1OWd3azRpYWdZVzAtd0lheEt3R3BCNE9fdnhPXy1kbUhJcVlIcWdhMVFRVTA1V0YwZ2dVQndUZER3amRURF9xMEFFRV90VndGNFZudVhhZw?oc=5",
+   "ms": 1796277182000,
+   "time": "12/03 13:53"
   },
   {
    "t": "Gold Rises As Softer US Jobs Data Ease Fears Of Interest Rates Staying Elevated By Kedia Advisory",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNaFRkMWZrTTNEUzlQTjNNUTVYcE5Mbjh4YkwtUk9CclczaFRTeWhELU1YdlhKMC01aFpBalhnQVQ3RTcyYkkzWVdNd3lJWnN5X01wcC1VRFdZbWp2LWJTVWNJMGtKcGtjWkQ4bjQ4a3Nqb1RuTGluZG5NNDI4MHJnNEF3YXVMWEpubUlJdWtaNnNwVHNSbzBLWVdTTTVwM1ljV0I5M0I2MU9OQnFFS0FTME5HMFJValV5Q0E?oc=5",
    "ms": 1796244739000,
    "time": "12/03 04:52"
-  },
-  {
-   "t": "First Mining Gold at precious metals conference: permits, plans and upside",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdG1zVEVFajVDTGZ2WnBZQ3ZXNmg4ZEZsRW4yUGY4RkxoWUljWnRvcmJSZzdMdW5VckZqMkRpN2h3QmVOV3liZjVJWHItMHFnbzc1WndPcWlkSlprVjl2LTJKdFlXSTFKTHVkM0JVX0hRdzY4SVh6RU03NzFGZWZmc1Y0NS1EVkNoTEtLbk44NjNkY0hqSUdIVGRDZGtEbndQSzR0Q0dmajNTR2NaMFZWX0JtS2xHTUozWndwTmZwRUgxR1paTGZz?oc=5",
-   "ms": 1796243884000,
-   "time": "12/03 04:38"
   }
  ]
 }
