@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 13:33 SGT",
+ "updated": "2026-12-03 13:46 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Northern Star Says Hasn’t Formed View on Latest Gold Fields Bid",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMWFTTDVWaXdFbWVJTE5MUHBoS1Y1OVVHUXZBSks3Q25fZnl1ekp2SVFiQ2V2VUFLbUlWODM3anRvREQxX2NVTlY0bE5OTXl4ejlRZXEyLVl2T2YtYWFRUmdpNlhmUVVLbGQ4cFBtRGFCckM2eHJBYzB0clJyMnZHcms3ZTJVbDRNN2FBejFTNTVBemJqeWowWUVOelM4R0NwUVVXVGU1dWRyUlFhOHlDSVkwdmU?oc=5",
+   "ms": 1796272860000,
+   "time": "12/03 12:41"
+  },
   {
    "t": "Gold bulls seem hesitant as USD buying remains unabated amid Fed hike bets and Iran risks",
    "src": "FXStreet",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeklUMDk0cUZBR1NRSnM2WDMwamluX1AxR0RLWFZSWjFncUNqMEFyN0ZKb1Q0VEtUSGdiT0txand6eHBMQkVKQnljci03RFNha3IyYzcwSi12Q2dLRGNBR3NKenE2Z1p5ZjIxalZPdmtpS2lxeWFmWVpRSVF5MnFlRlJBZlBRTDRhQk1ULWFPQ1pVa3hZeDZjSEJNVkwyU2p5d0lB?oc=5",
    "ms": 1796238586000,
    "time": "12/03 03:09"
-  },
-  {
-   "t": "Gold: Recovery gains traction despite Fed hike risks – TD Securities",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPckJOQXcxM25DaThqeEtjM1JWWDV4S1g2dk1PQXdlcHRVMG1ZM1RCOUtuX1dvQW9NUDdpNklHRWZkUW1JVnE0VXFOZjNZQjZkYXc4RnFMWEpfQ1g0bDNYQl9KWFBBcUdhM294VHJ0blJ0RHhNckxQWTJxbkJlSFpWUmNhOVlGb293cG90Z1dmTGtzenY3b1JCWjdycVFxREx3YkR0Zi0zTkpCNVF6?oc=5",
-   "ms": 1796234686000,
-   "time": "12/03 02:04"
   }
  ]
 }
