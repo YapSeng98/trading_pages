@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 03:46 SGT",
+ "updated": "2026-12-04 04:40 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3762.4,
- "priceTime": "2026-12-04 03:45 SGT",
+ "price": 3748.7,
+ "priceTime": "2026-12-04 04:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3655.1,
   "high": 3778,
   "low": 3637.6,
-  "changeFromPrevClose": 102.9,
-  "changePct": 2.81,
+  "changeFromPrevClose": 89.2,
+  "changePct": 2.44,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-03 15:00 SGT",
-   "rsi": 67.5,
-   "atr": 24.31,
-   "ema20": 3711.8,
-   "ema50": 3675.1,
-   "ema200": 3659.1,
+   "rsi": 67.7,
+   "atr": 23.45,
+   "ema20": 3716.1,
+   "ema50": 3678.3,
+   "ema200": 3660.1,
    "emaOrder": "多头排列",
    "range": {
     "top": 3778,
     "bottom": 3630.3,
-    "positionPct": 85
+    "positionPct": 86
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3679.7,
-    "barsAgo": 12
+    "barsAgo": 13
    },
    "turnsUpAbove": 3778,
    "turnsDownBelow": 3637.6
@@ -200,22 +200,22 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-02 16:30 SGT",
-   "rsi": 59.9,
-   "atr": 10.96,
-   "ema20": 3750.8,
-   "ema50": 3731.6,
-   "ema200": 3676.2,
-   "emaOrder": "多头排列",
+   "rsi": 50.3,
+   "atr": 10.75,
+   "ema20": 3751.4,
+   "ema50": 3734.1,
+   "ema200": 3678.5,
+   "emaOrder": "交错",
    "range": {
     "top": 3778,
     "bottom": 3647.7,
-    "positionPct": 88
+    "positionPct": 78
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向上",
     "level": 3690.2,
-    "barsAgo": 39
+    "barsAgo": 42
    },
    "turnsUpAbove": 3771.9,
    "turnsDownBelow": 3737.4
@@ -244,8 +244,8 @@
   },
   {
    "price": 3869.1,
-   "what": "日线向下突破位、1小时牛旗目标",
-   "strength": 2
+   "what": "日线向下突破位",
+   "strength": 1
   }
  ],
  "support": [
