@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 23:15 SGT",
+ "updated": "2026-12-03 23:28 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -10,8 +10,8 @@
    "t": "Gold Breaks $3,740: Genuine Rally or Pre-Fed Pause?",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObjZVQXNDcWl2b3JUN2gtZjl6SHM1cFh5aUZOYlJ6MFlVS3cwZGQ5dmlnZEJxREcteE9Bck11azc0djM5YkEyelJkNHpORDVrWjZQeHZvSzZ5YVA1UVlzNlhpNzFhbTl1VmZiTFVEbS1qX0JhOUYyOHlIT3lSelZLZmJXa3UxcXQwd0I1WkRtMVlsUVhZQmc?oc=5",
-   "ms": 1796307300000,
-   "time": "12/03 22:15"
+   "ms": 1796307785000,
+   "time": "12/03 22:23"
   },
   {
    "t": "Gold hits two-week high amid risk aversion, US employment data in focus",
@@ -33,6 +33,20 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSTg1T3g0a0d6d0xaWXg5OW1fcnhuNEdyMU5kclU2THBIZnlqdDBFYzBlYVZ3TERnWG1ydWZRdnA3NkhIbzdaTTFyeXBiLWpRTkNWUEI4OUlRWjYtMHl0dGZkT1B0blZHN0tva1FSc0VveG5RU0xYUm9xQlNSdnJYM3NZYTdUNTZlalhJR1lDbW1uQnpkaWRDZm1vaFhIRl81dzdzMW9KT3RETkZOcWJQUzdsNlNEaGE5?oc=5",
    "ms": 1796305520000,
    "time": "12/03 21:45"
+  },
+  {
+   "t": "US Initial Jobless Claims dropped to 181K last week",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObkV2TVNkLWE5blZBUlBrZzM3RWFQVTQxX0pBOTB6YkZVZjRVMUpwcF9JUGp6ZkZXY3hWSW8za19OckdzOGVLRWdQMmRpOGtBNTJWdXpJd0ExZC1kWjhYdTF2U3A0MFBtMW9pRXA4ckV2cHJVTWk0ekhZZkx6bkxfeTdHMVczbURHSUxYdjVGTzY4LThkYjM5UGlB?oc=5",
+   "ms": 1796305173000,
+   "time": "12/03 21:39"
+  },
+  {
+   "t": "US Dollar: Fed data support keeps DXY elevated – BBH",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX08waGloVlQ1dkxpV1NGLVVvZk1OMDZjYmVnUXhmOUxWN2lfVVhlX3hqOVdCUFE5NmJxS2h5TEUwNElhRTA0bjVOaWttbTBDalZmOHlDR2JtUGhqdmdlUDkxSnFyMk8tU293RGVrbjNBT2tpTUdOMERZRjlPRFphTEVqaUdvc1lmT0V5dld6bmVUTjVTV0tj?oc=5",
+   "ms": 1796304316000,
+   "time": "12/03 21:25"
   },
   {
    "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
@@ -61,13 +75,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
    "ms": 1796295710000,
    "time": "12/03 19:01"
-  },
-  {
-   "t": "Trump’s AI Rebrand Has Created a New Domain-Name Gold Rush",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalhCUnNaYUlOVDVyWVJJMGxRbUFyMkRUTDl6R3VrQTcycGxfeklrZ2pwV211N1JZYUkyQW9MaHduYVNmSUNZRlJPTEdSNnRhY1BTMlFBLTlxZmRDdTAwekRUTFR5aC1FLVRId2p0SjRJU2JGNVdXYW1yeU1uZ2M3YUgxVW43bl83Z2ZVOG5IWWYydDlIZ3BTcnpWeVpLZ3BiS18zRFFTRDJvQk9vTGJaRHNENA?oc=5",
-   "ms": 1796292002000,
-   "time": "12/03 18:00"
   },
   {
    "t": "Gold seems vulnerable below $3,700 amid bullish USD, Fed hike bets",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbHdVQ19PREV2WUUyNlR2TTBfM3hWbXhMTTNoSXRyMUJZNkJJMUdqd0Q5OHpiV1dGQ2xSWFVpVWpMaExpajFxZ3c3eGV4aHU4ZlBNYVdwMGJzNG1reE1oSnhoXy1OX0hvRmU2NTRCcTVxUW9pb3l3UDczeEZQUjhlVTY0dFhjUmZVVlVMVFVOVHBVLXg1ZW9pdWNCcXpfMHdxYkpnN3RKTmI2ZGRqRFNRbEtUSDcxN1BFVVdsS2FtUFpTWjQ?oc=5",
    "ms": 1796279640000,
    "time": "12/03 14:34"
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD bulls lack conviction ahead of more US economic data",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUGFhUXFmMTJRbFlnWHpjWTRNeUhGc1lncWN5aGVDU0lYQjBPaGlhNy1xQnZEUWkxUFpPQm5odEIyb1pMNGcxanktekJadkNvcVE3ZGtla09mMUdvT2ctN1l4blZqdkhaRnltOTc4MjdBd0dJcjZ1d1FVcEctRHoxdkZ3UV84R1VaWGJKUjl1LXlYOC05dFJyMWxrNGltUzV6cHRheWw2Z0N3cmhjZE42QVlFTHNlWno5bENHVGU4cTAtTDVWX0E?oc=5",
-   "ms": 1796269621000,
-   "time": "12/03 11:47"
   }
  ]
 }
