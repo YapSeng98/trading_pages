@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 03:59 SGT",
+ "updated": "2026-12-04 04:26 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -42,6 +42,13 @@
    "time": "12/03 23:25"
   },
   {
+   "t": "United States: Payrolls seen rising by 130k in November - Societe Generale",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTTF3TUlQS3pxaWl0T1k2R056eEdKZk1yd3h0TUh4bzdIMDYtQjNhX2lNUTVaZ3dUNThteUhzVHctVzBhR1BRa0hOZ3JIWjFyQkxQdFQ4cVZUN3N2YllQcDM3MTVWQVZfSnNBQ2I0M2hFeFNCRXZkXzRGY0tLS0lOSnZoWURKQllCWnlwNUJFeGJadTk1NFFUWl9JOFM0SzZzVUZrZG9YZnZzM1F5cUJXdU8xT08?oc=5",
+   "ms": 1796311140000,
+   "time": "12/03 23:19"
+  },
+  {
    "t": "Gold rises to $3,765/oz after ISM Services PMI improves to 55.8 in November",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNFZlSHVyUnoyenRadHFWd2hIU3kxdjJ0RWk0SWNxeHdScEREOTRrUjFreFhOcFJTb2JIM043WkNtY3JXMEszVXlCdDczTUctbHJoWE9RbDc3UjdZengzOTVRLXA1MmFXV2lkekpoVnplX2lxYnJqYWp1YWdlVTBVY2hyTnlvdEtvaWFRaHZxWUZqLUxNUm9ZOGY4cFZ1RTZDMi13aUpFWkNraU9a?oc=5",
@@ -77,6 +84,20 @@
    "time": "12/03 21:45"
   },
   {
+   "t": "US Initial Jobless Claims dropped to 181K last week",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObkV2TVNkLWE5blZBUlBrZzM3RWFQVTQxX0pBOTB6YkZVZjRVMUpwcF9JUGp6ZkZXY3hWSW8za19OckdzOGVLRWdQMmRpOGtBNTJWdXpJd0ExZC1kWjhYdTF2U3A0MFBtMW9pRXA4ckV2cHJVTWk0ekhZZkx6bkxfeTdHMVczbURHSUxYdjVGTzY4LThkYjM5UGlB?oc=5",
+   "ms": 1796305173000,
+   "time": "12/03 21:39"
+  },
+  {
+   "t": "US Dollar: Fed data support keeps DXY elevated – BBH",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX08waGloVlQ1dkxpV1NGLVVvZk1OMDZjYmVnUXhmOUxWN2lfVVhlX3hqOVdCUFE5NmJxS2h5TEUwNElhRTA0bjVOaWttbTBDalZmOHlDR2JtUGhqdmdlUDkxSnFyMk8tU293RGVrbjNBT2tpTUdOMERZRjlPRFphTEVqaUdvc1lmT0V5dld6bmVUTjVTV0tj?oc=5",
+   "ms": 1796304316000,
+   "time": "12/03 21:25"
+  },
+  {
    "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-silver-rally-sharply-but-profittaking-risks-threaten-further-gains-200692844",
@@ -89,27 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-tests-key-resistance-as-traders-watch-for-renewed-selling-pressure-200692842",
    "ms": 1796301060000,
    "time": "12/03 20:31"
-  },
-  {
-   "t": "Gold prices today, Thursday, December 3, 2026: Gold prices firm ahead of tomorrow's employment report",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOYmhPdVRuanlHVXRQVU5NMG4tVktSR29CNTd0TUxtaFZvWTFpMHBZYlNGaUFweThBbkNUVXphd0NPVVV6Nk5KY29HYXhPR0JKckRUMkdJWXlEWlQwb1dDNmxvM0RsS2lRdHEtYndZbmJxS091T0paTTc5VHd2TkNDUHJRdHo0VHJkbzdoS2ZOTjEyazNmeWFuNGVZbloxS0JIdjBweGthZnhINFQ3bzJWeHBGRmd6Z3RQVHVscWNMVUFLbWJzaW9COHlfN1MwR3VMNmZ4YU5lSnhYUmJ3aWFFM0M3M1p3dGZfUWpwTll4Ujc2b3FfeFVxRVJWc3RUUkpWSlE?oc=5",
-   "ms": 1796300349000,
-   "time": "12/03 20:19"
-  },
-  {
-   "t": "Trafigura Bets on New Congo Gold Mine in Region Battling Ebola",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObkxjVy1yajJmdDVSdjQ3aVJHS1JVa1gwNVZVaHZKZWt1SHJvUzFfUjFVaEJveERkbFlxN1hvc2hHbzdmUEd3WmNfVExjRlUtdFA2TGxKTmdqSHJHdnF5TkhjazJqbDhUWExRanpZZ0J0ZEs2SlJUVDBnZXlWZnU3OUZnUmFCT1U3c2VvZWRNck1kUC11ZGNQTWhKYXlwS3lGd1hXUGZsNjRTU2pEcW96QlJGZw?oc=5",
-   "ms": 1796299980000,
-   "time": "12/03 20:13"
-  },
-  {
-   "t": "Gold Is Rising Again, but Could the Fed Trigger Another Major Selloff?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-is-rising-again-but-could-the-fed-trigger-another-major-selloff-200692840",
-   "ms": 1796299440000,
-   "time": "12/03 20:04"
   }
  ]
 }
