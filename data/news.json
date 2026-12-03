@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 18:03 SGT",
+ "updated": "2026-12-03 18:07 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
+   "ms": 1796286998000,
+   "time": "12/03 16:36"
+  },
   {
    "t": "Gold bulls seem uncommitted below $3,700 amid firmer USD",
    "src": "FXStreet",
@@ -56,11 +63,18 @@
    "time": "12/03 11:47"
   },
   {
-   "t": "Gold holds steady as focus shifts to US payrolls report",
+   "t": "Gold extends gains as markets brace for key US jobs report",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
    "ms": 1796265180000,
    "time": "12/03 10:33"
+  },
+  {
+   "t": "Northern Star says no view yet on Gold Fields' revised $25.6 billion offer",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWkV6a0RucHE0UjVFNG8wS093TjYxV3g2OHhhbFY2OVBvRS1mcFpaUVVlLWppTHNMWWtMTV9weC1XRG9lLXlETkI3d01WdVdjLUdBQl9WR1FVVk9MTGczYkRXVktHOGNYSXQ4NEVWR0F5Y19BVjR0a2tRSkdGWmMtcFJrNk9Hdl9CZVhCaC1ZT2xMWThDY2VjaUVabEg1RUZTazhOXzNvOHg3MFNNeW1wQzFCSjRjVUw0b2hCVW0tbTU?oc=5",
+   "ms": 1796262660000,
+   "time": "12/03 09:51"
   },
   {
    "t": "Gold rebounds above $3,650 as weak US ADP payrolls data tempers rate hike bets",
@@ -77,39 +91,25 @@
    "time": "12/03 06:54"
   },
   {
+   "t": "‘We haven't found the bottom': Banyan's Tara Christie says this year's drilling isn't in AurMac's C$3.3 billion study yet",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN2N2ZHVEbXhySE1kUWlZdUlWeVBJUlVCWU5ORDV3Z0czcnBRMXROamE0UGdOdkNKUk5KRHEyaUg4bnYwSlBjZmpZMm5qYW1KWFZkRGM2ZFpsN1A4dGNKdUp2blJ5bVVHd2JYd2M0QVpJMnFFbGktaGhDcUZ0TTRmZ1puY1VaZmpxSmJRc3Q4djVBNEhlVl9aaEhDN1UzckR6Uk4xN0Zrcy13eExMMVRsRDBPQ0RqQQ?oc=5",
+   "ms": 1796248364000,
+   "time": "12/03 05:52"
+  },
+  {
+   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
+   "ms": 1796246138000,
+   "time": "12/03 05:15"
+  },
+  {
    "t": "Gold’s Hormuz Haven Rally Faces a Major Test From Rising Treasury Yields",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/golds-hormuz-haven-rally-faces-a-major-test-from-rising-treasury-yields-200692793",
    "ms": 1796245200000,
    "time": "12/03 05:00"
-  },
-  {
-   "t": "Gold slides as market liquidity evaporates, but U.S. and China currency debasement will supercharge it – Sprott’s Paul Wong",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNaFRkMWZrTTNEUzlQTjNNUTVYcE5Mbjh4YkwtUk9CclczaFRTeWhELU1YdlhKMC01aFpBalhnQVQ3RTcyYkkzWVdNd3lJWnN5X01wcC1VRFdZbWp2LWJTVWNJMGtKcGtjWkQ4bjQ4a3Nqb1RuTGluZG5NNDI4MHJnNEF3YXVMWEpubUlJdWtaNnNwVHNSbzBLWVdTTTVwM1ljV0I5M0I2MU9OQnFFS0FTME5HMFJValV5Q0E?oc=5",
-   "ms": 1796244739000,
-   "time": "12/03 04:52"
-  },
-  {
-   "t": "Gold defies 5% US Treasury yields as ADP miss lifts Bullion",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeklUMDk0cUZBR1NRSnM2WDMwamluX1AxR0RLWFZSWjFncUNqMEFyN0ZKb1Q0VEtUSGdiT0txand6eHBMQkVKQnljci03RFNha3IyYzcwSi12Q2dLRGNBR3NKenE2Z1p5ZjIxalZPdmtpS2lxeWFmWVpRSVF5MnFlRlJBZlBRTDRhQk1ULWFPQ1pVa3hZeDZjSEJNVkwyU2p5d0lB?oc=5",
-   "ms": 1796238586000,
-   "time": "12/03 03:09"
-  },
-  {
-   "t": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ0lnbTlUODJyLXV6c1FQcHdpTjRjeHRWSUFVbXZsOUEtMFhzSmpSUDRvYzU5SllLR3NrR0RCN1lCdUpuZi1NV0l0RW0zS1gtcmhMMVY2T1pPdHNCTkFWQlM3V0pqMUdxc0tra3pURjZuZFM4N25kRERyYmdEdVczM1QtTURnd180dGlNZ2tDX2VmcEpnNnRnTHRrQzQyYnFKU0UzYUpEdEtBVjdhcHRfSm5SQ0dBTjNj?oc=5",
-   "ms": 1796234368000,
-   "time": "12/03 01:59"
-  },
-  {
-   "t": "Gold price gains as soft jobs data eases higher-for-longer rates outlook",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
-   "ms": 1796233896000,
-   "time": "12/03 01:51"
   }
  ]
 }
