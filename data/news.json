@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 10:24 SGT",
+ "updated": "2026-12-03 10:38 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold holds modest gains as softer U.S. jobs data temper Fed tightening concerns",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdlk0eUJTZExUQkpKQVhpNkhJdVAzR3pjRmNlekcwcVU3dkVQX2dmeHpNM2Z2Y0JnbnBMMmNjc041d0h6bmJNS3NqMGRJcWNTQ1Rzci03ZktuWjIxZ2RqVDNadHZaWFpzVFVCSUItd24tdi1vRnRJS1RmZGU1Nkk1OWd3azRpYWdZVzAtd0lheEt3R3BCNE9fdnhPXy1kbUhJcVlIcWdhMVFRVTA1V0YwZ2dVQndUZER3amRURF9xMEFFRV90VndGNFZudVhhZw?oc=5",
+   "ms": 1796264563000,
+   "time": "12/03 10:22"
+  },
   {
    "t": "Gold rebounds above $3,650 as weak US ADP payrolls data tempers rate hike bets",
    "src": "FXStreet",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/xauusd-reclaims-3600-but-stays-under-fundamental-pressure-200692750",
    "ms": 1796228640000,
    "time": "12/03 00:24"
-  },
-  {
-   "t": "British Pound clings to 1.3000 as BoE hawks offset Fed bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcm9ISHlPS3ZCQ285YjVYMDJGZnlfMGxrUkdHYXdOTG5Talk5SFVYazk4bS05SEQySVVQazliWEgxY3B6NDIwZUVtTG1RYjRGTktObDd2Q25HcndUa21DMldJeWpmYlBvd2pDY1BPQ1Y5cUNfMC1GYnhnOXc1bFAtNTR4RUtxU3FfdFVtZVQzbkZ5aHM2NXR1TzQ0dmhETjhoTVJV?oc=5",
-   "ms": 1796225996000,
-   "time": "12/02 23:39"
   }
  ]
 }
