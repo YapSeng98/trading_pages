@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 11:05 SGT",
+ "updated": "2026-12-03 11:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdlk0eUJTZExUQkpKQVhpNkhJdVAzR3pjRmNlekcwcVU3dkVQX2dmeHpNM2Z2Y0JnbnBMMmNjc041d0h6bmJNS3NqMGRJcWNTQ1Rzci03ZktuWjIxZ2RqVDNadHZaWFpzVFVCSUItd24tdi1vRnRJS1RmZGU1Nkk1OWd3azRpYWdZVzAtd0lheEt3R3BCNE9fdnhPXy1kbUhJcVlIcWdhMVFRVTA1V0YwZ2dVQndUZER3amRURF9xMEFFRV90VndGNFZudVhhZw?oc=5",
    "ms": 1796264563000,
    "time": "12/03 10:22"
+  },
+  {
+   "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
+   "ms": 1796256780000,
+   "time": "12/03 08:13"
   },
   {
    "t": "Gold rebounds above $3,650 as weak US ADP payrolls data tempers rate hike bets",
@@ -77,6 +84,13 @@
    "time": "12/03 03:09"
   },
   {
+   "t": "Gold: Recovery gains traction despite Fed hike risks – TD Securities",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPckJOQXcxM25DaThqeEtjM1JWWDV4S1g2dk1PQXdlcHRVMG1ZM1RCOUtuX1dvQW9NUDdpNklHRWZkUW1JVnE0VXFOZjNZQjZkYXc4RnFMWEpfQ1g0bDNYQl9KWFBBcUdhM294VHJ0blJ0RHhNckxQWTJxbkJlSFpWUmNhOVlGb293cG90Z1dmTGtzenY3b1JCWjdycVFxREx3YkR0Zi0zTkpCNVF6?oc=5",
+   "ms": 1796234686000,
+   "time": "12/03 02:04"
+  },
+  {
    "t": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ0lnbTlUODJyLXV6c1FQcHdpTjRjeHRWSUFVbXZsOUEtMFhzSmpSUDRvYzU5SllLR3NrR0RCN1lCdUpuZi1NV0l0RW0zS1gtcmhMMVY2T1pPdHNCTkFWQlM3V0pqMUdxc0tra3pURjZuZFM4N25kRERyYmdEdVczM1QtTURnd180dGlNZ2tDX2VmcEpnNnRnTHRrQzQyYnFKU0UzYUpEdEtBVjdhcHRfSm5SQ0dBTjNj?oc=5",
@@ -91,25 +105,11 @@
    "time": "12/03 01:51"
   },
   {
-   "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnU2dTNUduLWh4WmxVQy1ndS1jN01abVlCeTNTMnFMbFdmS1d6TnFCekxTZVlXNGtKdnNRN3plT00yZm5LQmh6Rg?oc=5",
-   "ms": 1796230520000,
-   "time": "12/03 00:55"
-  },
-  {
    "t": "Northern Star Is Said to Mull Rejecting Gold Fields’ New Offer",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVlNxd2F2VGI4UWZscWFvY204LUxiMGVfRGFxNlI5c3BlNGdGVGlHQnFBUk9UcnFNNXJFc2p2VUtIN1kzQ3h4aEk1X3M3SFZUTFEtZjZaT3BMUm10eUlmQ2lRdDBfMTA3WlJKMTA0TzlFQ2pOdzVGT0hYN1d3X0FCVE5ZOENFNzFlMDZzQ1EzT1BWSmhoeUl5bnNpWC13UDNjdW1XUXhtS253RDdlbzdWVEZB?oc=5",
    "ms": 1796228750000,
    "time": "12/03 00:25"
-  },
-  {
-   "t": "XAU/USD Reclaims $3,600 but Stays Under Fundamental Pressure",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/xauusd-reclaims-3600-but-stays-under-fundamental-pressure-200692750",
-   "ms": 1796228640000,
-   "time": "12/03 00:24"
   }
  ]
 }
