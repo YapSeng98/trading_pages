@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 20:59 SGT",
+ "updated": "2026-12-03 21:13 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -42,11 +42,11 @@
    "time": "12/03 19:01"
   },
   {
-   "t": "Stablecoin demand bolsters dollar, lowers Treasury yields, BIS study shows",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQmlhTmJZZWFsN21IcnhIcTNuQnYzTHJaT1djSndUWVB3N1p3T3pmNEdRVjFhd0VhQ1lFenlWdFhnMk5rdzR3cGhCRGF4WmtGVDctd0tnaHRUVVp4NS1tYVA4V2hhQ0ItdzhoU1AwQ0F6Mm5ESm5pUEVhZXd6OExRTmRyQzhsazZoUzhXY0pmYU5qTGpvd0hhTHJsU01QQzl3VXFOSGJmaDBqc25iVXBMM19ha3k4VE1L?oc=5",
-   "ms": 1796292450000,
-   "time": "12/03 18:07"
+   "t": "Trump’s AI Rebrand Has Created a New Domain-Name Gold Rush",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalhCUnNaYUlOVDVyWVJJMGxRbUFyMkRUTDl6R3VrQTcycGxfeklrZ2pwV211N1JZYUkyQW9MaHduYVNmSUNZRlJPTEdSNnRhY1BTMlFBLTlxZmRDdTAwekRUTFR5aC1FLVRId2p0SjRJU2JGNVdXYW1yeU1uZ2M3YUgxVW43bl83Z2ZVOG5IWWYydDlIZ3BTcnpWeVpLZ3BiS18zRFFTRDJvQk9vTGJaRHNENA?oc=5",
+   "ms": 1796292002000,
+   "time": "12/03 18:00"
   },
   {
    "t": "Gold: Break above $3,700 could unlock $3,840 - Societe Generale",
@@ -77,6 +77,13 @@
    "time": "12/03 15:04"
   },
   {
+   "t": "Gold holds steady as focus shifts to US payrolls report",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORjJCd1ZPNTBuLTJNaS1na3drZUhGRU54em9KUlFiUGh0VFVhVkhmSklMblBmT1FTcGZWTVR3Sl9uZ0Q4YjE3NEpOU0VaWGI4R0VMcVgzWjRfZEtoS01sYWQxUW1iXzhESi02STJiTWxvS3R6d2FqVThjREo1c0RDRHF0bWpQTXhWM0h5SU9aT2xMMl9VUDJN0gGcAUFVX3lxTE9XS2xTS0NYZmhob3dyM1dqN1FTT2I2SmxtMDRVZWdrN3NsQVhyUGF3WGJFLVZDOUJBQXdOR2FfZ2xlX1hidHRmdWpmYURIUFFMenVUY0oyczUwMC1OZmM1WjV3TVBKd2tJeFZsRkN1bjY0UzdURkNEVVBBQmp5NjhjTlFUY2dnZXZLd05BajRZUS1qNFR0NENQVjhuUg?oc=5",
+   "ms": 1796280051000,
+   "time": "12/03 14:40"
+  },
+  {
    "t": "EXCLUSIVE: Indian lenders seek RBI relief as gold price slump strains borrowers, sources say",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbHdVQ19PREV2WUUyNlR2TTBfM3hWbXhMTTNoSXRyMUJZNkJJMUdqd0Q5OHpiV1dGQ2xSWFVpVWpMaExpajFxZ3c3eGV4aHU4ZlBNYVdwMGJzNG1reE1oSnhoXy1OX0hvRmU2NTRCcTVxUW9pb3l3UDczeEZQUjhlVTY0dFhjUmZVVlVMVFVOVHBVLXg1ZW9pdWNCcXpfMHdxYkpnN3RKTmI2ZGRqRFNRbEtUSDcxN1BFVVdsS2FtUFpTWjQ?oc=5",
@@ -91,7 +98,7 @@
    "time": "12/03 11:47"
   },
   {
-   "t": "Gold extends gains as markets brace for key US jobs report",
+   "t": "Gold jumps to two-week high as markets brace for key US jobs report",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
    "ms": 1796265180000,
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWkV6a0RucHE0UjVFNG8wS093TjYxV3g2OHhhbFY2OVBvRS1mcFpaUVVlLWppTHNMWWtMTV9weC1XRG9lLXlETkI3d01WdVdjLUdBQl9WR1FVVk9MTGczYkRXVktHOGNYSXQ4NEVWR0F5Y19BVjR0a2tRSkdGWmMtcFJrNk9Hdl9CZVhCaC1ZT2xMWThDY2VjaUVabEg1RUZTazhOXzNvOHg3MFNNeW1wQzFCSjRjVUw0b2hCVW0tbTU?oc=5",
    "ms": 1796262660000,
    "time": "12/03 09:51"
-  },
-  {
-   "t": "Dollar rallies on Fed rate hike bets; holds above 160 yen",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbl90aTdhRXRfaEFDQWdVZjlaN2FxLWcxVU9lOGg5UkItLUVIQUc1OHRkSFlsRDZGVGZSUHU2S1BMYWN4RjRCY0hCWHRYUTNCN2U1T2lka3p3VXRIMmJYUDZYakV2MVZiVHFIVWF2S3N1QlI5SVBjNWk1cWRiM0NkcHZ0a3otQWt0X0c5dEJsVmV0ZlNNQ0ctRVVEeVlIa01OOFYwakNZWQ?oc=5",
-   "ms": 1796258400000,
-   "time": "12/03 08:40"
   }
  ]
 }
