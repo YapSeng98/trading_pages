@@ -1,18 +1,11 @@
 {
- "updated": "2026-12-03 13:19 SGT",
+ "updated": "2026-12-03 13:33 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "Gold Rises As Softer US Jobs Data Ease Fears Of Interest Rates Staying Elevated By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRnZHaHBXQmRvcUNxbGpaSElxNGR2V1lacEZHRFI5LWEtS0djZFBMVWdMMGI3UVYzSzBhRjhSU3hDM1FadXBjNlU1azZwcTdabjVQUDMyYnFfWkcwWDliMm5ld2hRak16c3RCcmRrQjkwazlCQm5ZSm9LOVY5OUl4aEd0M0ZkZVp6ZW5rZVBSWVNiZHV6bTYzOF85S0tNUHdDcUdJMV9EcVVoZWhiOW9uVnUxcWJNajNfNDBPVndVZlRKaXpLaTJBZVE3eDZFOFU?oc=5",
-   "ms": 1796273359000,
-   "time": "12/03 12:49"
-  },
   {
    "t": "Gold bulls seem hesitant as USD buying remains unabated amid Fed hike bets and Iran risks",
    "src": "FXStreet",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeklUMDk0cUZBR1NRSnM2WDMwamluX1AxR0RLWFZSWjFncUNqMEFyN0ZKb1Q0VEtUSGdiT0txand6eHBMQkVKQnljci03RFNha3IyYzcwSi12Q2dLRGNBR3NKenE2Z1p5ZjIxalZPdmtpS2lxeWFmWVpRSVF5MnFlRlJBZlBRTDRhQk1ULWFPQ1pVa3hZeDZjSEJNVkwyU2p5d0lB?oc=5",
    "ms": 1796238586000,
    "time": "12/03 03:09"
+  },
+  {
+   "t": "Gold: Recovery gains traction despite Fed hike risks – TD Securities",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPckJOQXcxM25DaThqeEtjM1JWWDV4S1g2dk1PQXdlcHRVMG1ZM1RCOUtuX1dvQW9NUDdpNklHRWZkUW1JVnE0VXFOZjNZQjZkYXc4RnFMWEpfQ1g0bDNYQl9KWFBBcUdhM294VHJ0blJ0RHhNckxQWTJxbkJlSFpWUmNhOVlGb293cG90Z1dmTGtzenY3b1JCWjdycVFxREx3YkR0Zi0zTkpCNVF6?oc=5",
+   "ms": 1796234686000,
+   "time": "12/03 02:04"
   }
  ]
 }
