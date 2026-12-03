@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 18:31 SGT",
+ "updated": "2026-12-03 18:44 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,18 +7,11 @@
  ],
  "items": [
   {
-   "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
-   "ms": 1796286998000,
-   "time": "12/03 16:36"
-  },
-  {
-   "t": "Gold bulls seem uncommitted below $3,700 amid firmer USD",
+   "t": "Gold seems vulnerable below $3,700 as Fed bets and Iran risks keep USD near 21-month top",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdHk2YXpaTDJWQlhOaHlDRE9CT014QjVfVGMzLXRxcHlWVjkzNGNDV2xYcGF4UzFCQUpUWnpZWldtYVIyQmVnY0dBcTE2ZThObFA2UlZmQzdJNWt1WjdiYVBzQXVyYWtlNGtoT0RxWWw1WlN1VVJHdkMzYVloRlh5cno3SEZ4OVQ3MUk3RHJ1di1KYUpGR1oxbHZOZkE4aER1U0xQSTJzNHZEY0tMbDFiMy1NQXkzR0JRNWFvSWFDOVBPdFE3dlNrcTN5bHE?oc=5",
-   "ms": 1796282014000,
-   "time": "12/03 15:13"
+   "ms": 1796287980000,
+   "time": "12/03 16:53"
   },
   {
    "t": "Gold’s Rebound Faces a $3,746 Test Ahead of the Fed",
@@ -42,6 +35,13 @@
    "time": "12/03 14:34"
   },
   {
+   "t": "Northern Star Says Hasn’t Formed View on Latest Gold Fields Bid",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMWFTTDVWaXdFbWVJTE5MUHBoS1Y1OVVHUXZBSks3Q25fZnl1ekp2SVFiQ2V2VUFLbUlWODM3anRvREQxX2NVTlY0bE5OTXl4ejlRZXEyLVl2T2YtYWFRUmdpNlhmUVVLbGQ4cFBtRGFCckM2eHJBYzB0clJyMnZHcms3ZTJVbDRNN2FBejFTNTVBemJqeWowWUVOelM4R0NwUVVXVGU1dWRyUlFhOHlDSVkwdmU?oc=5",
+   "ms": 1796278920000,
+   "time": "12/03 14:22"
+  },
+  {
    "t": "Gold slips after gains as investors await fresh U.S. jobs data By Investing.com",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdlk0eUJTZExUQkpKQVhpNkhJdVAzR3pjRmNlekcwcVU3dkVQX2dmeHpNM2Z2Y0JnbnBMMmNjc041d0h6bmJNS3NqMGRJcWNTQ1Rzci03ZktuWjIxZ2RqVDNadHZaWFpzVFVCSUItd24tdi1vRnRJS1RmZGU1Nkk1OWd3azRpYWdZVzAtd0lheEt3R3BCNE9fdnhPXy1kbUhJcVlIcWdhMVFRVTA1V0YwZ2dVQndUZER3amRURF9xMEFFRV90VndGNFZudVhhZw?oc=5",
@@ -63,13 +63,6 @@
    "time": "12/03 10:33"
   },
   {
-   "t": "Northern Star says no view yet on Gold Fields' revised $25.6 billion offer",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWkV6a0RucHE0UjVFNG8wS093TjYxV3g2OHhhbFY2OVBvRS1mcFpaUVVlLWppTHNMWWtMTV9weC1XRG9lLXlETkI3d01WdVdjLUdBQl9WR1FVVk9MTGczYkRXVktHOGNYSXQ4NEVWR0F5Y19BVjR0a2tRSkdGWmMtcFJrNk9Hdl9CZVhCaC1ZT2xMWThDY2VjaUVabEg1RUZTazhOXzNvOHg3MFNNeW1wQzFCSjRjVUw0b2hCVW0tbTU?oc=5",
-   "ms": 1796262660000,
-   "time": "12/03 09:51"
-  },
-  {
    "t": "Gold rebounds above $3,650 as weak US ADP payrolls data tempers rate hike bets",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeUhiSjB2T29VeThjeTdJbzJQUmpzWVpmNkRvcUNTRlVCdUc0NG1PeXlXMlNtUko4VXNIbzM5SldLRlZYR29MeC1Cc0V3UTJXd0drNFc1dGl1dEF0a0c0REZZb1F5aW42dnlFRGpzVENjbTJEQWJzTkdnUThFWHRkTkVaVTlhSFk5aUpZMmRNd3N3MjNTamY1VFFITXgwMHpxTXhZOTQxbnFMcU9KbVRlZWxrY1pSemZ5Q2IzZA?oc=5",
@@ -82,13 +75,6 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
    "ms": 1796252045000,
    "time": "12/03 06:54"
-  },
-  {
-   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796246138000,
-   "time": "12/03 05:15"
   },
   {
    "t": "Gold’s Hormuz Haven Rally Faces a Major Test From Rising Treasury Yields",
@@ -110,6 +96,20 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeklUMDk0cUZBR1NRSnM2WDMwamluX1AxR0RLWFZSWjFncUNqMEFyN0ZKb1Q0VEtUSGdiT0txand6eHBMQkVKQnljci03RFNha3IyYzcwSi12Q2dLRGNBR3NKenE2Z1p5ZjIxalZPdmtpS2lxeWFmWVpRSVF5MnFlRlJBZlBRTDRhQk1ULWFPQ1pVa3hZeDZjSEJNVkwyU2p5d0lB?oc=5",
    "ms": 1796238586000,
    "time": "12/03 03:09"
+  },
+  {
+   "t": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ0lnbTlUODJyLXV6c1FQcHdpTjRjeHRWSUFVbXZsOUEtMFhzSmpSUDRvYzU5SllLR3NrR0RCN1lCdUpuZi1NV0l0RW0zS1gtcmhMMVY2T1pPdHNCTkFWQlM3V0pqMUdxc0tra3pURjZuZFM4N25kRERyYmdEdVczM1QtTURnd180dGlNZ2tDX2VmcEpnNnRnTHRrQzQyYnFKU0UzYUpEdEtBVjdhcHRfSm5SQ0dBTjNj?oc=5",
+   "ms": 1796234368000,
+   "time": "12/03 01:59"
+  },
+  {
+   "t": "Gold price gains as soft jobs data eases higher-for-longer rates outlook",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
+   "ms": 1796233896000,
+   "time": "12/03 01:51"
   }
  ]
 }
