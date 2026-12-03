@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 01:17 SGT",
+ "updated": "2026-12-04 01:30 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -28,6 +28,13 @@
    "time": "12/03 23:25"
   },
   {
+   "t": "Gold rises to $3,765/oz after ISM Services PMI improves to 55.8 in November",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNFZlSHVyUnoyenRadHFWd2hIU3kxdjJ0RWk0SWNxeHdScEREOTRrUjFreFhOcFJTb2JIM043WkNtY3JXMEszVXlCdDczTUctbHJoWE9RbDc3UjdZengzOTVRLXA1MmFXV2lkekpoVnplX2lxYnJqYWp1YWdlVTBVY2hyTnlvdEtvaWFRaHZxWUZqLUxNUm9ZOGY4cFZ1RTZDMi13aUpFWkNraU9a?oc=5",
+   "ms": 1796310008000,
+   "time": "12/03 23:00"
+  },
+  {
    "t": "Gold Breaks $3,740: Genuine Rally or Pre-Fed Pause?",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObjZVQXNDcWl2b3JUN2gtZjl6SHM1cFh5aUZOYlJ6MFlVS3cwZGQ5dmlnZEJxREcteE9Bck11azc0djM5YkEyelJkNHpORDVrWjZQeHZvSzZ5YVA1UVlzNlhpNzFhbTl1VmZiTFVEbS1qX0JhOUYyOHlIT3lSelZLZmJXa3UxcXQwd0I1WkRtMVlsUVhZQmc?oc=5",
@@ -36,7 +43,7 @@
   },
   {
    "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
    "ms": 1796307281000,
    "time": "12/03 22:14"
@@ -70,6 +77,13 @@
    "time": "12/03 21:39"
   },
   {
+   "t": "US Dollar: Fed data support keeps DXY elevated – BBH",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX08waGloVlQ1dkxpV1NGLVVvZk1OMDZjYmVnUXhmOUxWN2lfVVhlX3hqOVdCUFE5NmJxS2h5TEUwNElhRTA0bjVOaWttbTBDalZmOHlDR2JtUGhqdmdlUDkxSnFyMk8tU293RGVrbjNBT2tpTUdOMERZRjlPRFphTEVqaUdvc1lmT0V5dld6bmVUTjVTV0tj?oc=5",
+   "ms": 1796304316000,
+   "time": "12/03 21:25"
+  },
+  {
    "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-silver-rally-sharply-but-profittaking-risks-threaten-further-gains-200692844",
@@ -96,20 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-is-rising-again-but-could-the-fed-trigger-another-major-selloff-200692840",
    "ms": 1796299440000,
    "time": "12/03 20:04"
-  },
-  {
-   "t": "Trump’s AI Rebrand Has Created a New Domain-Name Gold Rush",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalhCUnNaYUlOVDVyWVJJMGxRbUFyMkRUTDl6R3VrQTcycGxfeklrZ2pwV211N1JZYUkyQW9MaHduYVNmSUNZRlJPTEdSNnRhY1BTMlFBLTlxZmRDdTAwekRUTFR5aC1FLVRId2p0SjRJU2JGNVdXYW1yeU1uZ2M3YUgxVW43bl83Z2ZVOG5IWWYydDlIZ3BTcnpWeVpLZ3BiS18zRFFTRDJvQk9vTGJaRHNENA?oc=5",
-   "ms": 1796292002000,
-   "time": "12/03 18:00"
-  },
-  {
-   "t": "Gold seems vulnerable below $3,700 amid bullish USD, Fed hike bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdHk2YXpaTDJWQlhOaHlDRE9CT014QjVfVGMzLXRxcHlWVjkzNGNDV2xYcGF4UzFCQUpUWnpZWldtYVIyQmVnY0dBcTE2ZThObFA2UlZmQzdJNWt1WjdiYVBzQXVyYWtlNGtoT0RxWWw1WlN1VVJHdkMzYVloRlh5cno3SEZ4OVQ3MUk3RHJ1di1KYUpGR1oxbHZOZkE4aER1U0xQSTJzNHZEY0tMbDFiMy1NQXkzR0JRNWFvSWFDOVBPdFE3dlNrcTN5bHE?oc=5",
-   "ms": 1796287980000,
-   "time": "12/03 16:53"
   }
  ]
 }
