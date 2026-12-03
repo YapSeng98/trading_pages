@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-03 16:56 SGT",
+ "updated": "2026-12-03 17:50 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 56259.9,
- "priceTime": "2026-12-03 16:45 SGT",
+ "price": 53934.7,
+ "priceTime": "2026-12-03 17:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 58934.8,
   "high": 59639.8,
-  "low": 55866,
-  "changeFromPrevClose": -2674.9,
-  "changePct": -4.54,
+  "low": 53850,
+  "changeFromPrevClose": -5000.1,
+  "changePct": -8.48,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -75,11 +75,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 56259.9,
-  "stop": 58264.6,
-  "target": 50245.9,
-  "stopDistance": 2004.7,
-  "trailDistance": 4009.4
+  "entry": 53934.7,
+  "stop": 55919.3,
+  "target": 47981,
+  "stopDistance": 1984.6,
+  "trailDistance": 3969.2
  },
  "watch": [
   {
@@ -124,8 +124,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 21.3,
-   "atr": 668.23,
+   "rsi": 20.2,
+   "atr": 661.53,
    "turnsUpAbove": 60199.3,
    "turnsDownBelow": null
   },
@@ -134,13 +134,23 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-02 18:15 SGT",
-   "rsi": 26.1,
-   "atr": 438.56,
+   "rsi": 13.3,
+   "atr": 538.38,
    "turnsUpAbove": 59457.2,
    "turnsDownBelow": null
   }
  ],
  "resistance": [
+  {
+   "price": 55130,
+   "what": "日线前低、周线区间底、日线区间底",
+   "strength": 9
+  },
+  {
+   "price": 55866,
+   "what": "4小时区间底、1小时区间底",
+   "strength": 3
+  },
   {
    "price": 57300.4,
    "what": "上周低点",
@@ -155,30 +165,9 @@
    "price": 58683,
    "what": "4小时区间中点",
    "strength": 1
-  },
-  {
-   "price": 58800,
-   "what": "昨日低点",
-   "strength": 3
-  },
-  {
-   "price": 59224.3,
-   "what": "1小时向下突破位",
-   "strength": 1
   }
  ],
- "support": [
-  {
-   "price": 55866,
-   "what": "4小时区间底、1小时区间底",
-   "strength": 3
-  },
-  {
-   "price": 55130,
-   "what": "日线前低、周线区间底、日线区间底",
-   "strength": 9
-  }
- ],
+ "support": [],
  "record": {
   "since": "2026-10-23 19:30 SGT",
   "signals": 18,
