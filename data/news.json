@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 01:44 SGT",
+ "updated": "2026-12-04 02:24 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "What Japan's Yen interventions did to Gold and the miners",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObkFsNm9wLWlfREVieXlTbERwY2IzOUtrOE9xazJIZTdZRW5lSlRpRGlSZ2tGVXdkWGdZcXNadjNBSjdCY3h4Z3FnZFdOME9JdHc2TjF4bmdxSV9SZ0xCU2RaRnlFTXRlTzJHczFpUkk2dE4wbVJoMkdmSWZOc244eTVfdHgwTGppdC1hMFphMmNIZ1ZUZlNzc1FKcWRNUTRXT1ExRmpB?oc=5",
+   "ms": 1796321024000,
+   "time": "12/04 02:03"
+  },
   {
    "t": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers",
    "src": "Kitco",
@@ -82,13 +89,6 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObkV2TVNkLWE5blZBUlBrZzM3RWFQVTQxX0pBOTB6YkZVZjRVMUpwcF9JUGp6ZkZXY3hWSW8za19OckdzOGVLRWdQMmRpOGtBNTJWdXpJd0ExZC1kWjhYdTF2U3A0MFBtMW9pRXA4ckV2cHJVTWk0ekhZZkx6bkxfeTdHMVczbURHSUxYdjVGTzY4LThkYjM5UGlB?oc=5",
    "ms": 1796305173000,
    "time": "12/03 21:39"
-  },
-  {
-   "t": "US Dollar: Fed data support keeps DXY elevated – BBH",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX08waGloVlQ1dkxpV1NGLVVvZk1OMDZjYmVnUXhmOUxWN2lfVVhlX3hqOVdCUFE5NmJxS2h5TEUwNElhRTA0bjVOaWttbTBDalZmOHlDR2JtUGhqdmdlUDkxSnFyMk8tU293RGVrbjNBT2tpTUdOMERZRjlPRFphTEVqaUdvc1lmT0V5dld6bmVUTjVTV0tj?oc=5",
-   "ms": 1796304316000,
-   "time": "12/03 21:25"
   },
   {
    "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
