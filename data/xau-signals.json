@@ -2,7 +2,7 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1796277600000,
+ "lastChecked": 1796281200000,
  "a3": 0,
  "a5": 0,
  "open": null,
@@ -1539,13 +1539,24 @@
    "level": 3619.3,
    "a3": 0,
    "a5": 0
+  },
+  {
+   "ms": 1796281200000,
+   "time": "2026-12-03 15:00 SGT",
+   "tf": "1H",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 3681.53,
+   "level": 3679.72,
+   "a3": 0,
+   "a5": 0
   }
  ],
  "trends": {
   "W": "bearish",
   "D": "bearish",
   "4H": "bullish",
-  "1H": "bearish",
+  "1H": "bullish",
   "15M": "bullish"
  },
  "shadow": {
