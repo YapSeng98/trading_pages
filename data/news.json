@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-03 20:32 SGT",
+ "updated": "2026-12-03 20:46 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Is Rising Again, but Could the Fed Trigger Another Major Selloff?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-is-rising-again-but-could-the-fed-trigger-another-major-selloff-200692840",
+   "ms": 1796299440000,
+   "time": "12/03 20:04"
+  },
+  {
+   "t": "Gold extends gains as AI security warnings fuel haven demand; U.S. jobs data ahead",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdlk0eUJTZExUQkpKQVhpNkhJdVAzR3pjRmNlekcwcVU3dkVQX2dmeHpNM2Z2Y0JnbnBMMmNjc041d0h6bmJNS3NqMGRJcWNTQ1Rzci03ZktuWjIxZ2RqVDNadHZaWFpzVFVCSUItd24tdi1vRnRJS1RmZGU1Nkk1OWd3azRpYWdZVzAtd0lheEt3R3BCNE9fdnhPXy1kbUhJcVlIcWdhMVFRVTA1V0YwZ2dVQndUZER3amRURF9xMEFFRV90VndGNFZudVhhZw?oc=5",
+   "ms": 1796298483000,
+   "time": "12/03 19:48"
+  },
   {
    "t": "Gold hits two-week high as US Dollar slips, US employment data in focus",
    "src": "FXStreet",
@@ -19,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
    "ms": 1796295710000,
    "time": "12/03 19:01"
-  },
-  {
-   "t": "Stablecoin demand bolsters dollar, lowers Treasury yields, BIS study shows",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQmlhTmJZZWFsN21IcnhIcTNuQnYzTHJaT1djSndUWVB3N1p3T3pmNEdRVjFhd0VhQ1lFenlWdFhnMk5rdzR3cGhCRGF4WmtGVDctd0tnaHRUVVp4NS1tYVA4V2hhQ0ItdzhoU1AwQ0F6Mm5ESm5pUEVhZXd6OExRTmRyQzhsazZoUzhXY0pmYU5qTGpvd0hhTHJsU01QQzl3VXFOSGJmaDBqc25iVXBMM19ha3k4VE1L?oc=5",
-   "ms": 1796292450000,
-   "time": "12/03 18:07"
   },
   {
    "t": "Gold: Break above $3,700 could unlock $3,840 - Societe Generale",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
    "ms": 1796252045000,
    "time": "12/03 06:54"
-  },
-  {
-   "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
-   "ms": 1796246138000,
-   "time": "12/03 05:15"
   }
  ]
 }
