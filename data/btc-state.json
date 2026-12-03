@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-03 19:38 SGT",
+ "updated": "2026-12-03 20:32 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 52981.2,
- "priceTime": "2026-12-03 19:30 SGT",
+ "price": 51856.7,
+ "priceTime": "2026-12-03 20:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 58934.8,
   "high": 59639.8,
-  "low": 52200,
-  "changeFromPrevClose": -5953.7,
-  "changePct": -10.1,
+  "low": 50989.8,
+  "changeFromPrevClose": -7078.1,
+  "changePct": -12.01,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -75,11 +75,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 52981.2,
-  "stop": 55708.3,
-  "target": 44799.8,
-  "stopDistance": 2727.1,
-  "trailDistance": 5454.2
+  "entry": 51856.7,
+  "stop": 54556.1,
+  "target": 43758.5,
+  "stopDistance": 2699.4,
+  "trailDistance": 5398.8
  },
  "watch": [
   {
@@ -114,8 +114,8 @@
    "name": "4 小时",
    "trend": "向下",
    "since": "2026-12-03 16:00 SGT",
-   "rsi": 29.5,
-   "atr": 1169.93,
+   "rsi": 20.6,
+   "atr": 1391.86,
    "turnsUpAbove": 61500,
    "turnsDownBelow": null
   },
@@ -124,8 +124,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 12.5,
-   "atr": 909.04,
+   "rsi": 11.7,
+   "atr": 899.8,
    "turnsUpAbove": 60199.3,
    "turnsDownBelow": null
   },
@@ -134,22 +134,27 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-02 18:15 SGT",
-   "rsi": 21.2,
-   "atr": 635.07,
+   "rsi": 23,
+   "atr": 749.2,
    "turnsUpAbove": 59457.2,
-   "turnsDownBelow": 52200
+   "turnsDownBelow": null
   }
  ],
  "resistance": [
+  {
+   "price": 52200,
+   "what": "4小时区间底、1小时区间底、1小时近期小低点",
+   "strength": 4
+  },
   {
    "price": 55130,
    "what": "日线前低、周线区间底、日线区间底",
    "strength": 9
   },
   {
-   "price": 55866,
-   "what": "4小时区间底",
-   "strength": 2
+   "price": 56850,
+   "what": "4小时区间中点",
+   "strength": 1
   },
   {
    "price": 57300.4,
@@ -160,20 +165,9 @@
    "price": 57873,
    "what": "4小时向下转折位",
    "strength": 1
-  },
-  {
-   "price": 58800,
-   "what": "昨日低点、4小时区间中点",
-   "strength": 4
   }
  ],
- "support": [
-  {
-   "price": 52200,
-   "what": "1小时区间底",
-   "strength": 1
-  }
- ],
+ "support": [],
  "record": {
   "since": "2026-10-23 19:30 SGT",
   "signals": 18,
