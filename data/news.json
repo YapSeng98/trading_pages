@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 19:38 SGT",
+ "updated": "2026-12-03 20:05 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -63,6 +63,13 @@
    "time": "12/03 14:22"
   },
   {
+   "t": "Gold slips after gains as investors await fresh U.S. jobs data By Investing.com",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdlk0eUJTZExUQkpKQVhpNkhJdVAzR3pjRmNlekcwcVU3dkVQX2dmeHpNM2Z2Y0JnbnBMMmNjc041d0h6bmJNS3NqMGRJcWNTQ1Rzci03ZktuWjIxZ2RqVDNadHZaWFpzVFVCSUItd24tdi1vRnRJS1RmZGU1Nkk1OWd3azRpYWdZVzAtd0lheEt3R3BCNE9fdnhPXy1kbUhJcVlIcWdhMVFRVTA1V0YwZ2dVQndUZER3amRURF9xMEFFRV90VndGNFZudVhhZw?oc=5",
+   "ms": 1796277182000,
+   "time": "12/03 13:53"
+  },
+  {
    "t": "Gold Price Forecast: XAU/USD bulls lack conviction ahead of more US economic data",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUGFhUXFmMTJRbFlnWHpjWTRNeUhGc1lncWN5aGVDU0lYQjBPaGlhNy1xQnZEUWkxUFpPQm5odEIyb1pMNGcxanktekJadkNvcVE3ZGtla09mMUdvT2ctN1l4blZqdkhaRnltOTc4MjdBd0dJcjZ1d1FVcEctRHoxdkZ3UV84R1VaWGJKUjl1LXlYOC05dFJyMWxrNGltUzV6cHRheWw2Z0N3cmhjZE42QVlFTHNlWno5bENHVGU4cTAtTDVWX0E?oc=5",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeE9KbVRoOThXYkJuMW13bDdfOWJ0TFAtNDNld2Y2bnFLSzJya3lWaVVmSHNaTWdDUVhkUG9HMzZDT243a25sN1ExU1dMT2ZmVUh6Q0RuaWZWV3ZtWlMtOUI5T2pnXzltLWs1MlhQVE1sS2RPMk51bl9YajVKS2hZUGQ5TThEOHZIcnlGOVJiM2JiVy16RXliUE1FcEVWdTVHMmRnX0RRYV9WM1BYemFrendXdFBqZw?oc=5",
    "ms": 1796246138000,
    "time": "12/03 05:15"
-  },
-  {
-   "t": "Gold’s Hormuz Haven Rally Faces a Major Test From Rising Treasury Yields",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-hormuz-haven-rally-faces-a-major-test-from-rising-treasury-yields-200692793",
-   "ms": 1796245200000,
-   "time": "12/03 05:00"
   }
  ]
 }
