@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-03 23:42 SGT",
+ "updated": "2026-12-03 23:55 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "The price of gold today, Dec. 3, 2026 — and the best places to buy",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xdldjS3JLOWlCRGZacmt2Mkg2MTdsY1pVWVE1NzJETk9CZVNXei0tMmlDTnRHR3EyM29lTC1pNTRZb3g1TDZNMGNJNkFlOFZVTjd1R1A3VENVVXNUNk1SZVpRRWZ6ZXU1VW53NTIycVjSAXZBVV95cUxPQkFOWEUxc2tIM2FGWkhvei12M0dNalFteDNfR2hOcXFvX29SSUpHN2hZeFJCd011X0pvOXoyQ2FBTDA0ZmRGemhSdTBzamIzZzVLUlhUbFNweG9CdlRLY0o5dG5zb1JDcUZYUTBaOU96ZlR1S2NB?oc=5",
+   "ms": 1796308718000,
+   "time": "12/03 22:38"
+  },
   {
    "t": "Gold Breaks $3,740: Genuine Rally or Pre-Fed Pause?",
    "src": "Investing.com",
@@ -42,6 +49,13 @@
    "time": "12/03 21:45"
   },
   {
+   "t": "US Initial Jobless Claims dropped to 181K last week",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObkV2TVNkLWE5blZBUlBrZzM3RWFQVTQxX0pBOTB6YkZVZjRVMUpwcF9JUGp6ZkZXY3hWSW8za19OckdzOGVLRWdQMmRpOGtBNTJWdXpJd0ExZC1kWjhYdTF2U3A0MFBtMW9pRXA4ckV2cHJVTWk0ekhZZkx6bkxfeTdHMVczbURHSUxYdjVGTzY4LThkYjM5UGlB?oc=5",
+   "ms": 1796305173000,
+   "time": "12/03 21:39"
+  },
+  {
    "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-silver-rally-sharply-but-profittaking-risks-threaten-further-gains-200692844",
@@ -54,6 +68,13 @@
    "url": "https://www.investing.com/analysis/gold-tests-key-resistance-as-traders-watch-for-renewed-selling-pressure-200692842",
    "ms": 1796301060000,
    "time": "12/03 20:31"
+  },
+  {
+   "t": "Gold prices today, Thursday, December 3, 2026: Gold prices firm ahead of tomorrow's employment report",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOYmhPdVRuanlHVXRQVU5NMG4tVktSR29CNTd0TUxtaFZvWTFpMHBZYlNGaUFweThBbkNUVXphd0NPVVV6Nk5KY29HYXhPR0JKckRUMkdJWXlEWlQwb1dDNmxvM0RsS2lRdHEtYndZbmJxS091T0paTTc5VHd2TkNDUHJRdHo0VHJkbzdoS2ZOTjEyazNmeWFuNGVZbloxS0JIdjBweGthZnhINFQ3bzJWeHBGRmd6Z3RQVHVscWNMVUFLbWJzaW9COHlfN1MwR3VMNmZ4YU5lSnhYUmJ3aWFFM0M3M1p3dGZfUWpwTll4Ujc2b3FfeFVxRVJWc3RUUkpWSlE?oc=5",
+   "ms": 1796300349000,
+   "time": "12/03 20:19"
   },
   {
    "t": "Gold Is Rising Again, but Could the Fed Trigger Another Major Selloff?",
@@ -89,27 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbHdVQ19PREV2WUUyNlR2TTBfM3hWbXhMTTNoSXRyMUJZNkJJMUdqd0Q5OHpiV1dGQ2xSWFVpVWpMaExpajFxZ3c3eGV4aHU4ZlBNYVdwMGJzNG1reE1oSnhoXy1OX0hvRmU2NTRCcTVxUW9pb3l3UDczeEZQUjhlVTY0dFhjUmZVVlVMVFVOVHBVLXg1ZW9pdWNCcXpfMHdxYkpnN3RKTmI2ZGRqRFNRbEtUSDcxN1BFVVdsS2FtUFpTWjQ?oc=5",
    "ms": 1796283693000,
    "time": "12/03 15:41"
-  },
-  {
-   "t": "Gold’s Rebound Faces a $3,746 Test Ahead of the Fed",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-rebound-faces-a-3746-test-ahead-of-the-fed-200692805",
-   "ms": 1796281620000,
-   "time": "12/03 15:07"
-  },
-  {
-   "t": "Gold Outlook: Key Support Levels Could Shape December Trading",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-outlook-key-support-levels-could-shape-december-trading-200692817",
-   "ms": 1796281440000,
-   "time": "12/03 15:04"
-  },
-  {
-   "t": "Gold extends gains as markets brace for key U.S. jobs report",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORjJCd1ZPNTBuLTJNaS1na3drZUhGRU54em9KUlFiUGh0VFVhVkhmSklMblBmT1FTcGZWTVR3Sl9uZ0Q4YjE3NEpOU0VaWGI4R0VMcVgzWjRfZEtoS01sYWQxUW1iXzhESi02STJiTWxvS3R6d2FqVThjREo1c0RDRHF0bWpQTXhWM0h5SU9aT2xMMl9VUDJN0gGcAUFVX3lxTE9XS2xTS0NYZmhob3dyM1dqN1FTT2I2SmxtMDRVZWdrN3NsQVhyUGF3WGJFLVZDOUJBQXdOR2FfZ2xlX1hidHRmdWpmYURIUFFMenVUY0oyczUwMC1OZmM1WjV3TVBKd2tJeFZsRkN1bjY0UzdURkNEVVBBQmp5NjhjTlFUY2dnZXZLd05BajRZUS1qNFR0NENQVjhuUg?oc=5",
-   "ms": 1796280051000,
-   "time": "12/03 14:40"
   }
  ]
 }
