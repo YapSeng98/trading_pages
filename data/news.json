@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 09:44 SGT",
+ "updated": "2026-12-03 09:57 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWERqSDhRU2Q3QW1ObnRGN3BKR2pWOTBQZFlWRnR0NG1ZN1dhWF9lVFBDclZ6RDYzUlNTR0laaFBHTlByXzV4T19pMWxxTEtrbkVPQjBZc3JTS2FKX0RrOGVVUnRHcWVUOXBEdkJHNlpRMnUtdUFFeEVnWXFiaVJGS0JLS1FRSXNxTFZJYWRJdVZCaWl0VTFkN1B2V3J4NmhjOENHNnNIUnNsa3Vyd0JzS2lzOA?oc=5",
    "ms": 1796252045000,
    "time": "12/03 06:54"
+  },
+  {
+   "t": "‘We haven't found the bottom': Banyan's Tara Christie says this year's drilling isn't in AurMac's C$3.3 billion study yet",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN2N2ZHVEbXhySE1kUWlZdUlWeVBJUlVCWU5ORDV3Z0czcnBRMXROamE0UGdOdkNKUk5KRHEyaUg4bnYwSlBjZmpZMm5qYW1KWFZkRGM2ZFpsN1A4dGNKdUp2blJ5bVVHd2JYd2M0QVpJMnFFbGktaGhDcUZ0TTRmZ1puY1VaZmpxSmJRc3Q4djVBNEhlVl9aaEhDN1UzckR6Uk4xN0Zrcy13eExMMVRsRDBPQ0RqQQ?oc=5",
+   "ms": 1796248364000,
+   "time": "12/03 05:52"
   },
   {
    "t": "Gold Holds Drop as Strong US Jobs Data Keeps Rate-Hike Bets High",
@@ -54,13 +61,6 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeklUMDk0cUZBR1NRSnM2WDMwamluX1AxR0RLWFZSWjFncUNqMEFyN0ZKb1Q0VEtUSGdiT0txand6eHBMQkVKQnljci03RFNha3IyYzcwSi12Q2dLRGNBR3NKenE2Z1p5ZjIxalZPdmtpS2lxeWFmWVpRSVF5MnFlRlJBZlBRTDRhQk1ULWFPQ1pVa3hZeDZjSEJNVkwyU2p5d0lB?oc=5",
    "ms": 1796238586000,
    "time": "12/03 03:09"
-  },
-  {
-   "t": "Gold: Recovery gains traction despite Fed hike risks – TD Securities",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPckJOQXcxM25DaThqeEtjM1JWWDV4S1g2dk1PQXdlcHRVMG1ZM1RCOUtuX1dvQW9NUDdpNklHRWZkUW1JVnE0VXFOZjNZQjZkYXc4RnFMWEpfQ1g0bDNYQl9KWFBBcUdhM294VHJ0blJ0RHhNckxQWTJxbkJlSFpWUmNhOVlGb293cG90Z1dmTGtzenY3b1JCWjdycVFxREx3YkR0Zi0zTkpCNVF6?oc=5",
-   "ms": 1796234686000,
-   "time": "12/03 02:04"
   },
   {
    "t": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
@@ -105,11 +105,11 @@
    "time": "12/02 23:59"
   },
   {
-   "t": "British Pound clings to 1.3000 as BoE hawks offset Fed bets",
+   "t": "Is this the floor price finally?",
    "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcm9ISHlPS3ZCQ285YjVYMDJGZnlfMGxrUkdHYXdOTG5Talk5SFVYazk4bS05SEQySVVQazliWEgxY3B6NDIwZUVtTG1RYjRGTktObDd2Q25HcndUa21DMldJeWpmYlBvd2pDY1BPQ1Y5cUNfMC1GYnhnOXc1bFAtNTR4RUtxU3FfdFVtZVQzbkZ5aHM2NXR1TzQ0dmhETjhoTVJV?oc=5",
-   "ms": 1796225996000,
-   "time": "12/02 23:39"
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQ1RFeDMwaDlsZGx6ZjE3MmZ5VXg1dDlnTEd4bnVFSHZHX19GUVlQSHRnY1QwbHZmbE1ZSU5uWjZIZ0xvOUt3aXd0Z0NhYXhnNVhrWlNQZTh2a0hscGkxeE1fT3hrRTE1VGZTMThaWlBQdVZhV1liWmxUcEJTZWNPUEgxOU1BNVJOSHR1ajV5MDN6ZVYxM3d4ZlFUWDd3RHgtWU1iaEs2RHJ2MWhldkktU3dfdl9OZTNhRkV3Q214dVRRMmY1MXd0VUhjX2VfZWtranNibDF3SUppVGc?oc=5",
+   "ms": 1796225079000,
+   "time": "12/02 23:24"
   }
  ]
 }
