@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 02:52 SGT",
+ "updated": "2026-12-04 03:46 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3753.8,
- "priceTime": "2026-12-04 02:45 SGT",
+ "price": 3762.4,
+ "priceTime": "2026-12-04 03:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3655.1,
   "high": 3778,
   "low": 3637.6,
-  "changeFromPrevClose": 94.2,
-  "changePct": 2.57,
+  "changeFromPrevClose": 102.9,
+  "changePct": 2.81,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -175,24 +175,24 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-03 15:00 SGT",
-   "rsi": 66.7,
-   "atr": 24.77,
-   "ema20": 3707.1,
-   "ema50": 3671.8,
-   "ema200": 3658.2,
+   "rsi": 67.5,
+   "atr": 24.31,
+   "ema20": 3711.8,
+   "ema50": 3675.1,
+   "ema200": 3659.1,
    "emaOrder": "多头排列",
    "range": {
     "top": 3778,
     "bottom": 3630.3,
-    "positionPct": 82
+    "positionPct": 85
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3679.7,
-    "barsAgo": 11
+    "barsAgo": 12
    },
-   "turnsUpAbove": null,
+   "turnsUpAbove": 3778,
    "turnsDownBelow": 3637.6
   },
   {
@@ -200,22 +200,22 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-02 16:30 SGT",
-   "rsi": 56.4,
-   "atr": 11.99,
-   "ema20": 3746.9,
-   "ema50": 3726.9,
-   "ema200": 3672.8,
+   "rsi": 59.9,
+   "atr": 10.96,
+   "ema20": 3750.8,
+   "ema50": 3731.6,
+   "ema200": 3676.2,
    "emaOrder": "多头排列",
    "range": {
     "top": 3778,
     "bottom": 3647.7,
-    "positionPct": 81
+    "positionPct": 88
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向上",
     "level": 3690.2,
-    "barsAgo": 35
+    "barsAgo": 39
    },
    "turnsUpAbove": 3771.9,
    "turnsDownBelow": 3737.4
@@ -223,9 +223,14 @@
  ],
  "resistance": [
   {
+   "price": 3771.9,
+   "what": "1小时牛旗关键位",
+   "strength": 2
+  },
+  {
    "price": 3778,
-   "what": "4小时区间顶、1小时牛旗关键位、1小时区间顶、1小时近期小高点",
-   "strength": 6
+   "what": "4小时区间顶、1小时前高、1小时区间顶、1小时近期小高点",
+   "strength": 5
   },
   {
    "price": 3787.5,
@@ -239,13 +244,8 @@
   },
   {
    "price": 3869.1,
-   "what": "日线向下突破位",
-   "strength": 1
-  },
-  {
-   "price": 3882.1,
-   "what": "1小时牛旗目标",
-   "strength": 1
+   "what": "日线向下突破位、1小时牛旗目标",
+   "strength": 2
   }
  ],
  "support": [
