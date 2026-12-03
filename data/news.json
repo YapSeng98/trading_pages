@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 04:54 SGT",
+ "updated": "2026-12-04 05:21 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,13 +12,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWkV6a0RucHE0UjVFNG8wS093TjYxV3g2OHhhbFY2OVBvRS1mcFpaUVVlLWppTHNMWWtMTV9weC1XRG9lLXlETkI3d01WdVdjLUdBQl9WR1FVVk9MTGczYkRXVktHOGNYSXQ4NEVWR0F5Y19BVjR0a2tRSkdGWmMtcFJrNk9Hdl9CZVhCaC1ZT2xMWThDY2VjaUVabEg1RUZTazhOXzNvOHg3MFNNeW1wQzFCSjRjVUw0b2hCVW0tbTU?oc=5",
    "ms": 1796326201000,
    "time": "12/04 03:30"
-  },
-  {
-   "t": "Cerrado Gold at precious metals conference maps growth from Argentina to Quebec",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNbHZIcnc0SnJGRS13STViV1NzaVE2QXNxRzhqUk5nODNkZmZxTEhSYjBadkUzQlN2Q04tUWZ2R1V4RG9INjFhQVVXVFZEQ2xyV1N3TGhpY2wtbU1IVS10cmotSzF1Q2V6bFJzTnBSZ1pIOUVFeG15cjlSM1FLZVRDTEpkbm5JZWE2Q1dWT01QSHBqRS1GdjdKMmFUWjkwQVdLaDA1NnNjMDdxMGJaNlZDeDBnUTRLaHlRNzBycGRFaldzaEs0YUNqQWFqeHF2LXR2Z01rOEc3SQ?oc=5",
-   "ms": 1796324330000,
-   "time": "12/04 02:58"
   },
   {
    "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX08waGloVlQ1dkxpV1NGLVVvZk1OMDZjYmVnUXhmOUxWN2lfVVhlX3hqOVdCUFE5NmJxS2h5TEUwNElhRTA0bjVOaWttbTBDalZmOHlDR2JtUGhqdmdlUDkxSnFyMk8tU293RGVrbjNBT2tpTUdOMERZRjlPRFphTEVqaUdvc1lmT0V5dld6bmVUTjVTV0tj?oc=5",
    "ms": 1796304316000,
    "time": "12/03 21:25"
+  },
+  {
+   "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-silver-rally-sharply-but-profittaking-risks-threaten-further-gains-200692844",
+   "ms": 1796303700000,
+   "time": "12/03 21:15"
   }
  ]
 }
