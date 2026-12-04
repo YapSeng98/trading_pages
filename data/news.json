@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 04:36 SGT",
+ "updated": "2026-12-05 04:50 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -56,13 +56,6 @@
    "time": "12/04 23:57"
   },
   {
-   "t": "Gold Prices Edge Higher As Softer Than Expected US Jobs Data Support Sentiment By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOM3QxU0ZROTZjeHFjZ3B3a2FPbEZQRVlSR3hLYTZUaEZYclpDV1FxM3dPcWpuSjhpVTd5dzV6dk5DZnBxNnpmRkZjQm5KUW1WcEcwS01qVVFlMmFuVTNKYm11VWM0WGx6SEdUWkhRcS1GTlBtQjMzRW56dGN6Rmc3MW1tU0JFaXBUOTZYSXZMNGx2bFd0QklvaWxyS3I2eWdoSXpnMk5Zd3VqT0I3UEpjS0ZGUkVGUHd6M3FWel9ybVNzYV94Y2ppcFpxOFZLUQ?oc=5",
-   "ms": 1796398185000,
-   "time": "12/04 23:29"
-  },
-  {
    "t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNktYcXc4eU1BczROdjVWRzdza25tY1dmUFBVcW1xQkdIR1luTW02bXV3cTFVUlVfTTN6MUxTRXFMdHBfNUtyb3RkZG1YZE4zRW1ZMktrTkUzMHhYclRxTEFkYmtXVVAtNzg3d1c3b19rc1NXd3NKUk9haHFfMmhHUGd3M2plSVlwanpGelNJRlRjZzdiUkhPa281bXB5b0Y0cWNSdVItRF9WS3gyZlozX0MyQnlxSFNnaWc?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaW9MQ2daaWx3UDF3cjFxNHk5RWUydU14M1I5SVkyTEJqV0JPUVFhVEctUHdwMEctUmhoX0c4MVUwUEUzWXlTNFRPNnc5bVVadjlBUE1zV1lQd1Y4bmtEbkFtTHF1ckhIQnBZeTlLX3lYWnRiR3dLNnlzU0h5enM3VjdmLXR2OUgxb0tCNjhn?oc=5",
    "ms": 1796392003000,
    "time": "12/04 21:46"
+  },
+  {
+   "t": "Breaking: US Nonfarm Payrolls decline by 6K in November vs. +90K forecast",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZjh2RC03dzhVNTZtaFJuRm9sTXpFMVFGNjhWcUs0dUhubEdrSXZ6R2dPcWJMa2JfOURnVlRrT2MwZUFnQklXWXduSU52Qno0RTNHX0NLWngxOW9jWmtMeWtFbmxVLTE4enBoUm1VM3N2dllydlNsaU82ZHA5Xy1RZUJPNllCSlE3VDlES3hjanVteGtkWmc?oc=5",
+   "ms": 1796391460000,
+   "time": "12/04 21:37"
   }
  ]
 }
