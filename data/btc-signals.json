@@ -2,9 +2,9 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796379300000,
+ "lastChecked": 1796380200000,
  "a3": -1,
- "a5": -1,
+ "a5": 0,
  "open": null,
  "nextId": 19,
  "signals": [
@@ -1953,6 +1953,17 @@
    "level": 57873,
    "a3": -1,
    "a5": -1
+  },
+  {
+   "ms": 1796380200000,
+   "time": "2026-12-04 18:30 SGT",
+   "tf": "15M",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 51713.15,
+   "level": 51654.01,
+   "a3": -1,
+   "a5": 0
   }
  ],
  "trends": {
@@ -1960,7 +1971,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bearish",
-  "15M": "bearish"
+  "15M": "bullish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -1971,7 +1982,7 @@
     "open": 6,
     "nextId": 7,
     "skipped": 12,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2103,7 +2114,7 @@
     "open": null,
     "nextId": 9,
     "skipped": 11,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2280,7 +2291,7 @@
     "open": 7,
     "nextId": 8,
     "skipped": 12,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,

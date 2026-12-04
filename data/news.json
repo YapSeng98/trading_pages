@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 18:28 SGT",
+ "updated": "2026-12-04 18:41 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "US Dollar: Payroll surprises shape initial direction - MUFG",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVkNmQlAyMlpHSnZyRE5NVWdUNWRuOThhZ3dna3F3aWF3NEFKQWI0VGhackF1dXNxUXJKaGVvWTFpMFBzMUtRbllCT1hqc2dxYUhxeGVGdTRJYkVyaWNGSy1DRWxfTTNib2RMMThVN0JiZWNaQjN2d05pX0s5MXhxd09LdUQxNmNPUGdkQzJJRjU5NEdjejVYdDBBMlFWN05q?oc=5",
+   "ms": 1796378120000,
+   "time": "12/04 17:55"
+  },
   {
    "t": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains",
    "src": "Yahoo Finance",
@@ -35,6 +42,20 @@
    "time": "12/04 17:30"
   },
   {
+   "t": "US Dollar: Fed hike outlook holds ahead of NFP - Danske Bank",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPemxVaU5laXNVYWdoSWp4dWw4TmNkTFg4SmNHelJKWWxKaXBHTENHYWVyTVdIcTR6Q1NEODFSNG5kNlRDQ2RDSUUwdDRicnBvWVpqanJ4a3V4dExFRWZ1MnBtOGZZOEFXSFFxTDZmaWZGcDNQb29sQ0FvVzF3N25TVWh1a1BuM3pNTm1TWU5WcVNGRFJ5VFpMRXRTdm9TZVcxd2c?oc=5",
+   "ms": 1796375392000,
+   "time": "12/04 17:09"
+  },
+  {
+   "t": "Gold seems vulnerable as USD bulls retain control near March 2025 highs ahead of US NFP",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
+   "ms": 1796374016000,
+   "time": "12/04 16:46"
+  },
+  {
    "t": "Gold Is 35% Off Its Peak: Why the Fed’s December Hike Could Mark the Bottom",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNXAyMDZFLTFEWXVndWRWZklhSDE0bUdkanEtUHo2R3ZFdmlncFNSWTR5X1VSdUlOdUk1UGw2cUE1SkVLZ3VOc0FDQjZremt4Zno4RnB2b01CMGo3dXc2QUg2azNfZVNLaXFZWG0wRWRsQUp1d19pQTZwR1k4M2FOV0t2bTlLNHdqNEoxem5YOURQeVdwZnNaX1U5bE1Kc1ZyZmpYdWE0eTNuellwSklKdnh6Skk0V3lv?oc=5",
@@ -42,25 +63,11 @@
    "time": "12/04 16:34"
   },
   {
-   "t": "Gold extends losses below $3,650 as USD advances to fresh 21-month high ahead of US NFP",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
-   "ms": 1796369380000,
-   "time": "12/04 15:29"
-  },
-  {
    "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
    "ms": 1796368488000,
    "time": "12/04 15:14"
-  },
-  {
-   "t": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-   "ms": 1796367090000,
-   "time": "12/04 14:51"
   },
   {
    "t": "Gold Completes Bull-Trap: Global Supply Disruptions May Prolong Selling",
@@ -79,7 +86,7 @@
   {
    "t": "Gold eases as dollar firms ahead of U.S. payrolls data",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdNIBmAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONmNKd1VkYnpiVFotazVUMW1KNEZkUEdmOUdadnV4R0JoM0ZCalBaelpqdTZPX2VQLTlqWnBBUkFrOXMzWW9sQU1YQ0c1R1RhcW5BREo5eGt1eUFQMWYzM0c0Nzl2N2RQczE5MEhNMUlNOEhuU2lfeUhLV1Z6OUMwTFNDTkVnRU93T29HUmx5d3BuX0HSAZgBQVVfeXFMT1hGUE5SLVJVQjh4eGFYczFrT0x4NzRyNGhSSVJxM1dTMHFaYzlLRERaT1o4bkJDVGNMdVJObzJWcHFEbndybVkwMmg2VGJfcXVKQmMxR3dzbGdRWGNuVVU0MnJlaWlNdTRqYWpzVVZ5bDdXaGRLZjNqU3ZpQzBaUlJGcWNoZTR5WW9iREZwZWxTNTV2UmtER3Q?oc=5",
    "ms": 1796362918000,
    "time": "12/04 13:41"
   },
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNd3lUUkZZdFNrYXRyZ2dTR000NVR1N1VwMVNsbTU3Y05PdXItb2JYSm5CWVVrVDhGVjVyUTJfMEtzOHdGc3BoMGd1UGpHV2JGY28tOEJjNjBtejFPQ2Z2Q0lwRXViTmpaOHRRalh2N2ZnM0R6OXNaczZRQ0tyZUs4dnQ0V1R2MkhmMnQzeUhnQ29OOHpxWEdLS2JWdDBWTE9yQVVnMjZRdGphS0szVFNESFVkbVN4V2M?oc=5",
    "ms": 1796336322000,
    "time": "12/04 06:18"
-  },
-  {
-   "t": "Mali gold output rises over 12% in third quarter, mines ministry data shows",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/mali-gold-output-rises-over-12-in-third-quarter-mines-ministry-data-shows/",
-   "ms": 1796333409000,
-   "time": "12/04 05:30"
   }
  ]
 }
