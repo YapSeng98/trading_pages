@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 18:01 SGT",
+ "updated": "2026-12-04 18:14 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold slips as sturdy dollar reinforces pressure ahead of US jobs data",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+   "ms": 1796377557000,
+   "time": "12/04 17:45"
+  },
   {
    "t": "Gold Slumps As Dollar Rallies Ahead Of US Jobs Report",
    "src": "Nasdaq",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQS0QxYmczU0ppLVJSWEUtVU9ab0hmMmxxRHRSRTlBNjBtSGNqNWxnR2dKSVZFRDdJMHJ5TDdrbEdmODNhQ0dyWXZldlZjZmhHMVA0NzZwcm1FeklMdVcyYkZVVjRqWG5iZkhNR2ptRG1RQTU1OUhSVmZHV0MzN2UxRTBUZzgxYjlTRFJISEFNQUJVa0dGQzdFeWpLSEprQ2JKenFHYTJMSGYxajRGSlpFS3NVdHo?oc=5",
    "ms": 1796327176000,
    "time": "12/04 03:46"
-  },
-  {
-   "t": "Forex Today: US Payrolls in the spotlight",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdUJGazNaQ2Q3ZU5XOGVmMllRb2VpcGNCeGZHS2ZUenBOb0k4TDFXczZGZW1VVlRCa2J2d1BXVl9EbmRxQ0NyUzIxY0xuS2QyMDd5QTdDeVBNc1NSR1BWYjVrYWF1MWU1QjV3RXludE84dHZkWmRXbzdrak5sZGJTSndnempjaTJESE9F?oc=5",
-   "ms": 1796323023000,
-   "time": "12/04 02:37"
   }
  ]
 }
