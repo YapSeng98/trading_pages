@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 11:02 SGT",
+ "updated": "2026-12-04 11:29 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -63,6 +63,13 @@
    "time": "12/04 01:26"
   },
   {
+   "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnU2dTNUduLWh4WmxVQy1ndS1jN01abVlCeTNTMnFMbFdmS1d6TnFCekxTZVlXNGtKdnNRN3plT00yZm5LQmh6Rg?oc=5",
+   "ms": 1796317788000,
+   "time": "12/04 01:09"
+  },
+  {
    "t": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQTJFcjN5d3BZRDljUWJMTFppazlDMFZhVGRDVXU4cmtSazhOYlVONEs0MEtkcEpZRHJmdGZqRkNIVWJkY1RxTTMyNkJvMlF2NEU5Tmh1U2VqeXZ0MS1BSlBjMGpJMzMtR0ZoZ2FqcUdQVy1zWmJhUjVGUWlWcW1VSk9pS1dpbkRYTXV0M205V0t3aVR0dldIQV9YMTZjMFZDSHNCT2ZQRExibExSaFhyb1F2T3Z5YWM?oc=5",
@@ -75,6 +82,13 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSmhyVWFXNWtmbW9xWlJYejdieGdjLUNFSzhISXJiRjZiRWRZZG9IXzJzVkR3dzBLeDVNdzI4ME9oeDNwTjV5eVBXelJNclQxLU1VSmh0STF4by03RFkzcHBkUnE5SWZRLXhFbndXalhNM3hHdFB3NWRDT0xla3VNWXd1akV4TzFqUW8tS2lhUmItV1h0TkVBUF9nak41elZOV24yd1Q0XzRGTTRKZm1GMTJhZXltWUFl?oc=5",
    "ms": 1796315143000,
    "time": "12/04 00:25"
+  },
+  {
+   "t": "Euro hovers near 20-month lows as hawkish Fed expectations dominate",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdW5YUXlPSWJPcl8yUHZqVm5JbzNEeU9sZTQ0QlVHZkJZUDhRempqalREd2dnMTJ5WGM1NWVoWXdBSUtkVTlWQ0tWN0xVaTU2bTQzcWlIMF9JZDlRZG8yU1pydEppQWFLLVJxMEhkb0hMU212NGdvZUZrZ21RakJ6ZWVsbzhlYzhSaDI4Mkx5TUN6b215M0pBRTVvWTlvOG9hZ1NDbXN4cGtwdURwZ0dz?oc=5",
+   "ms": 1796313925000,
+   "time": "12/04 00:05"
   },
   {
    "t": "Gold hits two-week high amid risk aversion, US Nonfarm Payrolls in focus",
@@ -91,25 +105,11 @@
    "time": "12/03 23:25"
   },
   {
-   "t": "Gold rises to $3,765/oz after ISM Services PMI improves to 55.8 in November",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNFZlSHVyUnoyenRadHFWd2hIU3kxdjJ0RWk0SWNxeHdScEREOTRrUjFreFhOcFJTb2JIM043WkNtY3JXMEszVXlCdDczTUctbHJoWE9RbDc3UjdZengzOTVRLXA1MmFXV2lkekpoVnplX2lxYnJqYWp1YWdlVTBVY2hyTnlvdEtvaWFRaHZxWUZqLUxNUm9ZOGY4cFZ1RTZDMi13aUpFWkNraU9a?oc=5",
-   "ms": 1796310008000,
-   "time": "12/03 23:00"
-  },
-  {
-   "t": "Gold surges as AI security warnings fuel haven demand; U.S. jobs data ahead",
-   "src": "Investing.com Nigeria",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYklOVFBHcDRINjJ3b3QtXzRWRU5ENnYxemlzaVBJaW1QeWswU3N4cjc3cFB0TTg3b3JwemxvcWtMbnkydWtlbmh4R3RKR3ZJMG9McGJaS3NOc1IwRnZHQmE5dHp3ZWhPZklDb3E1MXFqWldiRjJTTnFkenNER2lrTjlaWWUxdjNfLU9hR1pGZ2g2TGNpd0FrbVByYnVBTFVvUkx2VkxLYktkcnUyYkZaNGgxdXpqU3lCVTI2Vk9lLVNJS0VtNVU4YldnSGc?oc=5",
-   "ms": 1796307975000,
-   "time": "12/03 22:26"
-  },
-  {
-   "t": "Gold Breaks $3,740: Genuine Rally or Pre-Fed Pause?",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObjZVQXNDcWl2b3JUN2gtZjl6SHM1cFh5aUZOYlJ6MFlVS3cwZGQ5dmlnZEJxREcteE9Bck11azc0djM5YkEyelJkNHpORDVrWjZQeHZvSzZ5YVA1UVlzNlhpNzFhbTl1VmZiTFVEbS1qX0JhOUYyOHlIT3lSelZLZmJXa3UxcXQwd0I1WkRtMVlsUVhZQmc?oc=5",
-   "ms": 1796307785000,
-   "time": "12/03 22:23"
+   "t": "United States: Payrolls seen rising by 130k in November - Societe Generale",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTTF3TUlQS3pxaWl0T1k2R056eEdKZk1yd3h0TUh4bzdIMDYtQjNhX2lNUTVaZ3dUNThteUhzVHctVzBhR1BRa0hOZ3JIWjFyQkxQdFQ4cVZUN3N2YllQcDM3MTVWQVZfSnNBQ2I0M2hFeFNCRXZkXzRGY0tLS0lOSnZoWURKQllCWnlwNUJFeGJadTk1NFFUWl9JOFM0SzZzVUZrZG9YZnZzM1F5cUJXdU8xT08?oc=5",
+   "ms": 1796311140000,
+   "time": "12/03 23:19"
   }
  ]
 }
