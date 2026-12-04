@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 22:04 SGT",
+ "updated": "2026-12-04 22:17 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold rebounds above $3,700 after disappointing US Nonfarm Payrolls data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcWF6WlY3YWRTcjAzUFZyelRqWWhod2lDOVJFZ0V4M3VwLVc4S01pUTNzZ0l5VnlBOFM5azFteW96Ynp2dFhiam1VLXhBNkJHbWxlOWFOZG41Y2VDYW41eWMtY3dyU3hLZ3JRUXlhVU04MFEwYjAtRS1IM094NlVCQXFMa1phRFNwNkMyXy02WjJDdVdESkZwRGFRQzdnOEN5ekRWZTNuVERxd3lSa1pEbzJjTV9HTl9RVmww?oc=5",
+   "ms": 1796393489000,
+   "time": "12/04 22:11"
+  },
   {
    "t": "Gold price bounce from near session lows after U.S. economy lost 6k jobs in November",
    "src": "Kitco",
@@ -19,27 +26,6 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
    "ms": 1796390341000,
    "time": "12/04 21:19"
-  },
-  {
-   "t": "Why softer US payrolls may not derail the US Dollar rally",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcDViRG9rNEdiWjU3enRyQlFocXBiZ3JEYUtBZFE1SFJyTURxQmJQWFFMQk5hdDZNc0h2YUZ3cFZ5czk2SnRQNzVaLTdMUVd6VzFRZkg5YXVfR09zT01COW9oWkxaSDdBdU1aTkt1Z2NGUmpNazQydDZNMFI0Y25oUW1WaHZQSENfTjA0aHJKbVpYdlJ6Sm5yRlFTYmZUcUlGcTdJYmthcw?oc=5",
-   "ms": 1796388513000,
-   "time": "12/04 20:48"
-  },
-  {
-   "t": "Will US NFP gains continue in November after massive October print?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZjh2RC03dzhVNTZtaFJuRm9sTXpFMVFGNjhWcUs0dUhubEdrSXZ6R2dPcWJMa2JfOURnVlRrT2MwZUFnQklXWXduSU52Qno0RTNHX0NLWngxOW9jWmtMeWtFbmxVLTE4enBoUm1VM3N2dllydlNsaU82ZHA5Xy1RZUJPNllCSlE3VDlES3hjanVteGtkWmc?oc=5",
-   "ms": 1796387400000,
-   "time": "12/04 20:30"
-  },
-  {
-   "t": "US Dollar: Payrolls set to support Fed hike expectations - ING",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTGdLbmZKOExDWmJJbmlWZ0pBdEpPME1JcnVCNkI2WEgyb0pyN2w4STBEUEVvZnNMSDk3YXpMWUROYVdKaFUzQVZpSWVKTXRYcTVZZjY1T3JIeWtlMG9zVW85RTNtRVJ6UFJ3WHh3bmJBeGVHYUR4NHQybFpqYVhUNTNCVXN0cmd1RXF3aE96QVpfTGVJNW9PSTFzcXBIcUdSbV83WA?oc=5",
-   "ms": 1796387322000,
-   "time": "12/04 20:28"
   },
   {
    "t": "Gold price today, Friday, December 4, 2026: Gold opens higher again ahead of Nov. employment report",
@@ -56,25 +42,11 @@
    "time": "12/04 19:21"
   },
   {
-   "t": "Gold tumbles ahead of US Nonfarm Payrolls amid tech rout and US Dollar rally",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcWF6WlY3YWRTcjAzUFZyelRqWWhod2lDOVJFZ0V4M3VwLVc4S01pUTNzZ0l5VnlBOFM5azFteW96Ynp2dFhiam1VLXhBNkJHbWxlOWFOZG41Y2VDYW41eWMtY3dyU3hLZ3JRUXlhVU04MFEwYjAtRS1IM094NlVCQXFMa1phRFNwNkMyXy02WjJDdVdESkZwRGFRQzdnOEN5ekRWZTNuVERxd3lSa1pEbzJjTV9HTl9RVmww?oc=5",
-   "ms": 1796381488000,
-   "time": "12/04 18:51"
-  },
-  {
    "t": "Gold rose during four of the last five Fed hiking cycles. Here’s what investors are missing",
    "src": "Fortune",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbW1rekZseUozVGR6cVNJWW5kbXYxaDROVmNNY3BqVEhnTTRHTWRIdHg4YjZEUHhBU3NKQ2ZuMG5UUWMwOWNaU1Q3NHpXb2RjMGUwWVpUZm5PMjU3Z3A2MnItMlZySWcxRjlxZWtKVnpZWnF5MGl3T0RrU0VGZHpHVQ?oc=5",
    "ms": 1796381100000,
    "time": "12/04 18:45"
-  },
-  {
-   "t": "US Dollar: Payroll surprises shape initial direction - MUFG",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVkNmQlAyMlpHSnZyRE5NVWdUNWRuOThhZ3dna3F3aWF3NEFKQWI0VGhackF1dXNxUXJKaGVvWTFpMFBzMUtRbllCT1hqc2dxYUhxeGVGdTRJYkVyaWNGSy1DRWxfTTNib2RMMThVN0JiZWNaQjN2d05pX0s5MXhxd09LdUQxNmNPUGdkQzJJRjU5NEdjejVYdDBBMlFWN05q?oc=5",
-   "ms": 1796378120000,
-   "time": "12/04 17:55"
   },
   {
    "t": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains",
@@ -110,6 +82,34 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNXAyMDZFLTFEWXVndWRWZklhSDE0bUdkanEtUHo2R3ZFdmlncFNSWTR5X1VSdUlOdUk1UGw2cUE1SkVLZ3VOc0FDQjZremt4Zno4RnB2b01CMGo3dXc2QUg2azNfZVNLaXFZWG0wRWRsQUp1d19pQTZwR1k4M2FOV0t2bTlLNHdqNEoxem5YOURQeVdwZnNaX1U5bE1Kc1ZyZmpYdWE0eTNuellwSklKdnh6Skk0V3lv?oc=5",
    "ms": 1796373259000,
    "time": "12/04 16:34"
+  },
+  {
+   "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
+   "ms": 1796368488000,
+   "time": "12/04 15:14"
+  },
+  {
+   "t": "Gold Completes Bull-Trap: Global Supply Disruptions May Prolong Selling",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-completes-bulltrap-global-supply-disruptions-may-prolong-selling-200692895",
+   "ms": 1796366100000,
+   "time": "12/04 14:35"
+  },
+  {
+   "t": "Gold Holds at 0.786 Resistance as Bearish Momentum Persists",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-holds-at-0786-resistance-as-bearish-momentum-persists-200692894",
+   "ms": 1796366100000,
+   "time": "12/04 14:35"
+  },
+  {
+   "t": "Gold Price Forecast: Can Nonfarm Payrolls confirm bullish reversal?",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOV0FUcWUtdGk2Nm95YnNfZ24xUkVBMG1DaVFRVzkwZ01zUl8tcG92LUo4X3BkVGZsUENZMnZ3RkJNWUJ1Snd1Y0VaTmVEc0hCR3BTeGRlUW9UM1RYbzdXQnVmelo5NWJOZEF2VExIeUNad1JPT2ZxRk51SlpWM09ia2xVZS1xMU5uM1lGV25idC1nWldvdnBJRnJ1bHh5YzBJWXF0MnE2d0piTGt6UXVWX1ln?oc=5",
+   "ms": 1796354789000,
+   "time": "12/04 11:26"
   }
  ]
 }
