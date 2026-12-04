@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-05 05:44 SGT",
+ "updated": "2026-12-05 05:57 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold’s recovery faces a critical test as the Fed and inflation take center stage",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTV9PN0Q3QVI0RFJOSTN4QXd1cTBwUEpRckdaY2d6cGVrMzc3U254SFFsM1NvQzNoNGtHRmNuZEtmTkdyeXZtZUU0R0hLWVlIV3VfYzVGWVdFbGY2Z3Y4TEE5S3F4eW9oc3hBdGt6ZHRYM2E2bVA1Wkd2YmdFZ2UwVGxpRWhQQU05ek9vWWRXRlYwVS1yWWd6V3l4SENuWERod2JrVVdyd0RyeE5zZDBuZGNzU25EdDA?oc=5",
+   "ms": 1796419139000,
+   "time": "12/05 05:18"
+  },
   {
    "t": "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries",
    "src": "Reuters",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RcllpMFBHZ3VjTUhRRHFjV3Z3aHA5cDlva3cxV1pKdGVmODdwYXZDY0VDV2ltZEZMQ2xWQnNsWDJNZGtmODk1R2stdmhTZ0p4ZEtYaFFFbTZMTVgzOWpkUnc1bTFhaERtVjNpSG9R?oc=5",
    "ms": 1796393580000,
    "time": "12/04 22:13"
-  },
-  {
-   "t": "Gold rebounds above $3,700 after disappointing US Nonfarm Payrolls data",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcWF6WlY3YWRTcjAzUFZyelRqWWhod2lDOVJFZ0V4M3VwLVc4S01pUTNzZ0l5VnlBOFM5azFteW96Ynp2dFhiam1VLXhBNkJHbWxlOWFOZG41Y2VDYW41eWMtY3dyU3hLZ3JRUXlhVU04MFEwYjAtRS1IM094NlVCQXFMa1phRFNwNkMyXy02WjJDdVdESkZwRGFRQzdnOEN5ekRWZTNuVERxd3lSa1pEbzJjTV9HTl9RVmww?oc=5",
-   "ms": 1796393489000,
-   "time": "12/04 22:11"
   }
  ]
 }
