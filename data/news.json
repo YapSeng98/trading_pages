@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 18:14 SGT",
+ "updated": "2026-12-04 18:28 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQjNka25IcFQ0VG9fX0ZOMkhmVXdFbVNxSk9Ma09vNzA0VUx5dkpseVNySWxWNldGWmJzcF9HSFFHSzdBTXItV1Bqd09QaVc5dVU4akxvdW9xZnFDSElPak1sQmlKRlRkZGhaT2NkcDJwczJLOWNhQXZDd05ObjVEY2tqR1hOVnpJLWI0MTFDN0JZNk1GY0FJ?oc=5",
+   "ms": 1796377807000,
+   "time": "12/04 17:50"
+  },
   {
    "t": "Gold slips as sturdy dollar reinforces pressure ahead of US jobs data",
    "src": "Reuters",
@@ -21,18 +28,18 @@
    "time": "12/04 17:38"
   },
   {
+   "t": "US November NFP expected to increase by 90K",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZjh2RC03dzhVNTZtaFJuRm9sTXpFMVFGNjhWcUs0dUhubEdrSXZ6R2dPcWJMa2JfOURnVlRrT2MwZUFnQklXWXduSU52Qno0RTNHX0NLWngxOW9jWmtMeWtFbmxVLTE4enBoUm1VM3N2dllydlNsaU82ZHA5Xy1RZUJPNllCSlE3VDlES3hjanVteGtkWmc?oc=5",
+   "ms": 1796376600000,
+   "time": "12/04 17:30"
+  },
+  {
    "t": "Gold Is 35% Off Its Peak: Why the Fed’s December Hike Could Mark the Bottom",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNXAyMDZFLTFEWXVndWRWZklhSDE0bUdkanEtUHo2R3ZFdmlncFNSWTR5X1VSdUlOdUk1UGw2cUE1SkVLZ3VOc0FDQjZremt4Zno4RnB2b01CMGo3dXc2QUg2azNfZVNLaXFZWG0wRWRsQUp1d19pQTZwR1k4M2FOV0t2bTlLNHdqNEoxem5YOURQeVdwZnNaX1U5bE1Kc1ZyZmpYdWE0eTNuellwSklKdnh6Skk0V3lv?oc=5",
    "ms": 1796373259000,
    "time": "12/04 16:34"
-  },
-  {
-   "t": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-   "ms": 1796372205000,
-   "time": "12/04 16:16"
   },
   {
    "t": "Gold extends losses below $3,650 as USD advances to fresh 21-month high ahead of US NFP",
@@ -47,6 +54,13 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
    "ms": 1796368488000,
    "time": "12/04 15:14"
+  },
+  {
+   "t": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+   "ms": 1796367090000,
+   "time": "12/04 14:51"
   },
   {
    "t": "Gold Completes Bull-Trap: Global Supply Disruptions May Prolong Selling",
@@ -65,7 +79,7 @@
   {
    "t": "Gold eases as dollar firms ahead of U.S. payrolls data",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONmNKd1VkYnpiVFotazVUMW1KNEZkUEdmOUdadnV4R0JoM0ZCalBaelpqdTZPX2VQLTlqWnBBUkFrOXMzWW9sQU1YQ0c1R1RhcW5BREo5eGt1eUFQMWYzM0c0Nzl2N2RQczE5MEhNMUlNOEhuU2lfeUhLV1Z6OUMwTFNDTkVnRU93T29HUmx5d3BuX0HSAZgBQVVfeXFMT1hGUE5SLVJVQjh4eGFYczFrT0x4NzRyNGhSSVJxM1dTMHFaYzlLRERaT1o4bkJDVGNMdVJObzJWcHFEbndybVkwMmg2VGJfcXVKQmMxR3dzbGdRWGNuVVU0MnJlaWlNdTRqYWpzVVZ5bDdXaGRLZjNqU3ZpQzBaUlJGcWNoZTR5WW9iREZwZWxTNTV2UmtER3Q?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdNIBmAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdA?oc=5",
    "ms": 1796362918000,
    "time": "12/04 13:41"
   },
@@ -96,20 +110,6 @@
    "url": "https://www.mining.com/web/mali-gold-output-rises-over-12-in-third-quarter-mines-ministry-data-shows/",
    "ms": 1796333409000,
    "time": "12/04 05:30"
-  },
-  {
-   "t": "Gold faces a challenging road back to $5,000 - BofA’s Michael Widmer",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWWdRUXN4QUJkX3ZidXBwb0JwWmRtUl8yWFFaMTc2aTN2OThjOU1RTjdueU1TaTc0SW9tMm5MWkk1elRVa1ctMTJqbUxpVHAwUkhFZ2UxY2RzSElDdHZfbE1ENGNOR0tXZV8tblRmUVpxT3pLSlFINng1WjBGMzlVMGFTcDgzSDFaMjNuYS1lYU1WMnhnWTMzNmxKV1dOZ3c3WHRkU2U1RQ?oc=5",
-   "ms": 1796328494000,
-   "time": "12/04 04:08"
-  },
-  {
-   "t": "‘Gold is a financial asset, not a monetary talisman’ for central bank reserves – IMF",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQS0QxYmczU0ppLVJSWEUtVU9ab0hmMmxxRHRSRTlBNjBtSGNqNWxnR2dKSVZFRDdJMHJ5TDdrbEdmODNhQ0dyWXZldlZjZmhHMVA0NzZwcm1FeklMdVcyYkZVVjRqWG5iZkhNR2ptRG1RQTU1OUhSVmZHV0MzN2UxRTBUZzgxYjlTRFJISEFNQUJVa0dGQzdFeWpLSEprQ2JKenFHYTJMSGYxajRGSlpFS3NVdHo?oc=5",
-   "ms": 1796327176000,
-   "time": "12/04 03:46"
   }
  ]
 }
