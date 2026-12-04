@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 15:59 SGT",
+ "updated": "2026-12-04 16:13 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,60 @@
  ],
  "items": [
   {
+   "t": "Gold extends losses below $3,650 as USD advances to fresh 21-month high ahead of US NFP",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
+   "ms": 1796369380000,
+   "time": "12/04 15:29"
+  },
+  {
    "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
    "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-strange-inflation-problem-100-oil-can-pressure-a-safe-haven-200692901",
-   "ms": 1796367660000,
-   "time": "12/04 15:01"
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
+   "ms": 1796368488000,
+   "time": "12/04 15:14"
+  },
+  {
+   "t": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+   "ms": 1796367090000,
+   "time": "12/04 14:51"
+  },
+  {
+   "t": "Gold eases as dollar firms ahead of U.S. payrolls data",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdNIBmAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdA?oc=5",
+   "ms": 1796362918000,
+   "time": "12/04 13:41"
+  },
+  {
+   "t": "Gold Prices Edge Higher As Softer Than Expected US Jobs Data Support Sentiment By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOM3QxU0ZROTZjeHFjZ3B3a2FPbEZQRVlSR3hLYTZUaEZYclpDV1FxM3dPcWpuSjhpVTd5dzV6dk5DZnBxNnpmRkZjQm5KUW1WcEcwS01qVVFlMmFuVTNKYm11VWM0WGx6SEdUWkhRcS1GTlBtQjMzRW56dGN6Rmc3MW1tU0JFaXBUOTZYSXZMNGx2bFd0QklvaWxyS3I2eWdoSXpnMk5Zd3VqT0I3UEpjS0ZGUkVGUHd6M3FWel9ybVNzYV94Y2ppcFpxOFZLUQ?oc=5",
+   "ms": 1796359626000,
+   "time": "12/04 12:47"
+  },
+  {
+   "t": "Gold Price Forecast: Can Nonfarm Payrolls confirm bullish reversal?",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOV0FUcWUtdGk2Nm95YnNfZ24xUkVBMG1DaVFRVzkwZ01zUl8tcG92LUo4X3BkVGZsUENZMnZ3RkJNWUJ1Snd1Y0VaTmVEc0hCR3BTeGRlUW9UM1RYbzdXQnVmelo5NWJOZEF2VExIeUNad1JPT2ZxRk51SlpWM09ia2xVZS1xMU5uM1lGV25idC1nWldvdnBJRnJ1bHh5YzBJWXF0MnE2d0piTGt6UXVWX1ln?oc=5",
+   "ms": 1796354789000,
+   "time": "12/04 11:26"
+  },
+  {
+   "t": "Gold jumps above $3,700 on softer Fed rate outlook, US NFP data looms",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQnJsa0NCY0VrZC13WHh2Z3BoUlhFSlZFTnlDYzhuNXV3NU1DeF9QS1dobmdGYXRIdlRrZHdJN1o3dWdTUk9NV015ZlItN0pDWkMzNmtLOXVJYl84OElrY0dVdlJTRTBHdlNqY0MyN09QekN0RjlDeEx0RURYUHRWWUFvMGxBc0M0UGJKeU9TM1dMejZkWEZycUNrRkE2bmZqcGRVUUVaZndnc1o1bjAw?oc=5",
+   "ms": 1796340015000,
+   "time": "12/04 07:20"
+  },
+  {
+   "t": "Gold and silver rally as weak services hiring offsets resilient U.S. growth - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNd3lUUkZZdFNrYXRyZ2dTR000NVR1N1VwMVNsbTU3Y05PdXItb2JYSm5CWVVrVDhGVjVyUTJfMEtzOHdGc3BoMGd1UGpHV2JGY28tOEJjNjBtejFPQ2Z2Q0lwRXViTmpaOHRRalh2N2ZnM0R6OXNaczZRQ0tyZUs4dnQ0V1R2MkhmMnQzeUhnQ29OOHpxWEdLS2JWdDBWTE9yQVVnMjZRdGphS0szVFNESFVkbVN4V2M?oc=5",
+   "ms": 1796336322000,
+   "time": "12/04 06:18"
   },
   {
    "t": "Mali gold output rises over 12% in third quarter, mines ministry data shows",
@@ -21,46 +70,46 @@
    "time": "12/04 05:30"
   },
   {
-   "t": "Gold and Silver Rally Sharply, but Profit-Taking Risks Threaten Further Gains",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-and-silver-rally-sharply-but-profittaking-risks-threaten-further-gains-200692844",
-   "ms": 1796303700000,
-   "time": "12/03 21:15"
+   "t": "Gold faces a challenging road back to $5,000 - BofA’s Michael Widmer",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWWdRUXN4QUJkX3ZidXBwb0JwWmRtUl8yWFFaMTc2aTN2OThjOU1RTjdueU1TaTc0SW9tMm5MWkk1elRVa1ctMTJqbUxpVHAwUkhFZ2UxY2RzSElDdHZfbE1ENGNOR0tXZV8tblRmUVpxT3pLSlFINng1WjBGMzlVMGFTcDgzSDFaMjNuYS1lYU1WMnhnWTMzNmxKV1dOZ3c3WHRkU2U1RQ?oc=5",
+   "ms": 1796328494000,
+   "time": "12/04 04:08"
   },
   {
-   "t": "Gold Tests Key Resistance as Traders Watch for Renewed Selling Pressure",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-tests-key-resistance-as-traders-watch-for-renewed-selling-pressure-200692842",
-   "ms": 1796301060000,
-   "time": "12/03 20:31"
+   "t": "‘Gold is a financial asset, not a monetary talisman’ for central bank reserves – IMF",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQS0QxYmczU0ppLVJSWEUtVU9ab0hmMmxxRHRSRTlBNjBtSGNqNWxnR2dKSVZFRDdJMHJ5TDdrbEdmODNhQ0dyWXZldlZjZmhHMVA0NzZwcm1FeklMdVcyYkZVVjRqWG5iZkhNR2ptRG1RQTU1OUhSVmZHV0MzN2UxRTBUZzgxYjlTRFJISEFNQUJVa0dGQzdFeWpLSEprQ2JKenFHYTJMSGYxajRGSlpFS3NVdHo?oc=5",
+   "ms": 1796327176000,
+   "time": "12/04 03:46"
   },
   {
-   "t": "Gold Is Rising Again, but Could the Fed Trigger Another Major Selloff?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-is-rising-again-but-could-the-fed-trigger-another-major-selloff-200692840",
-   "ms": 1796299440000,
-   "time": "12/03 20:04"
+   "t": "Forex Today: US Payrolls in the spotlight",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdUJGazNaQ2Q3ZU5XOGVmMllRb2VpcGNCeGZHS2ZUenBOb0k4TDFXczZGZW1VVlRCa2J2d1BXVl9EbmRxQ0NyUzIxY0xuS2QyMDd5QTdDeVBNc1NSR1BWYjVrYWF1MWU1QjV3RXludE84dHZkWmRXbzdrak5sZGJTSndnempjaTJESE9F?oc=5",
+   "ms": 1796323023000,
+   "time": "12/04 02:37"
   },
   {
-   "t": "Gold price gains as soft jobs data eases higher-for-longer rates outlook",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
-   "ms": 1796233896000,
-   "time": "12/03 01:51"
+   "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
+   "ms": 1796321194000,
+   "time": "12/04 02:06"
   },
   {
-   "t": "Gold price rebound faces a test of investor faith",
-   "src": "mining.com",
-   "url": "https://www.mining.com/gold-price-rebound-faces-a-test-of-investor-faith/",
-   "ms": 1796151600000,
-   "time": "12/02 03:00"
+   "t": "Dollar and Gold Climb on Safe Haven Demand Over AI Risk Warning",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONW9teHRjTm5EWVNJMnNiMGlERG45c2tGQUVWVDQxRkxQUm9KaEMxTXQ3cWU3QTJhV253T2RwbVZXaDlVbmdnT3JsNEZpUWZpY1BJZXhORlJ0bkdiSlQwa2tYbU9Wam83NENHczhzUTVBRWZkaTVWX0U4UldqeTFMVlktWTU0aWpXOTZLdWZqZlF6UGY4ak9J?oc=5",
+   "ms": 1796318760000,
+   "time": "12/04 01:26"
   },
   {
-   "t": "Gold price heads for third monthly drop on higher dollar and rate-hike bets",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/",
-   "ms": 1796072809000,
-   "time": "12/01 05:06"
+   "t": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQTJFcjN5d3BZRDljUWJMTFppazlDMFZhVGRDVXU4cmtSazhOYlVONEs0MEtkcEpZRHJmdGZqRkNIVWJkY1RxTTMyNkJvMlF2NEU5Tmh1U2VqeXZ0MS1BSlBjMGpJMzMtR0ZoZ2FqcUdQVy1zWmJhUjVGUWlWcW1VSk9pS1dpbkRYTXV0M205V0t3aVR0dldIQV9YMTZjMFZDSHNCT2ZQRExibExSaFhyb1F2T3Z5YWM?oc=5",
+   "ms": 1796316792000,
+   "time": "12/04 00:53"
   }
  ]
 }
