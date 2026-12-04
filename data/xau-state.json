@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 20:56 SGT",
+ "updated": "2026-12-04 21:50 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3649,
- "priceTime": "2026-12-04 20:45 SGT",
+ "price": 3710.2,
+ "priceTime": "2026-12-04 21:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3730.1,
   "high": 3754.1,
   "low": 3630.5,
-  "changeFromPrevClose": -84.7,
-  "changePct": -2.27,
+  "changeFromPrevClose": -23.6,
+  "changePct": -0.63,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-04 16:00 SGT",
-   "rsi": 41.1,
-   "atr": 19.43,
-   "ema20": 3679,
-   "ema50": 3677.6,
-   "ema200": 3663.1,
+   "rsi": 39.4,
+   "atr": 19.09,
+   "ema20": 3676.1,
+   "ema50": 3676.5,
+   "ema200": 3663,
    "emaOrder": "交错",
    "range": {
     "top": 3778,
     "bottom": 3630.5,
-    "positionPct": 17
+    "positionPct": 13
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向下",
     "level": 3637.6,
-    "barsAgo": 4
+    "barsAgo": 5
    },
    "turnsUpAbove": 3778,
    "turnsDownBelow": null
@@ -200,43 +200,28 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-04 19:30 SGT",
-   "rsi": 45.9,
-   "atr": 7.28,
-   "ema20": 3649.5,
-   "ema50": 3667.4,
-   "ema200": 3677.6,
-   "emaOrder": "空头排列",
+   "rsi": 72.9,
+   "atr": 12.95,
+   "ema20": 3653,
+   "ema50": 3666.1,
+   "ema200": 3676.8,
+   "emaOrder": "交错",
    "range": {
-    "top": 3658.3,
-    "bottom": 3633.9,
-    "positionPct": 62
+    "top": 3713.4,
+    "bottom": 3630.9,
+    "positionPct": 96
    },
    "lastBreak": {
-    "kind": "转折",
+    "kind": "延续",
     "direction": "向上",
-    "level": 3650.2,
-    "barsAgo": 5
+    "level": 3658.3,
+    "barsAgo": 0
    },
    "turnsUpAbove": null,
    "turnsDownBelow": 3630.5
   }
  ],
  "resistance": [
-  {
-   "price": 3674.3,
-   "what": "4小时区间中点",
-   "strength": 1
-  },
-  {
-   "price": 3677.2,
-   "what": "4小时向上突破位",
-   "strength": 1
-  },
-  {
-   "price": 3689.6,
-   "what": "上周高点",
-   "strength": 4
-  },
   {
    "price": 3754.1,
    "what": "1小时近期小高点",
@@ -246,9 +231,39 @@
    "price": 3778,
    "what": "昨日高点、4小时前高、4小时区间顶、1小时前高、1小时区间顶、4小时近期小高点",
    "strength": 10
+  },
+  {
+   "price": 3787.5,
+   "what": "日线区间中点",
+   "strength": 1
+  },
+  {
+   "price": 3836.3,
+   "what": "4小时 200 均线",
+   "strength": 2
+  },
+  {
+   "price": 3869.1,
+   "what": "日线向下突破位",
+   "strength": 1
   }
  ],
  "support": [
+  {
+   "price": 3689.6,
+   "what": "上周高点",
+   "strength": 4
+  },
+  {
+   "price": 3677.2,
+   "what": "4小时向上突破位",
+   "strength": 1
+  },
+  {
+   "price": 3674.3,
+   "what": "4小时区间中点",
+   "strength": 1
+  },
   {
    "price": 3637.6,
    "what": "昨日低点、1小时向下转折位",
@@ -258,21 +273,6 @@
    "price": 3630.5,
    "what": "1小时熊旗关键位、1小时区间底、1小时近期小低点",
    "strength": 4
-  },
-  {
-   "price": 3570.6,
-   "what": "4小时前低、4小时区间底、4小时近期小低点",
-   "strength": 5
-  },
-  {
-   "price": 3535.1,
-   "what": "1小时熊旗目标",
-   "strength": 1
-  },
-  {
-   "price": 3426.4,
-   "what": "上周低点、日线前低、周线区间底、日线区间底",
-   "strength": 13
   }
  ],
  "rules": "方向只在周线、日线、4 小时同向时才做；1 小时和 15 分钟也同向才进场；止损 3 倍 1 小时波幅；目标 3R 或跟踪止损。依据见 data/xau-backtest.json。",

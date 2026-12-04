@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-04 21:10 SGT",
+ "updated": "2026-12-04 21:50 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price bounce from near session lows after U.S. economy lost 6k jobs in November",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaWtWT3hQeXBId2RWWjA5ZndQMWNvZUNwQ3VrQ01kcHZEbktFQ1NHalBIRTI2Q2hYSWhvLVh5VXhCcm1HMmR1bU1yRHdSYTBoTkUzZjU0Smk1VTVvaC1iendQMXY3aEptY3p5amdBbm1YQzN4RVRPbVpYblhvSE1RRi1xNURfcGJVbGVadzNQdW1qa3pvSDR2STJlMkRlLUt5Tnpjak5zY2p4Z0xva2pzSm1qNVVQNnZCRjAzeA?oc=5",
+   "ms": 1796391358000,
+   "time": "12/04 21:35"
+  },
+  {
+   "t": "Gold slips as sturdy dollar reinforces pressure ahead of US jobs data",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+   "ms": 1796390341000,
+   "time": "12/04 21:19"
+  },
   {
    "t": "Gold price today, Friday, December 4, 2026: Gold opens higher again ahead of Nov. employment report",
    "src": "Yahoo Finance",
@@ -19,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObXhyd3VORF9mWjJzRy1CQk01bG1ZTDU3WVYwbkI3TXNmWk50blJfa3hEYzZDMlR4MXltdGM2Yk1IZVlwZndoSjVTU3d4QzlSUWgyNy1ES0FycFlSajByRmJ2SkJGNWFNaFlJVTluYkN0MDd2N240WFpHZUgyNnlVakF2SmtYSm02elhsWkNBMXc5ZWtmMDA4NC1udGN6MzI1T0JqUzJTZEdjNk5JLU9OZVhB?oc=5",
    "ms": 1796383287000,
    "time": "12/04 19:21"
-  },
-  {
-   "t": "Gold slips as sturdy dollar reinforces pressure ahead of US jobs data",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-   "ms": 1796383156000,
-   "time": "12/04 19:19"
   },
   {
    "t": "Gold tumbles ahead of US Nonfarm Payrolls amid tech rout and US Dollar rally",
@@ -77,6 +84,13 @@
    "time": "12/04 16:34"
   },
   {
+   "t": "NEXT FUNDS Gold-Price ETF Overview (1328)",
+   "src": "Barron's",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWVVoTVlNVnlhWnRzVzM3OTNEa3JNNE0zVmh6dmJEOHRVUUZ1Ti1GS25vZmJXX2k2Tks2YXAwTjk3blpESlFZckpZUHVYTlk1YVZqTmJLOWszTDg0X21NcmVnR1MtWldOdEJNUUt4RHFBWi0tM2wxaWRuM3lVWWIxRw?oc=5",
+   "ms": 1796368493000,
+   "time": "12/04 15:14"
+  },
+  {
    "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
@@ -96,20 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-holds-at-0786-resistance-as-bearish-momentum-persists-200692894",
    "ms": 1796366100000,
    "time": "12/04 14:35"
-  },
-  {
-   "t": "Gold Price Forecast: Can Nonfarm Payrolls confirm bullish reversal?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOV0FUcWUtdGk2Nm95YnNfZ24xUkVBMG1DaVFRVzkwZ01zUl8tcG92LUo4X3BkVGZsUENZMnZ3RkJNWUJ1Snd1Y0VaTmVEc0hCR3BTeGRlUW9UM1RYbzdXQnVmelo5NWJOZEF2VExIeUNad1JPT2ZxRk51SlpWM09ia2xVZS1xMU5uM1lGV25idC1nWldvdnBJRnJ1bHh5YzBJWXF0MnE2d0piTGt6UXVWX1ln?oc=5",
-   "ms": 1796354789000,
-   "time": "12/04 11:26"
-  },
-  {
-   "t": "Gold jumps above $3,700 on softer Fed rate outlook, US NFP data looms",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQnJsa0NCY0VrZC13WHh2Z3BoUlhFSlZFTnlDYzhuNXV3NU1DeF9QS1dobmdGYXRIdlRrZHdJN1o3dWdTUk9NV015ZlItN0pDWkMzNmtLOXVJYl84OElrY0dVdlJTRTBHdlNqY0MyN09QekN0RjlDeEx0RURYUHRWWUFvMGxBc0M0UGJKeU9TM1dMejZkWEZycUNrRkE2bmZqcGRVUUVaZndnc1o1bjAw?oc=5",
-   "ms": 1796340015000,
-   "time": "12/04 07:20"
   }
  ]
 }
