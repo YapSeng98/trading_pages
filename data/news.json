@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-04 17:47 SGT",
+ "updated": "2026-12-04 18:01 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Slumps As Dollar Rallies Ahead Of US Jobs Report",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeVZ6bG9ReU0ycG8yMThwbTc0S3lIcDFnSFllNzhCbkRiaHgwVDlXY2gtYUxIa1hMYnZBeUFTR1BGbXZVYzlod3dIQmRseXE1Sk9qa29JZFkzSm9BWjdQUDBuZW9VbWFSQzhMTzRkSzk2WEwzUE1RaWJsY2ROUWJSeEszZXlwZw?oc=5",
+   "ms": 1796377080000,
+   "time": "12/04 17:38"
+  },
+  {
+   "t": "Gold Is 35% Off Its Peak: Why the Fed’s December Hike Could Mark the Bottom",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNXAyMDZFLTFEWXVndWRWZklhSDE0bUdkanEtUHo2R3ZFdmlncFNSWTR5X1VSdUlOdUk1UGw2cUE1SkVLZ3VOc0FDQjZremt4Zno4RnB2b01CMGo3dXc2QUg2azNfZVNLaXFZWG0wRWRsQUp1d19pQTZwR1k4M2FOV0t2bTlLNHdqNEoxem5YOURQeVdwZnNaX1U5bE1Kc1ZyZmpYdWE0eTNuellwSklKdnh6Skk0V3lv?oc=5",
+   "ms": 1796373259000,
+   "time": "12/04 16:34"
+  },
   {
    "t": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
    "src": "Reuters",
@@ -19,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
    "ms": 1796369380000,
    "time": "12/04 15:29"
-  },
-  {
-   "t": "NEXT FUNDS Gold-Price ETF Overview (1328)",
-   "src": "Barron's",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWVVoTVlNVnlhWnRzVzM3OTNEa3JNNE0zVmh6dmJEOHRVUUZ1Ti1GS25vZmJXX2k2Tks2YXAwTjk3blpESlFZckpZUHVYTlk1YVZqTmJLOWszTDg0X21NcmVnR1MtWldOdEJNUUt4RHFBWi0tM2wxaWRuM3lVWWIxRw?oc=5",
-   "ms": 1796368493000,
-   "time": "12/04 15:14"
   },
   {
    "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
@@ -51,7 +58,7 @@
   {
    "t": "Gold eases as dollar firms ahead of U.S. payrolls data",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdNIBmAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONmNKd1VkYnpiVFotazVUMW1KNEZkUEdmOUdadnV4R0JoM0ZCalBaelpqdTZPX2VQLTlqWnBBUkFrOXMzWW9sQU1YQ0c1R1RhcW5BREo5eGt1eUFQMWYzM0c0Nzl2N2RQczE5MEhNMUlNOEhuU2lfeUhLV1Z6OUMwTFNDTkVnRU93T29HUmx5d3BuX0HSAZgBQVVfeXFMT1hGUE5SLVJVQjh4eGFYczFrT0x4NzRyNGhSSVJxM1dTMHFaYzlLRERaT1o4bkJDVGNMdVJObzJWcHFEbndybVkwMmg2VGJfcXVKQmMxR3dzbGdRWGNuVVU0MnJlaWlNdTRqYWpzVVZ5bDdXaGRLZjNqU3ZpQzBaUlJGcWNoZTR5WW9iREZwZWxTNTV2UmtER3Q?oc=5",
    "ms": 1796362918000,
    "time": "12/04 13:41"
   },
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdUJGazNaQ2Q3ZU5XOGVmMllRb2VpcGNCeGZHS2ZUenBOb0k4TDFXczZGZW1VVlRCa2J2d1BXVl9EbmRxQ0NyUzIxY0xuS2QyMDd5QTdDeVBNc1NSR1BWYjVrYWF1MWU1QjV3RXludE84dHZkWmRXbzdrak5sZGJTSndnempjaTJESE9F?oc=5",
    "ms": 1796323023000,
    "time": "12/04 02:37"
-  },
-  {
-   "t": "Gold Holds Gain After Soft US Jobs Data Eases Downward Pressure",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
-   "ms": 1796321194000,
-   "time": "12/04 02:06"
   }
  ]
 }
