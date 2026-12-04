@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-04 16:40 SGT",
+ "updated": "2026-12-04 17:34 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 50183.1,
- "priceTime": "2026-12-04 16:30 SGT",
+ "price": 50872.3,
+ "priceTime": "2026-12-04 17:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 52853.2,
   "high": 53637.5,
-  "low": 50111,
-  "changeFromPrevClose": -2670,
-  "changePct": -5.05,
+  "low": 50100,
+  "changeFromPrevClose": -1980.9,
+  "changePct": -3.75,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -75,11 +75,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 50183.1,
-  "stop": 53623.8,
-  "target": 39861,
-  "stopDistance": 3440.7,
-  "trailDistance": 6881.4
+  "entry": 50872.3,
+  "stop": 54400.2,
+  "target": 40288.4,
+  "stopDistance": 3527.9,
+  "trailDistance": 7055.9
  },
  "watch": [
   {
@@ -124,8 +124,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 30,
-   "atr": 1146.9,
+   "rsi": 35,
+   "atr": 1175.98,
    "turnsUpAbove": 55059.8,
    "turnsDownBelow": null
   },
@@ -134,40 +134,51 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-02 18:15 SGT",
-   "rsi": 33.3,
-   "atr": 576.97,
+   "rsi": 42.8,
+   "atr": 614.33,
    "turnsUpAbove": 52680.8,
    "turnsDownBelow": null
   }
  ],
  "resistance": [
   {
-   "price": 50192,
-   "what": "4小时区间底、1小时区间底",
-   "strength": 3
+   "price": 51169.5,
+   "what": "1小时向下突破位",
+   "strength": 1
   },
+  {
+   "price": 52680.8,
+   "what": "1小时近期小高点",
+   "strength": 1
+  },
+  {
+   "price": 54574,
+   "what": "1小时区间顶",
+   "strength": 1
+  },
+  {
+   "price": 55130,
+   "what": "周线区间底、1小时双底关键位、1小时前高、日线向下突破位",
+   "strength": 7
+  },
+  {
+   "price": 55846,
+   "what": "4小时区间中点",
+   "strength": 1
+  }
+ ],
+ "support": [
   {
    "price": 50855,
    "what": "昨日低点、日线区间底",
    "strength": 6
   },
   {
-   "price": 51169.5,
-   "what": "1小时向下突破位",
-   "strength": 1
-  },
-  {
-   "price": 54574,
-   "what": "1小时区间顶、1小时近期小高点",
-   "strength": 2
-  },
-  {
-   "price": 55130,
-   "what": "周线区间底、1小时双底关键位、1小时前高、日线向下突破位",
-   "strength": 7
+   "price": 50192,
+   "what": "4小时区间底、1小时区间底",
+   "strength": 3
   }
  ],
- "support": [],
  "record": {
   "since": "2026-10-23 19:30 SGT",
   "signals": 18,
