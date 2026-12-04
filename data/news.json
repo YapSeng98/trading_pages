@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 02:35 SGT",
+ "updated": "2026-12-05 02:48 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -9,9 +9,16 @@
   {
    "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
    "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-stocks-show-bullish-divergence-despite-fed-ratehike-fears-200692951",
-   "ms": 1796406840000,
-   "time": "12/05 01:54"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUpTQXRJQ281S3lvR21fTEg4TEtlRTl3RG9Eb0JMM1hhd21jSXJyU0F5Yy1aOWhjQTlMUmlhYnNSY3BVZ2RObi1aMHBjT082bmdyTlA4Y2ZDQk9FS0tXa205UHVzVE43VFB3NTdXYXBjVDZJTjRvMElFLVE5YzNtdXFVcWRSeHdKZ1gxN3hJcjg4WDRLczg1UlFMTWtjRWhFbzA2RFl4dmVhMjQ?oc=5",
+   "ms": 1796409791000,
+   "time": "12/05 02:43"
+  },
+  {
+   "t": "Gold Advances As Investors Parse Fed Rate Hike Possibilities Amid Soft U.S. Jobs Data",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGplcWhESzZoZFI2ZmJna01sTF9HN1NxdjVubDZEcHpUM0xLd1N4bVlfQjFVLWhBaGh2YmZFQlBLRHloeEFaRFJkbmpMSW5PM2NhajA5NTlJczJJY0JLSnhCR3hPM3BwRFdDRjNHakJzQjJOdWFEOS1xYzRFSWxmOHZHbzIwbXpzMk1VT1h1anlURDVsMGNWRVdjVUZ0RVRSYXFDYjhIc0hTcTE1SHJCOFln?oc=5",
+   "ms": 1796409600000,
+   "time": "12/05 02:40"
   },
   {
    "t": "Gold rallies as US payrolls shrink, Fed hawkish bets unchanged",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTGdLbmZKOExDWmJJbmlWZ0pBdEpPME1JcnVCNkI2WEgyb0pyN2w4STBEUEVvZnNMSDk3YXpMWUROYVdKaFUzQVZpSWVKTXRYcTVZZjY1T3JIeWtlMG9zVW85RTNtRVJ6UFJ3WHh3bmJBeGVHYUR4NHQybFpqYVhUNTNCVXN0cmd1RXF3aE96QVpfTGVJNW9PSTFzcXBIcUdSbV83WA?oc=5",
    "ms": 1796387322000,
    "time": "12/04 20:28"
-  },
-  {
-   "t": "Gold price today, Friday, December 4, 2026: Gold opens higher again ahead of Nov. employment report",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOZ0xDSEJNU0d1dUliUkN0c2JjZDJKQ3BTWm1uckFvRENDRFBVSkRIdU5BcDJjakNtbzkxY3M3ZDFQYTVWc0p1OWRpaDkxNEc5RldxZncxWGk5ampPSk51MU1rNGtBeTNoMF9tMk1MYV9ydnAzZ1BpX3I1a044dksxb1N6aVZDb1ZJWnZlTzQwSGstV3RPbm9LdEh5Y2dKc0ctZHRWbTJhakI2VDkwVF9oQndGVmlHNDIzNlB1Q0ZQbUk2VHZ6Ny1EeE1VLXZtUEZFeW0xQmpnN2pmOEJDTnJlY1ZMNUdsUDdkVDU5TTl0Ykx5Qnpxc0tpN0c2UVZYV1U?oc=5",
-   "ms": 1796386444000,
-   "time": "12/04 20:14"
   }
  ]
 }
