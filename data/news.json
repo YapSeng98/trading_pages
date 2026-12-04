@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 01:41 SGT",
+ "updated": "2026-12-05 01:54 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -70,6 +70,13 @@
    "time": "12/04 22:11"
   },
   {
+   "t": "Gold: $4,500 end-2027 target maintained - OCBC",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaW9MQ2daaWx3UDF3cjFxNHk5RWUydU14M1I5SVkyTEJqV0JPUVFhVEctUHdwMEctUmhoX0c4MVUwUEUzWXlTNFRPNnc5bVVadjlBUE1zV1lQd1Y4bmtEbkFtTHF1ckhIQnBZeTlLX3lYWnRiR3dLNnlzU0h5enM3VjdmLXR2OUgxb0tCNjhn?oc=5",
+   "ms": 1796392003000,
+   "time": "12/04 21:46"
+  },
+  {
    "t": "Gold price bounce from near session lows after U.S. economy lost 6k jobs in November",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaWtWT3hQeXBId2RWWjA5ZndQMWNvZUNwQ3VrQ01kcHZEbktFQ1NHalBIRTI2Q2hYSWhvLVh5VXhCcm1HMmR1bU1yRHdSYTBoTkUzZjU0Smk1VTVvaC1iendQMXY3aEptY3p5amdBbm1YQzN4RVRPbVpYblhvSE1RRi1xNURfcGJVbGVadzNQdW1qa3pvSDR2STJlMkRlLUt5Tnpjak5zY2p4Z0xva2pzSm1qNVVQNnZCRjAzeA?oc=5",
@@ -84,6 +91,13 @@
    "time": "12/04 20:14"
   },
   {
+   "t": "US Dollar Index Price Forecast: Further movement hinges on US NFP data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObXhyd3VORF9mWjJzRy1CQk01bG1ZTDU3WVYwbkI3TXNmWk50blJfa3hEYzZDMlR4MXltdGM2Yk1IZVlwZndoSjVTU3d4QzlSUWgyNy1ES0FycFlSajByRmJ2SkJGNWFNaFlJVTluYkN0MDd2N240WFpHZUgyNnlVakF2SmtYSm02elhsWkNBMXc5ZWtmMDA4NC1udGN6MzI1T0JqUzJTZEdjNk5JLU9OZVhB?oc=5",
+   "ms": 1796383287000,
+   "time": "12/04 19:21"
+  },
+  {
    "t": "Gold rose during four of the last five Fed hiking cycles. Here’s what investors are missing",
    "src": "Fortune",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbW1rekZseUozVGR6cVNJWW5kbXYxaDROVmNNY3BqVEhnTTRHTWRIdHg4YjZEUHhBU3NKQ2ZuMG5UUWMwOWNaU1Q3NHpXb2RjMGUwWVpUZm5PMjU3Z3A2MnItMlZySWcxRjlxZWtKVnpZWnF5MGl3T0RrU0VGZHpHVQ?oc=5",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQjNka25IcFQ0VG9fX0ZOMkhmVXdFbVNxSk9Ma09vNzA0VUx5dkpseVNySWxWNldGWmJzcF9HSFFHSzdBTXItV1Bqd09QaVc5dVU4akxvdW9xZnFDSElPak1sQmlKRlRkZGhaT2NkcDJwczJLOWNhQXZDd05ObjVEY2tqR1hOVnpJLWI0MTFDN0JZNk1GY0FJ?oc=5",
    "ms": 1796377807000,
    "time": "12/04 17:50"
-  },
-  {
-   "t": "Gold Slumps As Dollar Rallies Ahead Of US Jobs Report",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeVZ6bG9ReU0ycG8yMThwbTc0S3lIcDFnSFllNzhCbkRiaHgwVDlXY2gtYUxIa1hMYnZBeUFTR1BGbXZVYzlod3dIQmRseXE1Sk9qa29JZFkzSm9BWjdQUDBuZW9VbWFSQzhMTzRkSzk2WEwzUE1RaWJsY2ROUWJSeEszZXlwZw?oc=5",
-   "ms": 1796377080000,
-   "time": "12/04 17:38"
-  },
-  {
-   "t": "Gold seems vulnerable as USD bulls retain control near March 2025 highs ahead of US NFP",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
-   "ms": 1796374016000,
-   "time": "12/04 16:46"
   }
  ]
 }
