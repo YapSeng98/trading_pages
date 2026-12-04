@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 20:02 SGT",
+ "updated": "2026-12-04 20:56 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3655.7,
- "priceTime": "2026-12-04 20:00 SGT",
+ "price": 3649,
+ "priceTime": "2026-12-04 20:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3730.1,
   "high": 3754.1,
   "low": 3630.5,
-  "changeFromPrevClose": -78,
-  "changePct": -2.09,
+  "changeFromPrevClose": -84.7,
+  "changePct": -2.27,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -200,22 +200,22 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-04 19:30 SGT",
-   "rsi": 51.6,
-   "atr": 7.2,
-   "ema20": 3649.9,
-   "ema50": 3669.8,
-   "ema200": 3678.4,
-   "emaOrder": "交错",
+   "rsi": 45.9,
+   "atr": 7.28,
+   "ema20": 3649.5,
+   "ema50": 3667.4,
+   "ema200": 3677.6,
+   "emaOrder": "空头排列",
    "range": {
     "top": 3658.3,
     "bottom": 3633.9,
-    "positionPct": 89
+    "positionPct": 62
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3650.2,
-    "barsAgo": 2
+    "barsAgo": 5
    },
    "turnsUpAbove": null,
    "turnsDownBelow": 3630.5
