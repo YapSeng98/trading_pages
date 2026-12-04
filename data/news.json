@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-05 01:54 SGT",
+ "updated": "2026-12-05 02:08 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-stocks-show-bullish-divergence-despite-fed-ratehike-fears-200692951",
+   "ms": 1796406840000,
+   "time": "12/05 01:54"
+  },
   {
    "t": "Gold rallies as US payrolls shrink, Fed hawkish bets unchanged",
    "src": "FXStreet",
@@ -33,6 +40,13 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
    "ms": 1796399586000,
    "time": "12/04 23:53"
+  },
+  {
+   "t": "Gold Prices Edge Higher As Softer Than Expected US Jobs Data Support Sentiment By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOM3QxU0ZROTZjeHFjZ3B3a2FPbEZQRVlSR3hLYTZUaEZYclpDV1FxM3dPcWpuSjhpVTd5dzV6dk5DZnBxNnpmRkZjQm5KUW1WcEcwS01qVVFlMmFuVTNKYm11VWM0WGx6SEdUWkhRcS1GTlBtQjMzRW56dGN6Rmc3MW1tU0JFaXBUOTZYSXZMNGx2bFd0QklvaWxyS3I2eWdoSXpnMk5Zd3VqT0I3UEpjS0ZGUkVGUHd6M3FWel9ybVNzYV94Y2ppcFpxOFZLUQ?oc=5",
+   "ms": 1796398185000,
+   "time": "12/04 23:29"
   },
   {
    "t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObXhyd3VORF9mWjJzRy1CQk01bG1ZTDU3WVYwbkI3TXNmWk50blJfa3hEYzZDMlR4MXltdGM2Yk1IZVlwZndoSjVTU3d4QzlSUWgyNy1ES0FycFlSajByRmJ2SkJGNWFNaFlJVTluYkN0MDd2N240WFpHZUgyNnlVakF2SmtYSm02elhsWkNBMXc5ZWtmMDA4NC1udGN6MzI1T0JqUzJTZEdjNk5JLU9OZVhB?oc=5",
    "ms": 1796383287000,
    "time": "12/04 19:21"
-  },
-  {
-   "t": "Gold rose during four of the last five Fed hiking cycles. Here’s what investors are missing",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbW1rekZseUozVGR6cVNJWW5kbXYxaDROVmNNY3BqVEhnTTRHTWRIdHg4YjZEUHhBU3NKQ2ZuMG5UUWMwOWNaU1Q3NHpXb2RjMGUwWVpUZm5PMjU3Z3A2MnItMlZySWcxRjlxZWtKVnpZWnF5MGl3T0RrU0VGZHpHVQ?oc=5",
-   "ms": 1796381100000,
-   "time": "12/04 18:45"
-  },
-  {
-   "t": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQjNka25IcFQ0VG9fX0ZOMkhmVXdFbVNxSk9Ma09vNzA0VUx5dkpseVNySWxWNldGWmJzcF9HSFFHSzdBTXItV1Bqd09QaVc5dVU4akxvdW9xZnFDSElPak1sQmlKRlRkZGhaT2NkcDJwczJLOWNhQXZDd05ObjVEY2tqR1hOVnpJLWI0MTFDN0JZNk1GY0FJ?oc=5",
-   "ms": 1796377807000,
-   "time": "12/04 17:50"
   }
  ]
 }
