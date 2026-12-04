@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 23:25 SGT",
+ "updated": "2026-12-04 23:38 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNktYcXc4eU1BczROdjVWRzdza25tY1dmUFBVcW1xQkdIR1luTW02bXV3cTFVUlVfTTN6MUxTRXFMdHBfNUtyb3RkZG1YZE4zRW1ZMktrTkUzMHhYclRxTEFkYmtXVVAtNzg3d1c3b19rc1NXd3NKUk9haHFfMmhHUGd3M2plSVlwanpGelNJRlRjZzdiUkhPa281bXB5b0Y0cWNSdVItRF9WS3gyZlozX0MyQnlxSFNnaWc?oc=5",
+   "ms": 1796396450000,
+   "time": "12/04 23:00"
+  },
   {
    "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
    "src": "mining.com",
@@ -56,27 +63,6 @@
    "time": "12/04 21:35"
   },
   {
-   "t": "Why softer US payrolls may not derail the US Dollar rally",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcDViRG9rNEdiWjU3enRyQlFocXBiZ3JEYUtBZFE1SFJyTURxQmJQWFFMQk5hdDZNc0h2YUZ3cFZ5czk2SnRQNzVaLTdMUVd6VzFRZkg5YXVfR09zT01COW9oWkxaSDdBdU1aTkt1Z2NGUmpNazQydDZNMFI0Y25oUW1WaHZQSENfTjA0aHJKbVpYdlJ6Sm5yRlFTYmZUcUlGcTdJYmthcw?oc=5",
-   "ms": 1796388513000,
-   "time": "12/04 20:48"
-  },
-  {
-   "t": "Will US NFP gains continue in November after massive October print?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZjh2RC03dzhVNTZtaFJuRm9sTXpFMVFGNjhWcUs0dUhubEdrSXZ6R2dPcWJMa2JfOURnVlRrT2MwZUFnQklXWXduSU52Qno0RTNHX0NLWngxOW9jWmtMeWtFbmxVLTE4enBoUm1VM3N2dllydlNsaU82ZHA5Xy1RZUJPNllCSlE3VDlES3hjanVteGtkWmc?oc=5",
-   "ms": 1796387400000,
-   "time": "12/04 20:30"
-  },
-  {
-   "t": "US Dollar: Payrolls set to support Fed hike expectations - ING",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTGdLbmZKOExDWmJJbmlWZ0pBdEpPME1JcnVCNkI2WEgyb0pyN2w4STBEUEVvZnNMSDk3YXpMWUROYVdKaFUzQVZpSWVKTXRYcTVZZjY1T3JIeWtlMG9zVW85RTNtRVJ6UFJ3WHh3bmJBeGVHYUR4NHQybFpqYVhUNTNCVXN0cmd1RXF3aE96QVpfTGVJNW9PSTFzcXBIcUdSbV83WA?oc=5",
-   "ms": 1796387322000,
-   "time": "12/04 20:28"
-  },
-  {
    "t": "Gold price today, Friday, December 4, 2026: Gold opens higher again ahead of Nov. employment report",
    "src": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOZ0xDSEJNU0d1dUliUkN0c2JjZDJKQ3BTWm1uckFvRENDRFBVSkRIdU5BcDJjakNtbzkxY3M3ZDFQYTVWc0p1OWRpaDkxNEc5RldxZncxWGk5ampPSk51MU1rNGtBeTNoMF9tMk1MYV9ydnAzZ1BpX3I1a044dksxb1N6aVZDb1ZJWnZlTzQwSGstV3RPbm9LdEh5Y2dKc0ctZHRWbTJhakI2VDkwVF9oQndGVmlHNDIzNlB1Q0ZQbUk2VHZ6Ny1EeE1VLXZtUEZFeW0xQmpnN2pmOEJDTnJlY1ZMNUdsUDdkVDU5TTl0Ykx5Qnpxc0tpN0c2UVZYV1U?oc=5",
@@ -98,18 +84,32 @@
    "time": "12/04 18:45"
   },
   {
-   "t": "US Dollar: Payroll surprises shape initial direction - MUFG",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVkNmQlAyMlpHSnZyRE5NVWdUNWRuOThhZ3dna3F3aWF3NEFKQWI0VGhackF1dXNxUXJKaGVvWTFpMFBzMUtRbllCT1hqc2dxYUhxeGVGdTRJYkVyaWNGSy1DRWxfTTNib2RMMThVN0JiZWNaQjN2d05pX0s5MXhxd09LdUQxNmNPUGdkQzJJRjU5NEdjejVYdDBBMlFWN05q?oc=5",
-   "ms": 1796378120000,
-   "time": "12/04 17:55"
-  },
-  {
    "t": "Gold Falls 1.8% as Federal Reserve Rate Expectations Weigh on Prices Despite Weekly Gains",
    "src": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQjNka25IcFQ0VG9fX0ZOMkhmVXdFbVNxSk9Ma09vNzA0VUx5dkpseVNySWxWNldGWmJzcF9HSFFHSzdBTXItV1Bqd09QaVc5dVU4akxvdW9xZnFDSElPak1sQmlKRlRkZGhaT2NkcDJwczJLOWNhQXZDd05ObjVEY2tqR1hOVnpJLWI0MTFDN0JZNk1GY0FJ?oc=5",
    "ms": 1796377807000,
    "time": "12/04 17:50"
+  },
+  {
+   "t": "Gold Slumps As Dollar Rallies Ahead Of US Jobs Report",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeVZ6bG9ReU0ycG8yMThwbTc0S3lIcDFnSFllNzhCbkRiaHgwVDlXY2gtYUxIa1hMYnZBeUFTR1BGbXZVYzlod3dIQmRseXE1Sk9qa29JZFkzSm9BWjdQUDBuZW9VbWFSQzhMTzRkSzk2WEwzUE1RaWJsY2ROUWJSeEszZXlwZw?oc=5",
+   "ms": 1796377080000,
+   "time": "12/04 17:38"
+  },
+  {
+   "t": "Gold seems vulnerable as USD bulls retain control near March 2025 highs ahead of US NFP",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
+   "ms": 1796374016000,
+   "time": "12/04 16:46"
+  },
+  {
+   "t": "Gold Is 35% Off Its Peak: Why the Fed’s December Hike Could Mark the Bottom",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNXAyMDZFLTFEWXVndWRWZklhSDE0bUdkanEtUHo2R3ZFdmlncFNSWTR5X1VSdUlOdUk1UGw2cUE1SkVLZ3VOc0FDQjZremt4Zno4RnB2b01CMGo3dXc2QUg2azNfZVNLaXFZWG0wRWRsQUp1d19pQTZwR1k4M2FOV0t2bTlLNHdqNEoxem5YOURQeVdwZnNaX1U5bE1Kc1ZyZmpYdWE0eTNuellwSklKdnh6Skk0V3lv?oc=5",
+   "ms": 1796373259000,
+   "time": "12/04 16:34"
   }
  ]
 }
