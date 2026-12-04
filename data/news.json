@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 06:51 SGT",
+ "updated": "2026-12-05 07:05 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,32 @@
  ],
  "items": [
   {
+   "t": "Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmdqeFBnakEzbHhFLVdodjhMdWlvbVl2OUJOQmQxYUt6NzFDa3dSOGF5OTU2TklkWThyYWE5SVg1cmQ5MkN6TVh5NjVOR0lJVlQ0WFVoYmlBaGFfd2o5b3R2aU5abzhVSlliRzlOMEpkT3I2ZVFDZlNSeVJzdk5kSjMxYmM5MVlPakxyRzV3MWlDRzdldnVCcE4tWXlFZW5oVVhmSXRORUE0b3lHVTFLaGN3MHo?oc=5",
+   "ms": 1796424713000,
+   "time": "12/05 06:51"
+  },
+  {
+   "t": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNem8wSEFfLUhNYTYybnRyM19vVFkwRGJNRTAxS1I3bmZZcGhkOWZDd25DMFZBUm5peVpBay1wZWk1dl9TQ202WXFGOC1wc2VKdWdxNm0zX1M0QTJHeFFxdi1DRDRTalpiVkQyTWxxOXFKMTRLTjFaYWJkY3BlMFVwNFRzRnpuUTVONXJKRUF4TC02SDBuSHFOU2FKcllqRnJXZmlhT3hRWW5id3dZUnZMWS1hb0FlNUJYWmxn?oc=5",
+   "ms": 1796423059000,
+   "time": "12/05 06:24"
+  },
+  {
    "t": "Gold Rebounds as Weak Jobs Report Complicates Fed Outlook",
    "src": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRElUY3RZNU83ZklGb0dqTV9CNHNWN2JkZG9QajJhSkhjc0FYemwwaWVuYktTQ1B2UFFsbjl1WlRtTnBqTGRVeWw3SUFoX2JjcTQ1RUpkaXNQNmtWWkRIX3NuZUxWaW12aEE5SkJFVHFFQUhQaUJjY3ZVQUlrSndQS0t5R1loTWFieGRpUHp3eUlTVmgxTDJwNU1ITy0wakp2b2c?oc=5",
    "ms": 1796422398000,
    "time": "12/05 06:13"
+  },
+  {
+   "t": "Physical gold can’t be hacked",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcmpwcHMwVFRxb01QbUUxR1pPaXZwRG1QbXJ1X3ZCQzVlMUNRNU16dEdzSGpZNEJoSl9YMnZ6aVI5MkR1OWZmS1R4eTBfa0h5cVpFQ0RucFQwMlhuZ3JZWHhlOEdXdU1DNmNuWmF3R1pQQU9BbnNzWFRzUE5XYms?oc=5",
+   "ms": 1796422291000,
+   "time": "12/05 06:11"
   },
   {
    "t": "Gold’s recovery faces a critical test as the Fed and inflation take center stage",
@@ -77,39 +98,18 @@
    "time": "12/05 00:31"
   },
   {
+   "t": "Japan isn't desperate yet, and that matters for Gold",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPN2R3MkJ1Qjg3U01ZeHJieXByUlhsMU9pejBhbVNSZkFzMVp2aDVISFNLdElLcW1Gc3U5SXc0eWNqZUhCdV9RcjBNV0xhX0Z6dTJrS3F2LW5BZXMzQW5XemVXX3VrdEFoU2xOblVJdkxKRGpRZnVMTG9xUXdsd1psYzM4Qk8xY2x4ZG01V09DQjVqa09MNHN0ZzBqLTVBUQ?oc=5",
+   "ms": 1796397868000,
+   "time": "12/04 23:24"
+  },
+  {
    "t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNktYcXc4eU1BczROdjVWRzdza25tY1dmUFBVcW1xQkdIR1luTW02bXV3cTFVUlVfTTN6MUxTRXFMdHBfNUtyb3RkZG1YZE4zRW1ZMktrTkUzMHhYclRxTEFkYmtXVVAtNzg3d1c3b19rc1NXd3NKUk9haHFfMmhHUGd3M2plSVlwanpGelNJRlRjZzdiUkhPa281bXB5b0Y0cWNSdVItRF9WS3gyZlozX0MyQnlxSFNnaWc?oc=5",
    "ms": 1796396450000,
    "time": "12/04 23:00"
-  },
-  {
-   "t": "The price of gold today, Dec. 4, 2026 — and the best places to buy",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwdHRvVTFSWGZ2ZWZJcXlhQ2lxUWNoTVFQSnJUS1l6MWZTby13UlJsZXhuMENPMDRxU0R2R09ESG1Mc09aS0ViN0VtdS14b29PUE1UMjQzeXlsbGZieHh5bzBqcXVBaXZSSEltTFp5dVTSAXZBVV95cUxOcGtOSjA5M0hwRFg2c0VmWnRNd05nWXlleHUwbDdPVG1FbnBUZndIRW9JY0FUMVlfR2NHT29WTmMyZEZ4d0o2QlgxVTBjNEFpdDR5VUxTT2RqYlZyem95Tjg0WXRTWG9oaDRtSnVleWUxQ0ZybVZB?oc=5",
-   "ms": 1796396274000,
-   "time": "12/04 22:57"
-  },
-  {
-   "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-drop-draws-some-indian-buyers-back-others-wait-for-deeper-fall/",
-   "ms": 1796395548000,
-   "time": "12/04 22:45"
-  },
-  {
-   "t": "Gold Weekly Forecast: Fed policy decision, US CPI to dictate direction into year-end",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOc2YwREs5RTljNTRRUWpWQWhPMzVBYlYtQVlKLVFFVEZpMXNmbVNxUkFkcXZtdGlxYUVRTzZIY1hsdXdqMGoycWxGZ1lDQ1BpTmNEMF9uakhOUnc4RmpOVUpfZWtnWW1UUmhQNlAyMTlZV09vZGl4Y182ZkJnZHo4Zml1RlBXcHM3RF9BeU9nWHdlazQ0aXI5azhxY3lEZW90cVlZR3JMQmMtZ1N0dlltS0NTN3lvaWJmY2Fla3ZYXzhLQUZRUmdUcQ?oc=5",
-   "ms": 1796394811000,
-   "time": "12/04 22:33"
-  },
-  {
-   "t": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeHdXUS0xOTgtRUh4d0xjejh4OEJzYmttcFBrOGZhREE5UW1XUGotUWJuaTZyaVNTU0p5cTRYSHRxZFhlcV9Ed3Z2N2c1NElzTVU4cnhQbnZMbWRpdV9LVEFsS0MwRXd3TldWbGsyYnpPcmplcGZGN3pDN0tRRzF0T2x0NF9TR1Y5d2RwcVFDbGFuV0RDd0E2cHpfUVR0S294aDlJUk9lUjF1eHROZVAzd1BxdG8?oc=5",
-   "ms": 1796393770000,
-   "time": "12/04 22:16"
   }
  ]
 }
