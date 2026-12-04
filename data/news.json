@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 22:17 SGT",
+ "updated": "2026-12-04 22:31 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,13 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcWF6WlY3YWRTcjAzUFZyelRqWWhod2lDOVJFZ0V4M3VwLVc4S01pUTNzZ0l5VnlBOFM5azFteW96Ynp2dFhiam1VLXhBNkJHbWxlOWFOZG41Y2VDYW41eWMtY3dyU3hLZ3JRUXlhVU04MFEwYjAtRS1IM094NlVCQXFMa1phRFNwNkMyXy02WjJDdVdESkZwRGFRQzdnOEN5ekRWZTNuVERxd3lSa1pEbzJjTV9HTl9RVmww?oc=5",
    "ms": 1796393489000,
    "time": "12/04 22:11"
+  },
+  {
+   "t": "Gold: $4,500 end-2027 target maintained - OCBC",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaW9MQ2daaWx3UDF3cjFxNHk5RWUydU14M1I5SVkyTEJqV0JPUVFhVEctUHdwMEctUmhoX0c4MVUwUEUzWXlTNFRPNnc5bVVadjlBUE1zV1lQd1Y4bmtEbkFtTHF1ckhIQnBZeTlLX3lYWnRiR3dLNnlzU0h5enM3VjdmLXR2OUgxb0tCNjhn?oc=5",
+   "ms": 1796392003000,
+   "time": "12/04 21:46"
   },
   {
    "t": "Gold price bounce from near session lows after U.S. economy lost 6k jobs in November",
@@ -84,11 +91,18 @@
    "time": "12/04 16:34"
   },
   {
-   "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
-   "ms": 1796368488000,
-   "time": "12/04 15:14"
+   "t": "Pound hits fresh 20-month lows with US Dollar rallying ahead of the NFP release",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNWmNHOElQcG9hb2xLUmw1cEhscFNZckM2NG5nWjltTktxQ0tpdEk0NmNzWmFwZmZYUlZsLVdSMmJhLTJ2cHBsaXgtTVdhV3VVZUNOQUJqRW9UYUFuVUVZN29WMnU4azRnVFBQS1p0ckxObDBnVVJPd0lVbHhxODNvcVlmX0doSFV6SFJyQ0g4VGppZjU3ME9mQkhtSVlxUThycDlGbzE3WWNYdklEbmZWWXNQWUJPWjBmVDhFNHBuTQ?oc=5",
+   "ms": 1796372318000,
+   "time": "12/04 16:18"
+  },
+  {
+   "t": "Gold's strange inflation problem: $100 Oil can pressure a safe haven",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmRITVpSZHJBeUt4aTc2NnRQQWoyNnZYMmNoWEw3QTlHWGIwSm50X2VONHJGLUl1Z0F0ZjdwNWYtY3dQcDdrNVJFWmN4dUp4bDVCbm82TnJyUy1xMTRWb0JONnluUlpFeXVlc3h2R0d5LWdVZ2tvTnFrd3hjZWh2dVFFQnc0WkJmSUZINGc2RF8wSk93TnEteEhac0Y1cUJfaWlqZXVibkxkR1hQNThyc2lB?oc=5",
+   "ms": 1796371011000,
+   "time": "12/04 15:56"
   },
   {
    "t": "Gold Completes Bull-Trap: Global Supply Disruptions May Prolong Selling",
@@ -96,20 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-completes-bulltrap-global-supply-disruptions-may-prolong-selling-200692895",
    "ms": 1796366100000,
    "time": "12/04 14:35"
-  },
-  {
-   "t": "Gold Holds at 0.786 Resistance as Bearish Momentum Persists",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-holds-at-0786-resistance-as-bearish-momentum-persists-200692894",
-   "ms": 1796366100000,
-   "time": "12/04 14:35"
-  },
-  {
-   "t": "Gold Price Forecast: Can Nonfarm Payrolls confirm bullish reversal?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOV0FUcWUtdGk2Nm95YnNfZ24xUkVBMG1DaVFRVzkwZ01zUl8tcG92LUo4X3BkVGZsUENZMnZ3RkJNWUJ1Snd1Y0VaTmVEc0hCR3BTeGRlUW9UM1RYbzdXQnVmelo5NWJOZEF2VExIeUNad1JPT2ZxRk51SlpWM09ia2xVZS1xMU5uM1lGV25idC1nWldvdnBJRnJ1bHh5YzBJWXF0MnE2d0piTGt6UXVWX1ln?oc=5",
-   "ms": 1796354789000,
-   "time": "12/04 11:26"
   }
  ]
 }
