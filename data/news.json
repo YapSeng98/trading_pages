@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-04 19:22 SGT",
+ "updated": "2026-12-04 19:35 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold slips as sturdy dollar reinforces pressure ahead of US jobs data",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+   "ms": 1796383156000,
+   "time": "12/04 19:19"
+  },
   {
    "t": "Gold tumbles ahead of US Nonfarm Payrolls amid tech rout and US Dollar rally",
    "src": "FXStreet",
@@ -28,18 +35,18 @@
    "time": "12/04 17:50"
   },
   {
-   "t": "Gold slips as sturdy dollar reinforces pressure ahead of US jobs data",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-   "ms": 1796377557000,
-   "time": "12/04 17:45"
-  },
-  {
    "t": "Gold Slumps As Dollar Rallies Ahead Of US Jobs Report",
    "src": "Nasdaq",
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeVZ6bG9ReU0ycG8yMThwbTc0S3lIcDFnSFllNzhCbkRiaHgwVDlXY2gtYUxIa1hMYnZBeUFTR1BGbXZVYzlod3dIQmRseXE1Sk9qa29JZFkzSm9BWjdQUDBuZW9VbWFSQzhMTzRkSzk2WEwzUE1RaWJsY2ROUWJSeEszZXlwZw?oc=5",
    "ms": 1796377080000,
    "time": "12/04 17:38"
+  },
+  {
+   "t": "US Dollar: Fed hike outlook holds ahead of NFP - Danske Bank",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPemxVaU5laXNVYWdoSWp4dWw4TmNkTFg4SmNHelJKWWxKaXBHTENHYWVyTVdIcTR6Q1NEODFSNG5kNlRDQ2RDSUUwdDRicnBvWVpqanJ4a3V4dExFRWZ1MnBtOGZZOEFXSFFxTDZmaWZGcDNQb29sQ0FvVzF3N25TVWh1a1BuM3pNTm1TWU5WcVNGRFJ5VFpMRXRTdm9TZVcxd2c?oc=5",
+   "ms": 1796375392000,
+   "time": "12/04 17:09"
   },
   {
    "t": "Gold seems vulnerable as USD bulls retain control near March 2025 highs ahead of US NFP",
@@ -54,20 +61,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNXAyMDZFLTFEWXVndWRWZklhSDE0bUdkanEtUHo2R3ZFdmlncFNSWTR5X1VSdUlOdUk1UGw2cUE1SkVLZ3VOc0FDQjZremt4Zno4RnB2b01CMGo3dXc2QUg2azNfZVNLaXFZWG0wRWRsQUp1d19pQTZwR1k4M2FOV0t2bTlLNHdqNEoxem5YOURQeVdwZnNaX1U5bE1Kc1ZyZmpYdWE0eTNuellwSklKdnh6Skk0V3lv?oc=5",
    "ms": 1796373259000,
    "time": "12/04 16:34"
-  },
-  {
-   "t": "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-   "ms": 1796372205000,
-   "time": "12/04 16:16"
-  },
-  {
-   "t": "NEXT FUNDS Gold-Price ETF Overview (1328)",
-   "src": "Barron's",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWVVoTVlNVnlhWnRzVzM3OTNEa3JNNE0zVmh6dmJEOHRVUUZ1Ti1GS25vZmJXX2k2Tks2YXAwTjk3blpESlFZckpZUHVYTlk1YVZqTmJLOWszTDg0X21NcmVnR1MtWldOdEJNUUt4RHFBWi0tM2wxaWRuM3lVWWIxRw?oc=5",
-   "ms": 1796368493000,
-   "time": "12/04 15:14"
   },
   {
    "t": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQnJsa0NCY0VrZC13WHh2Z3BoUlhFSlZFTnlDYzhuNXV3NU1DeF9QS1dobmdGYXRIdlRrZHdJN1o3dWdTUk9NV015ZlItN0pDWkMzNmtLOXVJYl84OElrY0dVdlJTRTBHdlNqY0MyN09QekN0RjlDeEx0RURYUHRWWUFvMGxBc0M0UGJKeU9TM1dMejZkWEZycUNrRkE2bmZqcGRVUUVaZndnc1o1bjAw?oc=5",
    "ms": 1796340015000,
    "time": "12/04 07:20"
+  },
+  {
+   "t": "Gold and silver rally as weak services hiring offsets resilient U.S. growth - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNd3lUUkZZdFNrYXRyZ2dTR000NVR1N1VwMVNsbTU3Y05PdXItb2JYSm5CWVVrVDhGVjVyUTJfMEtzOHdGc3BoMGd1UGpHV2JGY28tOEJjNjBtejFPQ2Z2Q0lwRXViTmpaOHRRalh2N2ZnM0R6OXNaczZRQ0tyZUs4dnQ0V1R2MkhmMnQzeUhnQ29OOHpxWEdLS2JWdDBWTE9yQVVnMjZRdGphS0szVFNESFVkbVN4V2M?oc=5",
+   "ms": 1796336322000,
+   "time": "12/04 06:18"
   }
  ]
 }
