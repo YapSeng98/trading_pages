@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 15:32 SGT",
+ "updated": "2026-12-04 15:45 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
    "ms": 1796367090000,
    "time": "12/04 14:51"
+  },
+  {
+   "t": "Gold eases as dollar firms ahead of U.S. payrolls data",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdNIBmAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdA?oc=5",
+   "ms": 1796362918000,
+   "time": "12/04 13:41"
   },
   {
    "t": "Gold weakens below $3,700 as USD bulls retain control ahead of NFP",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSmhyVWFXNWtmbW9xWlJYejdieGdjLUNFSzhISXJiRjZiRWRZZG9IXzJzVkR3dzBLeDVNdzI4ME9oeDNwTjV5eVBXelJNclQxLU1VSmh0STF4by03RFkzcHBkUnE5SWZRLXhFbndXalhNM3hHdFB3NWRDT0xla3VNWXd1akV4TzFqUW8tS2lhUmItV1h0TkVBUF9nak41elZOV24yd1Q0XzRGTTRKZm1GMTJhZXltWUFl?oc=5",
    "ms": 1796315143000,
    "time": "12/04 00:25"
-  },
-  {
-   "t": "Euro hovers near 20-month lows as hawkish Fed expectations dominate",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdW5YUXlPSWJPcl8yUHZqVm5JbzNEeU9sZTQ0QlVHZkJZUDhRempqalREd2dnMTJ5WGM1NWVoWXdBSUtkVTlWQ0tWN0xVaTU2bTQzcWlIMF9JZDlRZG8yU1pydEppQWFLLVJxMEhkb0hMU212NGdvZUZrZ21RakJ6ZWVsbzhlYzhSaDI4Mkx5TUN6b215M0pBRTVvWTlvOG9hZ1NDbXN4cGtwdURwZ0dz?oc=5",
-   "ms": 1796313925000,
-   "time": "12/04 00:05"
   }
  ]
 }
