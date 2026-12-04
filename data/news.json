@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 16:13 SGT",
+ "updated": "2026-12-04 16:27 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -28,9 +28,23 @@
    "time": "12/04 14:51"
   },
   {
+   "t": "Gold Completes Bull-Trap: Global Supply Disruptions May Prolong Selling",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-completes-bulltrap-global-supply-disruptions-may-prolong-selling-200692895",
+   "ms": 1796366100000,
+   "time": "12/04 14:35"
+  },
+  {
+   "t": "Gold Holds at 0.786 Resistance as Bearish Momentum Persists",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-holds-at-0786-resistance-as-bearish-momentum-persists-200692894",
+   "ms": 1796366100000,
+   "time": "12/04 14:35"
+  },
+  {
    "t": "Gold eases as dollar firms ahead of U.S. payrolls data",
    "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdNIBmAFBVV95cUxPWEZQTlItUlVCOHh4YVhzMWtPTHg3NHI0aFJJUnEzV1MwcVpjOUtERFpPWjhuQkNUY0x1Uk5vMlZwcURud3JtWTAyaDZUYl9xdUpCYzFHd3NsZ1FYY25VVTQycmVpaU11NGphanNVVnlsN1doZEtmM2pTdmlDMFpSUkZxY2hlNHlZb2JERnBlbFM1NXZSa0RHdA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONmNKd1VkYnpiVFotazVUMW1KNEZkUEdmOUdadnV4R0JoM0ZCalBaelpqdTZPX2VQLTlqWnBBUkFrOXMzWW9sQU1YQ0c1R1RhcW5BREo5eGt1eUFQMWYzM0c0Nzl2N2RQczE5MEhNMUlNOEhuU2lfeUhLV1Z6OUMwTFNDTkVnRU93T29HUmx5d3BuX0HSAZgBQVVfeXFMT1hGUE5SLVJVQjh4eGFYczFrT0x4NzRyNGhSSVJxM1dTMHFaYzlLRERaT1o4bkJDVGNMdVJObzJWcHFEbndybVkwMmg2VGJfcXVKQmMxR3dzbGdRWGNuVVU0MnJlaWlNdTRqYWpzVVZ5bDdXaGRLZjNqU3ZpQzBaUlJGcWNoZTR5WW9iREZwZWxTNTV2UmtER3Q?oc=5",
    "ms": 1796362918000,
    "time": "12/04 13:41"
   },
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbmhQTFk3Mlp2WDd1TVdwOVphaHRTYldsQW1lcFZjazJudm40djZaa1Q5ZkREXzR2dXFNbmtwdW1mM1NHZFdOLWVOYk56LXppaU5mZ3d6WlVzWjhMUi1nczUxQkxZYVNNRTZBOWpLMTQzMV80emFCNUlKRzBoQ2Q4VWtkVnRRWUVlNDEtSEFKZDAtdVpkbElDZmVvZEFQcURIQlFYVHZwTlNWS3BoemxmYUNIMlA?oc=5",
    "ms": 1796321194000,
    "time": "12/04 02:06"
-  },
-  {
-   "t": "Dollar and Gold Climb on Safe Haven Demand Over AI Risk Warning",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONW9teHRjTm5EWVNJMnNiMGlERG45c2tGQUVWVDQxRkxQUm9KaEMxTXQ3cWU3QTJhV253T2RwbVZXaDlVbmdnT3JsNEZpUWZpY1BJZXhORlJ0bkdiSlQwa2tYbU9Wam83NENHczhzUTVBRWZkaTVWX0U4UldqeTFMVlktWTU0aWpXOTZLdWZqZlF6UGY4ak9J?oc=5",
-   "ms": 1796318760000,
-   "time": "12/04 01:26"
-  },
-  {
-   "t": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQTJFcjN5d3BZRDljUWJMTFppazlDMFZhVGRDVXU4cmtSazhOYlVONEs0MEtkcEpZRHJmdGZqRkNIVWJkY1RxTTMyNkJvMlF2NEU5Tmh1U2VqeXZ0MS1BSlBjMGpJMzMtR0ZoZ2FqcUdQVy1zWmJhUjVGUWlWcW1VSk9pS1dpbkRYTXV0M205V0t3aVR0dldIQV9YMTZjMFZDSHNCT2ZQRExibExSaFhyb1F2T3Z5YWM?oc=5",
-   "ms": 1796316792000,
-   "time": "12/04 00:53"
   }
  ]
 }

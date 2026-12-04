@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 15:32 SGT",
+ "updated": "2026-12-04 16:27 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3640.4,
- "priceTime": "2026-12-04 15:30 SGT",
+ "price": 3637.7,
+ "priceTime": "2026-12-04 16:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3730.1,
   "high": 3754.1,
-  "low": 3632.8,
-  "changeFromPrevClose": -93.4,
-  "changePct": -2.5,
+  "low": 3630.5,
+  "changeFromPrevClose": -96,
+  "changePct": -2.57,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -93,7 +93,7 @@
   }
  ],
  "odds": null,
- "score": -4,
+ "score": -6,
  "timeframes": [
   {
    "tf": "W",
@@ -173,49 +173,49 @@
   {
    "tf": "1H",
    "name": "1 小时",
-   "trend": "向上",
-   "since": "2026-12-03 15:00 SGT",
-   "rsi": 34.2,
-   "atr": 21.91,
-   "ema20": 3701.7,
-   "ema50": 3685.2,
-   "ema200": 3664.1,
+   "trend": "向下",
+   "since": "2026-12-04 16:00 SGT",
+   "rsi": 31.4,
+   "atr": 21.45,
+   "ema20": 3694.9,
+   "ema50": 3683.1,
+   "ema200": 3663.8,
    "emaOrder": "交错",
    "range": {
     "top": 3778,
-    "bottom": 3630.3,
-    "positionPct": 11
+    "bottom": 3630.8,
+    "positionPct": 0
    },
    "lastBreak": {
     "kind": "转折",
-    "direction": "向上",
-    "level": 3679.7,
-    "barsAgo": 23
+    "direction": "向下",
+    "level": 3637.6,
+    "barsAgo": 0
    },
    "turnsUpAbove": 3778,
-   "turnsDownBelow": 3637.6
+   "turnsDownBelow": null
   },
   {
    "tf": "15M",
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-04 05:45 SGT",
-   "rsi": 20.7,
-   "atr": 9.59,
-   "ema20": 3669.7,
-   "ema50": 3696.8,
-   "ema200": 3685.3,
+   "rsi": 25.7,
+   "atr": 9.44,
+   "ema20": 3660.6,
+   "ema50": 3689.8,
+   "ema200": 3683.8,
    "emaOrder": "交错",
    "range": {
     "top": 3754.1,
-    "bottom": 3632.8,
+    "bottom": 3630.5,
     "positionPct": 6
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
     "level": 3726,
-    "barsAgo": 20
+    "barsAgo": 23
    },
    "turnsUpAbove": 3754.1,
    "turnsDownBelow": null
@@ -224,8 +224,8 @@
  "resistance": [
   {
    "price": 3674.3,
-   "what": "4小时区间中点、4小时向上突破位、1小时向上转折位",
-   "strength": 3
+   "what": "4小时区间中点、4小时向上突破位",
+   "strength": 2
   },
   {
    "price": 3689.6,
@@ -251,11 +251,11 @@
  "support": [
   {
    "price": 3637.6,
-   "what": "昨日低点、1小时前低",
+   "what": "昨日低点、1小时向下转折位",
    "strength": 4
   },
   {
-   "price": 3630.3,
+   "price": 3630.8,
    "what": "1小时区间底",
    "strength": 1
   },
