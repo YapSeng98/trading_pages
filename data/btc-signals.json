@@ -2,10 +2,10 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796372100000,
+ "lastChecked": 1796373000000,
  "a3": -1,
  "a5": -1,
- "open": 18,
+ "open": null,
  "nextId": 19,
  "signals": [
   {
@@ -281,7 +281,12 @@
    "risk": 2004.69,
    "atr": 668.23,
    "spread": 16.85,
-   "status": "open"
+   "status": "target",
+   "exitTime": "2026-12-04 16:30 SGT",
+   "exitMs": 1796373000000,
+   "exitPrice": 50159.48,
+   "nights": 1,
+   "R": 2.99
   }
  ],
  "events": [
@@ -446,16 +451,22 @@
    "time": "2026-12-03 16:00 SGT",
    "type": "go",
    "text": "信号 #18：做空 56,173.6"
+  },
+  {
+   "ms": 1796373000000,
+   "time": "2026-12-04 16:30 SGT",
+   "type": "closed",
+   "text": "做空 #18 到目标，+2.99R"
   }
  ],
  "summary": {
   "signals": 18,
   "taken": 7,
-  "closed": 6,
-  "wins": 3,
-  "totalR": 5.79,
-  "avgR": 0.97,
-  "open": 1
+  "closed": 7,
+  "wins": 4,
+  "totalR": 8.78,
+  "avgR": 1.25,
+  "open": 0
  },
  "changes": [
   {
@@ -2073,7 +2084,7 @@
       "target": null,
       "risk": 2004.69,
       "spread": 16.85,
-      "best": 50208.85,
+      "best": 50127.85,
       "day": 20791,
       "status": "open"
      }
@@ -2089,7 +2100,7 @@
    },
    "noW": {
     "name": "不看周线，目标 3R",
-    "open": 8,
+    "open": null,
     "nextId": 9,
     "skipped": 11,
     "prev": -1,
@@ -2247,16 +2258,21 @@
       "spread": 16.85,
       "best": 56173.55,
       "day": 20790,
-      "status": "open"
+      "status": "target",
+      "exitTime": "2026-12-04 16:30 SGT",
+      "exitMs": 1796373000000,
+      "exitPrice": 50159.48,
+      "nights": 1,
+      "R": 2.99
      }
     ],
     "summary": {
      "taken": 8,
-     "closed": 7,
-     "wins": 4,
-     "totalR": 8.73,
-     "avgR": 1.25,
-     "open": 1
+     "closed": 8,
+     "wins": 5,
+     "totalR": 11.72,
+     "avgR": 1.47,
+     "open": 0
     }
    },
    "noWtrail": {
@@ -2397,7 +2413,7 @@
       "target": null,
       "risk": 2004.69,
       "spread": 16.85,
-      "best": 50208.85,
+      "best": 50127.85,
       "day": 20791,
       "status": "open"
      }
