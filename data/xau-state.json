@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04 18:14 SGT",
+ "updated": "2026-12-04 19:08 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3640.6,
- "priceTime": "2026-12-04 18:00 SGT",
+ "price": 3645.9,
+ "priceTime": "2026-12-04 19:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3730.1,
   "high": 3754.1,
   "low": 3630.5,
-  "changeFromPrevClose": -93.2,
-  "changePct": -2.5,
+  "changeFromPrevClose": -87.8,
+  "changePct": -2.35,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-04 16:00 SGT",
-   "rsi": 35.2,
-   "atr": 20.53,
-   "ema20": 3685.1,
-   "ema50": 3679.9,
-   "ema200": 3663.3,
+   "rsi": 37.3,
+   "atr": 19.86,
+   "ema20": 3681.4,
+   "ema50": 3678.5,
+   "ema200": 3663.2,
    "emaOrder": "交错",
    "range": {
     "top": 3778,
     "bottom": 3630.5,
-    "positionPct": 7
+    "positionPct": 10
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向下",
     "level": 3637.6,
-    "barsAgo": 2
+    "barsAgo": 3
    },
    "turnsUpAbove": 3778,
    "turnsDownBelow": null
@@ -200,22 +200,22 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-04 05:45 SGT",
-   "rsi": 35.7,
-   "atr": 8.7,
-   "ema20": 3650.2,
-   "ema50": 3677.7,
-   "ema200": 3680.9,
+   "rsi": 41.9,
+   "atr": 7.94,
+   "ema20": 3648,
+   "ema50": 3672.6,
+   "ema200": 3679.4,
    "emaOrder": "空头排列",
    "range": {
     "top": 3754.1,
     "bottom": 3630.5,
-    "positionPct": 8
+    "positionPct": 12
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
     "level": 3726,
-    "barsAgo": 30
+    "barsAgo": 34
    },
    "turnsUpAbove": 3650.2,
    "turnsDownBelow": 3630.5
@@ -256,13 +256,18 @@
   },
   {
    "price": 3630.5,
-   "what": "1小时区间底",
-   "strength": 1
+   "what": "1小时熊旗关键位、1小时区间底、1小时近期小低点",
+   "strength": 4
   },
   {
    "price": 3570.6,
    "what": "4小时前低、4小时区间底、4小时近期小低点",
    "strength": 5
+  },
+  {
+   "price": 3533.1,
+   "what": "1小时熊旗目标",
+   "strength": 1
   },
   {
    "price": 3426.4,
