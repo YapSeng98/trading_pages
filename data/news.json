@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 23:15 SGT",
+ "updated": "2026-12-05 23:29 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -56,6 +56,13 @@
    "time": "12/05 05:18"
   },
   {
+   "t": "Price volatility boosts Perth Mint gold, silver sales in November",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRGh6dkpUTTdDY1hib1ZldVpTOGQ2bWpxTzFhNVlXYW5SaDFYSzlQRlRRcDFPUFIyRkNaaE43TVFYa2RSTDBIZ2g1U1VWSUx5bzhsdGJsRXR6NGRmR0E1cURZVHVpLWsySVFGa0lmUHdXYVNKTS0tV0JqNktyR2stZURWZ1k2Zzhld0k3RVBsZy1qanJodkRQejFQTVRrVE4wb2I2ZHZydUVveU9ybmp3NTR3?oc=5",
+   "ms": 1796417126000,
+   "time": "12/05 04:45"
+  },
+  {
    "t": "WTI Oil sinks as inventory build drowns out Strait of Hormuz risks",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPU1RyU21KdG10LWxJUHJ6eDIyZjAtSEZZZzY3d1dIai1sUk9UbmhSa0VjNER5ajJ5Xzd1LTFZcTdlTXNISDFQSUxORGs1UXlMd09wNDRTLWhDVHJPU21CWEs3a2JocS15MXRjUnVmS1JRWU9meDgxc0l0UEFnQnpuY2R1aExWVFBHNVZra0ZvMUxwcVhGQjBPZmNtTFROZ3dERzhUXzVDbm1IU3pUYXc?oc=5",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9HVFVOZmF2dmZGbEhXMnJRbVRib0VpNlVjem1ESWZ5LTV3VVJkZVo2WFNoQTE4X1FxR0FJMDBaYlBrWXhCMHdTX2xTenZjWlQyTnZuRDA5RTlERXc2YlRLbThZRU5KZXFxODNGQTZUbHRzcFFXUndz?oc=5",
    "ms": 1796401903000,
    "time": "12/05 00:31"
-  },
-  {
-   "t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNktYcXc4eU1BczROdjVWRzdza25tY1dmUFBVcW1xQkdIR1luTW02bXV3cTFVUlVfTTN6MUxTRXFMdHBfNUtyb3RkZG1YZE4zRW1ZMktrTkUzMHhYclRxTEFkYmtXVVAtNzg3d1c3b19rc1NXd3NKUk9haHFfMmhHUGd3M2plSVlwanpGelNJRlRjZzdiUkhPa281bXB5b0Y0cWNSdVItRF9WS3gyZlozX0MyQnlxSFNnaWc?oc=5",
-   "ms": 1796396450000,
-   "time": "12/04 23:00"
   }
  ]
 }
