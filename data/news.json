@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 23:29 SGT",
+ "updated": "2026-12-06 00:09 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,18 @@
  ],
  "items": [
   {
-   "t": "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
+   "t": "Militants kill 5 at Barrick's military-guarded Pakistan gold mine, foreign hostages held, 950 rescued",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
-   "ms": 1796471338000,
-   "time": "12/05 19:48"
+   "ms": 1796484586000,
+   "time": "12/05 23:29"
+  },
+  {
+   "t": "Silver Price Today | Price of Silver Per Ounce | 24 Hour Spot Chart",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8yMEZVZlBMcVNiamZhXy0zc09ncWhlZDByYTFoUnhVWTBZUExUVXdKYzFGNkUzdGg5cG9EUXZUVXJuaVRITHE1bnhtbw?oc=5",
+   "ms": 1796476704000,
+   "time": "12/05 21:18"
   },
   {
    "t": "Banks, gold loan firms to closely eye US Fed interest rate outcome Dec 9",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-prices-face-geopolitical-uncertainty-as-markets-await-trumps-reaction-200692945",
    "ms": 1796402640000,
    "time": "12/05 00:44"
-  },
-  {
-   "t": "Forget digital gold: AI encryption risks may make bullion the only true safe haven",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9HVFVOZmF2dmZGbEhXMnJRbVRib0VpNlVjem1ESWZ5LTV3VVJkZVo2WFNoQTE4X1FxR0FJMDBaYlBrWXhCMHdTX2xTenZjWlQyTnZuRDA5RTlERXc2YlRLbThZRU5KZXFxODNGQTZUbHRzcFFXUndz?oc=5",
-   "ms": 1796401903000,
-   "time": "12/05 00:31"
   }
  ]
 }
