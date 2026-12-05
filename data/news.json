@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-06 00:09 SGT",
+ "updated": "2026-12-06 00:23 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "UBS Lowers Near-Term Gold Price Forecasts but Maintains $5,000 Target for End of 2027",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQWZ1YmhCWThYNEZ0OUgyQjlEcnJXN2tHODJMWVVUM1lQLUJpTmhKRkdFZkRhZmk0NU9SdzRBU0g4SnRoOE9GVk80UGlsSm1YTklmdnBETHF1Rzl1TmxzX2FQT3o4U041aVlIZk91ZjV2bjhGNEdVNVBXRWx1OWdEVGxPbkF2c3daQWxwb2FpNVljYkIxc1ZtMUt6TQ?oc=5",
+   "ms": 1796485992000,
+   "time": "12/05 23:53"
+  },
   {
    "t": "Militants kill 5 at Barrick's military-guarded Pakistan gold mine, foreign hostages held, 950 rescued",
    "src": "Reuters",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSllWMl9iMXFCSGJFVkY0c0tyY3FXVlVCeTJROG9XWTNZRzBtdHE0aTFNbjY0YjR2Sm5CLXd4RTBtbzh3WWNmOHpTSy1Ebkh3cVhkNjlpRHl1c24zcXV2b19KSjBDMlN6aFZ6TUFJUWhMdTJVUlpQU1Yxd0JUUi1ENmxGb25FYmxMc3ZCY2JjQWozNzJRRzJrMGt0R2J0eGpzZUstOFdrTm1yUnZFVXllRXc3bWRMM0tEc2Y4S2tSQnIyVE0?oc=5",
    "ms": 1796403207000,
    "time": "12/05 00:53"
-  },
-  {
-   "t": "Gold Prices Face Geopolitical Uncertainty as Markets Await Trump’s Reaction",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-prices-face-geopolitical-uncertainty-as-markets-await-trumps-reaction-200692945",
-   "ms": 1796402640000,
-   "time": "12/05 00:44"
   }
  ]
 }
