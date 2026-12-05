@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 07:59 SGT",
+ "updated": "2026-12-05 08:26 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -91,13 +91,6 @@
    "time": "12/05 00:31"
   },
   {
-   "t": "Japan isn't desperate yet, and that matters for Gold",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPN2R3MkJ1Qjg3U01ZeHJieXByUlhsMU9pejBhbVNSZkFzMVp2aDVISFNLdElLcW1Gc3U5SXc0eWNqZUhCdV9RcjBNV0xhX0Z6dTJrS3F2LW5BZXMzQW5XemVXX3VrdEFoU2xOblVJdkxKRGpRZnVMTG9xUXdsd1psYzM4Qk8xY2x4ZG01V09DQjVqa09MNHN0ZzBqLTVBUQ?oc=5",
-   "ms": 1796397868000,
-   "time": "12/04 23:24"
-  },
-  {
    "t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNktYcXc4eU1BczROdjVWRzdza25tY1dmUFBVcW1xQkdIR1luTW02bXV3cTFVUlVfTTN6MUxTRXFMdHBfNUtyb3RkZG1YZE4zRW1ZMktrTkUzMHhYclRxTEFkYmtXVVAtNzg3d1c3b19rc1NXd3NKUk9haHFfMmhHUGd3M2plSVlwanpGelNJRlRjZzdiUkhPa281bXB5b0Y0cWNSdVItRF9WS3gyZlozX0MyQnlxSFNnaWc?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwdHRvVTFSWGZ2ZWZJcXlhQ2lxUWNoTVFQSnJUS1l6MWZTby13UlJsZXhuMENPMDRxU0R2R09ESG1Mc09aS0ViN0VtdS14b29PUE1UMjQzeXlsbGZieHh5bzBqcXVBaXZSSEltTFp5dVTSAXZBVV95cUxOcGtOSjA5M0hwRFg2c0VmWnRNd05nWXlleHUwbDdPVG1FbnBUZndIRW9JY0FUMVlfR2NHT29WTmMyZEZ4d0o2QlgxVTBjNEFpdDR5VUxTT2RqYlZyem95Tjg0WXRTWG9oaDRtSnVleWUxQ0ZybVZB?oc=5",
    "ms": 1796396274000,
    "time": "12/04 22:57"
+  },
+  {
+   "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/gold-price-drop-draws-some-indian-buyers-back-others-wait-for-deeper-fall/",
+   "ms": 1796395548000,
+   "time": "12/04 22:45"
   }
  ]
 }
