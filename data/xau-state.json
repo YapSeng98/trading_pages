@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 07:45 SGT",
+ "updated": "2026-12-05 08:39 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": false,
@@ -57,9 +57,9 @@
  },
  "previousWeek": {
   "open": 3657.3,
-  "high": 3778,
+  "high": 3796.5,
   "low": 3570.6,
-  "close": 3728.1
+  "close": 3793
  },
  "verdict": {
   "level": "none",
@@ -224,8 +224,8 @@
  "resistance": [
   {
    "price": 3796.5,
-   "what": "昨日高点、4小时区间顶、1小时牛旗关键位、1小时区间顶",
-   "strength": 8
+   "what": "上周高点、昨日高点、4小时区间顶、1小时牛旗关键位、1小时区间顶",
+   "strength": 12
   },
   {
    "price": 3833.9,
@@ -256,8 +256,8 @@
   },
   {
    "price": 3778,
-   "what": "上周高点、4小时向上突破位、1小时向上转折位",
-   "strength": 6
+   "what": "4小时向上突破位、1小时向上转折位",
+   "strength": 2
   },
   {
    "price": 3713.5,
