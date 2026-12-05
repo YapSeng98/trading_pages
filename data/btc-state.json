@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-05 21:15 SGT",
+ "updated": "2026-12-05 22:08 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 41701.6,
- "priceTime": "2026-12-05 21:15 SGT",
+ "price": 42256.1,
+ "priceTime": "2026-12-05 22:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 45500,
   "high": 45937.5,
   "low": 40832.9,
-  "changeFromPrevClose": -3798.4,
-  "changePct": -8.35,
+  "changeFromPrevClose": -3243.9,
+  "changePct": -7.13,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -75,11 +75,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 41701.6,
-  "stop": 46209.3,
-  "target": 28178.5,
-  "stopDistance": 4507.7,
-  "trailDistance": 9015.4
+  "entry": 42256.1,
+  "stop": 46834.6,
+  "target": 28520.4,
+  "stopDistance": 4578.5,
+  "trailDistance": 9157.1
  },
  "watch": [
   {
@@ -124,9 +124,9 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 20.3,
-   "atr": 1502.57,
-   "turnsUpAbove": 52762.3,
+   "rsi": 28,
+   "atr": 1526.18,
+   "turnsUpAbove": 45427.8,
    "turnsDownBelow": null
   },
   {
@@ -134,22 +134,17 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-05 18:30 SGT",
-   "rsi": 31.3,
-   "atr": 886.62,
+   "rsi": 38.1,
+   "atr": 865.25,
    "turnsUpAbove": 45427.8,
    "turnsDownBelow": null
   }
  ],
  "resistance": [
   {
-   "price": 42000,
-   "what": "昨日低点、日线区间底、4小时区间底、4小时近期小低点、1小时向下突破位",
-   "strength": 10
-  },
-  {
    "price": 45427.8,
-   "what": "1小时近期小高点",
-   "strength": 1
+   "what": "1小时前高、1小时近期小高点",
+   "strength": 2
   },
   {
    "price": 46147.9,
@@ -163,13 +158,23 @@
   },
   {
    "price": 52762.3,
-   "what": "1小时前高、4小时近期小高点",
-   "strength": 2
+   "what": "4小时近期小高点",
+   "strength": 1
+  },
+  {
+   "price": 53301.6,
+   "what": "日线区间中点",
+   "strength": 1
   }
  ],
  "support": [
   {
-   "price": 41180,
+   "price": 42000,
+   "what": "昨日低点、日线区间底、4小时区间底、4小时近期小低点、1小时向下突破位",
+   "strength": 10
+  },
+  {
+   "price": 40832.9,
    "what": "1小时区间底",
    "strength": 1
   }
