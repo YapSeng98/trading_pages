@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 21:01 SGT",
+ "updated": "2026-12-05 21:15 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,18 +7,18 @@
  ],
  "items": [
   {
+   "t": "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+   "ms": 1796471338000,
+   "time": "12/05 19:48"
+  },
+  {
    "t": "Banks, gold loan firms to closely eye US Fed interest rate outcome Dec 9",
    "src": "Fortune India",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMTZsWW5lclk5azN0YTBQLVl4QnBUb05ubWdNZHhBd3Juc1F0WEppVkFlcGFJT3haeUdmRjdjblJaWmEyeDNQME5FV0ViQklwUk93V0RhelVoZWFyNVA1OWppcU4wRnZMLUJKSjEwZjRfTFM3dnl2ZjlsV1R5VW9UeXMtVWh3RTdMbDk4NXdqODZNVTRKeTduNGtESVc1M2x0WlZiV3NCX0pVTEUxUEtuczJ2M0VQZWRjbU9iUEN30gHLAUFVX3lxTE5sNmlKbzBiemdhUXFmejFOMTJadThsUFBtMUROemZUQkJFNjlFcmM2UWMwUWoxXy1xR09OendjcER4OUNDeVN0VjFCTm5MRnc1TXc0Mi1SNWo5VkFwNkxETWI1c0pIMkduZkRvY1dkSFY1ZVZKRWtOMk9OSENOTkFReE9fZGoyd0lZdl9DdlhtTS11bEFVdDNrWC1jWnhuRFRzN1k0a2JrVUFwUTlwNHRwY2hEbExFYjBKeWJGb3ozRGhKeWxZWGc2YzRr?oc=5",
    "ms": 1796464364000,
    "time": "12/05 17:52"
-  },
-  {
-   "t": "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
-   "ms": 1796463279000,
-   "time": "12/05 17:34"
   },
   {
    "t": "Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed",
@@ -54,13 +54,6 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTV9PN0Q3QVI0RFJOSTN4QXd1cTBwUEpRckdaY2d6cGVrMzc3U254SFFsM1NvQzNoNGtHRmNuZEtmTkdyeXZtZUU0R0hLWVlIV3VfYzVGWVdFbGY2Z3Y4TEE5S3F4eW9oc3hBdGt6ZHRYM2E2bVA1Wkd2YmdFZ2UwVGxpRWhQQU05ek9vWWRXRlYwVS1yWWd6V3l4SENuWERod2JrVVdyd0RyeE5zZDBuZGNzU25EdDA?oc=5",
    "ms": 1796419139000,
    "time": "12/05 05:18"
-  },
-  {
-   "t": "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-   "ms": 1796412253000,
-   "time": "12/05 03:24"
   },
   {
    "t": "WTI Oil sinks as inventory build drowns out Strait of Hormuz risks",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9HVFVOZmF2dmZGbEhXMnJRbVRib0VpNlVjem1ESWZ5LTV3VVJkZVo2WFNoQTE4X1FxR0FJMDBaYlBrWXhCMHdTX2xTenZjWlQyTnZuRDA5RTlERXc2YlRLbThZRU5KZXFxODNGQTZUbHRzcFFXUndz?oc=5",
    "ms": 1796401903000,
    "time": "12/05 00:31"
+  },
+  {
+   "t": "Gold and Silver Jump on US Jobs Shock, Volatility Hits Stocks",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZFZpamY0Y1VZRG5XcDFMT055MDd5WE9qTlZsbFVIaWNOT0hqemRrYmQ4ZnJONnpqTGd4b2JrTDR3ZElNdU9XVXFxYXR6UWdubUlBVUk3ZVVXekNkZGRZZ2Qtb1NEakpDSnBDWVdFcGYyZEFhbHllaGtRV2R4c3BNNEoyY0VoN0FMQmJfWGx3a2s2bE5Jdklv?oc=5",
+   "ms": 1796400117000,
+   "time": "12/05 00:01"
   }
  ]
 }
