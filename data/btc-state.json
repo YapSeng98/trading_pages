@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-05 18:33 SGT",
+ "updated": "2026-12-05 19:27 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 43665.3,
- "priceTime": "2026-12-05 18:30 SGT",
+ "price": 44092.3,
+ "priceTime": "2026-12-05 19:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 45500,
   "high": 45937.5,
-  "low": 43060.2,
-  "changeFromPrevClose": -1834.7,
-  "changePct": -4.03,
+  "low": 42021.8,
+  "changeFromPrevClose": -1407.7,
+  "changePct": -3.09,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -75,11 +75,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 43665.3,
-  "stop": 47629.9,
-  "target": 31771.4,
-  "stopDistance": 3964.6,
-  "trailDistance": 7929.2
+  "entry": 44092.3,
+  "stop": 48400.2,
+  "target": 31168.8,
+  "stopDistance": 4307.9,
+  "trailDistance": 8615.7
  },
  "watch": [
   {
@@ -124,8 +124,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 29.6,
-   "atr": 1321.54,
+   "rsi": 28.8,
+   "atr": 1435.95,
    "turnsUpAbove": 52762.3,
    "turnsDownBelow": 42000
   },
@@ -134,13 +134,18 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-05 18:30 SGT",
-   "rsi": 36.3,
-   "atr": 553.79,
+   "rsi": 43,
+   "atr": 801.43,
    "turnsUpAbove": 45427.8,
    "turnsDownBelow": null
   }
  ],
  "resistance": [
+  {
+   "price": 45427.8,
+   "what": "1小时近期小高点",
+   "strength": 1
+  },
   {
    "price": 50100,
    "what": "1小时向下突破位",
@@ -153,33 +158,23 @@
   },
   {
    "price": 52762.3,
-   "what": "1小时前高、1小时区间顶、4小时近期小高点、1小时近期小高点",
-   "strength": 4
+   "what": "1小时前高、1小时区间顶、4小时近期小高点",
+   "strength": 3
   },
   {
    "price": 53301.6,
    "what": "日线区间中点",
    "strength": 1
-  },
-  {
-   "price": 53637.5,
-   "what": "昨日高点",
-   "strength": 3
   }
  ],
  "support": [
   {
-   "price": 43131.9,
-   "what": "1小时熊旗关键位",
-   "strength": 2
-  },
-  {
    "price": 42000,
-   "what": "昨日低点、日线区间底、4小时区间底、1小时前低、1小时区间底、4小时近期小低点、1小时近期小低点",
-   "strength": 12
+   "what": "昨日低点、日线区间底、4小时区间底、1小时熊旗关键位、1小时前低、1小时区间底、4小时近期小低点、1小时近期小低点",
+   "strength": 14
   },
   {
-   "price": 36318.2,
+   "price": 35208,
    "what": "1小时熊旗目标",
    "strength": 1
   }
