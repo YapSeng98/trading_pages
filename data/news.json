@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 08:39 SGT",
+ "updated": "2026-12-05 10:01 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,13 +12,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmdqeFBnakEzbHhFLVdodjhMdWlvbVl2OUJOQmQxYUt6NzFDa3dSOGF5OTU2TklkWThyYWE5SVg1cmQ5MkN6TVh5NjVOR0lJVlQ0WFVoYmlBaGFfd2o5b3R2aU5abzhVSlliRzlOMEpkT3I2ZVFDZlNSeVJzdk5kSjMxYmM5MVlPakxyRzV3MWlDRzdldnVCcE4tWXlFZW5oVVhmSXRORUE0b3lHVTFLaGN3MHo?oc=5",
    "ms": 1796424713000,
    "time": "12/05 06:51"
-  },
-  {
-   "t": "Gold Rebounds as Weak Jobs Report Complicates Fed Outlook",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRElUY3RZNU83ZklGb0dqTV9CNHNWN2JkZG9QajJhSkhjc0FYemwwaWVuYktTQ1B2UFFsbjl1WlRtTnBqTGRVeWw3SUFoX2JjcTQ1RUpkaXNQNmtWWkRIX3NuZUxWaW12aEE5SkJFVHFFQUhQaUJjY3ZVQUlrSndQS0t5R1loTWFieGRpUHp3eUlTVmgxTDJwNU1ITy0wakp2b2c?oc=5",
-   "ms": 1796422398000,
-   "time": "12/05 06:13"
   },
   {
    "t": "Physical gold can’t be hacked",
@@ -51,16 +44,9 @@
   {
    "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
    "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUpTQXRJQ281S3lvR21fTEg4TEtlRTl3RG9Eb0JMM1hhd21jSXJyU0F5Yy1aOWhjQTlMUmlhYnNSY3BVZ2RObi1aMHBjT082bmdyTlA4Y2ZDQk9FS0tXa205UHVzVE43VFB3NTdXYXBjVDZJTjRvMElFLVE5YzNtdXFVcWRSeHdKZ1gxN3hJcjg4WDRLczg1UlFMTWtjRWhFbzA2RFl4dmVhMjQ?oc=5",
-   "ms": 1796409791000,
-   "time": "12/05 02:43"
-  },
-  {
-   "t": "Gold Advances As Investors Parse Fed Rate Hike Possibilities Amid Soft U.S. Jobs Data",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGplcWhESzZoZFI2ZmJna01sTF9HN1NxdjVubDZEcHpUM0xLd1N4bVlfQjFVLWhBaGh2YmZFQlBLRHloeEFaRFJkbmpMSW5PM2NhajA5NTlJczJJY0JLSnhCR3hPM3BwRFdDRjNHakJzQjJOdWFEOS1xYzRFSWxmOHZHbzIwbXpzMk1VT1h1anlURDVsMGNWRVdjVUZ0RVRSYXFDYjhIc0hTcTE1SHJCOFln?oc=5",
-   "ms": 1796409600000,
-   "time": "12/05 02:40"
+   "url": "https://www.investing.com/analysis/gold-stocks-show-bullish-divergence-despite-fed-ratehike-fears-200692951",
+   "ms": 1796406840000,
+   "time": "12/05 01:54"
   },
   {
    "t": "Gold rallies as US payrolls shrink, Fed hawkish bets unchanged",
@@ -110,6 +96,20 @@
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwdHRvVTFSWGZ2ZWZJcXlhQ2lxUWNoTVFQSnJUS1l6MWZTby13UlJsZXhuMENPMDRxU0R2R09ESG1Mc09aS0ViN0VtdS14b29PUE1UMjQzeXlsbGZieHh5bzBqcXVBaXZSSEltTFp5dVTSAXZBVV95cUxOcGtOSjA5M0hwRFg2c0VmWnRNd05nWXlleHUwbDdPVG1FbnBUZndIRW9JY0FUMVlfR2NHT29WTmMyZEZ4d0o2QlgxVTBjNEFpdDR5VUxTT2RqYlZyem95Tjg0WXRTWG9oaDRtSnVleWUxQ0ZybVZB?oc=5",
    "ms": 1796396274000,
    "time": "12/04 22:57"
+  },
+  {
+   "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/gold-price-drop-draws-some-indian-buyers-back-others-wait-for-deeper-fall/",
+   "ms": 1796395548000,
+   "time": "12/04 22:45"
+  },
+  {
+   "t": "Gold Weekly Forecast: Fed policy decision, US CPI to dictate direction into year-end",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOc2YwREs5RTljNTRRUWpWQWhPMzVBYlYtQVlKLVFFVEZpMXNmbVNxUkFkcXZtdGlxYUVRTzZIY1hsdXdqMGoycWxGZ1lDQ1BpTmNEMF9uakhOUnc4RmpOVUpfZWtnWW1UUmhQNlAyMTlZV09vZGl4Y182ZkJnZHo4Zml1RlBXcHM3RF9BeU9nWHdlazQ0aXI5azhxY3lEZW90cVlZR3JMQmMtZ1N0dlltS0NTN3lvaWJmY2Fla3ZYXzhLQUZRUmdUcQ?oc=5",
+   "ms": 1796394811000,
+   "time": "12/04 22:33"
   }
  ]
 }
