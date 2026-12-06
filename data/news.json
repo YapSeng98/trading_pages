@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 23:54 SGT",
+ "updated": "2026-12-07 02:48 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -10,12 +10,12 @@
    "t": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdFlrRlRZZ0lXNWVldzNSR3JuOFZESWpCcnp4OHBReGpnQjlXYW1HcmU5VTlfRDg5aDdXYzFjSG0ybktZN1gwaUdXRjRmOEdUUmVqUUxoTmliT3gybS1YVlc5ckpqLUxRRmtEQlV0LWdUc25uc25EY0xnV21JM25CV2ZHVERTVm1oczNOdWJrSGUyNGVFMmEwRHdLU0tqeEF4cl9yNlZidWZxWXRFRmNjSWVIUFBGeF9ISlFHenRibk1GUHpM?oc=5",
-   "ms": 1796571876000,
-   "time": "12/06 23:44"
+   "ms": 1796575017000,
+   "time": "12/07 00:36"
   },
   {
    "t": "Lawyers Suing Nvidia Seize ‘Gold Mine’ in Huang Senate Testimony",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS0VIbzMtVTdNVnVfY3hoNlB1ekZsOGhubG1YRGlzb1JNVFBjeGpYZ0xlVXpPNlBBU2JQU3VIUkc3NFhZdW5RaHgxLTBrZmw2SjdUYTg2eGh0UjFfYU5xTkROTFFBU1lKSUk4YlR1SmlCeUVUQlNTNnNsZTRrM3hsUGREUTduSElXT3c0bDZzaG1tbXBzWFN6R1ZFZDBJTnpXZnhzdTlkUy13dnJtSl9LSWdsOA?oc=5",
    "ms": 1796483709000,
    "time": "12/05 23:15"
@@ -77,27 +77,6 @@
    "time": "12/05 03:08"
   },
   {
-   "t": "Dollar and Gold Rally on Risk Aversion",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE54eDBQR21sWC1ZWE92dEQ5V0UxV25FNzhJbDFuWGpzdEFzMGZsR2NJbEM3TmFkUzBaM0dRMlYtQ18zYk9oLTJsckdMQVBSSDBxa1ZDc0tvbm9rN0JZVXpPQUZ0dDRFaTh6aXp4MkJUa1BtTHZzSHc?oc=5",
-   "ms": 1796409840000,
-   "time": "12/05 02:44"
-  },
-  {
-   "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUpTQXRJQ281S3lvR21fTEg4TEtlRTl3RG9Eb0JMM1hhd21jSXJyU0F5Yy1aOWhjQTlMUmlhYnNSY3BVZ2RObi1aMHBjT082bmdyTlA4Y2ZDQk9FS0tXa205UHVzVE43VFB3NTdXYXBjVDZJTjRvMElFLVE5YzNtdXFVcWRSeHdKZ1gxN3hJcjg4WDRLczg1UlFMTWtjRWhFbzA2RFl4dmVhMjQ?oc=5",
-   "ms": 1796409791000,
-   "time": "12/05 02:43"
-  },
-  {
-   "t": "Gold Advances As Investors Parse Fed Rate Hike Possibilities Amid Soft U.S. Jobs Data",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGplcWhESzZoZFI2ZmJna01sTF9HN1NxdjVubDZEcHpUM0xLd1N4bVlfQjFVLWhBaGh2YmZFQlBLRHloeEFaRFJkbmpMSW5PM2NhajA5NTlJczJJY0JLSnhCR3hPM3BwRFdDRjNHakJzQjJOdWFEOS1xYzRFSWxmOHZHbzIwbXpzMk1VT1h1anlURDVsMGNWRVdjVUZ0RVRSYXFDYjhIc0hTcTE1SHJCOFln?oc=5",
-   "ms": 1796409600000,
-   "time": "12/05 02:40"
-  },
-  {
    "t": "Fed rate hike bets fuel DXY rally",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOci15UmRBUDlEQXowN1JITlk4b3lOT3Fkb3BzNy1yU1RwVy1TU3VjaXpuNW8tM2g3eklIeVd3NWdyU2Jsa0VicGRtcVd2ZUdYV05PQ09QRnh2T2dQM3BGaUZYcHdsRldnWG50S0JmYWtQdDFEUzczejBCOUJpV2toN2Z0N3Qtd05JaGRMWk9YdTdoVnV6Ul9jR2hldS1TOUkzdTlmWS1PRzV2MzRMYUMw?oc=5",
@@ -105,11 +84,32 @@
    "time": "12/05 02:22"
   },
   {
+   "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-stocks-show-bullish-divergence-despite-fed-ratehike-fears-200692951",
+   "ms": 1796406840000,
+   "time": "12/05 01:54"
+  },
+  {
    "t": "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
    "ms": 1796406101000,
    "time": "12/05 01:41"
+  },
+  {
+   "t": "Why 1.4190 matters for USD/CAD ahead of BoC and Fed",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOGJ3bFBuTmQzN0Z3SVFsdVhURWR4Qm9CZm9IcTB0RDZHS3l6blQtYXBOdkZPZVZZejhza2pyaU5abXlUeTlzMVNBTFpJZVpPcUt3aVNhMHRGVHU0Y0dxakV0X3UyQlI2bUdoQy1rZEV5VGRobTFGbURDWUkxVm5wTW1RMUZEVXVUaGhPdEVfb0RNa2psMGNTeDl6SjUwajlxc1VJOUJHUQ?oc=5",
+   "ms": 1796404582000,
+   "time": "12/05 01:16"
+  },
+  {
+   "t": "Gold bulls get the weak Nonfarm Payrolls report they wanted as jobs fall 6,000",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSllWMl9iMXFCSGJFVkY0c0tyY3FXVlVCeTJROG9XWTNZRzBtdHE0aTFNbjY0YjR2Sm5CLXd4RTBtbzh3WWNmOHpTSy1Ebkh3cVhkNjlpRHl1c24zcXV2b19KSjBDMlN6aFZ6TUFJUWhMdTJVUlpQU1Yxd0JUUi1ENmxGb25FYmxMc3ZCY2JjQWozNzJRRzJrMGt0R2J0eGpzZUstOFdrTm1yUnZFVXllRXc3bWRMM0tEc2Y4S2tSQnIyVE0?oc=5",
+   "ms": 1796403207000,
+   "time": "12/05 00:53"
   }
  ]
 }
