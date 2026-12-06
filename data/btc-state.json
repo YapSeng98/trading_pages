@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-06 14:55 SGT",
+ "updated": "2026-12-06 16:03 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 43755.9,
- "priceTime": "2026-12-06 14:45 SGT",
+ "price": 44012.6,
+ "priceTime": "2026-12-06 16:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 43077.9,
   "high": 44587.1,
   "low": 42939,
-  "changeFromPrevClose": 677.2,
-  "changePct": 1.57,
+  "changeFromPrevClose": 933.8,
+  "changePct": 2.17,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -75,11 +75,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 43755.9,
-  "stop": 46919.7,
-  "target": 34264.7,
-  "stopDistance": 3163.7,
-  "trailDistance": 6327.5
+  "entry": 44012.6,
+  "stop": 47000,
+  "target": 35050.2,
+  "stopDistance": 2987.5,
+  "trailDistance": 5974.9
  },
  "watch": [
   {
@@ -114,8 +114,8 @@
    "name": "4 小时",
    "trend": "向下",
    "since": "2026-12-03 16:00 SGT",
-   "rsi": 29.2,
-   "atr": 2342.27,
+   "rsi": 28.9,
+   "atr": 2251.71,
    "turnsUpAbove": 61500,
    "turnsDownBelow": null
   },
@@ -124,8 +124,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-02 07:00 SGT",
-   "rsi": 47,
-   "atr": 1054.58,
+   "rsi": 47.8,
+   "atr": 995.82,
    "turnsUpAbove": 44997.7,
    "turnsDownBelow": 42540
   },
@@ -134,15 +134,15 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-06 14:45 SGT",
-   "rsi": 47.7,
-   "atr": 336.92,
+   "rsi": 55,
+   "atr": 330.95,
    "turnsUpAbove": 44587.1,
    "turnsDownBelow": null
   }
  ],
  "resistance": [
   {
-   "price": 44424.2,
+   "price": 44328.6,
    "what": "1小时头肩底关键位",
    "strength": 2
   },
