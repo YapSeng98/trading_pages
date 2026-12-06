@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 23:00 SGT",
+ "updated": "2026-12-06 23:13 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -91,6 +91,13 @@
    "time": "12/05 03:08"
   },
   {
+   "t": "Dollar and Gold Rally on Risk Aversion",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE54eDBQR21sWC1ZWE92dEQ5V0UxV25FNzhJbDFuWGpzdEFzMGZsR2NJbEM3TmFkUzBaM0dRMlYtQ18zYk9oLTJsckdMQVBSSDBxa1ZDc0tvbm9rN0JZVXpPQUZ0dDRFaTh6aXp4MkJUa1BtTHZzSHc?oc=5",
+   "ms": 1796409840000,
+   "time": "12/05 02:44"
+  },
+  {
    "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUpTQXRJQ281S3lvR21fTEg4TEtlRTl3RG9Eb0JMM1hhd21jSXJyU0F5Yy1aOWhjQTlMUmlhYnNSY3BVZ2RObi1aMHBjT082bmdyTlA4Y2ZDQk9FS0tXa205UHVzVE43VFB3NTdXYXBjVDZJTjRvMElFLVE5YzNtdXFVcWRSeHdKZ1gxN3hJcjg4WDRLczg1UlFMTWtjRWhFbzA2RFl4dmVhMjQ?oc=5",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGplcWhESzZoZFI2ZmJna01sTF9HN1NxdjVubDZEcHpUM0xLd1N4bVlfQjFVLWhBaGh2YmZFQlBLRHloeEFaRFJkbmpMSW5PM2NhajA5NTlJczJJY0JLSnhCR3hPM3BwRFdDRjNHakJzQjJOdWFEOS1xYzRFSWxmOHZHbzIwbXpzMk1VT1h1anlURDVsMGNWRVdjVUZ0RVRSYXFDYjhIc0hTcTE1SHJCOFln?oc=5",
    "ms": 1796409600000,
    "time": "12/05 02:40"
-  },
-  {
-   "t": "Fed rate hike bets fuel DXY rally",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOci15UmRBUDlEQXowN1JITlk4b3lOT3Fkb3BzNy1yU1RwVy1TU3VjaXpuNW8tM2g3eklIeVd3NWdyU2Jsa0VicGRtcVd2ZUdYV05PQ09QRnh2T2dQM3BGaUZYcHdsRldnWG50S0JmYWtQdDFEUzczejBCOUJpV2toN2Z0N3Qtd05JaGRMWk9YdTdoVnV6Ul9jR2hldS1TOUkzdTlmWS1PRzV2MzRMYUMw?oc=5",
-   "ms": 1796408522000,
-   "time": "12/05 02:22"
   }
  ]
 }
