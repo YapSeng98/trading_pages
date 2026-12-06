@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 05:29 SGT",
+ "updated": "2026-12-07 06:23 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": false,
@@ -51,10 +51,7 @@
    "close": 3793
   }
  ],
- "thisWeek": {
-  "high": 3796.5,
-  "low": 3570.6
- },
+ "thisWeek": null,
  "previousWeek": {
   "open": 3657.3,
   "high": 3796.5,
