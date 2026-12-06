@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 17:37 SGT",
+ "updated": "2026-12-06 18:17 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -61,6 +61,55 @@
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcmpwcHMwVFRxb01QbUUxR1pPaXZwRG1QbXJ1X3ZCQzVlMUNRNU16dEdzSGpZNEJoSl9YMnZ6aVI5MkR1OWZmS1R4eTBfa0h5cVpFQ0RucFQwMlhuZ3JZWHhlOEdXdU1DNmNuWmF3R1pQQU9BbnNzWFRzUE5XYms?oc=5",
    "ms": 1796422291000,
    "time": "12/05 06:11"
+  },
+  {
+   "t": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+   "ms": 1796419560000,
+   "time": "12/05 05:26"
+  },
+  {
+   "t": "Gold’s recovery faces a critical test as the Fed and inflation take center stage",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTV9PN0Q3QVI0RFJOSTN4QXd1cTBwUEpRckdaY2d6cGVrMzc3U254SFFsM1NvQzNoNGtHRmNuZEtmTkdyeXZtZUU0R0hLWVlIV3VfYzVGWVdFbGY2Z3Y4TEE5S3F4eW9oc3hBdGt6ZHRYM2E2bVA1Wkd2YmdFZ2UwVGxpRWhQQU05ek9vWWRXRlYwVS1yWWd6V3l4SENuWERod2JrVVdyd0RyeE5zZDBuZGNzU25EdDA?oc=5",
+   "ms": 1796419139000,
+   "time": "12/05 05:18"
+  },
+  {
+   "t": "WTI Oil sinks as inventory build drowns out Strait of Hormuz risks",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPU1RyU21KdG10LWxJUHJ6eDIyZjAtSEZZZzY3d1dIai1sUk9UbmhSa0VjNER5ajJ5Xzd1LTFZcTdlTXNISDFQSUxORGs1UXlMd09wNDRTLWhDVHJPU21CWEs3a2JocS15MXRjUnVmS1JRWU9meDgxc0l0UEFnQnpuY2R1aExWVFBHNVZra0ZvMUxwcVhGQjBPZmNtTFROZ3dERzhUXzVDbm1IU3pUYXc?oc=5",
+   "ms": 1796411299000,
+   "time": "12/05 03:08"
+  },
+  {
+   "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUpTQXRJQ281S3lvR21fTEg4TEtlRTl3RG9Eb0JMM1hhd21jSXJyU0F5Yy1aOWhjQTlMUmlhYnNSY3BVZ2RObi1aMHBjT082bmdyTlA4Y2ZDQk9FS0tXa205UHVzVE43VFB3NTdXYXBjVDZJTjRvMElFLVE5YzNtdXFVcWRSeHdKZ1gxN3hJcjg4WDRLczg1UlFMTWtjRWhFbzA2RFl4dmVhMjQ?oc=5",
+   "ms": 1796409791000,
+   "time": "12/05 02:43"
+  },
+  {
+   "t": "Gold Advances As Investors Parse Fed Rate Hike Possibilities Amid Soft U.S. Jobs Data",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGplcWhESzZoZFI2ZmJna01sTF9HN1NxdjVubDZEcHpUM0xLd1N4bVlfQjFVLWhBaGh2YmZFQlBLRHloeEFaRFJkbmpMSW5PM2NhajA5NTlJczJJY0JLSnhCR3hPM3BwRFdDRjNHakJzQjJOdWFEOS1xYzRFSWxmOHZHbzIwbXpzMk1VT1h1anlURDVsMGNWRVdjVUZ0RVRSYXFDYjhIc0hTcTE1SHJCOFln?oc=5",
+   "ms": 1796409600000,
+   "time": "12/05 02:40"
+  },
+  {
+   "t": "Fed rate hike bets fuel DXY rally",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOci15UmRBUDlEQXowN1JITlk4b3lOT3Fkb3BzNy1yU1RwVy1TU3VjaXpuNW8tM2g3eklIeVd3NWdyU2Jsa0VicGRtcVd2ZUdYV05PQ09QRnh2T2dQM3BGaUZYcHdsRldnWG50S0JmYWtQdDFEUzczejBCOUJpV2toN2Z0N3Qtd05JaGRMWk9YdTdoVnV6Ul9jR2hldS1TOUkzdTlmWS1PRzV2MzRMYUMw?oc=5",
+   "ms": 1796408522000,
+   "time": "12/05 02:22"
+  },
+  {
+   "t": "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+   "ms": 1796406101000,
+   "time": "12/05 01:41"
   }
  ]
 }
