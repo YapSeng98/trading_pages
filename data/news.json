@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 04:51 SGT",
+ "updated": "2026-12-06 08:39 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -10,8 +10,8 @@
    "t": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
-   "ms": 1796497092000,
-   "time": "12/06 02:58"
+   "ms": 1796501999000,
+   "time": "12/06 04:19"
   },
   {
    "t": "UBS Lowers Near-Term Gold Price Forecasts but Maintains $5,000 Target for End of 2027",
@@ -47,6 +47,13 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmdqeFBnakEzbHhFLVdodjhMdWlvbVl2OUJOQmQxYUt6NzFDa3dSOGF5OTU2TklkWThyYWE5SVg1cmQ5MkN6TVh5NjVOR0lJVlQ0WFVoYmlBaGFfd2o5b3R2aU5abzhVSlliRzlOMEpkT3I2ZVFDZlNSeVJzdk5kSjMxYmM5MVlPakxyRzV3MWlDRzdldnVCcE4tWXlFZW5oVVhmSXRORUE0b3lHVTFLaGN3MHo?oc=5",
    "ms": 1796424713000,
    "time": "12/05 06:51"
+  },
+  {
+   "t": "META_TITLE_QUOTE",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9LRXk3WmZ5Y1MwZVR2TUhJNEJYakk2Z3ZPbHkyWklVNkdJTnB3bjBpb0ctRzhrUzNhUmstaFJfUkJ0SVZ3VmRGTVJGS3F3aG95?oc=5",
+   "ms": 1796424394000,
+   "time": "12/05 06:46"
   },
   {
    "t": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOci15UmRBUDlEQXowN1JITlk4b3lOT3Fkb3BzNy1yU1RwVy1TU3VjaXpuNW8tM2g3eklIeVd3NWdyU2Jsa0VicGRtcVd2ZUdYV05PQ09QRnh2T2dQM3BGaUZYcHdsRldnWG50S0JmYWtQdDFEUzczejBCOUJpV2toN2Z0N3Qtd05JaGRMWk9YdTdoVnV6Ul9jR2hldS1TOUkzdTlmWS1PRzV2MzRMYUMw?oc=5",
    "ms": 1796408522000,
    "time": "12/05 02:22"
-  },
-  {
-   "t": "Gold bulls get the weak Nonfarm Payrolls report they wanted as jobs fall 6,000",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSllWMl9iMXFCSGJFVkY0c0tyY3FXVlVCeTJROG9XWTNZRzBtdHE0aTFNbjY0YjR2Sm5CLXd4RTBtbzh3WWNmOHpTSy1Ebkh3cVhkNjlpRHl1c24zcXV2b19KSjBDMlN6aFZ6TUFJUWhMdTJVUlpQU1Yxd0JUUi1ENmxGb25FYmxMc3ZCY2JjQWozNzJRRzJrMGt0R2J0eGpzZUstOFdrTm1yUnZFVXllRXc3bWRMM0tEc2Y4S2tSQnIyVE0?oc=5",
-   "ms": 1796403207000,
-   "time": "12/05 00:53"
   }
  ]
 }
