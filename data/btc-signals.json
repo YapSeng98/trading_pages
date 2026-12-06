@@ -2,7 +2,7 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796550300000,
+ "lastChecked": 1796553000000,
  "a3": -1,
  "a5": 0,
  "open": 19,
@@ -2131,13 +2131,24 @@
    "level": 44232.55,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1796551200000,
+   "time": "2026-12-06 18:00 SGT",
+   "tf": "1H",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 44623.43,
+   "level": 44587.09,
+   "a3": -1,
+   "a5": 0
   }
  ],
  "trends": {
   "W": "bearish",
   "D": "bearish",
   "4H": "bearish",
-  "1H": "bearish",
+  "1H": "bullish",
   "15M": "bullish"
  },
  "shadow": {
@@ -2146,7 +2157,7 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": 6,
+    "open": null,
     "nextId": 7,
     "skipped": 16,
     "prev": 0,
@@ -2264,16 +2275,21 @@
       "spread": 16.85,
       "best": 40849.72,
       "day": 20793,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-06 18:15 SGT",
+      "exitMs": 1796552100000,
+      "exitPrice": 44859.1,
+      "nights": 3,
+      "R": 5.61
      }
     ],
     "summary": {
      "taken": 6,
-     "closed": 5,
-     "wins": 2,
-     "totalR": 6.59,
-     "avgR": 1.32,
-     "open": 1
+     "closed": 6,
+     "wins": 3,
+     "totalR": 12.2,
+     "avgR": 2.03,
+     "open": 0
     }
    },
    "noW": {
@@ -2470,7 +2486,7 @@
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": 7,
+    "open": null,
     "nextId": 8,
     "skipped": 16,
     "prev": 0,
@@ -2608,16 +2624,21 @@
       "spread": 16.85,
       "best": 40849.72,
       "day": 20793,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-06 18:15 SGT",
+      "exitMs": 1796552100000,
+      "exitPrice": 44859.1,
+      "nights": 3,
+      "R": 5.61
      }
     ],
     "summary": {
      "taken": 7,
-     "closed": 6,
-     "wins": 3,
-     "totalR": 6.71,
-     "avgR": 1.12,
-     "open": 1
+     "closed": 7,
+     "wins": 4,
+     "totalR": 12.32,
+     "avgR": 1.76,
+     "open": 0
     }
    }
   }
