@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 21:25 SGT",
+ "updated": "2026-12-06 21:39 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,60 +7,109 @@
  ],
  "items": [
   {
+   "t": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdFlrRlRZZ0lXNWVldzNSR3JuOFZESWpCcnp4OHBReGpnQjlXYW1HcmU5VTlfRDg5aDdXYzFjSG0ybktZN1gwaUdXRjRmOEdUUmVqUUxoTmliT3gybS1YVlc5ckpqLUxRRmtEQlV0LWdUc25uc25EY0xnV21JM25CV2ZHVERTVm1oczNOdWJrSGUyNGVFMmEwRHdLU0tqeEF4cl9yNlZidWZxWXRFRmNjSWVIUFBGeF9ISlFHenRibk1GUHpM?oc=5",
+   "ms": 1796555524000,
+   "time": "12/06 19:12"
+  },
+  {
+   "t": "UBS Lowers Near-Term Gold Price Forecasts but Maintains $5,000 Target for End of 2027",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQWZ1YmhCWThYNEZ0OUgyQjlEcnJXN2tHODJMWVVUM1lQLUJpTmhKRkdFZkRhZmk0NU9SdzRBU0g4SnRoOE9GVk80UGlsSm1YTklmdnBETHF1Rzl1TmxzX2FQT3o4U041aVlIZk91ZjV2bjhGNEdVNVBXRWx1OWdEVGxPbkF2c3daQWxwb2FpNVljYkIxc1ZtMUt6TQ?oc=5",
+   "ms": 1796485992000,
+   "time": "12/05 23:53"
+  },
+  {
+   "t": "UBS Cuts 2026 Gold Price Target to $4,250 but Expects Recovery to $5,000 by End of 2027",
+   "src": "Yahoo Finance UK",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGT2RXZFU2R19WRGdFOHlJUUdaRHNuMjhYTFUwV0psNXllUzFwVnRPeHBPRzYybjFvWnR1MXBGdFBrMmtkT0ZtY3ZKVEptUnZMSnc5LWlOLXQwdTRVenZ5TWdsclp2dmhMNjBzcXh4QnZUSUh1NXByQXd0MGRJZw?oc=5",
+   "ms": 1796485960000,
+   "time": "12/05 23:52"
+  },
+  {
+   "t": "Lawyers Suing Nvidia Seize ‘Gold Mine’ in Huang Senate Testimony",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS0VIbzMtVTdNVnVfY3hoNlB1ekZsOGhubG1YRGlzb1JNVFBjeGpYZ0xlVXpPNlBBU2JQU3VIUkc3NFhZdW5RaHgxLTBrZmw2SjdUYTg2eGh0UjFfYU5xTkROTFFBU1lKSUk4YlR1SmlCeUVUQlNTNnNsZTRrM3hsUGREUTduSElXT3c0bDZzaG1tbXBzWFN6R1ZFZDBJTnpXZnhzdTlkUy13dnJtSl9LSWdsOA?oc=5",
+   "ms": 1796483709000,
+   "time": "12/05 23:15"
+  },
+  {
+   "t": "Banks, gold loan firms to closely eye US Fed interest rate outcome Dec 9",
+   "src": "Fortune India",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMTZsWW5lclk5azN0YTBQLVl4QnBUb05ubWdNZHhBd3Juc1F0WEppVkFlcGFJT3haeUdmRjdjblJaWmEyeDNQME5FV0ViQklwUk93V0RhelVoZWFyNVA1OWppcU4wRnZMLUJKSjEwZjRfTFM3dnl2ZjlsV1R5VW9UeXMtVWh3RTdMbDk4NXdqODZNVTRKeTduNGtESVc1M2x0WlZiV3NCX0pVTEUxUEtuczJ2M0VQZWRjbU9iUEN30gHLAUFVX3lxTE5sNmlKbzBiemdhUXFmejFOMTJadThsUFBtMUROemZUQkJFNjlFcmM2UWMwUWoxXy1xR09OendjcER4OUNDeVN0VjFCTm5MRnc1TXc0Mi1SNWo5VkFwNkxETWI1c0pIMkduZkRvY1dkSFY1ZVZKRWtOMk9OSENOTkFReE9fZGoyd0lZdl9DdlhtTS11bEFVdDNrWC1jWnhuRFRzN1k0a2JrVUFwUTlwNHRwY2hEbExFYjBKeWJGb3ozRGhKeWxZWGc2YzRr?oc=5",
+   "ms": 1796464364000,
+   "time": "12/05 17:52"
+  },
+  {
+   "t": "Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmdqeFBnakEzbHhFLVdodjhMdWlvbVl2OUJOQmQxYUt6NzFDa3dSOGF5OTU2TklkWThyYWE5SVg1cmQ5MkN6TVh5NjVOR0lJVlQ0WFVoYmlBaGFfd2o5b3R2aU5abzhVSlliRzlOMEpkT3I2ZVFDZlNSeVJzdk5kSjMxYmM5MVlPakxyRzV3MWlDRzdldnVCcE4tWXlFZW5oVVhmSXRORUE0b3lHVTFLaGN3MHo?oc=5",
+   "ms": 1796424713000,
+   "time": "12/05 06:51"
+  },
+  {
+   "t": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNem8wSEFfLUhNYTYybnRyM19vVFkwRGJNRTAxS1I3bmZZcGhkOWZDd25DMFZBUm5peVpBay1wZWk1dl9TQ202WXFGOC1wc2VKdWdxNm0zX1M0QTJHeFFxdi1DRDRTalpiVkQyTWxxOXFKMTRLTjFaYWJkY3BlMFVwNFRzRnpuUTVONXJKRUF4TC02SDBuSHFOU2FKcllqRnJXZmlhT3hRWW5id3dZUnZMWS1hb0FlNUJYWmxn?oc=5",
+   "ms": 1796423059000,
+   "time": "12/05 06:24"
+  },
+  {
+   "t": "Gold Rebounds as Weak Jobs Report Complicates Fed Outlook",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRElUY3RZNU83ZklGb0dqTV9CNHNWN2JkZG9QajJhSkhjc0FYemwwaWVuYktTQ1B2UFFsbjl1WlRtTnBqTGRVeWw3SUFoX2JjcTQ1RUpkaXNQNmtWWkRIX3NuZUxWaW12aEE5SkJFVHFFQUhQaUJjY3ZVQUlrSndQS0t5R1loTWFieGRpUHp3eUlTVmgxTDJwNU1ITy0wakp2b2c?oc=5",
+   "ms": 1796422398000,
+   "time": "12/05 06:13"
+  },
+  {
+   "t": "Physical gold can’t be hacked",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcmpwcHMwVFRxb01QbUUxR1pPaXZwRG1QbXJ1X3ZCQzVlMUNRNU16dEdzSGpZNEJoSl9YMnZ6aVI5MkR1OWZmS1R4eTBfa0h5cVpFQ0RucFQwMlhuZ3JZWHhlOEdXdU1DNmNuWmF3R1pQQU9BbnNzWFRzUE5XYms?oc=5",
+   "ms": 1796422291000,
+   "time": "12/05 06:11"
+  },
+  {
+   "t": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+   "ms": 1796419560000,
+   "time": "12/05 05:26"
+  },
+  {
+   "t": "Gold’s recovery faces a critical test as the Fed and inflation take center stage",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTV9PN0Q3QVI0RFJOSTN4QXd1cTBwUEpRckdaY2d6cGVrMzc3U254SFFsM1NvQzNoNGtHRmNuZEtmTkdyeXZtZUU0R0hLWVlIV3VfYzVGWVdFbGY2Z3Y4TEE5S3F4eW9oc3hBdGt6ZHRYM2E2bVA1Wkd2YmdFZ2UwVGxpRWhQQU05ek9vWWRXRlYwVS1yWWd6V3l4SENuWERod2JrVVdyd0RyeE5zZDBuZGNzU25EdDA?oc=5",
+   "ms": 1796419139000,
+   "time": "12/05 05:18"
+  },
+  {
+   "t": "WTI Oil sinks as inventory build drowns out Strait of Hormuz risks",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPU1RyU21KdG10LWxJUHJ6eDIyZjAtSEZZZzY3d1dIai1sUk9UbmhSa0VjNER5ajJ5Xzd1LTFZcTdlTXNISDFQSUxORGs1UXlMd09wNDRTLWhDVHJPU21CWEs3a2JocS15MXRjUnVmS1JRWU9meDgxc0l0UEFnQnpuY2R1aExWVFBHNVZra0ZvMUxwcVhGQjBPZmNtTFROZ3dERzhUXzVDbm1IU3pUYXc?oc=5",
+   "ms": 1796411299000,
+   "time": "12/05 03:08"
+  },
+  {
    "t": "Gold Stocks Show Bullish Divergence Despite Fed Rate-Hike Fears",
    "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-stocks-show-bullish-divergence-despite-fed-ratehike-fears-200692951",
-   "ms": 1796406840000,
-   "time": "12/05 01:54"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUpTQXRJQ281S3lvR21fTEg4TEtlRTl3RG9Eb0JMM1hhd21jSXJyU0F5Yy1aOWhjQTlMUmlhYnNSY3BVZ2RObi1aMHBjT082bmdyTlA4Y2ZDQk9FS0tXa205UHVzVE43VFB3NTdXYXBjVDZJTjRvMElFLVE5YzNtdXFVcWRSeHdKZ1gxN3hJcjg4WDRLczg1UlFMTWtjRWhFbzA2RFl4dmVhMjQ?oc=5",
+   "ms": 1796409791000,
+   "time": "12/05 02:43"
   },
   {
-   "t": "Gold Prices Face Geopolitical Uncertainty as Markets Await Trump’s Reaction",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-prices-face-geopolitical-uncertainty-as-markets-await-trumps-reaction-200692945",
-   "ms": 1796402640000,
-   "time": "12/05 00:44"
+   "t": "Gold Advances As Investors Parse Fed Rate Hike Possibilities Amid Soft U.S. Jobs Data",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGplcWhESzZoZFI2ZmJna01sTF9HN1NxdjVubDZEcHpUM0xLd1N4bVlfQjFVLWhBaGh2YmZFQlBLRHloeEFaRFJkbmpMSW5PM2NhajA5NTlJczJJY0JLSnhCR3hPM3BwRFdDRjNHakJzQjJOdWFEOS1xYzRFSWxmOHZHbzIwbXpzMk1VT1h1anlURDVsMGNWRVdjVUZ0RVRSYXFDYjhIc0hTcTE1SHJCOFln?oc=5",
+   "ms": 1796409600000,
+   "time": "12/05 02:40"
   },
   {
-   "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-drop-draws-some-indian-buyers-back-others-wait-for-deeper-fall/",
-   "ms": 1796395548000,
-   "time": "12/04 22:45"
-  },
-  {
-   "t": "Gold Completes Bull-Trap: Global Supply Disruptions May Prolong Selling",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-completes-bulltrap-global-supply-disruptions-may-prolong-selling-200692895",
-   "ms": 1796366100000,
-   "time": "12/04 14:35"
-  },
-  {
-   "t": "Gold Holds at 0.786 Resistance as Bearish Momentum Persists",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-holds-at-0786-resistance-as-bearish-momentum-persists-200692894",
-   "ms": 1796366100000,
-   "time": "12/04 14:35"
-  },
-  {
-   "t": "Mali gold output rises over 12% in third quarter, mines ministry data shows",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/mali-gold-output-rises-over-12-in-third-quarter-mines-ministry-data-shows/",
-   "ms": 1796333409000,
-   "time": "12/04 05:30"
-  },
-  {
-   "t": "Gold Is 35% Off Its Peak: Why the Fed’s December Hike Could Mark the Bottom",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-is-35-off-its-peak-why-the-feds-december-hike-could-mark-the-bottom-200692864",
-   "ms": 1796320860000,
-   "time": "12/04 02:01"
-  },
-  {
-   "t": "Gold price gains as soft jobs data eases higher-for-longer rates outlook",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-gains-as-soft-jobs-data-eases-higher-for-longer-rates-outlook/",
-   "ms": 1796233896000,
-   "time": "12/03 01:51"
+   "t": "Fed rate hike bets fuel DXY rally",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOci15UmRBUDlEQXowN1JITlk4b3lOT3Fkb3BzNy1yU1RwVy1TU3VjaXpuNW8tM2g3eklIeVd3NWdyU2Jsa0VicGRtcVd2ZUdYV05PQ09QRnh2T2dQM3BGaUZYcHdsRldnWG50S0JmYWtQdDFEUzczejBCOUJpV2toN2Z0N3Qtd05JaGRMWk9YdTdoVnV6Ul9jR2hldS1TOUkzdTlmWS1PRzV2MzRMYUMw?oc=5",
+   "ms": 1796408522000,
+   "time": "12/05 02:22"
   }
  ]
 }
