@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796536800000,
+ "lastChecked": 1796539500000,
  "a3": -1,
- "a5": 0,
+ "a5": -1,
  "open": 19,
- "nextId": 22,
+ "nextId": 23,
  "signals": [
   {
    "id": 1,
@@ -328,6 +328,20 @@
    "spread": 12.79,
    "status": "skipped",
    "why": "已有纸面持仓"
+  },
+  {
+   "id": 22,
+   "time": "2026-12-06 14:45 SGT",
+   "ms": 1796539500000,
+   "side": "做空",
+   "entry": 43755.92,
+   "stop": 46919.66,
+   "target": 34264.7,
+   "risk": 3163.74,
+   "atr": 1054.58,
+   "spread": 13.13,
+   "status": "skipped",
+   "why": "已有纸面持仓"
   }
  ],
  "events": [
@@ -516,10 +530,16 @@
    "time": "2026-12-06 07:30 SGT",
    "type": "skipped",
    "text": "信号 #21（做空）已有纸面持仓，按规则跳过"
+  },
+  {
+   "ms": 1796539500000,
+   "time": "2026-12-06 14:45 SGT",
+   "type": "skipped",
+   "text": "信号 #22（做空）已有纸面持仓，按规则跳过"
   }
  ],
  "summary": {
-  "signals": 21,
+  "signals": 22,
   "taken": 8,
   "closed": 7,
   "wins": 4,
@@ -2089,6 +2109,17 @@
    "level": 44031,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1796539500000,
+   "time": "2026-12-06 14:45 SGT",
+   "tf": "15M",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 43755.92,
+   "level": 43764.87,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
@@ -2096,7 +2127,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bearish",
-  "15M": "bullish"
+  "15M": "bearish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2106,8 +2137,8 @@
     "name": "同一信号，跟踪止损出场",
     "open": 6,
     "nextId": 7,
-    "skipped": 15,
-    "prev": 0,
+    "skipped": 16,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2238,8 +2269,8 @@
     "name": "不看周线，目标 3R",
     "open": 9,
     "nextId": 10,
-    "skipped": 13,
-    "prev": 0,
+    "skipped": 14,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2430,8 +2461,8 @@
     "name": "不看周线，跟踪止损出场",
     "open": 7,
     "nextId": 8,
-    "skipped": 15,
-    "prev": 0,
+    "skipped": 16,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
