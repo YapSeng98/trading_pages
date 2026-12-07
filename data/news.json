@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-07 17:38 SGT",
+ "updated": "2026-12-07 17:52 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Options Into Fed Week: Dec 11, Dec 18 and Dec 28 Ranges Side by Side",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-options-into-fed-week-dec-11-dec-18-and-dec-28-ranges-side-by-side-200693027",
+   "ms": 1796635440000,
+   "time": "12/07 17:24"
+  },
+  {
+   "t": "China’s PBOC Adds Gold to Reserves in November as Prices Slump",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYm1sU3lYcXBrOXNIRUZoeHh2TTZpY2dIekZWVmxHcHJtT0Y0VkFxR0tFVkJDckQxbklqbWFidVZPYm9pTmVtTk5NY1RkMDBxOW96S3Z6dldKR1VHTlhsZFVBY0NiME9Mcmp2RjZpRVNDRVhBX0RXcE13akt1eEt6Ty1lVldzSzdESE9yRFRoSi1Zc2laelBqd1pqUGdsWkNlbEdIck5fWm9DZXpvNFdFeFRhRQ?oc=5",
+   "ms": 1796632845000,
+   "time": "12/07 16:40"
+  },
   {
    "t": "Gold recovers early lost ground; flatlines below $3,800 as USD resumes post-NFP slide",
    "src": "FXStreet",
@@ -96,20 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-and-the-macro-what-lies-ahead-of-the-fomc-and-2027-200693002",
    "ms": 1796622720000,
    "time": "12/07 13:52"
-  },
-  {
-   "t": "$3,800: Gold briefly recaptures that level as the Fed week kicks off",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVVY1a0RkQko4YXRPNjZ4enpzR244YmxzSktSeDBlQWhxbnF0cUxOak9zVDlTd2w3VE1zaU1TVDVrUjlJemEwcTdmem5EbGlSNjF1eC1WY3ZTSlZFdURHMWxReS1HcU5vQmo0VHhJQndVSmdaMmVnQnZtQjloUGl6YzBjRW9CRkxlblM1cmFCZk8zTEwzXzZ6NnpTLWtQSVc0bFgxMDVYS1VSNlRIQmZYeDR1Zw?oc=5",
-   "ms": 1796618846000,
-   "time": "12/07 12:47"
-  },
-  {
-   "t": "US Dollar Index (DXY) retakes 105.00 at the start of FOMC week",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdURrQkgtU2YzQ2dqS2d4TXk5Sl9ibnMzTjg4Y0FBZGhpZWI0dG10dDA0THB6TmE0Smo4MWhtMFZYTThYMTZ0aTZuWTJFMnk0cXVRTkdySmhoSzVmOFdjRWtGOEFwLUIyVDJ5LXMzYUtZZ0VGVVYzaEVJZ0dEQUlEanFHbDNJZFVrSXpKcTR3OEpyWGRBZ3RmZHF2RXhmODY0V0RIMGZHblc1VW9oeGNkbmxBXzFFUQ?oc=5",
-   "ms": 1796614296000,
-   "time": "12/07 11:31"
   }
  ]
 }
