@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-07 15:49 SGT",
+ "updated": "2026-12-07 16:17 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Loses Steam Below 3,800; Are Deeper Losses Ahead?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-loses-steam-below-3800-are-deeper-losses-ahead-200693018",
+   "ms": 1796631060000,
+   "time": "12/07 16:11"
+  },
+  {
+   "t": "Gold: Monday’s Moves May Determine Volatility to Establish Next Directional Trend",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-mondays-moves-may-determine-volatility-to-establish-next-directional-trend-200693012",
+   "ms": 1796629800000,
+   "time": "12/07 15:50"
+  },
   {
    "t": "Gold’s Breakout Test at $3,887 Puts $3,960 in View",
    "src": "Investing.com",
@@ -21,6 +35,13 @@
    "time": "12/07 14:49"
   },
   {
+   "t": "Polish Billionaire Sebastian Kulczyk Doubles Down on Namibia Gold Mine Bet",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2tmUEVKUDRjU2hJRU01N2pZdVZfQS10Q3lESUNGSG52Wm1aWVotQ19YX1JrYV9ubkxERWN1QVVEc0ZUdldpbEZ6cXprSkRhN1c1NDNXR2htOXd2cmlNSUVNSFFGNWEwTGpKWFZ6MjQySWlDbW9yRG1iVGJSa0NwTlNDaVQ1dWttSER1SHNUdDdHa2FLdzVEVlF0YlZxTVYyS3FTdGQyME9NdTVlRDVxa2NHQldRVFEwcURXcHJzZGNKcFU?oc=5",
+   "ms": 1796626096000,
+   "time": "12/07 14:48"
+  },
+  {
    "t": "Gold’s Wild Ride",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/golds-wild-ride-200693008",
@@ -33,13 +54,6 @@
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5",
    "ms": 1796623693000,
    "time": "12/07 14:08"
-  },
-  {
-   "t": "Polish Billionaire Sebastian Kulczyk Doubles Down on Namibia Gold Mine Bet",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2tmUEVKUDRjU2hJRU01N2pZdVZfQS10Q3lESUNGSG52Wm1aWVotQ19YX1JrYV9ubkxERWN1QVVEc0ZUdldpbEZ6cXprSkRhN1c1NDNXR2htOXd2cmlNSUVNSFFGNWEwTGpKWFZ6MjQySWlDbW9yRG1iVGJSa0NwTlNDaVQ1dWttSER1SHNUdDdHa2FLdzVEVlF0YlZxTVYyS3FTdGQyME9NdTVlRDVxa2NHQldRVFEwcURXcHJzZGNKcFU?oc=5",
-   "ms": 1796623200000,
-   "time": "12/07 14:00"
   },
   {
    "t": "Gold and the Macro: What Lies Ahead of the FOMC and 2027",
@@ -70,6 +84,13 @@
    "time": "12/07 12:47"
   },
   {
+   "t": "US Dollar Index (DXY) retakes 105.00 at the start of FOMC week",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdURrQkgtU2YzQ2dqS2d4TXk5Sl9ibnMzTjg4Y0FBZGhpZWI0dG10dDA0THB6TmE0Smo4MWhtMFZYTThYMTZ0aTZuWTJFMnk0cXVRTkdySmhoSzVmOFdjRWtGOEFwLUIyVDJ5LXMzYUtZZ0VGVVYzaEVJZ0dEQUlEanFHbDNJZFVrSXpKcTR3OEpyWGRBZ3RmZHF2RXhmODY0V0RIMGZHblc1VW9oeGNkbmxBXzFFUQ?oc=5",
+   "ms": 1796614296000,
+   "time": "12/07 11:31"
+  },
+  {
    "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
@@ -89,27 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbnhtbUpYLWxsVU4zUWR4QTNCeUdfRlRnQmV3R1ZGMDQzc20zcXBvVndIdkQ3UkJCV1lFWWVMWm02V29rbDB3QlV1TkE3RkpTTnlySThQWHlOZ1NtS0FQWlNydVpjSkcyNk1KblcyTEd5T0RyRVJxLTViemhUVlBZaFJpcFo1QkkwWFQ1WHBvcGR6TTF1TUN4M29nd1RGZUhwYzNIWVlrTGZYd0RsT1BleUNiVmdnQmVLaUthUW5FQdIBxAFBVV95cUxOMkZLUzlXeWhaSHYtaDJiNmVQUVpKbkhVdHI3b2s3cDFxV1FYZTRUeHFDWnAtNTU0U2Z3U01ubXAzSmdqalZEYnk4dkRFckI5MEYzT3ZMT2lNSGZHYldJY2ZNcmVpTld4M0Y0WWNZLURESkQzZHdidmVGc2FRdjJvRVZ6TlV4NUFfMGxiazNmbDZxMzhYYjRZQTZRUU9rNVljVTR0bG5JTi1ZREZTN3hRaW9mdGNqakVkY2FBb1V0T2Uycnhl?oc=5",
    "ms": 1796607800000,
    "time": "12/07 09:43"
-  },
-  {
-   "t": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdFlrRlRZZ0lXNWVldzNSR3JuOFZESWpCcnp4OHBReGpnQjlXYW1HcmU5VTlfRDg5aDdXYzFjSG0ybktZN1gwaUdXRjRmOEdUUmVqUUxoTmliT3gybS1YVlc5ckpqLUxRRmtEQlV0LWdUc25uc25EY0xnV21JM25CV2ZHVERTVm1oczNOdWJrSGUyNGVFMmEwRHdLU0tqeEF4cl9yNlZidWZxWXRFRmNjSWVIUFBGeF9ISlFHenRibk1GUHpM?oc=5",
-   "ms": 1796606891000,
-   "time": "12/07 09:28"
-  },
-  {
-   "t": "British Pound holds steady below 1.3000 as receding Fed hike bets keep USD on back foot",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOXRfeHdVZzkxeVo3RFg3eF9RQ0xTUEJDTEs4UU12dnFtUUphMlRUR1FrZkVwQ0VHZ3JVaEc1UzVJMGptSUhEQW01QkFIRTVTN01sMFJNanZpYkZCY2dXOFN6Y2ZTZ2EwdlZyOFpRcTZBSkJVZ2pFd2tPNXJJNDA2LU9mV29HMHMyYWdHSW9zSkQtRU9vaEQ4dmVFTmNQWXItVHl1V0FuNkRaSkUyLS03aGoybWVKdzUtd0JENTMxVVdJY1l1Z05DTA?oc=5",
-   "ms": 1796606186000,
-   "time": "12/07 09:16"
-  },
-  {
-   "t": "Euro weakens below 1.0850 despite soft US NFP data",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOVNycnNhbnlrVmZabUZHMlJkbktvSjBudHJDMXRxdC15VjRRcTk3WE43dHJoaHBHMTZNVzl5QUg2YzBEeWExTW1HRGRjeFBvYjFhNkFkck5CTmVDUk5jUS1XQUpNVUdvNDlRSEl4UGxoMllTeTdPNFFmSU5iZE53M1AyN1FCVHJTclM0LS1YVDl1LU1kTVlj?oc=5",
-   "ms": 1796605723000,
-   "time": "12/07 09:08"
   }
  ]
 }
