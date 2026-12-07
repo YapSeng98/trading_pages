@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 16:17 SGT",
+ "updated": "2026-12-07 16:31 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://www.investing.com/analysis/gold-mondays-moves-may-determine-volatility-to-establish-next-directional-trend-200693012",
    "ms": 1796629800000,
    "time": "12/07 15:50"
+  },
+  {
+   "t": "Gold falls as firm dollar shifts focus to Fed meeting",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
+   "ms": 1796629767000,
+   "time": "12/07 15:49"
   },
   {
    "t": "Gold’s Breakout Test at $3,887 Puts $3,960 in View",
@@ -61,13 +68,6 @@
    "url": "https://www.investing.com/analysis/gold-and-the-macro-what-lies-ahead-of-the-fomc-and-2027-200693002",
    "ms": 1796622720000,
    "time": "12/07 13:52"
-  },
-  {
-   "t": "Gold falls as firm dollar shifts focus to Fed meeting",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
-   "ms": 1796621591000,
-   "time": "12/07 13:33"
   },
   {
    "t": "Gold pulls back from two-week high as USD stalls post-NFP slide amid Fed hike bets",
