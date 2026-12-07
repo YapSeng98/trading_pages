@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 15:36 SGT",
+ "updated": "2026-12-07 15:49 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -21,11 +21,32 @@
    "time": "12/07 14:49"
   },
   {
+   "t": "Gold’s Wild Ride",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-wild-ride-200693008",
+   "ms": 1796624520000,
+   "time": "12/07 14:22"
+  },
+  {
    "t": "Gold prices retreat as investors weigh Fed tightening outlook By Investing.com",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5",
    "ms": 1796623693000,
    "time": "12/07 14:08"
+  },
+  {
+   "t": "Polish Billionaire Sebastian Kulczyk Doubles Down on Namibia Gold Mine Bet",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2tmUEVKUDRjU2hJRU01N2pZdVZfQS10Q3lESUNGSG52Wm1aWVotQ19YX1JrYV9ubkxERWN1QVVEc0ZUdldpbEZ6cXprSkRhN1c1NDNXR2htOXd2cmlNSUVNSFFGNWEwTGpKWFZ6MjQySWlDbW9yRG1iVGJSa0NwTlNDaVQ1dWttSER1SHNUdDdHa2FLdzVEVlF0YlZxTVYyS3FTdGQyME9NdTVlRDVxa2NHQldRVFEwcURXcHJzZGNKcFU?oc=5",
+   "ms": 1796623200000,
+   "time": "12/07 14:00"
+  },
+  {
+   "t": "Gold and the Macro: What Lies Ahead of the FOMC and 2027",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-the-macro-what-lies-ahead-of-the-fomc-and-2027-200693002",
+   "ms": 1796622720000,
+   "time": "12/07 13:52"
   },
   {
    "t": "Gold falls as firm dollar shifts focus to Fed meeting",
@@ -89,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOVNycnNhbnlrVmZabUZHMlJkbktvSjBudHJDMXRxdC15VjRRcTk3WE43dHJoaHBHMTZNVzl5QUg2YzBEeWExTW1HRGRjeFBvYjFhNkFkck5CTmVDUk5jUS1XQUpNVUdvNDlRSEl4UGxoMllTeTdPNFFmSU5iZE53M1AyN1FCVHJTclM0LS1YVDl1LU1kTVlj?oc=5",
    "ms": 1796605723000,
    "time": "12/07 09:08"
-  },
-  {
-   "t": "US President Donald Trump demands Fed make ‘giant’ rate cut ahead of expected hike",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdkxIQzdfa2JST3JTeWN5YUhNNnM4OXJTM0x5czg0SDhjNUxtZnJwVU1sbWMyOVF4cmFkVjhtcnprQmhxODg2LVZjenVWekY4VFJrZHY3cUtOY2lFT1cwbGdnMDZlNTBBNFpzR3BCcUFfbHJsa1EtdGZHam1ONE5BZWpaV0xReU9DbENVUUItazNHYXBLbXgxZ19LZjhYOFoxbWd6Z0lucFE2VWN3ck9MeDN4TTBZekhYZ3hWS0NvbG0?oc=5",
-   "ms": 1796602445000,
-   "time": "12/07 08:14"
-  },
-  {
-   "t": "Gold at a monetary crossroads",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaExhVGZhQi1pYWx3ZjBqTzE4cWdVZmRLenhyMHJxY2lGdVFqS1BmTS1OcDFsakNEZjNnZGp4UUphV3NFZlRKLTRuSWJuYnRrTG5MX3JmU3ptNm5oRGxfdHVpMnE4STdMMUJkLW5lM0FlRkFUM1VaNGRNVkJNdHdpR0tR?oc=5",
-   "ms": 1796581746000,
-   "time": "12/07 02:29"
   }
  ]
 }
