@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 15:10 SGT",
+ "updated": "2026-12-07 15:23 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -43,7 +43,7 @@
   },
   {
    "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
    "ms": 1796609700000,
    "time": "12/07 10:15"
@@ -84,25 +84,11 @@
    "time": "12/07 09:08"
   },
   {
-   "t": "Gold rises for fourth day as traders reassess Fed rate outlook ahead of meeting",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOaXM5UjFKa1djcGdQaDFVaFBVWjlGdkJLdjBmQW5CTzQwRjVxdmFSLUkwWkUyNHFEcWd5QllYLUROaHVuTy12THNrYWtQQ01fUkktSkEwbU9QSlBWeHF3VXJBZHJ3YmRNdlA1VTVDa2NxTUFFaWcxb0VZdW9LejhTNnVSRHVaZm12QnQ2cVpMaFZPNHQwNGVnMmoyT21hd2NZX1lLQlk3T0hDeTZzRzNsTWx6S09zTklwWlp6cWpCMGlCdGFxbmw5YkJiQlk0YUE?oc=5",
-   "ms": 1796604636000,
-   "time": "12/07 08:50"
-  },
-  {
    "t": "US President Donald Trump demands Fed make ‘giant’ rate cut ahead of expected hike",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdkxIQzdfa2JST3JTeWN5YUhNNnM4OXJTM0x5czg0SDhjNUxtZnJwVU1sbWMyOVF4cmFkVjhtcnprQmhxODg2LVZjenVWekY4VFJrZHY3cUtOY2lFT1cwbGdnMDZlNTBBNFpzR3BCcUFfbHJsa1EtdGZHam1ONE5BZWpaV0xReU9DbENVUUItazNHYXBLbXgxZ19LZjhYOFoxbWd6Z0lucFE2VWN3ck9MeDN4TTBZekhYZ3hWS0NvbG0?oc=5",
    "ms": 1796602445000,
    "time": "12/07 08:14"
-  },
-  {
-   "t": "Gold at a monetary crossroads",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaExhVGZhQi1pYWx3ZjBqTzE4cWdVZmRLenhyMHJxY2lGdVFqS1BmTS1OcDFsakNEZjNnZGp4UUphV3NFZlRKLTRuSWJuYnRrTG5MX3JmU3ptNm5oRGxfdHVpMnE4STdMMUJkLW5lM0FlRkFUM1VaNGRNVkJNdHdpR0tR?oc=5",
-   "ms": 1796581746000,
-   "time": "12/07 02:29"
   }
  ]
 }
