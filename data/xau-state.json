@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-07 20:21 SGT",
+ "updated": "2026-12-07 21:15 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3758,
- "priceTime": "2026-12-07 20:15 SGT",
+ "price": 3762.6,
+ "priceTime": "2026-12-07 21:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3799.7,
   "high": 3822.9,
   "low": 3753,
-  "changeFromPrevClose": -35,
-  "changePct": -0.92,
+  "changeFromPrevClose": -30.4,
+  "changePct": -0.8,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -176,11 +176,11 @@
    "trend": "向上",
    "since": "2026-12-05 04:00 SGT",
    "rsi": 52.4,
-   "atr": 21.38,
+   "atr": 20.73,
    "ema20": 3760.7,
-   "ema50": 3731.1,
-   "ema200": 3683.8,
-   "emaOrder": "多头排列",
+   "ema50": 3732.2,
+   "ema200": 3684.5,
+   "emaOrder": "交错",
    "range": {
     "top": 3823,
     "bottom": 3630.5,
@@ -190,7 +190,7 @@
     "kind": "转折",
     "direction": "向上",
     "level": 3778,
-    "barsAgo": 15
+    "barsAgo": 16
    },
    "turnsUpAbove": 3823,
    "turnsDownBelow": 3753
@@ -200,22 +200,22 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-04 19:30 SGT",
-   "rsi": 36.9,
-   "atr": 8.75,
-   "ema20": 3772.8,
-   "ema50": 3770.4,
-   "ema200": 3731.6,
+   "rsi": 42.7,
+   "atr": 8.69,
+   "ema20": 3768.5,
+   "ema50": 3768.8,
+   "ema200": 3732.7,
    "emaOrder": "交错",
    "range": {
     "top": 3797.7,
-    "bottom": 3754.5,
-    "positionPct": 8
+    "bottom": 3753.9,
+    "positionPct": 20
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向上",
     "level": 3773.3,
-    "barsAgo": 16
+    "barsAgo": 20
    },
    "turnsUpAbove": 3797.7,
    "turnsDownBelow": 3753
@@ -228,14 +228,14 @@
    "strength": 2
   },
   {
-   "price": 3789.8,
-   "what": "1小时头肩顶关键位、日线区间中点",
-   "strength": 3
+   "price": 3787.5,
+   "what": "日线区间中点",
+   "strength": 1
   },
   {
    "price": 3796.5,
-   "what": "上周高点、昨日高点、1小时近期小高点",
-   "strength": 8
+   "what": "上周高点、昨日高点、1小时头肩顶关键位、1小时近期小高点",
+   "strength": 10
   },
   {
    "price": 3823,
@@ -260,7 +260,7 @@
    "strength": 1
   },
   {
-   "price": 3689.2,
+   "price": 3695.3,
    "what": "1小时头肩顶目标",
    "strength": 1
   },
