@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 00:51 SGT",
+ "updated": "2026-12-08 01:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -28,6 +28,13 @@
    "time": "12/07 23:20"
   },
   {
+   "t": "The Dollar finally turns lower, but Gold lags",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeWJIMXRJTU5jTXkwQnMyLUttdFJMNVdJUDlsOWVMeWNOSnNKdXRMYTlQeUVlSllaNDBNTG1YWlBDdUlESDlnUTd4cjlpUjlTeW5WS0lFVUsxejhja0M3aThrMUtxbm9xTTNaUEM3bmROdnhKSEdOX081WmNqZTN3TzBGMFV5aTNxczY3NERjYmoyWk5kbHc?oc=5",
+   "ms": 1796655017000,
+   "time": "12/07 22:50"
+  },
+  {
    "t": "Gold faces a fresh test with Fed decision and inflation data looming",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0VETlQ5Ql9YVEhrYnhEbkpmRE9YbFZPWWJfelhuMGt3LXNfaWFLRklfN01IaE5aRUY0cGZrMTdNbF9tMkgwQzIzNkI4RzdYY0dvVDdhWE5meFhZYXhqemtMb0pRRGdyLXhzSWFRTGVkamtVaTk3YnVqTjJSQUs2QWdHWG1QUzM3S1VlMUEtQUZsVmlFeS1hMTlFRi1jUUZ0cm53RHFURlEyX2dOaWZpcWpENTZoLTNBTVdCckxiNEg?oc=5",
@@ -54,6 +61,13 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE54WW1fUl9WTFQtaEV0MkNKQmZSMXY0NGxIUWd5d1J5d1dtVVh4MjF0T2tjUHRZX0lCUEswMHZZUGRhYWNTcl9hRkN3WEJVSFJWcGVUNmg3b1VMMnZrRmc4OFNaVGd0VDZGVUZjYVhn?oc=5",
    "ms": 1796652180000,
    "time": "12/07 22:03"
+  },
+  {
+   "t": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQckhnWkNrdVVCSmpBN2ZKMWYzY0F4LWZfeEg0TEN1ZGo3Mjh5OWxueUp2cHJnYzhyNE5Hbi16S0ppZ2hSY2ZBRUpNZklNT1kxbEIzU25VeHkwT090YWlRMDU3QzB5eEpiVG1JWUFqYVZrdVBUQ3drSGU3R25zQmREdGxHS0xYRXUyNGphTEQ2bWFwc3RYSkowR04tandPMkJGQWpPeXItb1MyWXY3UzlnU3IySUM?oc=5",
+   "ms": 1796652127000,
+   "time": "12/07 22:02"
   },
   {
    "t": "China set to become third-largest country holder of official gold reserves",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2tmUEVKUDRjU2hJRU01N2pZdVZfQS10Q3lESUNGSG52Wm1aWVotQ19YX1JrYV9ubkxERWN1QVVEc0ZUdldpbEZ6cXprSkRhN1c1NDNXR2htOXd2cmlNSUVNSFFGNWEwTGpKWFZ6MjQySWlDbW9yRG1iVGJSa0NwTlNDaVQ1dWttSER1SHNUdDdHa2FLdzVEVlF0YlZxTVYyS3FTdGQyME9NdTVlRDVxa2NHQldRVFEwcURXcHJzZGNKcFU?oc=5",
    "ms": 1796639991000,
    "time": "12/07 18:39"
-  },
-  {
-   "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
-   "ms": 1796638523000,
-   "time": "12/07 18:15"
-  },
-  {
-   "t": "Barrick Gold stands out as UBS warns of spot downside in gold sector",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOVMybFZlY2dLX3lKY2lhelhkUGREamxTaEZkNHpCcGRqakVuM0pFN3BuSHdZSzdVcHdUdnBCQ0c4NlJxRUo3cUtaTjNiU1dhQ0RBUUNMbVI1QzdyeDBMQzZuSWk1RUs1ZklrYU1HbzJxbTNNdWtwQS01VVZ3LWtoclQ0RzI?oc=5",
-   "ms": 1796638500000,
-   "time": "12/07 18:15"
   }
  ]
 }
