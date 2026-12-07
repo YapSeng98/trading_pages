@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 17:11 SGT",
+ "updated": "2026-12-07 17:25 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://www.investing.com/analysis/gold-loses-steam-below-3800-are-deeper-losses-ahead-200693018",
    "ms": 1796631060000,
    "time": "12/07 16:11"
+  },
+  {
+   "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
+   "ms": 1796629920000,
+   "time": "12/07 15:52"
   },
   {
    "t": "Gold: Monday’s Moves May Determine Volatility to Establish Next Directional Trend",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdURrQkgtU2YzQ2dqS2d4TXk5Sl9ibnMzTjg4Y0FBZGhpZWI0dG10dDA0THB6TmE0Smo4MWhtMFZYTThYMTZ0aTZuWTJFMnk0cXVRTkdySmhoSzVmOFdjRWtGOEFwLUIyVDJ5LXMzYUtZZ0VGVVYzaEVJZ0dEQUlEanFHbDNJZFVrSXpKcTR3OEpyWGRBZ3RmZHF2RXhmODY0V0RIMGZHblc1VW9oeGNkbmxBXzFFUQ?oc=5",
    "ms": 1796614296000,
    "time": "12/07 11:31"
-  },
-  {
-   "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
-   "ms": 1796609700000,
-   "time": "12/07 10:15"
   }
  ]
 }
