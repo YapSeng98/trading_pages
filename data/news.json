@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 15:23 SGT",
+ "updated": "2026-12-07 15:36 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold’s Breakout Test at $3,887 Puts $3,960 in View",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-breakout-test-at-3887-puts-3960-in-view-200693003",
+   "ms": 1796627220000,
+   "time": "12/07 15:07"
+  },
   {
    "t": "Gold Prices Retreat After 3 Days Of Gains On Fed Rate Hike Fears: Peter Schiff Says ‘Buy’ Before Prices Climb Higher",
    "src": "Yahoo Finance",
@@ -89,6 +96,13 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdkxIQzdfa2JST3JTeWN5YUhNNnM4OXJTM0x5czg0SDhjNUxtZnJwVU1sbWMyOVF4cmFkVjhtcnprQmhxODg2LVZjenVWekY4VFJrZHY3cUtOY2lFT1cwbGdnMDZlNTBBNFpzR3BCcUFfbHJsa1EtdGZHam1ONE5BZWpaV0xReU9DbENVUUItazNHYXBLbXgxZ19LZjhYOFoxbWd6Z0lucFE2VWN3ck9MeDN4TTBZekhYZ3hWS0NvbG0?oc=5",
    "ms": 1796602445000,
    "time": "12/07 08:14"
+  },
+  {
+   "t": "Gold at a monetary crossroads",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaExhVGZhQi1pYWx3ZjBqTzE4cWdVZmRLenhyMHJxY2lGdVFqS1BmTS1OcDFsakNEZjNnZGp4UUphV3NFZlRKLTRuSWJuYnRrTG5MX3JmU3ptNm5oRGxfdHVpMnE4STdMMUJkLW5lM0FlRkFUM1VaNGRNVkJNdHdpR0tR?oc=5",
+   "ms": 1796581746000,
+   "time": "12/07 02:29"
   }
  ]
 }
