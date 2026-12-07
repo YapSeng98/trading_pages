@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 23:43 SGT",
+ "updated": "2026-12-08 00:10 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "XAU/USD Technical Outlook: Gold Challenges Resistance as Recovery Gains Traction",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/xauusd-technical-outlook-gold-challenges-resistance-as-recovery-gains-traction-200693052",
+   "ms": 1796659140000,
+   "time": "12/07 23:59"
+  },
   {
    "t": "The price of gold today, Dec. 7, 2026 — and the best places to buy",
    "src": "CNBC",
@@ -63,6 +70,13 @@
    "time": "12/07 19:41"
   },
   {
+   "t": "Kevin Warsh Keeps Fed Watchers Guessing as His Colleagues Fill Void",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdzhkeGEyZEpzVlZ2SFlXOFZ2US1Ha2hpR040S29LQWJoV2luTldZaXJ0LU5LSlhSQVRfSGlkckM0dXlyMXpHTzJ3UHU3ZU5QYWlwdElVWk04ejJoaXdyeU1kaVg3RnBiSC0wR0d6VDdMSl9UVU4zZXNyam9yaTJTM2NxbDlXNld3TEN5QUVNVGZCbTFnUUFjdUlZS2JPRnJwdDhwaGRDZHMwSVFKOXQ4RGZB?oc=5",
+   "ms": 1796641200000,
+   "time": "12/07 19:00"
+  },
+  {
    "t": "Gold and the Macro: What Lies Ahead of the FOMC and 2027",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-the-macro-what-lies-ahead-of-the-fomc-and-2027-200693002",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Mc1JSay1FQVJsUGUtUGFveDRhNm91X3NvbWlTdkNTbFU0dFBFWUhUVVlWV2RnNXZHOTJqZUxtRFlyV0dCU1UzRmxwSmdNTUdXS2FjdnNlb1FkdXNOYzAzanB6cWctWmRvZnItbS05X0YzVDE5SGlCV3JiMlQ2cW8?oc=5",
    "ms": 1796638320000,
    "time": "12/07 18:12"
-  },
-  {
-   "t": "Wealthy Borrow Against Gold Bars for Cash as Cyber Concerns Grow",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNDZDRkJwOE02cHgyOGMxOXpSNEg0Y2xTMkVUbVhUTkxGZUVsUURIV0VrSHdSNWJob2RqX2c5MXdWZXF5ZUxWTHpUWURTT1BHNzBEOHdnWnJZLVFaM25nTmdRRThZVVFBaXl3TVdtR0d5ZEJtNVRORmJTcnI0NUVGS2FZZXlOZm54d2RTTEV5LUl6RDZHSnZ1NVh4NVhoakZIY1hmbkhKSmUtMWZZQ20xQmlZeUZOQQ?oc=5",
-   "ms": 1796635800000,
-   "time": "12/07 17:30"
-  },
-  {
-   "t": "Gold Options Into Fed Week: Dec 11, Dec 18 and Dec 28 Ranges Side by Side",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-options-into-fed-week-dec-11-dec-18-and-dec-28-ranges-side-by-side-200693027",
-   "ms": 1796635440000,
-   "time": "12/07 17:24"
   }
  ]
 }
