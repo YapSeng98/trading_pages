@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 14:02 SGT",
+ "updated": "2026-12-07 14:56 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold prices retreat as investors weigh Fed tightening outlook By Investing.com",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5",
+   "ms": 1796623693000,
+   "time": "12/07 14:08"
+  },
   {
    "t": "Gold falls as firm dollar shifts focus to Fed meeting",
    "src": "Reuters",
@@ -56,6 +63,13 @@
    "time": "12/07 09:28"
   },
   {
+   "t": "British Pound holds steady below 1.3000 as receding Fed hike bets keep USD on back foot",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOXRfeHdVZzkxeVo3RFg3eF9RQ0xTUEJDTEs4UU12dnFtUUphMlRUR1FrZkVwQ0VHZ3JVaEc1UzVJMGptSUhEQW01QkFIRTVTN01sMFJNanZpYkZCY2dXOFN6Y2ZTZ2EwdlZyOFpRcTZBSkJVZ2pFd2tPNXJJNDA2LU9mV29HMHMyYWdHSW9zSkQtRU9vaEQ4dmVFTmNQWXItVHl1V0FuNkRaSkUyLS03aGoybWVKdzUtd0JENTMxVVdJY1l1Z05DTA?oc=5",
+   "ms": 1796606186000,
+   "time": "12/07 09:16"
+  },
+  {
    "t": "Euro weakens below 1.0850 despite soft US NFP data",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOVNycnNhbnlrVmZabUZHMlJkbktvSjBudHJDMXRxdC15VjRRcTk3WE43dHJoaHBHMTZNVzl5QUg2YzBEeWExTW1HRGRjeFBvYjFhNkFkck5CTmVDUk5jUS1XQUpNVUdvNDlRSEl4UGxoMllTeTdPNFFmSU5iZE53M1AyN1FCVHJTclM0LS1YVDl1LU1kTVlj?oc=5",
@@ -64,10 +78,10 @@
   },
   {
    "t": "Gold rises for fourth day as traders reassess Fed rate outlook ahead of meeting",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5",
-   "ms": 1796604527000,
-   "time": "12/07 08:48"
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOaXM5UjFKa1djcGdQaDFVaFBVWjlGdkJLdjBmQW5CTzQwRjVxdmFSLUkwWkUyNHFEcWd5QllYLUROaHVuTy12THNrYWtQQ01fUkktSkEwbU9QSlBWeHF3VXJBZHJ3YmRNdlA1VTVDa2NxTUFFaWcxb0VZdW9LejhTNnVSRHVaZm12QnQ2cVpMaFZPNHQwNGVnMmoyT21hd2NZX1lLQlk3T0hDeTZzRzNsTWx6S09zTklwWlp6cWpCMGlCdGFxbmw5YkJiQlk0YUE?oc=5",
+   "ms": 1796604636000,
+   "time": "12/07 08:50"
   },
   {
    "t": "US President Donald Trump demands Fed make ‘giant’ rate cut ahead of expected hike",
