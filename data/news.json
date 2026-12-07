@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 18:05 SGT",
+ "updated": "2026-12-07 18:46 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Polish Billionaire Sebastian Kulczyk Doubles Down on Namibia Gold Mine Bet",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2tmUEVKUDRjU2hJRU01N2pZdVZfQS10Q3lESUNGSG52Wm1aWVotQ19YX1JrYV9ubkxERWN1QVVEc0ZUdldpbEZ6cXprSkRhN1c1NDNXR2htOXd2cmlNSUVNSFFGNWEwTGpKWFZ6MjQySWlDbW9yRG1iVGJSa0NwTlNDaVQ1dWttSER1SHNUdDdHa2FLdzVEVlF0YlZxTVYyS3FTdGQyME9NdTVlRDVxa2NHQldRVFEwcURXcHJzZGNKcFU?oc=5",
+   "ms": 1796639991000,
+   "time": "12/07 18:39"
+  },
   {
    "t": "Gold Options Into Fed Week: Dec 11, Dec 18 and Dec 28 Ranges Side by Side",
    "src": "Investing.com",
@@ -15,7 +22,7 @@
   },
   {
    "t": "China’s PBOC Adds Gold to Reserves in November as Prices Slump",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYm1sU3lYcXBrOXNIRUZoeHh2TTZpY2dIekZWVmxHcHJtT0Y0VkFxR0tFVkJDckQxbklqbWFidVZPYm9pTmVtTk5NY1RkMDBxOW96S3Z6dldKR1VHTlhsZFVBY0NiME9Mcmp2RjZpRVNDRVhBX0RXcE13akt1eEt6Ty1lVldzSzdESE9yRFRoSi1Zc2laelBqd1pqUGdsWkNlbEdIck5fWm9DZXpvNFdFeFRhRQ?oc=5",
    "ms": 1796632845000,
    "time": "12/07 16:40"
@@ -36,7 +43,7 @@
   },
   {
    "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
    "ms": 1796629920000,
    "time": "12/07 15:52"
@@ -82,13 +89,6 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQenZxbWQzYWwzYUtEQ3ZRNk9PTEI4WVo3N1d1dUNvY28tOTRqeWUtREFvZWdMZ1ViXzl2WmJVQXB5OVAwd0ltWWVjdXdwdzNJZjNaMnZXb29yT2gzQ1RGc2JVUmxZTGh1OTNzYmRablN4LURJZHdQd2tkeUQ1dlE1RW53UklLVUlqakJsTTZhOUZjS1ZIMkYzQy1XcFE?oc=5",
    "ms": 1796626140000,
    "time": "12/07 14:49"
-  },
-  {
-   "t": "Polish Billionaire Sebastian Kulczyk Doubles Down on Namibia Gold Mine Bet",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd2tmUEVKUDRjU2hJRU01N2pZdVZfQS10Q3lESUNGSG52Wm1aWVotQ19YX1JrYV9ubkxERWN1QVVEc0ZUdldpbEZ6cXprSkRhN1c1NDNXR2htOXd2cmlNSUVNSFFGNWEwTGpKWFZ6MjQySWlDbW9yRG1iVGJSa0NwTlNDaVQ1dWttSER1SHNUdDdHa2FLdzVEVlF0YlZxTVYyS3FTdGQyME9NdTVlRDVxa2NHQldRVFEwcURXcHJzZGNKcFU?oc=5",
-   "ms": 1796626096000,
-   "time": "12/07 14:48"
   },
   {
    "t": "Gold’s Wild Ride",
