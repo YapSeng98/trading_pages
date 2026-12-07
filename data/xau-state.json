@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-07 23:03 SGT",
+ "updated": "2026-12-07 23:57 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3783.2,
- "priceTime": "2026-12-07 23:00 SGT",
+ "price": 3763.9,
+ "priceTime": "2026-12-07 23:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3799.7,
   "high": 3822.9,
   "low": 3750.6,
-  "changeFromPrevClose": -9.8,
-  "changePct": -0.26,
+  "changeFromPrevClose": -29.1,
+  "changePct": -0.77,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -200,28 +200,33 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-07 22:15 SGT",
-   "rsi": 61.3,
-   "atr": 10.95,
-   "ema20": 3766.6,
-   "ema50": 3767.6,
-   "ema200": 3734.8,
+   "rsi": 47,
+   "atr": 11.37,
+   "ema20": 3767.7,
+   "ema50": 3768,
+   "ema200": 3735.9,
    "emaOrder": "交错",
    "range": {
     "top": 3797.7,
     "bottom": 3751.2,
-    "positionPct": 69
+    "positionPct": 27
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向下",
     "level": 3753,
-    "barsAgo": 3
+    "barsAgo": 6
    },
    "turnsUpAbove": 3797.7,
    "turnsDownBelow": 3750.6
   }
  ],
  "resistance": [
+  {
+   "price": 3778,
+   "what": "4小时向上突破位、1小时向上转折位",
+   "strength": 2
+  },
   {
    "price": 3787.5,
    "what": "日线区间中点",
@@ -241,19 +246,9 @@
    "price": 3823,
    "what": "4小时区间顶、1小时牛旗关键位、1小时区间顶、4小时近期小高点",
    "strength": 6
-  },
-  {
-   "price": 3831.2,
-   "what": "4小时 200 均线",
-   "strength": 2
   }
  ],
  "support": [
-  {
-   "price": 3778,
-   "what": "4小时向上突破位、1小时向上转折位",
-   "strength": 2
-  },
   {
    "price": 3753,
    "what": "1小时前低、1小时近期小低点",
@@ -273,6 +268,11 @@
    "price": 3630.5,
    "what": "昨日低点、4小时前低、4小时区间底、1小时区间底、4小时近期小低点",
    "strength": 9
+  },
+  {
+   "price": 3570.6,
+   "what": "上周低点",
+   "strength": 4
   }
  ],
  "rules": "方向只在周线、日线、4 小时同向时才做；1 小时和 15 分钟也同向才进场；止损 3 倍 1 小时波幅；目标 3R 或跟踪止损。依据见 data/xau-backtest.json。",
