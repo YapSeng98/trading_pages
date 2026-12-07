@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 08:11 SGT",
+ "updated": "2026-12-07 08:25 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Steadies as Traders Assess Fed’s Appetite for Rate Hikes",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
+   "ms": 1796599940000,
+   "time": "12/07 07:32"
+  },
   {
    "t": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
    "src": "Reuters",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOGJ3bFBuTmQzN0Z3SVFsdVhURWR4Qm9CZm9IcTB0RDZHS3l6blQtYXBOdkZPZVZZejhza2pyaU5abXlUeTlzMVNBTFpJZVpPcUt3aVNhMHRGVHU0Y0dxakV0X3UyQlI2bUdoQy1rZEV5VGRobTFGbURDWUkxVm5wTW1RMUZEVXVUaGhPdEVfb0RNa2psMGNTeDl6SjUwajlxc1VJOUJHUQ?oc=5",
    "ms": 1796404582000,
    "time": "12/05 01:16"
-  },
-  {
-   "t": "Gold bulls get the weak Nonfarm Payrolls report they wanted as jobs fall 6,000",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSllWMl9iMXFCSGJFVkY0c0tyY3FXVlVCeTJROG9XWTNZRzBtdHE0aTFNbjY0YjR2Sm5CLXd4RTBtbzh3WWNmOHpTSy1Ebkh3cVhkNjlpRHl1c24zcXV2b19KSjBDMlN6aFZ6TUFJUWhMdTJVUlpQU1Yxd0JUUi1ENmxGb25FYmxMc3ZCY2JjQWozNzJRRzJrMGt0R2J0eGpzZUstOFdrTm1yUnZFVXllRXc3bWRMM0tEc2Y4S2tSQnIyVE0?oc=5",
-   "ms": 1796403207000,
-   "time": "12/05 00:53"
   }
  ]
 }
