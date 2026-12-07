@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 02:26 SGT",
+ "updated": "2026-12-08 02:39 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -47,13 +47,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcElSQ1FWUm14MGNzcm1HTkNkM3dWbUdIRGhRZFlUR3ZsbTN1VG9FTDRGMWpvTm9CODkta3pUUjNGS2RTc2pHbDh1dXJIUXBQZmNjTjRVc2xxWUN0YzRuYURrcjJBZFFyR29IYm1LUWJ4cFFLUXBPdzJTZ2V2bW91Y3BTLWpwZUJvYWdMbC03VU9iUFhFaTJ4WEFIQXRyZXhMeXBxbGozemh5b3c?oc=5",
    "ms": 1796661356000,
    "time": "12/08 00:35"
-  },
-  {
-   "t": "Treasuries Hold Jobs-Report Gains Amid Pressure on Tech Shares",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVldLNlp3eDRkTjE4aHVXRW84N1lLY0xXZHJhUnZ0VlpzcEJIcVBsa0FyOW9fWXN0M3c2UHEtSGRPaWFramVOZm8zNWtkbTZoTmZqU2ZaUi0wNUZPNWxLUDFCaDl2NzlnN3VWczhQR1hSSkRhUTJxZWpKQ2RVcXRNWlh6bGFHWElNQ3pHSlcxZGc0X1FOME8yaFdtTnFyRENDZ2VhenRyY0NuTkxVWGJmTFlNbw?oc=5",
-   "ms": 1796659768000,
-   "time": "12/08 00:09"
   },
   {
    "t": "XAU/USD Technical Outlook: Gold Challenges Resistance as Recovery Gains Traction",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQckhnWkNrdVVCSmpBN2ZKMWYzY0F4LWZfeEg0TEN1ZGo3Mjh5OWxueUp2cHJnYzhyNE5Hbi16S0ppZ2hSY2ZBRUpNZklNT1kxbEIzU25VeHkwT090YWlRMDU3QzB5eEpiVG1JWUFqYVZrdVBUQ3drSGU3R25zQmREdGxHS0xYRXUyNGphTEQ2bWFwc3RYSkowR04tandPMkJGQWpPeXItb1MyWXY3UzlnU3IySUM?oc=5",
    "ms": 1796652127000,
    "time": "12/07 22:02"
+  },
+  {
+   "t": "China set to become third-largest country holder of official gold reserves",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaHppYXBjc2llVkt4aURRbkI3RXBHdkFEYkVGR25wdmhfeFB6cEtvN29RMnVMeEtsR3VNX1lFdkZtZERadVZnM3dVWHhpejdxN2tXT0M3bmhaQ2x3VjRhQmFzd3NwMm9sNVpHRUlUQ2NLd01NcWdyR2l4VEc4MEo1LTFrYzdXVHhyQ0FPdE1hS2dtY0pYVmd1dUp0RnZDUEY5VTdhdHFDS3hScHYxZkEwZ1Rzc1U0WlV3?oc=5",
+   "ms": 1796648597000,
+   "time": "12/07 21:03"
   }
  ]
 }
