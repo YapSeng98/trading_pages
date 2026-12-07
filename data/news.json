@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 10:27 SGT",
+ "updated": "2026-12-07 10:40 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold retreats from over two-week high; Fed decision in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
+   "ms": 1796610009000,
+   "time": "12/07 10:20"
+  },
   {
    "t": "Gold retreats to near $3,750 as traders reassess Fed rate outlook",
    "src": "FXStreet",
