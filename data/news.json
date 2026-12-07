@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-07 22:22 SGT",
+ "updated": "2026-12-07 22:36 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "China's Central Bank Buys the Dips in Gold to Overtake France and Italy",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRWxlMnBkYTJrODlnR0ZBOFZXd3BCMEJjUmdwakkxRGZlVzZkcmFGRlV3WmNmRFliZmp6bEYySDdRcjQ0bG5tNFFXci1kNDhZTlBjUzNQbWJGLTlWbXg1dWt5aVZhVGRHZ3BOQjRRd2xqelpxRF9TcS1qTTRNMTJXSDZhcThJZjVJWEdHUWg3N2g4QQ?oc=5",
+   "ms": 1796653410000,
+   "time": "12/07 22:23"
+  },
+  {
+   "t": "Gold retreats from two-week high; Fed rate decision in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
+   "ms": 1796653377000,
+   "time": "12/07 22:22"
+  },
   {
    "t": "China set to become third-largest country holder of official gold reserves",
    "src": "Reuters",
@@ -26,13 +40,6 @@
    "url": "https://www.investing.com/analysis/gold-eyes-fed-and-cpi-as-us-dollar-upside-looks-limited-200693038",
    "ms": 1796646420000,
    "time": "12/07 20:27"
-  },
-  {
-   "t": "Gold eases after touching two-week high, Fed meeting in spotlight",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
-   "ms": 1796645006000,
-   "time": "12/07 20:03"
   },
   {
    "t": "US Dollar: Pre-Fed positioning may lift Greenback – ING",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcFdfcDlSVzhsTFNOa3BoU09SSV9YbEpLaEdzV2Z4UkdzSmxMaVFHUDRwbGNScHNUSjlUdEhiU0JFR3pKTmxNVEI0MF9HMUhaNUQtVUZ2bkUyRWtRX2ozNWNnM0pFUWFkMXB0WGtvVEZobDlWNXZSZ3lTS3RuVWJQLUpFY2ZnbWZTbV9QNHh2XzlWeHRFSW9JSnpxZUpuOFh6UzJ6bmpMOUUzemVQZXYyaVpTNHpWakVycHdPb0syT1lhZ1k?oc=5",
    "ms": 1796635362000,
    "time": "12/07 17:22"
-  },
-  {
-   "t": "Top Saudi and Iran Officials Spar in Rare Public Debate on War",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTjI0bnoxUHYyNERIeXdVd2IzeWk3ZHRqRUYydDgtLWZrQ3BEalZwTEtqVEIwckRCNGJzdm5BZFpxTk5fZnM5akFNWFE0R2xCY08tb2ozTVdZdy1GWDhtR0YyN0N5T1k0UG5ydmp1XzhVLUhfRkNWNlh2ZDJHVHFNb3FXOUlyZXpzMmYyajNneXF3dEdkNzlmc1V5V21lTFIya3B4OUItNVB4U192RGZaS3BCYw?oc=5",
-   "ms": 1796634082000,
-   "time": "12/07 17:01"
   }
  ]
 }
