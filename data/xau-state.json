@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-07 19:27 SGT",
+ "updated": "2026-12-07 20:21 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3768.4,
- "priceTime": "2026-12-07 19:15 SGT",
+ "price": 3758,
+ "priceTime": "2026-12-07 20:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3799.7,
   "high": 3822.9,
   "low": 3753,
-  "changeFromPrevClose": -24.6,
-  "changePct": -0.65,
+  "changeFromPrevClose": -35,
+  "changePct": -0.92,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -80,7 +80,7 @@
    {
     "label": "形态",
     "ok": null,
-    "text": "日线、4 小时、1 小时都没有已完成的形态"
+    "text": "1 小时头肩顶（已向下突破），只作参考"
    }
   ]
  },
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-05 04:00 SGT",
-   "rsi": 56,
-   "atr": 21.85,
+   "rsi": 52.4,
+   "atr": 21.38,
    "ema20": 3760.7,
-   "ema50": 3729.9,
-   "ema200": 3683,
+   "ema50": 3731.1,
+   "ema200": 3683.8,
    "emaOrder": "多头排列",
    "range": {
     "top": 3823,
     "bottom": 3630.5,
-    "positionPct": 73
+    "positionPct": 68
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3778,
-    "barsAgo": 14
+    "barsAgo": 15
    },
    "turnsUpAbove": 3823,
    "turnsDownBelow": 3753
@@ -200,22 +200,22 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-04 19:30 SGT",
-   "rsi": 43.5,
-   "atr": 8.94,
-   "ema20": 3776.9,
-   "ema50": 3771.4,
-   "ema200": 3730.3,
+   "rsi": 36.9,
+   "atr": 8.75,
+   "ema20": 3772.8,
+   "ema50": 3770.4,
+   "ema200": 3731.6,
    "emaOrder": "交错",
    "range": {
     "top": 3797.7,
-    "bottom": 3761.2,
-    "positionPct": 20
+    "bottom": 3754.5,
+    "positionPct": 8
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向上",
     "level": 3773.3,
-    "barsAgo": 12
+    "barsAgo": 16
    },
    "turnsUpAbove": 3797.7,
    "turnsDownBelow": 3753
@@ -228,9 +228,9 @@
    "strength": 2
   },
   {
-   "price": 3787.5,
-   "what": "日线区间中点",
-   "strength": 1
+   "price": 3789.8,
+   "what": "1小时头肩顶关键位、日线区间中点",
+   "strength": 3
   },
   {
    "price": 3796.5,
@@ -257,6 +257,11 @@
   {
    "price": 3726.7,
    "what": "4小时区间中点",
+   "strength": 1
+  },
+  {
+   "price": 3689.2,
+   "what": "1小时头肩顶目标",
    "strength": 1
   },
   {

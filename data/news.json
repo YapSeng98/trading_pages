@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 20:07 SGT",
+ "updated": "2026-12-07 20:21 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -77,13 +77,6 @@
    "time": "12/07 17:22"
   },
   {
-   "t": "Top Saudi and Iran Officials Spar in Rare Public Debate on War",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTjI0bnoxUHYyNERIeXdVd2IzeWk3ZHRqRUYydDgtLWZrQ3BEalZwTEtqVEIwckRCNGJzdm5BZFpxTk5fZnM5akFNWFE0R2xCY08tb2ozTVdZdy1GWDhtR0YyN0N5T1k0UG5ydmp1XzhVLUhfRkNWNlh2ZDJHVHFNb3FXOUlyZXpzMmYyajNneXF3dEdkNzlmc1V5V21lTFIya3B4OUItNVB4U192RGZaS3BCYw?oc=5",
-   "ms": 1796634082000,
-   "time": "12/07 17:01"
-  },
-  {
    "t": "China’s PBOC Adds Gold to Reserves in November as Prices Slump",
    "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYm1sU3lYcXBrOXNIRUZoeHh2TTZpY2dIekZWVmxHcHJtT0Y0VkFxR0tFVkJDckQxbklqbWFidVZPYm9pTmVtTk5NY1RkMDBxOW96S3Z6dldKR1VHTlhsZFVBY0NiME9Mcmp2RjZpRVNDRVhBX0RXcE13akt1eEt6Ty1lVldzSzdESE9yRFRoSi1Zc2laelBqd1pqUGdsWkNlbEdIck5fWm9DZXpvNFdFeFRhRQ?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOX2tmTEFMdmZqd3BuSUlGTVNGb2NkdkstOWtMRjhKNzdDajF1cGZTVU01QmlGZXNiQ2N4V3gzWWQyc1AwbDRXYlNGdmlyQmkySGpOSV91em1iaFNsMkNMOHB6Zk4wcDlUUEQ2ZDIxYXlGbnAtNzR2YU5IMnQxdGlmWEtXQUwxRk5MVHd1THM0bFFWSVp4RVZ0dTFveXZ4YVdWNmlaZElLUlFkWE5YOTlaZg?oc=5",
    "ms": 1796628826000,
    "time": "12/07 15:33"
+  },
+  {
+   "t": "Forex Today: US Dollar holds steady to start critical Fed week",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMzZ2NkJPQ0plTkg5M0hFWVUtRUllUFNxN2l2bWtVR2ZWM0swdWstX2JKTzZQWVpxa0tETE53QlhHSFNfNTZCaGkteEJzekozTjlDSEhFZ2V2Q2s0RUFVR19nRXJXdllPd0tDRmpwY0xTbk9FNWVRc2JnQ3Uxc2JJYmkwdXlLY3V1dXNya3hKVjJNbVJPSlZLeHNFRzVxamsxMGtvSkVoRQ?oc=5",
+   "ms": 1796628768000,
+   "time": "12/07 15:32"
   }
  ]
 }
