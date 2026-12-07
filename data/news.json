@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 23:03 SGT",
+ "updated": "2026-12-07 23:16 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "The Dollar finally turns lower, but Gold lags",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeWJIMXRJTU5jTXkwQnMyLUttdFJMNVdJUDlsOWVMeWNOSnNKdXRMYTlQeUVlSllaNDBNTG1YWlBDdUlESDlnUTd4cjlpUjlTeW5WS0lFVUsxejhja0M3aThrMUtxbm9xTTNaUEM3bmROdnhKSEdOX081WmNqZTN3TzBGMFV5aTNxczY3NERjYmoyWk5kbHc?oc=5",
+   "ms": 1796655017000,
+   "time": "12/07 22:50"
+  },
   {
    "t": "Gold faces a fresh test with Fed decision and inflation data looming",
    "src": "FXStreet",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-options-into-fed-week-dec-11-dec-18-and-dec-28-ranges-side-by-side-200693027",
    "ms": 1796635440000,
    "time": "12/07 17:24"
-  },
-  {
-   "t": "Gold trades flat below $3,800 and two-week high as Fed bets counter softer USD",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcFdfcDlSVzhsTFNOa3BoU09SSV9YbEpLaEdzV2Z4UkdzSmxMaVFHUDRwbGNScHNUSjlUdEhiU0JFR3pKTmxNVEI0MF9HMUhaNUQtVUZ2bkUyRWtRX2ozNWNnM0pFUWFkMXB0WGtvVEZobDlWNXZSZ3lTS3RuVWJQLUpFY2ZnbWZTbV9QNHh2XzlWeHRFSW9JSnpxZUpuOFh6UzJ6bmpMOUUzemVQZXYyaVpTNHpWakVycHdPb0syT1lhZ1k?oc=5",
-   "ms": 1796635362000,
-   "time": "12/07 17:22"
   }
  ]
 }
