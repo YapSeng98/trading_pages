@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-07 18:59 SGT",
+ "updated": "2026-12-07 19:13 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold faces a fresh test with Fed decision and inflation data looming",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0VETlQ5Ql9YVEhrYnhEbkpmRE9YbFZPWWJfelhuMGt3LXNfaWFLRklfN01IaE5aRUY0cGZrMTdNbF9tMkgwQzIzNkI4RzdYY0dvVDdhWE5meFhZYXhqemtMb0pRRGdyLXhzSWFRTGVkamtVaTk3YnVqTjJSQUs2QWdHWG1QUzM3S1VlMUEtQUZsVmlFeS1hMTlFRi1jUUZ0cm53RHFURlEyX2dOaWZpcWpENTZoLTNBTVdCckxiNEg?oc=5",
+   "ms": 1796641454000,
+   "time": "12/07 19:04"
+  },
+  {
+   "t": "Gold and the Macro: What Lies Ahead of the FOMC and 2027",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-the-macro-what-lies-ahead-of-the-fomc-and-2027-200693002",
+   "ms": 1796640720000,
+   "time": "12/07 18:52"
+  },
   {
    "t": "Polish Billionaire Sebastian Kulczyk Doubles Down on Namibia Gold Mine Bet",
    "src": "Bloomberg",
@@ -26,6 +40,13 @@
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOVMybFZlY2dLX3lKY2lhelhkUGREamxTaEZkNHpCcGRqakVuM0pFN3BuSHdZSzdVcHdUdnBCQ0c4NlJxRUo3cUtaTjNiU1dhQ0RBUUNMbVI1QzdyeDBMQzZuSWk1RUs1ZklrYU1HbzJxbTNNdWtwQS01VVZ3LWtoclQ0RzI?oc=5",
    "ms": 1796638500000,
    "time": "12/07 18:15"
+  },
+  {
+   "t": "Gold Dips From Two-week Highs Ahead Of Fed Meeting",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Mc1JSay1FQVJsUGUtUGFveDRhNm91X3NvbWlTdkNTbFU0dFBFWUhUVVlWV2RnNXZHOTJqZUxtRFlyV0dCU1UzRmxwSmdNTUdXS2FjdnNlb1FkdXNOYzAzanB6cWctWmRvZnItbS05X0YzVDE5SGlCV3JiMlQ2cW8?oc=5",
+   "ms": 1796638320000,
+   "time": "12/07 18:12"
   },
   {
    "t": "Gold Options Into Fed Week: Dec 11, Dec 18 and Dec 28 Ranges Side by Side",
@@ -89,27 +110,6 @@
    "url": "https://www.investing.com/analysis/golds-breakout-test-at-3887-puts-3960-in-view-200693003",
    "ms": 1796627220000,
    "time": "12/07 15:07"
-  },
-  {
-   "t": "Gold Prices Retreat After 3 Days Of Gains On Fed Rate Hike Fears: Peter Schiff Says ‘Buy’ Before Prices Climb Higher",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQenZxbWQzYWwzYUtEQ3ZRNk9PTEI4WVo3N1d1dUNvY28tOTRqeWUtREFvZWdMZ1ViXzl2WmJVQXB5OVAwd0ltWWVjdXdwdzNJZjNaMnZXb29yT2gzQ1RGc2JVUmxZTGh1OTNzYmRablN4LURJZHdQd2tkeUQ1dlE1RW53UklLVUlqakJsTTZhOUZjS1ZIMkYzQy1XcFE?oc=5",
-   "ms": 1796626140000,
-   "time": "12/07 14:49"
-  },
-  {
-   "t": "Gold’s Wild Ride",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-wild-ride-200693008",
-   "ms": 1796624520000,
-   "time": "12/07 14:22"
-  },
-  {
-   "t": "Gold prices retreat as investors weigh Fed tightening outlook By Investing.com",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5",
-   "ms": 1796623693000,
-   "time": "12/07 14:08"
   }
  ]
 }
