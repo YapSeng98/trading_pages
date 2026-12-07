@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 01:45 SGT",
+ "updated": "2026-12-08 01:59 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,18 +7,109 @@
  ],
  "items": [
   {
-   "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
+   "t": "Gold price retreats from over two-week high; Fed rate decision in focus",
    "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-drop-draws-some-indian-buyers-back-others-wait-for-deeper-fall/",
-   "ms": 1796395548000,
-   "time": "12/04 22:45"
+   "url": "https://www.mining.com/web/gold-price-retreats-from-over-two-week-high-fed-rate-decision-in-focus/",
+   "ms": 1796665432000,
+   "time": "12/08 01:43"
   },
   {
-   "t": "Mali gold output rises over 12% in third quarter, mines ministry data shows",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/mali-gold-output-rises-over-12-in-third-quarter-mines-ministry-data-shows/",
-   "ms": 1796333409000,
-   "time": "12/04 05:30"
+   "t": "Gold’s Downturn Could Deepen if Iran Breaks the US Blockade",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-downturn-could-deepen-if-iran-breaks-the-us-blockade-200693056",
+   "ms": 1796664900000,
+   "time": "12/08 01:35"
+  },
+  {
+   "t": "Treasuries Hold Jobs-Report Gains Amid Pressure on Tech Shares",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVldLNlp3eDRkTjE4aHVXRW84N1lLY0xXZHJhUnZ0VlpzcEJIcVBsa0FyOW9fWXN0M3c2UHEtSGRPaWFramVOZm8zNWtkbTZoTmZqU2ZaUi0wNUZPNWxLUDFCaDl2NzlnN3VWczhQR1hSSkRhUTJxZWpKQ2RVcXRNWlh6bGFHWElNQ3pHSlcxZGc0X1FOME8yaFdtTnFyRENDZ2VhenRyY0NuTkxVWGJmTFlNbw?oc=5",
+   "ms": 1796659768000,
+   "time": "12/08 00:09"
+  },
+  {
+   "t": "XAU/USD Technical Outlook: Gold Challenges Resistance as Recovery Gains Traction",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/xauusd-technical-outlook-gold-challenges-resistance-as-recovery-gains-traction-200693052",
+   "ms": 1796659140000,
+   "time": "12/07 23:59"
+  },
+  {
+   "t": "Gold and silver prices could rally despite a Fed hike if markets see the end in sight – Heraeus",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZXVjcG5xRTlRbEJ4b0w5cGswRzhaQXhGdkNpUE1nRE43bUkyWGdPLV9ROTJpVndLbGl1TUVUMFpReVVkc2NZMEg2REc2ak9VdDdDeFViMzlmeWZPdnNSdWFISnBNd3lzRTlPeFZBSldJRHNyQThCUGdMNWo4Uk9ISzJoSkRlaUhfZE5IY2l1SmR5VmZ6bW9fVU9oOFg0MEdxYjRQOXZtSmY0Z21hVUtjTjJDaVFEQVE?oc=5",
+   "ms": 1796659026000,
+   "time": "12/07 23:57"
+  },
+  {
+   "t": "Gold faces a fresh test with Fed decision and inflation data looming",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0VETlQ5Ql9YVEhrYnhEbkpmRE9YbFZPWWJfelhuMGt3LXNfaWFLRklfN01IaE5aRUY0cGZrMTdNbF9tMkgwQzIzNkI4RzdYY0dvVDdhWE5meFhZYXhqemtMb0pRRGdyLXhzSWFRTGVkamtVaTk3YnVqTjJSQUs2QWdHWG1QUzM3S1VlMUEtQUZsVmlFeS1hMTlFRi1jUUZ0cm53RHFURlEyX2dOaWZpcWpENTZoLTNBTVdCckxiNEg?oc=5",
+   "ms": 1796658774000,
+   "time": "12/07 23:52"
+  },
+  {
+   "t": "The price of gold today, Dec. 7, 2026 — and the best places to buy",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JV05UbmlIelh6ZW5HYWFqdnN1RTlIbHVUNEcxMjVEWHVjU1M2eHZ2S3l2a2VKYTAtUmI3Q3Q0ZVBWbGJkZFVkLWtHMGRaQzZ6Mm9NR1N3dTVKOGhoZFk2WFRDcGtxMkxFRy1SbzZGUlrSAXZBVV95cUxQUEVlOWV3cDhySHEycjFDWThvM0lVUEVaN0JQSHo4dzNaRVdRdnk5WVozTDlXMnM5Y0NXOGZPaXMtTTdMcUJ6eTNMNVJTNk9hM2JRYzhXREZYSGgtOUJLM25naWVhb0lVa0JabVVjcHJXZFdndTd3?oc=5",
+   "ms": 1796656846000,
+   "time": "12/07 23:20"
+  },
+  {
+   "t": "The Dollar finally turns lower, but Gold lags",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeWJIMXRJTU5jTXkwQnMyLUttdFJMNVdJUDlsOWVMeWNOSnNKdXRMYTlQeUVlSllaNDBNTG1YWlBDdUlESDlnUTd4cjlpUjlTeW5WS0lFVUsxejhja0M3aThrMUtxbm9xTTNaUEM3bmROdnhKSEdOX081WmNqZTN3TzBGMFV5aTNxczY3NERjYmoyWk5kbHc?oc=5",
+   "ms": 1796655017000,
+   "time": "12/07 22:50"
+  },
+  {
+   "t": "Gold Eyes Fed and CPI as US Dollar Upside Looks Limited",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-eyes-fed-and-cpi-as-us-dollar-upside-looks-limited-200693038",
+   "ms": 1796653680000,
+   "time": "12/07 22:28"
+  },
+  {
+   "t": "Gold retreats from two-week high; Fed rate decision in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
+   "ms": 1796653377000,
+   "time": "12/07 22:22"
+  },
+  {
+   "t": "Current price of gold as of December 7, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE54WW1fUl9WTFQtaEV0MkNKQmZSMXY0NGxIUWd5d1J5d1dtVVh4MjF0T2tjUHRZX0lCUEswMHZZUGRhYWNTcl9hRkN3WEJVSFJWcGVUNmg3b1VMMnZrRmc4OFNaVGd0VDZGVUZjYVhn?oc=5",
+   "ms": 1796652180000,
+   "time": "12/07 22:03"
+  },
+  {
+   "t": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQckhnWkNrdVVCSmpBN2ZKMWYzY0F4LWZfeEg0TEN1ZGo3Mjh5OWxueUp2cHJnYzhyNE5Hbi16S0ppZ2hSY2ZBRUpNZklNT1kxbEIzU25VeHkwT090YWlRMDU3QzB5eEpiVG1JWUFqYVZrdVBUQ3drSGU3R25zQmREdGxHS0xYRXUyNGphTEQ2bWFwc3RYSkowR04tandPMkJGQWpPeXItb1MyWXY3UzlnU3IySUM?oc=5",
+   "ms": 1796652127000,
+   "time": "12/07 22:02"
+  },
+  {
+   "t": "China set to become third-largest country holder of official gold reserves",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaHppYXBjc2llVkt4aURRbkI3RXBHdkFEYkVGR25wdmhfeFB6cEtvN29RMnVMeEtsR3VNX1lFdkZtZERadVZnM3dVWHhpejdxN2tXT0M3bmhaQ2x3VjRhQmFzd3NwMm9sNVpHRUlUQ2NLd01NcWdyR2l4VEc4MEo1LTFrYzdXVHhyQ0FPdE1hS2dtY0pYVmd1dUp0RnZDUEY5VTdhdHFDS3hScHYxZkEwZ1Rzc1U0WlV3?oc=5",
+   "ms": 1796648597000,
+   "time": "12/07 21:03"
+  },
+  {
+   "t": "Gold prices today, Monday, December 7, 2026: Gold prices rose following a weak November jobs report",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMVotNGR3a0pFZmU3bi01d3VTWko4b01OUmhyTVlHdmxVV1lDVjVwb3NCZmdRY0EzX2otNU9jbmMtWU1qZl9kRjZwSUVzRF9MZUdmTVNYcDdfMmF5cmhNam96YjV0NGhVN0hVc25LV21Jak1QOVlaLWN1eGNiUU9hYXFLZTBJWjBkZks4a1dEODNTRVNDOEh1Y01SS21RNG42R2RtVkJpMlhSdl9QYnpOZ0t4bzFDbTRabnJidVNyanhwQ21DM05QdUpxX1ZOSTRPS0lyV2xpdEJRdTJNUzE5Wjh6Q1AzSFhyWS10WU9GdEFDOURuRVY2ZVk3RTJEWllv?oc=5",
+   "ms": 1796646987000,
+   "time": "12/07 20:36"
+  },
+  {
+   "t": "US Dollar: Pre-Fed positioning may lift Greenback – ING",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObmJWTGtCWjJtNm5aZ1c4aEswcXctQnBCUHR0YVRnX1ZlQWRUOG0tWnBDU2stUjlJalk0eHZnREl1OEhzTG01em0tQWNQMHhWYmYwOW5lWXBZQlVYRVd1Zk1xZWRRT2V1cXhiOGlCOTFHazJuUFRnckgwMGtqQnI1ZXNxa2xnZExaMXV0LWU3YjVHZmtDajg5d2RpMA?oc=5",
+   "ms": 1796643692000,
+   "time": "12/07 19:41"
   }
  ]
 }
