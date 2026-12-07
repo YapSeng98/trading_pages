@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 12:55 SGT",
+ "updated": "2026-12-07 13:35 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold retreats from two-week top amid reviving USD demand",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcFdfcDlSVzhsTFNOa3BoU09SSV9YbEpLaEdzV2Z4UkdzSmxMaVFHUDRwbGNScHNUSjlUdEhiU0JFR3pKTmxNVEI0MF9HMUhaNUQtVUZ2bkUyRWtRX2ozNWNnM0pFUWFkMXB0WGtvVEZobDlWNXZSZ3lTS3RuVWJQLUpFY2ZnbWZTbV9QNHh2XzlWeHRFSW9JSnpxZUpuOFh6UzJ6bmpMOUUzemVQZXYyaVpTNHpWakVycHdPb0syT1lhZ1k?oc=5",
+   "ms": 1796621472000,
+   "time": "12/07 13:31"
+  },
   {
    "t": "$3,800: Gold briefly recaptures that level as the Fed week kicks off",
    "src": "FXStreet",
@@ -17,8 +24,8 @@
    "t": "Gold falls as firm dollar shifts focus to Fed meeting",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
-   "ms": 1796615775000,
-   "time": "12/07 11:56"
+   "ms": 1796615843000,
+   "time": "12/07 11:57"
   },
   {
    "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
