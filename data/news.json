@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 09:05 SGT",
+ "updated": "2026-12-07 09:19 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -8,10 +8,10 @@
  "items": [
   {
    "t": "Gold rises for fourth day as traders reassess Fed rate outlook ahead of meeting",
-   "src": "Investing.com Canada",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWE1UaUpGR1pHM0ZuRVM0MlBGNGN6dWFDeEhlaGY2TmFLUmdsSGZRQ3A1RjFaX2VYMERJWlZfeUFSRGJWcWR3QnJMSjFpV0pxUXN3TnRjbWdxbklDRkZnWDBjVUJDdms1RVdBenJZRXlnUE42TkN4ODY0TDVXbWVyeXVPRE15bWRUdzREbHZ2UWNxXzlSd2hrcGhBR1FwcDM4aWFiVjl4TEszWkl5aThMVE1LdF9USldOcGRveE8yWUYxX2NNeTFUUkF0ZGVaVm8?oc=5",
-   "ms": 1796604571000,
-   "time": "12/07 08:49"
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNDFTOUJKWGUyVWNKTVozc0JQb0ZUUHVmMHEzdG14R2lVNEdGNFJvcXhaNHBNYnpkSHNQT3BPSHJLSFU5ME1HQ09aQjNkNmw0OWYwS0RmNTFTanE0ZWtJdVJfV3F6Zk4xWU9yTjc0ejRRd0xvelpKdF81dWNRbno1eW1oMklBR0IwQ3F2cWVxMzZZOEhtRE13UUtYWTgyLXZPUkJKUGhaRHl6WkJBd3ItamwxOVB0ZVFDcU11N1pYb1phUlVrUFZIb2JLS25kTWxk?oc=5",
+   "ms": 1796604527000,
+   "time": "12/07 08:48"
   },
   {
    "t": "Gold Steadies as Traders Assess Fed’s Appetite for Rate Hikes",
@@ -19,6 +19,13 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
    "ms": 1796603220000,
    "time": "12/07 08:27"
+  },
+  {
+   "t": "US President Donald Trump demands Fed make ‘giant’ rate cut ahead of expected hike",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdkxIQzdfa2JST3JTeWN5YUhNNnM4OXJTM0x5czg0SDhjNUxtZnJwVU1sbWMyOVF4cmFkVjhtcnprQmhxODg2LVZjenVWekY4VFJrZHY3cUtOY2lFT1cwbGdnMDZlNTBBNFpzR3BCcUFfbHJsa1EtdGZHam1ONE5BZWpaV0xReU9DbENVUUItazNHYXBLbXgxZ19LZjhYOFoxbWd6Z0lucFE2VWN3ck9MeDN4TTBZekhYZ3hWS0NvbG0?oc=5",
+   "ms": 1796602445000,
+   "time": "12/07 08:14"
   },
   {
    "t": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
@@ -75,13 +82,6 @@
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcmpwcHMwVFRxb01QbUUxR1pPaXZwRG1QbXJ1X3ZCQzVlMUNRNU16dEdzSGpZNEJoSl9YMnZ6aVI5MkR1OWZmS1R4eTBfa0h5cVpFQ0RucFQwMlhuZ3JZWHhlOEdXdU1DNmNuWmF3R1pQQU9BbnNzWFRzUE5XYms?oc=5",
    "ms": 1796422291000,
    "time": "12/05 06:11"
-  },
-  {
-   "t": "Stocks Slide on Tech Worries, Weak Payrolls Data: Markets Wrap",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWWNya1Q2QnhYYTBSbXZDYzgwQzA4YktTaktBSEQ2WEhsUEFMRGs0ZGcxRWhudzVvZ0NBeE1Pa1hhMnNlMzBUXzdVQUJFRXBab1E5TU1XSHVmVDdPRFFtSFdOUzhBaXotQ2lEVUJKZ1E1Mm04WkF0bnR1SC1WMURkZ3RVT0U2Q2NmYURIVjJSQU50Tm9Z?oc=5",
-   "ms": 1796421519000,
-   "time": "12/05 05:58"
   },
   {
    "t": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack",
