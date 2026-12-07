@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 13:35 SGT",
+ "updated": "2026-12-07 14:02 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,7 +7,14 @@
  ],
  "items": [
   {
-   "t": "Gold retreats from two-week top amid reviving USD demand",
+   "t": "Gold falls as firm dollar shifts focus to Fed meeting",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
+   "ms": 1796621591000,
+   "time": "12/07 13:33"
+  },
+  {
+   "t": "Gold pulls back from two-week high as USD stalls post-NFP slide amid Fed hike bets",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcFdfcDlSVzhsTFNOa3BoU09SSV9YbEpLaEdzV2Z4UkdzSmxMaVFHUDRwbGNScHNUSjlUdEhiU0JFR3pKTmxNVEI0MF9HMUhaNUQtVUZ2bkUyRWtRX2ozNWNnM0pFUWFkMXB0WGtvVEZobDlWNXZSZ3lTS3RuVWJQLUpFY2ZnbWZTbV9QNHh2XzlWeHRFSW9JSnpxZUpuOFh6UzJ6bmpMOUUzemVQZXYyaVpTNHpWakVycHdPb0syT1lhZ1k?oc=5",
    "ms": 1796621472000,
@@ -19,13 +26,6 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVVY1a0RkQko4YXRPNjZ4enpzR244YmxzSktSeDBlQWhxbnF0cUxOak9zVDlTd2w3VE1zaU1TVDVrUjlJemEwcTdmem5EbGlSNjF1eC1WY3ZTSlZFdURHMWxReS1HcU5vQmo0VHhJQndVSmdaMmVnQnZtQjloUGl6YzBjRW9CRkxlblM1cmFCZk8zTEwzXzZ6NnpTLWtQSVc0bFgxMDVYS1VSNlRIQmZYeDR1Zw?oc=5",
    "ms": 1796618846000,
    "time": "12/07 12:47"
-  },
-  {
-   "t": "Gold falls as firm dollar shifts focus to Fed meeting",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
-   "ms": 1796615843000,
-   "time": "12/07 11:57"
   },
   {
    "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
