@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 23:16 SGT",
+ "updated": "2026-12-07 23:30 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -26,13 +26,6 @@
    "url": "https://www.investing.com/analysis/gold-eyes-fed-and-cpi-as-us-dollar-upside-looks-limited-200693038",
    "ms": 1796653680000,
    "time": "12/07 22:28"
-  },
-  {
-   "t": "China's Central Bank Buys the Dips in Gold to Overtake France and Italy",
-   "src": "BullionVault",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRWxlMnBkYTJrODlnR0ZBOFZXd3BCMEJjUmdwakkxRGZlVzZkcmFGRlV3WmNmRFliZmp6bEYySDdRcjQ0bG5tNFFXci1kNDhZTlBjUzNQbWJGLTlWbXg1dWt5aVZhVGRHZ3BOQjRRd2xqelpxRF9TcS1qTTRNMTJXSDZhcThJZjVJWEdHUWg3N2g4QQ?oc=5",
-   "ms": 1796653410000,
-   "time": "12/07 22:23"
   },
   {
    "t": "Gold retreats from two-week high; Fed rate decision in focus",
@@ -110,6 +103,13 @@
    "url": "https://www.investing.com/analysis/gold-options-into-fed-week-dec-11-dec-18-and-dec-28-ranges-side-by-side-200693027",
    "ms": 1796635440000,
    "time": "12/07 17:24"
+  },
+  {
+   "t": "Gold trades flat below $3,800 and two-week high as Fed bets counter softer USD",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcFdfcDlSVzhsTFNOa3BoU09SSV9YbEpLaEdzV2Z4UkdzSmxMaVFHUDRwbGNScHNUSjlUdEhiU0JFR3pKTmxNVEI0MF9HMUhaNUQtVUZ2bkUyRWtRX2ozNWNnM0pFUWFkMXB0WGtvVEZobDlWNXZSZ3lTS3RuVWJQLUpFY2ZnbWZTbV9QNHh2XzlWeHRFSW9JSnpxZUpuOFh6UzJ6bmpMOUUzemVQZXYyaVpTNHpWakVycHdPb0syT1lhZ1k?oc=5",
+   "ms": 1796635362000,
+   "time": "12/07 17:22"
   }
  ]
 }
