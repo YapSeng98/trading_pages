@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 01:59 SGT",
+ "updated": "2026-12-08 02:12 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://www.investing.com/analysis/golds-downturn-could-deepen-if-iran-breaks-the-us-blockade-200693056",
    "ms": 1796664900000,
    "time": "12/08 01:35"
+  },
+  {
+   "t": "Gold retreats from over two-week high; Fed rate decision in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
+   "ms": 1796662608000,
+   "time": "12/08 00:56"
   },
   {
    "t": "Treasuries Hold Jobs-Report Gains Amid Pressure on Tech Shares",
@@ -68,13 +75,6 @@
    "url": "https://www.investing.com/analysis/gold-eyes-fed-and-cpi-as-us-dollar-upside-looks-limited-200693038",
    "ms": 1796653680000,
    "time": "12/07 22:28"
-  },
-  {
-   "t": "Gold retreats from two-week high; Fed rate decision in focus",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
-   "ms": 1796653377000,
-   "time": "12/07 22:22"
   },
   {
    "t": "Current price of gold as of December 7, 2026",
