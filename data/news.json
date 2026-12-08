@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 10:11 SGT",
+ "updated": "2026-12-08 15:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,25 +7,81 @@
  ],
  "items": [
   {
+   "t": "Silver Reclaims Its VC PMI Means Ahead of the Fed",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/silver-reclaims-its-vc-pmi-means-ahead-of-the-fed-200693083",
+   "ms": 1796713380000,
+   "time": "12/08 15:03"
+  },
+  {
    "t": "Gold prices mixed as investors weigh Fed outlook ahead of policy meeting By Investing.com",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTzZaeEIya2M1QW5OelZOMFlCTkhDUGFfMi05WXNjcm1rS3Q2QXJWWnBkTXRYajJyVGtLY1hMTHlyUmYwUV9paUVnY3BQUDRzMHBoSldGUXp1aVczbE1PZFNic1BzSms4Y0Jyc3Vveld6amQ4VXg5dWQwaGpib01qWmhWN0hCZ2ozRnhrbXlBa0p5d3BVUThsMWYxeGxaSXZEMlprZ2xyQ05CWHBCVk5xeWItN3djVlFsY09GT1UwMjd2QW00alpz?oc=5",
-   "ms": 1796692134000,
-   "time": "12/08 09:08"
+   "ms": 1796711165000,
+   "time": "12/08 14:26"
   },
   {
-   "t": "Australia's Northern Star rebuffs revised $25.9 billion Gold Fields takeover bid",
+   "t": "Gold subdued as markets await Fed decision",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+   "ms": 1796708134000,
+   "time": "12/08 13:35"
+  },
+  {
+   "t": "NEWSLETTER: Gold loan boom meets price plunge",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQmRvYlVvMnQyUEVfOThEbHQ3VDg4c2p3c3VKNWxRWVhsUlE0ZUF1RndZYjVRWnhQNllXdTZvVmxuNnJZQzBPcGliNE5qeUQ4bnZBdFhkeDNNZ1ZiOWtUTlM3bFY5YTMyWUpqaUJUUllkU2dsYVFUQjFIbkxEYk94WHJVTFd2cExk?oc=5",
+   "ms": 1796707800000,
+   "time": "12/08 13:30"
+  },
+  {
+   "t": "Gold consolidates below $3,800; looks to Fed decision on Wednesday for fresh impetus",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNc19HVDdJR3g5UG5qbWc0OXVYLTlSbGpMSFRENWZVWUFTNjV3Q01aNXBobGJ4bWROdzgwZkdDWFZzNXB3T0VKMkd1M1ZpOVdqYmEwLUtVYk1DMXI1eHJwNmlsdm9YOVktWjBmY3AwMlBqUldqdFpNUEVzbzB4MDZMVWttcm5Ib1dneGJWUnZlTFhBZkVjOTFHcVlwYUdVSkYwNFptVUtWQmdTakJ4RzNyWWpSbjFLQmxvSkNxVzVaYkkyVkk?oc=5",
+   "ms": 1796704476000,
+   "time": "12/08 12:34"
+  },
+  {
+   "t": "Australia's Northern Star rebuffs Gold Fields' sweetened $25.9 billion takeover bid",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWDNYTHNpcThveUpzSHBfQkhCUnBwS2t0STFhN0hmNDJpQ3VMc2JRaHAzRHpWVUdpUG15eTg3Ujh5SWF0WjlBR1d0cHFrWVZsSzRpSkM0RFJRRXdOZWJhSHpORFFXTkwyZTEwS2ZVQVo1QnlZWU9RSXVSVE1SQkduOXpoakNmNnhKUGxJTVdIa1M0SVhPUVFEZzN5Rm5aZ2xJRGY3c1JpQ0czM0FQTkhZVXhlTC1uR2JDREE1ckY5RU5hODduTkZqc2N4ZlE?oc=5",
-   "ms": 1796687123000,
-   "time": "12/08 07:45"
+   "ms": 1796700928000,
+   "time": "12/08 11:35"
+  },
+  {
+   "t": "Gold Price Forecast: XAU/USD defends key 21-day SMA as focus shifts to Fed meeting",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWFNrZUFrNklLUDlkTTN5QmF3WExvdUpIZHVuQ0JJbWk4ajI0VHhlTmtwbE9sX2ZBVjJjRTZjZ0kxaVhXUm1OS3RhOS1Xd2FsNzAxLTRjNlZRMHUtQlpScl96NkNjVzUwaGtlT0lCOTQtMW9FT19YTGhaTk9tWEF0T0lTX0pzbjVsVGx0YzdYOXd2UzdTbFhIekNITk42VWU3WnJjNGJTNXpjVjV1R1dvUHpDSzNkS24xSzVrSWlsa0ZmTFJITTFR?oc=5",
+   "ms": 1796698890000,
+   "time": "12/08 11:01"
   },
   {
    "t": "Gold Steadies as Focus Turns to Federal Reserve’s Rate-Hike Path",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdjBpQWk2QUphMUdqWTRIQVNUSExIRXQ1VXJFSy1fMXRIeTZsODZDMjA2V001b1ctdzk2U3FWYXE4X3phV3pjcXoyTExHUjQ5SE1XWmFQWExRMXhJak5QWnpvOV9WYlR4UkF6bF9Tc253cjUzbXhXRlhFRE9weV9EOWZScDUxQ2JqRWdjRlJsdlpTWkxlU1BIUHdwMjhLYnFsM3VnSHVOOHptZ0JKZERyaGlvYXZPZw?oc=5",
-   "ms": 1796686212000,
-   "time": "12/08 07:30"
+   "ms": 1796696040000,
+   "time": "12/08 10:14"
+  },
+  {
+   "t": "US President Donald Trump: If Fed hikes rates, I would respond unhappily",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUFduOHJoWXJuYS1yVndKUWstWEZTeHl0MG1tV2tEVU1vcm9HblJQUU5xY2Y2cWhwakpRY1hCdU9LNFdEWUdneUsyaVd0RFZydlVaVVFFTjRiUlJRVHZaNmk1a19NaDN6Vk95OVhZOERKSHVKRDBPaVFwc18wU25acG52RWhmYXM0X1ZVLTc1NmRObVc4ZTBrUFllWHVjbld4N3NwU2dKR0RTenhIbGtrNWFrQQ?oc=5",
+   "ms": 1796693994000,
+   "time": "12/08 09:39"
+  },
+  {
+   "t": "Euro holds gains above 1.0850 ahead of likely Fed rate hike",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUlkyZjRpUkI4N0tZRUJxaE5PY09yZ2dmSHRuS1ZDNlhnN0xWWU1MTi1Ma1NoRmRMRTgzRXQzVkhOMlQ3Q0gyaXRpRHU5aF9kWFlIVUZzeFB4WnRSUXFZZW1IS2dEQXhTSDNfZUVmdnR0ckRpbUo5R3BHbDdxNzVfdUR3blQ5Q01SZVV0eFI4Sm1wclBEWlBHdWVMaTVSYU1lbmlZ?oc=5",
+   "ms": 1796689856000,
+   "time": "12/08 08:30"
+  },
+  {
+   "t": "Iran's Araghchi: A fair and equitable plan is on the table, it is time for a decision",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU2lEU1pwZkZmV2h2MElpRTFHZGVYaEEwVk9iTndQcVJiMDRDQk9SbDZMR2FJQlRoNndyOVUyTkxHYnA1cnFoWTZWTXg4dmpnSVpYajZPZkMxUGpKbzJQc2VidVR0aVBqNnNZcmVUTFl2MVdLT04wa3ZDaDUzTUMxRW9qYW9vV0VVQXFXMnhNLUV3ZTUwM3llSFlOdC1tT0I1a0lFMFZFbFExQUdjSk1QT0dzWm5VN1hmRnItMkx1dTdLOWs?oc=5",
+   "ms": 1796686552000,
+   "time": "12/08 07:35"
   },
   {
    "t": "Gold and Silver have historically done quite well during Fed hiking cycles",
@@ -54,62 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdDVBQVRnOTBlb2pJampFZ3gySjRBMjVuUjBIc2tyTUFTeGtUVzN5NWFlODNsZExud3VkRVRZeEpzVXM3NEdWQXNIYV8wLTQ4TW5XT2dkTEhteFhhWnByVENOMDlLQldTQzJ4NDJrUGF6Y1V1RXFBMTFYazUtc3BJMU5XNDd1OFJiN0d1UHVCZ3FHazRSQnJtZ29VLTFSckRCQ2lhQTdWenZpai1kY2tNaHpJbnJ5RDBaSVJ0MG9n?oc=5",
    "ms": 1796680252000,
    "time": "12/08 05:50"
-  },
-  {
-   "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
-   "ms": 1796677222000,
-   "time": "12/08 05:00"
-  },
-  {
-   "t": "The Energy Report: Hormuz Risks and Venezuela Deal Warnings",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/the-energy-report-hormuz-risks-and-venezuela-deal-warnings-200693067",
-   "ms": 1796671800000,
-   "time": "12/08 03:30"
-  },
-  {
-   "t": "The missing tonnes: how the World Gold Council estimates central-bank gold nobody reported",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa1RydzczTzQycThnSjZlaEU2ZUdGTExacTdjMXZvOHB5dVJVbExZUkZtVzVIWnFrVGdJNXlZcm8wVndNekdsUzdtQmRvbGotTUkyd3dfcDhmaUZlbVp1c0JlTUNGdDdNTXkyZ19YMlkzZlN4NTlJMVZPWHJZMUpLbWZaQmNmdFJWa2hSN25ESHlmcFZHV2RjVnEzRmEzd1J2cHJOZGY2WGd0X3k3aXFGdzFDTQ?oc=5",
-   "ms": 1796671388000,
-   "time": "12/08 03:23"
-  },
-  {
-   "t": "Gold retreats from over two-week high, Fed rate decision in focus",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1g3SFRnd1hrTlpLT2NSb3dPdFVnTlRyc2FVdGx5dUc5Y1N2MTRLWk5iZDVnYlJQeXAzZm83UlhMbzdPX3k4ZUpfWmRGTmhrTVh1aWhrbDdwamtRelUtS29mSlBmU1Q2dFc4eG9yZ0RUVWtfalhUREY0cDVUM2Qyd3NkQklkNERmb1VXNk45TVZJdUtRZDFDWlhzTDJoSXRJ?oc=5",
-   "ms": 1796670742000,
-   "time": "12/08 03:12"
-  },
-  {
-   "t": "Gold Ticks Lower As Investors Focus On Fed's Upcoming Interest Rate Decision",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOelNyOGE5N0RrakpuQ3JuNjZPeG1tUXM0VThDRENtbEZuTFFWRFNXVS1fbzhfR1duRFdoZ2tfOVgxYktfNHJ5bUk1OE90U3Z6X2xiR3pYT1pvZmF3Ykd6SnRrOTR5X0tJeVAwakJPTmdKWmFfRzdLMU5YWUxNODE1QmJULWZmb0xFaFYwNWZkWXoyYzB4N2J2SmRIRTJwQi1yVENz?oc=5",
-   "ms": 1796669100000,
-   "time": "12/08 02:45"
-  },
-  {
-   "t": "China extends gold-buying streak to 25 months as central bank demand remains strong",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbXFYOUdxU0RFc0FPTC1IeThqd3hSUnF3alRLbVNacDgtaUdUYVZzeWxWZ196US1BcTh4emw5VGozdFV3cDBsVlZiQ21iRFpiXzFYc2EwZklqQm9COHlkSXEzTjZGUHYtTHVXTTdhcTVGX2lNV0ROUUR3Tmt1amxlNW5xZ1VuX2ZVb3l3YnJPeGNGdUFzbzVlaGFmbG9Ub1lmbTRDbXQtLXkweGxVVFJLN1h3MFdrblk?oc=5",
-   "ms": 1796668787000,
-   "time": "12/08 02:39"
-  },
-  {
-   "t": "Gold price surrenders $3,800 as Fed decision, US CPI lurk",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTDVxVnFKNzBoZVFlNldKSkJsNWhONnB4QXFfMmdEU1JCWW9oZF9fTnFjSkxDWEFwUFdYbkdaMDZqQnAtZHZmRGR4ZkNUM0syb0ZaT3RXN3A2YlNRV1ctbTVOZFRrdmJkejlCMjQyMWptVjRDMXU5R29rTUhLNGM5RHdwQmR0TEIxWDVOTG91bWJPbTZsZ1BKejgtZm83QlE?oc=5",
-   "ms": 1796667382000,
-   "time": "12/08 02:16"
-  },
-  {
-   "t": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLXZsazdKaTdSaVBZamY5UG1hOVBqT3VCcTZtWUsyWF83Y214bVNxckhCNlFUbG5NQmtSZW45QzRqU1RtMmZLY1hBazlJNEhMM0pEeEZUaHNRNkpIS3c5YnB0VEtXalVMdWJpMl9DdHNrM2lNdUlrSlFpcThwR1F0eGJyYUFtVEotczVyaE9oRlp2MTVINk1ZdkFXQmtxaGlCUU5nRS1ZQ2JET2RMd3FuOGY2S3VfaUQ0YzVn?oc=5",
-   "ms": 1796667146000,
-   "time": "12/08 02:12"
   }
  ]
 }
