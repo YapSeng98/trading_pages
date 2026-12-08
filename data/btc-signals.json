@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1796732100000,
+ "lastChecked": 1796758200000,
  "a3": -1,
- "a5": 0,
+ "a5": -1,
  "open": 19,
- "nextId": 23,
+ "nextId": 24,
  "signals": [
   {
    "id": 1,
@@ -342,6 +342,20 @@
    "spread": 13.13,
    "status": "skipped",
    "why": "已有纸面持仓"
+  },
+  {
+   "id": 23,
+   "time": "2026-12-09 00:00 SGT",
+   "ms": 1796745600000,
+   "side": "做空",
+   "entry": 46371.88,
+   "stop": 48161.74,
+   "target": 41002.3,
+   "risk": 1789.86,
+   "atr": 596.62,
+   "spread": 13.91,
+   "status": "skipped",
+   "why": "已有纸面持仓"
   }
  ],
  "events": [
@@ -536,10 +550,16 @@
    "time": "2026-12-06 14:45 SGT",
    "type": "skipped",
    "text": "信号 #22（做空）已有纸面持仓，按规则跳过"
+  },
+  {
+   "ms": 1796745600000,
+   "time": "2026-12-09 00:00 SGT",
+   "type": "skipped",
+   "text": "信号 #23（做空）已有纸面持仓，按规则跳过"
   }
  ],
  "summary": {
-  "signals": 22,
+  "signals": 23,
   "taken": 8,
   "closed": 7,
   "wins": 4,
@@ -548,28 +568,6 @@
   "open": 1
  },
  "changes": [
-  {
-   "ms": 1792361700000,
-   "time": "2026-10-19 06:15 SGT",
-   "tf": "15M",
-   "from": "bearish",
-   "to": "bullish",
-   "price": 81591.84,
-   "level": 81282.93,
-   "a3": 0,
-   "a5": 0
-  },
-  {
-   "ms": 1792405800000,
-   "time": "2026-10-19 18:30 SGT",
-   "tf": "15M",
-   "from": "bullish",
-   "to": "bearish",
-   "price": 82332.36,
-   "level": 82574.57,
-   "a3": 0,
-   "a5": 0
-  },
   {
    "ms": 1792444500000,
    "time": "2026-10-20 05:15 SGT",
@@ -2197,14 +2195,36 @@
    "level": 47490.63,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1796741100000,
+   "time": "2026-12-08 22:45 SGT",
+   "tf": "15M",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 47077.85,
+   "level": 47258.3,
+   "a3": -1,
+   "a5": 0
+  },
+  {
+   "ms": 1796745600000,
+   "time": "2026-12-09 00:00 SGT",
+   "tf": "1H",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 46371.88,
+   "level": 46550.5,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
   "W": "bearish",
   "D": "bearish",
   "4H": "bearish",
-  "1H": "bullish",
-  "15M": "bullish"
+  "1H": "bearish",
+  "15M": "bearish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2212,10 +2232,10 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": null,
-    "nextId": 7,
+    "open": 7,
+    "nextId": 8,
     "skipped": 16,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2336,23 +2356,38 @@
       "exitPrice": 44859.1,
       "nights": 3,
       "R": 5.61
+     },
+     {
+      "id": 7,
+      "time": "2026-12-09 00:00 SGT",
+      "ms": 1796745600000,
+      "side": "做空",
+      "entry": 46371.88,
+      "stop": 48161.74,
+      "initStop": 48161.74,
+      "target": null,
+      "risk": 1789.86,
+      "spread": 13.91,
+      "best": 46204.96000000001,
+      "day": 20795,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 6,
+     "taken": 7,
      "closed": 6,
      "wins": 3,
      "totalR": 12.2,
      "avgR": 2.03,
-     "open": 0
+     "open": 1
     }
    },
    "noW": {
     "name": "不看周线，目标 3R",
     "open": 9,
     "nextId": 10,
-    "skipped": 14,
-    "prev": 0,
+    "skipped": 15,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2541,10 +2576,10 @@
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": null,
-    "nextId": 8,
+    "open": 8,
+    "nextId": 9,
     "skipped": 16,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2685,15 +2720,30 @@
       "exitPrice": 44859.1,
       "nights": 3,
       "R": 5.61
+     },
+     {
+      "id": 8,
+      "time": "2026-12-09 00:00 SGT",
+      "ms": 1796745600000,
+      "side": "做空",
+      "entry": 46371.88,
+      "stop": 48161.74,
+      "initStop": 48161.74,
+      "target": null,
+      "risk": 1789.86,
+      "spread": 13.91,
+      "best": 46204.96000000001,
+      "day": 20795,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 7,
+     "taken": 8,
      "closed": 7,
      "wins": 4,
      "totalR": 12.32,
      "avgR": 1.76,
-     "open": 0
+     "open": 1
     }
    }
   }

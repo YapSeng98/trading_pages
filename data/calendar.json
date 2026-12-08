@@ -1,7 +1,19 @@
 {
- "updated": "2026-12-06 13:48 SGT",
+ "updated": "2026-12-09 03:42 SGT",
  "source": "ForexFactory weekly calendar (this week only); times in Singapore time",
  "events": [
+  {
+   "ms": 1796740200000,
+   "date": "12月8日",
+   "weekday": "周二",
+   "time": "22:30",
+   "allDay": false,
+   "impact": "medium",
+   "title": "Treasury Sec Bessent Speaks",
+   "zh": "美国财长 Bessent 讲话",
+   "forecast": "",
+   "previous": ""
+  },
   {
    "ms": 1796842800000,
    "date": "12月10日",
