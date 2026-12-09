@@ -1,11 +1,81 @@
 {
- "updated": "2026-12-09 21:34 SGT",
+ "updated": "2026-12-10 02:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price nears $3,800 as Fed decision puts 2027 rates in focus",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZlppenl5UHhaN2sxRGRHeFpDUWpKYmtqY3pUWGlpZnlRcXB4VWMwWGhlbWlQMjhPY0tDUWVSZFRlQ2dhR252TWxheFNQM205d2Y5TV9JNzh6NTY2Wm82WUVhdVkwSkt6NnhtRkZhQXludUJRczF1YWx3U3IxMlhjcTZPS1AwcGpibzRvZi1DM1E3Yk80QVZBUGtyQmd6U3dZOTkwZU0yTGtFdw?oc=5",
+   "ms": 1796839435000,
+   "time": "12/10 02:03"
+  },
+  {
+   "t": "Gold gains as dollar takes a breather, investors await Fed verdict",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
+   "ms": 1796835133000,
+   "time": "12/10 00:52"
+  },
+  {
+   "t": "Two hikes priced in: US Dollar outlook hinges on the Fed’s 2027 rate path",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPczRRN0J2TXdrbnRNYVdRRHItYlFsY3RERHRQWnNkMFNTazV4RlJRMzFrTXQ3SlFybFV4MUNGSjAzWDFxV0MxU2hhSU0xdTdtMEZnX3lHVS1pVTRQcG1sRDVzdWI5NVdIN1AycUE0Z0xUVFliNVNXa01tZHQwU1ZSOXN3VndEdEFEbzJ4ckwtOE1pS1pIV2VUUHJ0U1h3TktBc0RpUUJZa1Jsb3AtbEF6ZTJjQ0w?oc=5",
+   "ms": 1796833329000,
+   "time": "12/10 00:22"
+  },
+  {
+   "t": "Gold climbs toward $3,800 as Fed rate decision takes center stage",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOVQ2NGpHSmpFQWE3dmNQU1FuelRJeXR3MFhPZFNYczZWVHB1LWk2TjBRWXVDalFvLTF3TkVhWEgyT0RSSks3OGNrUG93SXh0dXdzT3RBTVhsTzdlVk5sVFptTzNwZVZtMzVmbk5oRDNQbjAxazdsYmRpV195S2hlMEdkMkpNSGxCeWFJYm1vVGthcjlHampaVE9qVDBYajM5dk1rVWY4V1otdzRhbVE?oc=5",
+   "ms": 1796832071000,
+   "time": "12/10 00:01"
+  },
+  {
+   "t": "Gold price pushes above $3,800 as US existing home sales drops 6.2% in November",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNN25KdG50bVp4SFdSMENRU1NzV1Y0VHBFUk43d2JtM1R4UFF2bWtsclVSOU1BOUpQeEcxSG9Xd0hJdzU4ZFZsVHJCaml2RmJQal9lRXdELUdYOU84V3pnZjQ5UkpLX19lWHRCazhCdlkzOEJmMWJaZ29GZWdEQWlHQ3VPYlJCNlljUXlvbkZ1dDRVMGVScThQQjY4ekU1VVhtMTdkbU1kZnJrWWs3eDNSOHFYT0t3Zw?oc=5",
+   "ms": 1796828503000,
+   "time": "12/09 23:01"
+  },
+  {
+   "t": "Gold price at CAD$5,418/oz after Bank of Canada raises 25 bps, sees stronger growth in early 2028",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYW5wTHcwS3VrTnVrTlNtVWk5Q0RKVGxZX3Y0MFh5SV9hRVJSN21MZGw1ZHJrWklRbGxJVGlTQnRzeURmOHFSVDIxeWtFXzRSVVEtUnhyVzY3dzVGY1BqX29ubEQ3U0tXZk14VDY2bWZPVDJVWW96eXpmSG9aeFFuQ1BFMHZLWElSbFpYWmZPZjg3NzlQR3ptNFM5UTVHWldWMFRBaTlaUEM4RndSZGNnaUtSN0M1cUdscnkw?oc=5",
+   "ms": 1796827512000,
+   "time": "12/09 22:45"
+  },
+  {
+   "t": "US Dollar: Fed hike priced with limited upside – BBH",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQjVBekFqTklLdWNpLTM5akVFNjZyeWpzXzBuU1RFT0ltWjVfT1BnVy1Jem04b3BUWVUyb0JFWWxsZ2JvOTN2WDJsS3dDbDZ0NTFGa2M2SXRyVU1vb2I4M2tzelM3Y2VzVzlpVkwxX3A3Rmh3SlM4VjRsQm1ucG9OYldmMFREY1BWTnNhZ2QwUmF1MUVGZnVN?oc=5",
+   "ms": 1796826912000,
+   "time": "12/09 22:35"
+  },
+  {
+   "t": "Gold: Fed communication shapes CTA risk – TD Securities",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaENYa2hDVk5sTzBuZWZqTkFsVU5HSjJpRXIwcDV0THR0UTNHa0dUaUJ4WXc4STRNNnVxSjNVek1kakZqSkt0a1ZoVmRqemtyRS1vWk5xbFoxUXpaOWk2OWtwb010SGZnLTV6Qlh3OUtER3hlZXRnZURoWjdrUjVhbDcxTG5JWjdCSnlZS3ladDhFZXV0dHk2MjdOSQ?oc=5",
+   "ms": 1796825540000,
+   "time": "12/09 22:12"
+  },
+  {
+   "t": "Current price of gold as of December 9, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9TM3JxMjR6NUNneWVYeXhHTFRTeFJFdWxvVGJidHJIdnRVeDFfM1dzR3V3XzlUN0RCMUtjaGhlY3VMZlpPZHRIMFFiOTQzUnRKUHhma04ybjhuR0h5WVFpT1JWZDFXdDlEaExFLUNn?oc=5",
+   "ms": 1796825280000,
+   "time": "12/09 22:08"
+  },
+  {
+   "t": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa3Z3VWl4Z2c2dkI1SExSX2hzMkx5ZFFwMVNWVEtIZTlfckxVRDJoeFoxNXNxRHZxVG1FV2hmUDFwNFduMDlNeTNSdGIxYndVOU9iTjFERmF6NFUzQnByUGt0Y2h1ZWZmRFdEQ0ZmamtYaGNSZnIwY0dfNkF0MWVUMmxzOEh6clZhUVVQejhrMDhDVFVyS1didzZPWk9UWnB5bTZMdE42VHRSNDhYSm8tLVk3REg2dzhrbE5Z?oc=5",
+   "ms": 1796825035000,
+   "time": "12/09 22:03"
+  },
   {
    "t": "Gold consolidates as markets assess inflation and Fed rate outlook",
    "src": "FXStreet",
@@ -19,13 +89,6 @@
    "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPUlNGNURudXhTYWhiUzVXRXZ5YXVtMFhYVmNiREJRUkgwaGNkVjJNNUE5WG1UMEdPNUszSWtpNkZjZFVMdmR3OWlYeUFxbkxLa1ZsdzBJR1daQUFoNUkxVTJLS3hPRnJsUThMdUZCVHl3Y2hTTnA2aDk2cXNoYllPQWVzbGd1VXlvUTJkV2lvNHU3cVN0Z2xwektPeGlVZjRPRzU1UFVNMUU1U25ZYkpmUEJ3QUpyUFRZY01VU2w0eVp2enYzc25OSzFfbG9qMFd3dVNmbHpER2xCT2tRY2N6UFpEZEFJN1hKSk4xUms3VFVoZ2FWVHBBRWp6Y2trbzVTdXlubVUwQmNxb2c?oc=5",
    "ms": 1796818799000,
    "time": "12/09 20:19"
-  },
-  {
-   "t": "Gold rises as dollar pauses ahead of Fed rate decision",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-   "ms": 1796817506000,
-   "time": "12/09 19:58"
   },
   {
    "t": "Gold Trades in Narrow Range Ahead of Fed Interest-Rate Decision",
@@ -42,74 +105,11 @@
    "time": "12/09 19:26"
   },
   {
-   "t": "Gold gains ground ahead of Fed rate decision, 2027 outlook in focus",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOVQ2NGpHSmpFQWE3dmNQU1FuelRJeXR3MFhPZFNYczZWVHB1LWk2TjBRWXVDalFvLTF3TkVhWEgyT0RSSks3OGNrUG93SXh0dXdzT3RBTVhsTzdlVk5sVFptTzNwZVZtMzVmbk5oRDNQbjAxazdsYmRpV195S2hlMEdkMkpNSGxCeWFJYm1vVGthcjlHampaVE9qVDBYajM5dk1rVWY4V1otdzRhbVE?oc=5",
-   "ms": 1796814882000,
-   "time": "12/09 19:14"
-  },
-  {
    "t": "Gold Signals Weakness, Trading Below Levels Tested in September",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-signals-weakness-trading-below-levels-tested-in-september-200693211",
    "ms": 1796814780000,
    "time": "12/09 19:13"
-  },
-  {
-   "t": "Gold Coils in Bullish Wedge Ahead of Fed",
-   "src": "Investing.com South Africa",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObHItTERxaEhDb3JwTnAxYS1zUlhPd05yQVVwRU9HRmRObUlxX3E3aUNMNjhWbE1MZld0WmxTUXhDRjBhQUtsU0pDaEgyN2tzaXE5eHRXSzdWMWxxZkduQUNEZVV4RFNEMUFhUkN2OFhZQWdiaFlHMGdUeWJrRTBoZEJJNHRBNERxM1dOOQ?oc=5",
-   "ms": 1796814729000,
-   "time": "12/09 19:12"
-  },
-  {
-   "t": "Gold: Analyst says \"I expect medium-term decline to resume\"",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc0c2emJHeVBqaVd2aUtFbm9MWkNKSExyOFhaYzZJclVwcjZlVks2MU13ZDVZQ0haOE44VzMyd2R1MTUwMW45ajcxRkl3MnI2Ty1VZXFhVkN2UXhBMzRKTmhQQXNWZ1UyMXA2eC1JcTdqWk5OQ0kzLW8yNUIta1NKYmduQXl2MUpza28tS2kxVXFxR2xkR1Rfa2pjUExMb1g4Z21HTDNR?oc=5",
-   "ms": 1796812960000,
-   "time": "12/09 18:42"
-  },
-  {
-   "t": "Gold Edges Higher As Yields Dip Ahead Of Fed Decision",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOaVM5ckUxYnhmZUFHUnJJLXZlbEw4RjlkUXVzakYwMzdJMGI4ZnB6cVlYQTZ3M1c0S0NNNUdXdmQ0Zk15TjBmbWg4aGc3RkpoTWhqV2ZzN0x5MEJad0tTQzBfRFBuRnEzMVRpblphNkU1cGN5ZmpYdTdpWnpHWmQyME9sSW9mUQ?oc=5",
-   "ms": 1796811360000,
-   "time": "12/09 18:16"
-  },
-  {
-   "t": "Asian Stocks Face AI Volatility, Fed Rate Test: Markets Wrap",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5",
-   "ms": 1796810083000,
-   "time": "12/09 17:54"
-  },
-  {
-   "t": "US Dollar: Fed projections to steer outlook against Euro - Commerzbank",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSnI3VURHNkZDMkdVSXdFR0FCZ0hLcV9lUU5wQmpoRVBocFVvSFpPS2sySGkxRVFWbmtGY09GUmpWeGdRTzVLVmpRYWNCSnF4b2kzcU9xMndNLXFidEtLb3lCX2loV0tKTlpubFZpdWZhZGN4VmZaMU9yLWVzclE1NDlxbDhkTGRGSUtST1daak1PajI3bnZmZWU3c1JiTVZvQlpsazIxZTF5Q1lDRG13?oc=5",
-   "ms": 1796809709000,
-   "time": "12/09 17:48"
-  },
-  {
-   "t": "Gold Price Forecast: Can Fed Signals Offset Rising US-Iran Tensions?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-price-forecast-can-fed-signals-offset-rising-usiran-tensions-200693199",
-   "ms": 1796809260000,
-   "time": "12/09 17:41"
-  },
-  {
-   "t": "Gold Holds Anticipating Fed’s Decision and Comments",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-holds-anticipating-feds-decision-and-comments-200693195",
-   "ms": 1796806800000,
-   "time": "12/09 17:00"
-  },
-  {
-   "t": "Gold traders await Fed decision before placing directional bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQS2VibUNWdDdFeTFsQ25INDh2UmlJc1ptN3BPQTYxT1J6Y3FFZEdDUnFleERmd3ZqYzhiRDBqUVZ6WEswdXR2bUdoZnduSGQ1REt3NmM3eFo3MFl4MGNRd3MxSExBWXNtRkxQTlo1RXlvZmVxaFo1Y1VwQlIwWW52dVFmRm1Rb1UxeVFDZjRrdW51QTktM0lVODZiZlBCaHNBZV9ZYlV6eUs2d2dCNTE0aDRRVTBtN0o3WWR0Z19YUUlXQ0E?oc=5",
-   "ms": 1796805332000,
-   "time": "12/09 16:35"
   }
  ]
 }
