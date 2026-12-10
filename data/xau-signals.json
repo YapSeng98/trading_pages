@@ -2,8 +2,8 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1796840100000,
- "a3": -1,
+ "lastChecked": 1796868000000,
+ "a3": 0,
  "a5": 0,
  "open": null,
  "nextId": 24,
@@ -577,6 +577,12 @@
    "time": "2026-12-09 23:00 SGT",
    "type": "closed",
    "text": "做空 #22 止损，−1.00R"
+  },
+  {
+   "ms": 1796853600000,
+   "time": "2026-12-10 06:00 SGT",
+   "type": "ended",
+   "text": "三个大周期不再同向"
   }
  ],
  "summary": {
@@ -1743,12 +1749,45 @@
    "level": 3788.38,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1796843700000,
+   "time": "2026-12-10 03:15 SGT",
+   "tf": "15M",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 3723.43,
+   "level": 3769.3,
+   "a3": -1,
+   "a5": 0
+  },
+  {
+   "ms": 1796849100000,
+   "time": "2026-12-10 04:45 SGT",
+   "tf": "15M",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 3825.64,
+   "level": 3816.69,
+   "a3": -1,
+   "a5": 0
+  },
+  {
+   "ms": 1796853600000,
+   "time": "2026-12-10 06:00 SGT",
+   "tf": "4H",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 3831.73,
+   "level": 3801.18,
+   "a3": 0,
+   "a5": 0
   }
  ],
  "trends": {
   "W": "bearish",
   "D": "bearish",
-  "4H": "bearish",
+  "4H": "bullish",
   "1H": "bullish",
   "15M": "bullish"
  },
