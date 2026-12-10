@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 10:10 SGT",
+ "updated": "2026-12-10 15:52 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,18 +7,88 @@
  ],
  "items": [
   {
-   "t": "Gold prices mixed as Fed signals further rate hikes, investors await CPI data By Investing.com",
+   "t": "Gold falls from 3-week high as markets assess Fed decision",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORldfMC1ycDBqODdPN3NQRTZYLVJnenY5YmxJcm1sUTN2aU50blFYUWxpSWRQUldWT0ZEWEJpMEI2eDBRSGxuc3k5NEx4TTFVTVZyNjhURHlaNmxZUjZxdnBUc3ppQ2tGTkpWWVVqNjFia2I4S0dmLWFBS3ZTM0V6QWtpcG92V29QV2lLTFhFZUtYWlJObWRJdXlNN3JCQTBuRmNR?oc=5",
+   "ms": 1796884557000,
+   "time": "12/10 14:35"
+  },
+  {
+   "t": "Gold and Silver Aren’t Done Correcting - My Next Targets Are $3,150 and $36",
    "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUEd0UXQyZjl2bHF2eURoYTE4cGVXbEFNYnZMNHRCVEpMSU1PTTJfaGJwR3FzM2lVTnEzR1NyYk5aREFxT1VOQ2lrd2RaZ1pRbW4yN1hLOEExRkdNM1pvZHRqQUZXZ09LcmFDN0NncUtoUldDUGJVOHV1Nnc1Q1RVcnBJVW5JSUtGVGllY1UwTEJoQ2duYl8wR0RQVHJRZFFiMGx5UVE1aHhnV29wSTBZUXlIY09qUzhZWmFUekVCWV9TWWRET3BVUDBZb29mZw?oc=5",
-   "ms": 1796866429000,
-   "time": "12/10 09:33"
+   "url": "https://www.investing.com/analysis/gold-and-silver-arent-done-correcting--my-next-targets-are-3150-and-36-200693265",
+   "ms": 1796882580000,
+   "time": "12/10 14:03"
+  },
+  {
+   "t": "The Market Is Wounded - Here’s the Gold Price Where I Start Stacking",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/the-market-is-wounded--heres-the-gold-price-where-i-start-stacking-200693264",
+   "ms": 1796882460000,
+   "time": "12/10 14:01"
+  },
+  {
+   "t": "Gold Outlook: Can Prices Hold $3,777 After the Fed’s Hawkish Decision?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-outlook-can-prices-hold-3777-after-the-feds-hawkish-decision-200693263",
+   "ms": 1796882340000,
+   "time": "12/10 13:59"
   },
   {
    "t": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXdONVdHb1JiaFhoc2FORllYVGFmRmpaVTd6YXBqbkVHY19wY3hNQ3NQWS1nb3R0VERkN29TNkJMa0dJcXVUV0lWYXpHMEFfLXdxTlJhWFIyamlldjNVSmFLenhhODJRNkp5OExJREh6QTN4cEVRUHVTVHZ1TVRHb0QwTXc1R3k5c3plSFhYSVdWcmhNaUhTS0daczhKRjdkckZuVVduanRWZDZ0ZVQ3MA?oc=5",
-   "ms": 1796860800000,
-   "time": "12/10 08:00"
+   "ms": 1796881920000,
+   "time": "12/10 13:52"
+  },
+  {
+   "t": "Gold Tests $3,808 VC PMI Pivot After Rejection at $3,881",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-tests-3808-vc-pmi-pivot-after-rejection-at-3881-200693255",
+   "ms": 1796880600000,
+   "time": "12/10 13:30"
+  },
+  {
+   "t": "Gold is heading for its worst year since 2013 with market looking for a bottom",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBjQ3hNd0E5cEFGckUtNzQyOGNiaWFtRjZIa3VYMDJicnZuZ3V4eWxPV29JZmtteHBUcVJpblg3cENaWDBqXzhfQWstLVVEOEh2OTE2Z183RlRFVVo5RjlqLTBXNWFtNnZkUmgwYtIBckFVX3lxTE9Fa0FmakdWVGg2THB1YlBHN0ZkeUpJeXlCVlN1Wk9Ra0QtYmNhNDk3UjZMTFhMa0tRaVMwNHJVQklOQ0RqOUE1R2ZfLThfdzZLQXdING40Q3g1T1BVQTRha2JqcjlXVzBnN2VJamExdVlKUQ?oc=5",
+   "ms": 1796880467000,
+   "time": "12/10 13:27"
+  },
+  {
+   "t": "Gold retreats from three-week top as hawkish Fed and geopolitical risks revive USD demand",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWkgxM1RwVnNTSl82WlFLVTFzVXo0RzdlcUhvVFdlUGFtVE5VVFVsZU1XMTRualFSVDZKUWdMV1NYTzhNcEJCa3Y3WEJleVRWemctMzUwZG1ZaWI5dkNMallZZHR3dERlbUtzRmtNU3pGQllWMWJpVlh1X3ZlblhSLUxmUDJoY3VRWUwxUWNXNDRNSzZIaUtRUHB6TkJQVWRjenhVLTc3Z19xUUs0RGRiLWdEVFFuM2VFbzRPTFFQeGNEdnNObDdKbm1RREc?oc=5",
+   "ms": 1796877028000,
+   "time": "12/10 12:30"
+  },
+  {
+   "t": "Gold Price Forecast: Can US CPI inflation data revive XAU/USD bulls?",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN1lPc3FkbTdHVVFEbzZZWC1IeW5Rd3dscFdsZUZ1WGFqb0VWanZlRFp4X09LSzBsQmhuUjI4NnlGWnIwWDU1WENEa2ZyS3FWT0EwZUpNTk84dDVPU094UW05a1NuWUpQNFJWTmNVZE90bTA0MlNZSWRWVHJJcFh0cEp1MjllX2dKdk85T1cyaGRmUHpjZFZsbk40M2pISmExNnNGdUFLYnM1LWFmanNuNVNyUQ?oc=5",
+   "ms": 1796874114000,
+   "time": "12/10 11:41"
+  },
+  {
+   "t": "Gold prices mixed as Fed signals further rate hikes, investors await CPI data By Investing.com",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUEd0UXQyZjl2bHF2eURoYTE4cGVXbEFNYnZMNHRCVEpMSU1PTTJfaGJwR3FzM2lVTnEzR1NyYk5aREFxT1VOQ2lrd2RaZ1pRbW4yN1hLOEExRkdNM1pvZHRqQUZXZ09LcmFDN0NncUtoUldDUGJVOHV1Nnc1Q1RVcnBJVW5JSUtGVGllY1UwTEJoQ2duYl8wR0RQVHJRZFFiMGx5UVE1aHhnV29wSTBZUXlIY09qUzhZWmFUekVCWV9TWWRET3BVUDBZb29mZw?oc=5",
+   "ms": 1796872408000,
+   "time": "12/10 11:13"
+  },
+  {
+   "t": "Gold and silver rally despite rate hike",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUl9yN09jdFZKdC03VEdDNDNadWRma0pmTXpVc2o5VXJkeEs0cUwwX2VKZ3pGQWh0cy1wV0FPZjdCQ193MzFiaWE0R216ZDdHNFpnNV80TWhtbEE2Vmg3SjlmbTF2ZVNac29tUk82V2lycEdlWWh0Zmw2c3RkZUFtaW9GWXJXazQ?oc=5",
+   "ms": 1796867424000,
+   "time": "12/10 09:50"
+  },
+  {
+   "t": "Gold Market at a Turning Point: Fed Policy Could Shape the Next Major Move",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdC1aNWZVakVXUUM2aFdsUFdPRWlna2Zyd2tqWWxnUG5OX3JBNzBkSkVFTmhNNDBrMzIzY21uUnBudXlMVVl5LU4xcVI1VGpxRktOUVQxdFRaLTg3U1VUMHN4X2lfWXpIWjVrWHdzZjRpWHM3bVYxOXpzc1ZZQ0R0MDlzWDNLbm1hcm1YZTVZVEV3bEVGcmRRMVhzS3FKTnJKejlIU2pGT2hnMTlTUkpnREJkN01yTDFIc0E?oc=5",
+   "ms": 1796860991000,
+   "time": "12/10 08:03"
   },
   {
    "t": "Gold rebounds above $3,800 despite Fed rate hike, US CPI inflation data in focus",
@@ -40,76 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUE9wS19OTDQwQV8yUWJVXzlqdzBHdF85QjE0MGJQZDlJeFd2MVFKS0gtR25IeFJLVU14TlBYNFhKTHEwTFU1X09LMnozN2RQTlhDUFhTTGpXalZNZm5iamVmOWl1MjdoQzk5V3dkaG9FLWhac0lTZkdzSHNMUHRwX3l4N0RycTk3UmQ1V1NST3BLdk5mN2JiVkRaX1M5WlktRXRnVzBaSnJ3eFZQc1FGajZtdHk?oc=5",
    "ms": 1796851851000,
    "time": "12/10 05:30"
-  },
-  {
-   "t": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-   "ms": 1796851787000,
-   "time": "12/10 05:29"
-  },
-  {
-   "t": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis' Gijsels",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc01xVGVpMFlUR0VkeGVvWFQwcVJpSEE0eElwWXZzQ0J1Q3NWZ2xxTnB1eFhwNHE4OW1Ud1k2dDVsbGI0MGN0RUI0bGRKVFhteTBVTVhSQ1ZkZmloQlk2eGU2cnU2X3pzODVYVzd1RmpRNk5LTlhMOGgtOXY4R1lEb014Vm9vNU9GdkIyd05fZFhBUHMwV00tUjJEa0JtN2J2ekt4aG1nVmRnNHRGV3daTkRLU21qMlVh?oc=5",
-   "ms": 1796851668000,
-   "time": "12/10 05:27"
-  },
-  {
-   "t": "Options Action: Gold options bugs buy the dip",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOU43eXp4QXFkNGFTX3VsUmFBdmFwb3RqdExJcGVWWTQ0ZHM3enZqXzE2b1QtTVRwZ2NyNnhEVk56Y3NCa3d4VUNZOG1TbzEtZFdqdXBKQmZLMTg1emVINTZiOEZGVmlqcU9leVp4M0JjZlJMSHlHS3hwcXgzUVlCM0owSWRlRG5seVE2RkxNRUI?oc=5",
-   "ms": 1796850216000,
-   "time": "12/10 05:03"
-  },
-  {
-   "t": "‘Behind the curve? That's not our judgment… We consider the economy strong’ – Fed Chair Warsh",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRVdYTWlmdTlTNTFhakVXdTEybjVaaXlfU3hNNGNDOUhyVXM4aWpidDFRU09pUzd6NjRhNmhaQVdnWDE3S0Y1MGpoMFlDSHdmbWJHVGl5dzVBMDBvWnlCX0phUVdVdzVOeTlPODdSQVlUbU0zSXUtZE5yMDFQME1Kb3lIMkttalhYZUw2S2hGb2ZwOWFuQi1PTEpyUHBQOE5rQkVQQzNkS0FsRC1QTk9GSDVnTFhPZFlfUkE?oc=5",
-   "ms": 1796850181000,
-   "time": "12/10 05:03"
-  },
-  {
-   "t": "Fed recap: A strong economy gives the Fed room to keep fighting inflation",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSXZLaHFySmozTTZuZm5NUDdia1hxWUt4N3hPazJQUHlWd01yaUhRb3hUeG1BQmtqVzJ0YTVpRWFSakFzMERLaS0xd1A3WXZNZDFjWGYteFc5S2l6NmhuamFCai1HbkxEYmFxYjc1bkU2UlpTV1VkOVExMEV4eGw4d0ZXRkNpN2UxTlBGeWgxcDFnMFR5UjlwQm8tc19DS1o3d05fUHNITXFxLWhHNUZNNUl3cVAzeFJXYUE4?oc=5",
-   "ms": 1796848030000,
-   "time": "12/10 04:27"
-  },
-  {
-   "t": "Gold reverses losses as Warsh sees tighter financial conditions",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOX2xxTUVqRUVuYU9NM2tfdDl1RGhmNDIzWkFvTGM4VEJWQlNvcTd6YzJQbElDLWlWSWM5MkgtcUFrODdUdnMyUi1rQjJOMFlMcDhDcWh0Q2pfZkRRN3VLQzRBSVBHaTFKY3JXTUdTRk9nLVUwanB0X1pJUkY3QmhXSzdkUGFnZW5ROF9MSFltWnBxQ2w4cElEZTZSU2xVWlY4YktUeFlLamN4QQ?oc=5",
-   "ms": 1796848022000,
-   "time": "12/10 04:27"
-  },
-  {
-   "t": "Gold slides as Fed rate hike and outlook for further tightening hit bullion",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOam43YmdaUnJjLUJET0t6WklRS1hDSnlyX2JqVDFVcGduYkwzTTJWVTFYMmNwalhCdzA2eGxRNHVJelczMmRFSDVDUDZrMGRVcUZ1TExETF9VWFY4REQwQWFaRVFGQXFwX2VHY1BZQ2ZZTnVMZVJFZGpRZWFhZl91eVdScUpkc3lrVlFVak5Oa0RXXzNNeWpKb1hFd1VJRElxejgwZlJ6Q3lISk9YUGxXZ0dpZm9DTmdZd1ZBSG9ZUU82MnBMOUdB?oc=5",
-   "ms": 1796847062000,
-   "time": "12/10 04:11"
-  },
-  {
-   "t": "Gold price slips as Fed signals more rate hikes ahead in 2027",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-slips-as-fed-signals-more-rate-hikes-ahead-in-2027/",
-   "ms": 1796846718000,
-   "time": "12/10 04:05"
-  },
-  {
-   "t": "The Fed raised interest rates for the second time this year. Here's what it could mean for your credit card debt",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUmN4b29mTDlnN3JGS3Jzc2YyT2ZJUFB4ZnhWLTNaekdJSDE1WllSbmZwb0tiWEpsZzhUOFJ2OUQ5UkpIaEpZM0lXYnhsYVljMjM3ZE1oaGZId2dPWTVTNWZ5UDFGcl9UTGRhZlQ3VjExN0FyTmNmLVlXTmN4RDRJOTB2VGxKclZweXJz0gGQAUFVX3lxTFBlNGVPdGxmNXVPZmc0bDRqTVJRa285VXBIT3VtbkdHbF94VUpnc095SGx5YnZKWnBva3h0ZmIxX3Y3bjFnZE1sbnVsUkVtMGptOWcydjYxOTE5UUcyb0FKZTdMa216a3VRRndXVlM2bFRvY2pkWFZXNGtjelJEMC1WbWg3Tm0zMmVfUzBjbTdIVw?oc=5",
-   "ms": 1796844083000,
-   "time": "12/10 03:21"
-  },
-  {
-   "t": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
-   "ms": 1796843483000,
-   "time": "12/10 03:11"
   }
  ]
 }
