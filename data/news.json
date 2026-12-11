@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 10:10 SGT",
+ "updated": "2026-12-12 01:04 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,109 +7,109 @@
  ],
  "items": [
   {
-   "t": "Gold prices extend losses as sticky U.S. inflation strengthens Fed hike bets",
+   "t": "Gold’s Near-Term Outlook Hinges on the Senate’s Efforts to Avert a Shutdown",
    "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQOVhsa1RHZDVtdEs1bG5RNGFXREozQnVxTmRCUVUxUncyYkcwVDZHMC0tQi1HWE1kaXVWdDRIQVdwTTFueW5EMTloa2RvSTZBOXBEMmhkcjV4UGxHa2FrUnZHTlE1YWJLSjVrcUJoTXBKUDZ1cU1qQzFNV2gzVU9QTXA5UVducThpalZXempXZjliSkwwOGdEYmpqUXFQYkl5NGtSemNndVBiVUxYMEg4WXFTRi1yem1GRmgzNUFCZFo3RHdoOUc2T2k1TQ?oc=5",
-   "ms": 1796950765000,
-   "time": "12/11 08:59"
+   "url": "https://www.investing.com/analysis/golds-nearterm-outlook-hinges-on-the-senates-efforts-to-avert-a-shutdown-200693413",
+   "ms": 1797005700000,
+   "time": "12/12 00:15"
+  },
+  {
+   "t": "The price of gold today, Dec. 11, 2026 — and the best places to buy",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9MTElWazREM0J2QmhIM2thZnY5THJsLVVWVTNhX1JYZ0NRSkp6dFRKaHdIOWpXWEdveXd5SjRMOTloWmRaNndqVEZRd3hPVlZWdEw4cDc4UXJlZ01yM3V1WDhfRlFGSEhWb2JuaTZkd01sd9IBd0FVX3lxTE0yaVVRaFJWMnpGTmdKaVVEaTBvUU1XTUZOLVVGalNObHNCQnBqcUlBSHE4ZkdUVkxOTWpMQWg3RlBvWl9RV0FMRGdIZkJiTGNuZHNSbGQ0TnVOQ0wyeExCcWlfdzl1bEVhZ3VvUlhtcGRNeWFxNXNJ?oc=5",
+   "ms": 1797004462000,
+   "time": "12/11 23:54"
+  },
+  {
+   "t": "Gold forecast: Will a hawkish Fed keep a lid on gains?",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSkJET2VKVWFZc0lWOUNxU0M0MVVFV2xZQXdOSTk5a2dnTmo5OXlpamIzX3pRZndFNmZTSHNnZHFXY0pUQWVfZS0xSDlESWRNTkltbzZBZFNxNjJOelpfeHNhYkRzRnNtRGhjZjFTZG1sVDNaVlRYaXQ0OWNZUWFxdHZrRHA3UVItblFCcHFTaTg0b3JYb3pJbWpLbnAzOXFPeHg5cjhnU1ZFRDhZc3g2NlFBSHplZw?oc=5",
+   "ms": 1797001528000,
+   "time": "12/11 23:05"
+  },
+  {
+   "t": "London’s gold standards gain foothold in Hong Kong’s new trading hub",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/londons-gold-standards-gain-foothold-in-hong-kongs-new-trading-hub/",
+   "ms": 1797000823000,
+   "time": "12/11 22:53"
+  },
+  {
+   "t": "Lower gold prices boost Indian demand; activity remains muted in other hubs",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/lower-gold-prices-boost-indian-demand-activity-remains-muted-in-other-hubs/",
+   "ms": 1796999997000,
+   "time": "12/11 22:39"
+  },
+  {
+   "t": "Gold rebounds as dollar, Treasury yields retreat, on track for weekly loss",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
+   "ms": 1796999936000,
+   "time": "12/11 22:38"
+  },
+  {
+   "t": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZUpuZUUzeDI2YWRiT1p2SlZ5Y1RZNXdQQ1J4WkR6YXJBR3Y2OE5IM2FEWUptM0JSdjJzWlRjd2k2d2M5dWIyRGhRV0tMdnllZGZVTlM2SzJ0VmRMdFBNVXNnSFczR0N1LTl0RVZSSmhGa0JLcGpqNFhqVnA5ZHhPNnJTMGtMSVJUakZ3dG9WUkQ3X2EwMEoxcTZPd1ZtdzZYWXhTdDUzS1RoYmpmdm9SQXdvQjdBdTVzd18xdA?oc=5",
+   "ms": 1796998706000,
+   "time": "12/11 22:18"
+  },
+  {
+   "t": "Gold holds above $3,700 but remains on track for a weekly loss",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOS20zMHdmb09UcU5LVkJ6NWR0azQ1bXNkNDhSVjlMVXR3VEdXcEVTOTFLQm9SaW5wVDVHdlVReXc0N01aS2ZTRGE5V1dvM0dWUFpOR2Vta1lsWVFUYjZocTZzUEhVeFlyOVk2Z3RlQzdxN3VBZkhCbkZTb2NDMHEyYUk4QUpIYlhNeE51SmFYcjU3aGFWY2c3TGstN01PYUsyelQ0UUZOMXJuanU3SlgxcTU0WEV6QUVuX212TEt4OVRSQjQ?oc=5",
+   "ms": 1796997662000,
+   "time": "12/11 22:01"
+  },
+  {
+   "t": "Current price of gold as of December 11, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZbXZrOUxBVmluWnJVdm40X0lManhRdFVZTS0zWk9SNHQ3ZXBmOV9TZ3RkRTlYXzk3dkpRZDlBclVOUnhXMkp1bGhraHVsb1c3RVVVQ2hzeGtJNlVWYUlXNzE3d3B4LTkyd2JOX0Nn?oc=5",
+   "ms": 1796997540000,
+   "time": "12/11 21:59"
   },
   {
    "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
-   "ms": 1796949900000,
-   "time": "12/11 08:45"
+   "ms": 1796997506000,
+   "time": "12/11 21:58"
   },
   {
-   "t": "Fed rate hikes and Gold’s conventional wisdom [Video]",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQWRqRXhtX1dWVTJra3FTS1FoR0dxeHNjdXptSUk1X1JNUXJSNDlqUzZld1Bzc0tKWm1SZHM2T3Bqd0ZLeEJXZ2lEMmxkakx3Q3NFd3NCWUlpbHZNQkJpYVdnMzhJczBfV2owbGZpc1BmWWRtZVY1Y0QzQ21sU1JtQnZUNHhlWW1jcmpFaDRHTlJpUDFtMXF3N3c1ejlIZw?oc=5",
-   "ms": 1796945709000,
-   "time": "12/11 07:35"
-  },
-  {
-   "t": "Gold tumbles below $3,700 as Fed raises rates and signals more increases next year",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVUkyeVJnQXpZZDBYNzNpa2cwclBHT0k2b0hET19udU85LTRtV3l5NEx1bHp6R205cFdIUWdiZnptSGFqMXIzRDViQWlaMTVIcnY0Zmw3NDdLRFItOVF4S3NUb25TOUYwSmVBSlpfZERNUDlWM1dtNm1HcmRXcVJEb0dHeDNhQ0hZY1pDRl9CRng4S2dXSjExbm91czNPeFNkZk5YMjN6Wmw5eFRSWnFNbVp5OU1Ca2lsOUVYWGY3WXF5QQ?oc=5",
-   "ms": 1796944842000,
-   "time": "12/11 07:20"
-  },
-  {
-   "t": "Gold price to stay rangebound in 2027: report",
-   "src": "mining.com",
-   "url": "https://www.mining.com/gold-price-to-stay-rangebound-in-2027-report/",
-   "ms": 1796941908000,
-   "time": "12/11 06:31"
-  },
-  {
-   "t": "Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff – Kitco PM Report",
+   "t": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report",
    "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPd2QzcGo5ZG9pZHVUeFc0aUpXN2Y0dzJnTnFWallJaUk3bGlsTmJpWTByanpFSDdZaE5jVkYzS2hfcHlvNm1YbmRST05xQ2xwdGNKNE94UEttOG15SGN0eDRjc0NmdlJlamVlbTBiM1VmUS0tUzhEb19iSy1JOEl0LTZYNjVGdnJnbGMwTDl6YmFZRGQzdDJJa1JvWW5TV0FORW5uQ3FUVmQxSHMteEtUYk02Ry05VGM?oc=5",
-   "ms": 1796941099000,
-   "time": "12/11 06:18"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeFlJd1AwdG5rUWJWb2xONGVzLU02Wi1wZnJ5SlFJbVEzWlE5bzJwTlRlV0U5Rm5fUmFjLW45RFdocm9QWlc1eXBCY0hFTzYteTlwbHlHcjZ0X0dnQ3p1QkNrV093clpZRkVxUTk5LUxYOXJyTTEzcHYtc05ZeFlkaUs0LTI4Z3Y2aXZjaUptdlBwVFVSMmdoZTZvaGRVMG42c0JVMjFkYkRZeUNkNEdNa1ppbVZVZFFV?oc=5",
+   "ms": 1796997080000,
+   "time": "12/11 21:51"
   },
   {
-   "t": "Gold’s Immunity to Cyberattacks Is Becoming a Strategic Advantage",
+   "t": "Texas Buys $500 Million of Gold Bars With Rainy Day Fund",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOU1BXaVRIUVQ5TDg4THQxRTFaZWdmNlZzZ0w2Zmp3ZVVpaVpOTm5icjlhZmxzdlRRdUJSRnJmLU1oSjRJOHBXQU1OaHBBdElTSFkycWRBYjFTdGlsRGpTcTU1UzhsVGIwMWN5aTVTOEVlOUFSYUxTbk92SFVZd3NWTThSMjdrSDBBeTZMTV92MEJGUU1wSG1HRWt3RnpOa1VfMW9jcC1DNlQzZw?oc=5",
+   "ms": 1796997064000,
+   "time": "12/11 21:51"
+  },
+  {
+   "t": "XAU/USD price outlook: Gold Spot /US Dollar rebounds from 100% Arc – Potential decline toward 3,575",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQkVBS29sSkVtRm1RUTBHTGpmWnNfTGZTMnJiN3VFOTlwUE9NSjhIQmlBUWxNeFZZSnhfbHVfZVRiMnd1djhPMVlvdmgxTnhnMEI2TVNXalhNS3B6QWZIdGMyWEdVdTJhZmdxOVpEZGo3N1dXeWU1amRsMVh5bnBPdWlVQzlYWlFYazZJRXZlMXVsNFFXQTMzWXBDMkhDX1RTSDhCSmJ4Q3FnSWl6MkRHOFZRNFU4eDN2NG1nbGtYOUZQOW8zMzVZaWFCMlJWQk5zV2s2Nl9jazI?oc=5",
+   "ms": 1796996369000,
+   "time": "12/11 21:39"
+  },
+  {
+   "t": "Oil’s Bearish Outlook Deepens as Gulf Exports Adapt to Hormuz Disruptions",
    "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-immunity-to-cyberattacks-is-becoming-a-strategic-advantage-200693348",
-   "ms": 1796937000000,
-   "time": "12/11 05:10"
+   "url": "https://www.investing.com/analysis/oils-bearish-outlook-deepens-as-gulf-exports-adapt-to-hormuz-disruptions-200693400",
+   "ms": 1796994000000,
+   "time": "12/11 21:00"
   },
   {
-   "t": "Gold’s 33% Drawdown Raises Questions Over the Sustainability of Its Recovery",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-33-drawdown-raises-questions-over-the-sustainability-of-its-recovery-200693347",
-   "ms": 1796936700000,
-   "time": "12/11 05:05"
-  },
-  {
-   "t": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXdONVdHb1JiaFhoc2FORllYVGFmRmpaVTd6YXBqbkVHY19wY3hNQ3NQWS1nb3R0VERkN29TNkJMa0dJcXVUV0lWYXpHMEFfLXdxTlJhWFIyamlldjNVSmFLenhhODJRNkp5OExJREh6QTN4cEVRUHVTVHZ1TVRHb0QwTXc1R3k5c3plSFhYSVdWcmhNaUhTS0daczhKRjdkckZuVVduanRWZDZ0ZVQ3MA?oc=5",
-   "ms": 1796935115000,
-   "time": "12/11 04:38"
-  },
-  {
-   "t": "Central Banks Continue to Buy Gold in 2026. Should Your Retirement Account Follow?",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAtSjVIeFY4MU96bE1mRndWN0hzam5RZkJZWVNrRzMzMmFsVEd0R3ZOYlNkZHhBM1FZV094UHJ6TXdqaFVvdWw2WG5iX1M5Szl2ZlBGNHhNUVVFM0g0SGdoNkxpckhHclZpbzRqM0piWkV5U2pYQ0NZ?oc=5",
-   "ms": 1796934540000,
-   "time": "12/11 04:29"
-  },
-  {
-   "t": "The dollar and gold face a crucial test at the close",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeWlhd2tOdGx0VE9ZZGk3Tk1FNmx0dzc1b0FRRVNYUFBWUHVNSjhnWmIxODRBRXBpd0kwc0FBa3hpdm9xMHZUdVNPbkhBVll2TnBiek85VmR2a2ZQOEp5eHpMRzRvNWFxYjZEUGx3bEJsSkFCV0E5dVlxUUtzVXAxVUtxT0VCSWs?oc=5",
-   "ms": 1796933768000,
-   "time": "12/11 04:16"
-  },
-  {
-   "t": "Metal or Miners? Why Gold Stocks Have Outrun the Gold They Dig Up",
+   "t": "Gold price today, Friday, December 11, 2026: Gold prices fall hard at open as rate increase makes presence felt across markets",
    "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZl9keEdVUm5uRXdva0NPcDljb05GbmZ2ZUp0WGh1aXJKU1dZMzZnTVI3THhDamFKZFFNeE9WMEF3MGVQQ0xtNXlOX1pkZmhFajFqZ2xsbVB1NWczM3cxNDhRLV93NFFCWkJCWV9YSEh1OXozZVN4ZmRjQTdxcE5SZnVjN2RoQmF4SjFQV0pNRVRnd1B3RkNobjdueWtDZFk?oc=5",
-   "ms": 1796931720000,
-   "time": "12/11 03:42"
-  },
-  {
-   "t": "Gold still looks resilient as some fear the Fed’s hyperfocus on inflation is a mistake",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPOHlxVGYyZXBnd2p1YXNRYmhjVEttXzBVTVN5YnBuSG5FNy12bVhvZ080TmhNM3dhUnJVRVNuWU45Qnh5WTV3R3NOTHMyWWk0N19aNWVlemRsaWJmU3VraER6bmx5MHVGaUlaUmZoR19JUnNyUG1RQ2U2dGhEMk5BNFdtRkxiOENyM2lYWEoyaXdVeVlJQzJoS1dBQ3lKN2lJM3dqbE45ZWt2QllaczFLSHp1dnVoc1E?oc=5",
-   "ms": 1796931056000,
-   "time": "12/11 03:30"
-  },
-  {
-   "t": "Gold set for biggest intraday drop in over one month as Fed outlook weighs",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORldfMC1ycDBqODdPN3NQRTZYLVJnenY5YmxJcm1sUTN2aU50blFYUWxpSWRQUldWT0ZEWEJpMEI2eDBRSGxuc3k5NEx4TTFVTVZyNjhURHlaNmxZUjZxdnBUc3ppQ2tGTkpWWVVqNjFia2I4S0dmLWFBS3ZTM0V6QWtpcG92V29QV2lLTFhFZUtYWlJObWRJdXlNN3JCQTBuRmNR?oc=5",
-   "ms": 1796930791000,
-   "time": "12/11 03:26"
-  },
-  {
-   "t": "Gold plunges as hawkish Fed propels US Dollar higher",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcFpGN0czUEtRRTkwc1VpN2NraDFFWTBFc1Zxel93UTJYOTJBUUhULVQwODZ5eU9ndGJWR3NtNk4yUTZzWGdzSDJuSl9sblRlYktacnNqdFFzbFFOaS0xc1F1Yk81UzBTYnYyS3VFQUNFWS1mZWxfU1lDa1lxMUwzdHpZakNZZjNIZ2hMekZMUUd3YVFkUGp6b2YzZw?oc=5",
-   "ms": 1796928765000,
-   "time": "12/11 02:52"
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPcEktanJ3ZDRHc2RVUmxaT0tENkZ4cVJOa1JOQ3VpaWp3dEp6VGdabjdhTDZSUFh2RlFGSGZobHp3czdCa013a09qSWZQYnQ0eV9yaTVpVE9CU3dWM285SzNXbk13SVRaTTRYYnVEb1U3Q1g2TEhqTHVVeWNlWWc0T0NraFNUd0VocVhIaENwNTZaREhsYWRMUm0yTWtOZEs1QUNKaEFXQ1ZhaGtvbDFxOTR2R0RyRktWeGNFRVNNZXA3enpnWEtwbzE1NS1uN0xGZXlEbFdFWjVDREVvU2xSUW93ZTVoYWpmTzZ2UEdRZXoyWDVTUk1CcmlBeVMydGRMTFpqZTVHWUhmUXlOajJEX3o0MkhqV0tZQmdfY0xoSkZ5UWFp?oc=5",
+   "ms": 1796991866000,
+   "time": "12/11 20:24"
   }
  ]
 }
