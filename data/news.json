@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-12 16:48 SGT",
+ "updated": "2026-12-12 22:51 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold and Silver Hit Downside Targets: What Comes Next?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-silver-hit-downside-targets-what-comes-next-200693429",
+   "ms": 1797068400000,
+   "time": "12/12 17:40"
+  },
   {
    "t": "Gold holds the line while silver suffers chart damage",
    "src": "Kitco",
@@ -28,13 +35,6 @@
    "time": "12/12 08:06"
   },
   {
-   "t": "‘I Put $50,000 Into Gold in 2019. It Hit $173,500 in January and Fell to $118,300 This Week,’ Says a 71-Year-Old Retiree Weighing Whether to Sell",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSTRkMGxaSE14MjRJQ3NGaVBnOUFJVlI0cWlFLWlTcTVmVWNRa25reVZkNVN1WjdOODhUcFZmVXpVR2M3ZFJ6ZXF1NTBubHRlTS1UMlJNVmlnVVNFaFQtVHFXd2syLVRQTlh3SS12YlA0aVNreEQ4TmJKbzBHdlo4bFBpT3lvMGhPS1BOWkdsMGZaNVcy?oc=5",
-   "ms": 1797032460000,
-   "time": "12/12 07:41"
-  },
-  {
    "t": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZS1IRlZhQVpqbFNDenBfX1YwVE1jVDhFRkgtaWx4SHlGWHcxU21VbWlsX1FvblU1QkhGcUZ0R2hHQllwRkpMZkttR1psTFJUT1I5bDZTYXVzb3ZIeGRSaVREUEdEZFdQU2lLMkFPSkFNcmpPN19UeVNleEZDVzJmWFhqajhiTFZWWDU1Um0xcU9tZmlGUVEyQVJqRGdENmV4VHQ5OWRaU0V3UTlyUUtIRzJiYktBR092dzNr?oc=5",
@@ -43,7 +43,7 @@
   },
   {
    "t": "Gold Reserve Sues Abu Dhabi Royal’s Firm Over Venezuela Mine",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMjJ0RlloVF92ajluSktrTUUwRktpWU95b3ZEQ3dta2xpMTl1OHpLLTNFeWJ3dDBjQjAzcGsyMlBMM3F5THprV2laSVpCOXY2dG9GUzYzeXlwMzdpXzVfNzlVR3JmZUpJUnVMMGR6ODVvcFhlcVhwSEdYdDRHXzRSajQ5Q2dzd2VudERUSndpd2c1SHEzb3FNR2JwdWdJZjVnWS1kMGRpX2pHWXVfd3R1Yw?oc=5",
    "ms": 1797028253000,
    "time": "12/12 06:30"
@@ -57,7 +57,7 @@
   },
   {
    "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
    "ms": 1797022482000,
    "time": "12/12 04:54"
@@ -68,13 +68,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdXFiZ2lfVF90dW9oRnF4S3JxVXY4OEpsSnU5VlNCTk04bFkyYm5EdUNRU0NSZXRveFRqT2xSekNNTDB6R3dHb2hsUXRva0w5TEFVS0RVTkV3Tjd2MnNvMmhkRlpLZGxTeUc0dGZOMWtyVFJmNFQ0bkJBTTBIbTlWZVhpZGJvTmpYbFJIN2FCR0pBQ216bGNQdWt5WnA2akNPSFo2NlNNR1NmZHJhTjN4dHptY2hwYThvN1dR?oc=5",
    "ms": 1797021450000,
    "time": "12/12 04:37"
-  },
-  {
-   "t": "Gold and US Dollar: What Historical December Trends Reveal",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcjJRSG9sS2NqV0FFcUdLRUFxNmdPMTdWdUlJd3lWOGJsdnJ5OTZZRHhXNUVqU2hTRWRlQ2QyMWRhWWZkb3hEQmMtdFNwc2FKNThjaWZfbGdQd1ZYVFdLdWd3eEJZNWkwdDJXZ3J3d2xZR0I2M1pRZUF5RGhOVzduMEJQRkVmYzFxVDl0WmFicy1pRk5ZMXg3bDhIbDZ0dkRHcEo3RQ?oc=5",
-   "ms": 1797017953000,
-   "time": "12/12 03:39"
   },
   {
    "t": "Gold price rebounds as dollar, Treasury yields retreat; on track for weekly loss",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZW9ib0pkUEsxaExFX2t5X2lpTWVrcmVqOE5VeXRIRkNJVVhpNk5DT0xrUmZvTFkydldCMXQ2WXhsbXQtczBFYUNhdEY5eWE4eHVJVFVydEZuT1VkUFg0akhUcG9wMkg5NnQ1bHY0dVQ0SUJmaE50LXktaTh2elMtWXFabTlIbERld051TWZiRFpGeUlmYnZ2eDg3MA?oc=5",
    "ms": 1797010873000,
    "time": "12/12 01:41"
+  },
+  {
+   "t": "Fed’s Barkin says businesses are determined to pass along broad price pressure",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSS0xNm5yVjBzMUdjNTl5SnJNUU03LWM2NXByOUk4bHVLOVFXSmdodnVsaFVPWnlzcGZPNlhuRDlxMEVDeEUyb0U0ejZXNFlSZlFCV3A1T3B3WmNkeFJwdjh2ZGpqZlRnR1NOSk1DZzI2QUdLcWxKSXZHWnF2ZXlHaEM2WmFlOUFMWEx2UlJKMXpSeWJlcjlNanhZWFN2OUFhZzFwUlZCQXRhU2VyXzBPaWNkOWl1YzJYSlozVVVB?oc=5",
+   "ms": 1797007935000,
+   "time": "12/12 00:52"
   }
  ]
 }
