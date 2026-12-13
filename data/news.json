@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 10:11 SGT",
+ "updated": "2026-12-13 15:35 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -14,11 +14,32 @@
    "time": "12/13 03:01"
   },
   {
+   "t": "Videos",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmlVWlNySDV0NExac2JvcWZnUW9jVFNydjhfcnVQcG1BTUVEaklJR29mbkx0S0RzcDN2dnNFNThNRlJuaUMtYVhwM0VrS00zQnZGV3VWNlFLVDZmV01DOHItazhnVXpuUEJ3a0Z0UGVyQnBCR08td3c2NzdwYzc0VEhQb2N6d3BJTlVMUlljaW1DTm1YSnhCZS15YXR4NXc1UGFhTXFVUV9wZw?oc=5",
+   "ms": 1797070981000,
+   "time": "12/12 18:23"
+  },
+  {
    "t": "Gold and Silver Hit Downside Targets: What Comes Next?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-silver-hit-downside-targets-what-comes-next-200693429",
    "ms": 1797068400000,
    "time": "12/12 17:40"
+  },
+  {
+   "t": "Gold and US Dollar: What Historical December Trends Reveal",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcjJRSG9sS2NqV0FFcUdLRUFxNmdPMTdWdUlJd3lWOGJsdnJ5OTZZRHhXNUVqU2hTRWRlQ2QyMWRhWWZkb3hEQmMtdFNwc2FKNThjaWZfbGdQd1ZYVFdLdWd3eEJZNWkwdDJXZ3J3d2xZR0I2M1pRZUF5RGhOVzduMEJQRkVmYzFxVDl0WmFicy1pRk5ZMXg3bDhIbDZ0dkRHcEo3RQ?oc=5",
+   "ms": 1797047849000,
+   "time": "12/12 11:57"
+  },
+  {
+   "t": "META_TITLE_QUOTE",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9LRXk3WmZ5Y1MwZVR2TUhJNEJYakk2Z3ZPbHkyWklVNkdJTnB3bjBpb0ctRzhrUzNhUmstaFJfUkJ0SVZ3VmRGTVJGS3F3aG95?oc=5",
+   "ms": 1797045343000,
+   "time": "12/12 11:15"
   },
   {
    "t": "Gold holds the line while silver suffers chart damage",
@@ -31,8 +52,8 @@
    "t": "Gold Reserve alleges US pressure in $1.2 billion suit over Venezuela mining deal",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZXR0WFVVMG80b2JBNkJod2FhQjMyYzdzMEpBcGM1VGg4ZXNvVHNCWUo2VWwxRlM5OXV3UXd2WE1yVVNCVGZzVkw0aDRtZUtkUlJPWTY3NmFILV9Vc21kd0ctSEduWlZIY0FmSDJPdnZBektrNmNzQm80RmVaR21QT0dsSkdpMnN5eExocEtoNldrMnNTbTZCcE5lTWd5dHZxM21WWnJNTmJPMUVIcS15QmFEd0xPd0lvVlpsNDd6SC1xLTFvY0dr?oc=5",
-   "ms": 1797034200000,
-   "time": "12/12 08:10"
+   "ms": 1797034497000,
+   "time": "12/12 08:14"
   },
   {
    "t": "Gold Reserve files Texas suit against three IHC units",
@@ -64,7 +85,7 @@
   },
   {
    "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
    "ms": 1797022482000,
    "time": "12/12 04:54"
@@ -75,41 +96,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdXFiZ2lfVF90dW9oRnF4S3JxVXY4OEpsSnU5VlNCTk04bFkyYm5EdUNRU0NSZXRveFRqT2xSekNNTDB6R3dHb2hsUXRva0w5TEFVS0RVTkV3Tjd2MnNvMmhkRlpLZGxTeUc0dGZOMWtyVFJmNFQ0bkJBTTBIbTlWZVhpZGJvTmpYbFJIN2FCR0pBQ216bGNQdWt5WnA2akNPSFo2NlNNR1NmZHJhTjN4dHptY2hwYThvN1dR?oc=5",
    "ms": 1797021450000,
    "time": "12/12 04:37"
-  },
-  {
-   "t": "Gold and US Dollar: What Historical December Trends Reveal",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcjJRSG9sS2NqV0FFcUdLRUFxNmdPMTdWdUlJd3lWOGJsdnJ5OTZZRHhXNUVqU2hTRWRlQ2QyMWRhWWZkb3hEQmMtdFNwc2FKNThjaWZfbGdQd1ZYVFdLdWd3eEJZNWkwdDJXZ3J3d2xZR0I2M1pRZUF5RGhOVzduMEJQRkVmYzFxVDl0WmFicy1pRk5ZMXg3bDhIbDZ0dkRHcEo3RQ?oc=5",
-   "ms": 1797017953000,
-   "time": "12/12 03:39"
-  },
-  {
-   "t": "Gold price rebounds as dollar, Treasury yields retreat; on track for weekly loss",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-rebounds-as-dollar-treasury-yields-retreat-on-track-for-weekly-loss/",
-   "ms": 1797017573000,
-   "time": "12/12 03:32"
-  },
-  {
-   "t": "Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
-   "ms": 1797016323000,
-   "time": "12/12 03:12"
-  },
-  {
-   "t": "Gold Roughly Flat As Investors Assess Fed's Rate Hike Projections",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNU3RubC1pTXZ0ZnI4QkMtN1B3cGJ4UWcyOGoxOGNYQWpNb1I2RWxaeTJtZ0pqUlVxUnA4LWZWLVVFZHlBdjdUOFpRSjB3bWY2d0NPNFl1bTNNZDZqbUh1VFgyTHh0RC01ZmZJbDNkbm16ZkdOZ2tfM1gtYUZOYTJfSGlyT20zTmhROE0xMUp0VUFqSkttT0tFcA?oc=5",
-   "ms": 1797014100000,
-   "time": "12/12 02:35"
-  },
-  {
-   "t": "Gold’s Resilience Against a Hawkish Fed Suggests Selling Pressure Is Exhausted",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-resilience-against-a-hawkish-fed-suggests-selling-pressure-is-exhausted-200693423",
-   "ms": 1797012060000,
-   "time": "12/12 02:01"
   }
  ]
 }
