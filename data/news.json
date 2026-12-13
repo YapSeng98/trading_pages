@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-13 00:02 SGT",
+ "updated": "2026-12-13 10:11 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "'I don't trust U.S. fiat currency' — Outgoing Texas comptroller buys $500 million in gold bars as insurance against dollar debasement",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUWg0c1NzTVdmOGFPSW83eWpBV0NGQzVrbFNsT1huVk9SbExDbEdCRDdYMVU5aHFYbVhYbVBFWERxYzltQWlVem9QalBIc1NUNjl1MUwzOTdOMkFXdFZvODFHTDRfWGZkUjVIa011QWZiTkRhakVIbWIxR0VnRGl0OXVOczdZdUlIczZaeHhqWkt3Y3hNcExIdmRza2M3amtlSnVOQzEzSkVKUG8?oc=5",
+   "ms": 1797102060000,
+   "time": "12/13 03:01"
+  },
   {
    "t": "Gold and Silver Hit Downside Targets: What Comes Next?",
    "src": "Investing.com",
@@ -24,8 +31,8 @@
    "t": "Gold Reserve alleges US pressure in $1.2 billion suit over Venezuela mining deal",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZXR0WFVVMG80b2JBNkJod2FhQjMyYzdzMEpBcGM1VGg4ZXNvVHNCWUo2VWwxRlM5OXV3UXd2WE1yVVNCVGZzVkw0aDRtZUtkUlJPWTY3NmFILV9Vc21kd0ctSEduWlZIY0FmSDJPdnZBektrNmNzQm80RmVaR21QT0dsSkdpMnN5eExocEtoNldrMnNTbTZCcE5lTWd5dHZxM21WWnJNTmJPMUVIcS15QmFEd0xPd0lvVlpsNDd6SC1xLTFvY0dr?oc=5",
-   "ms": 1797034497000,
-   "time": "12/12 08:14"
+   "ms": 1797034200000,
+   "time": "12/12 08:10"
   },
   {
    "t": "Gold Reserve files Texas suit against three IHC units",
@@ -43,7 +50,7 @@
   },
   {
    "t": "Gold Reserve Sues Abu Dhabi Royal’s Firm Over Venezuela Mine",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMjJ0RlloVF92ajluSktrTUUwRktpWU95b3ZEQ3dta2xpMTl1OHpLLTNFeWJ3dDBjQjAzcGsyMlBMM3F5THprV2laSVpCOXY2dG9GUzYzeXlwMzdpXzVfNzlVR3JmZUpJUnVMMGR6ODVvcFhlcVhwSEdYdDRHXzRSajQ5Q2dzd2VudERUSndpd2c1SHEzb3FNR2JwdWdJZjVnWS1kMGRpX2pHWXVfd3R1Yw?oc=5",
    "ms": 1797028253000,
    "time": "12/12 06:30"
@@ -57,7 +64,7 @@
   },
   {
    "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
    "ms": 1797022482000,
    "time": "12/12 04:54"
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/golds-resilience-against-a-hawkish-fed-suggests-selling-pressure-is-exhausted-200693423",
    "ms": 1797012060000,
    "time": "12/12 02:01"
-  },
-  {
-   "t": "Gold Slides 4% as Hawkish Fed and Stubborn Inflation Rattle Markets",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZW9ib0pkUEsxaExFX2t5X2lpTWVrcmVqOE5VeXRIRkNJVVhpNk5DT0xrUmZvTFkydldCMXQ2WXhsbXQtczBFYUNhdEY5eWE4eHVJVFVydEZuT1VkUFg0akhUcG9wMkg5NnQ1bHY0dVQ0SUJmaE50LXktaTh2elMtWXFabTlIbERld051TWZiRFpGeUlmYnZ2eDg3MA?oc=5",
-   "ms": 1797010873000,
-   "time": "12/12 01:41"
   }
  ]
 }
