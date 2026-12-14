@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 22:59 SGT",
+ "updated": "2026-12-14 10:11 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,25 +7,25 @@
  ],
  "items": [
   {
+   "t": "Fed's Kashkari says he is not seeing signs AI industry is a bubble",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVG43blFYM0VFNmFRUG5haVliNjJ2LV9BX1ppM0c3M0lnX3R1dFpaSW5uRlYyYmxTaTMtOTdaaUxYRFRXMjZaakN3ZHgyaVA4eGZsb2tlNGVyQ1NwQzZGd0k3Rno0Y0hXc0I0MmNzTmtQNHdDa3RxcHpwcHVaMWZFN0pYdjI3Ni1VZWhaSTUxeTBTUk8wMXd1TklQTzUybUJOY2ZSbUdDY1h1UGNi?oc=5",
+   "ms": 1797180395000,
+   "time": "12/14 00:46"
+  },
+  {
+   "t": "Gold price forecast: Is $3,400 the floor? The signal that confirms a bottom [Video]",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVlVCQUREdWY2X2hpSk1fQXpUS25LR3k0UTNXZ2txZFNQVnJfc1ZETkF1VFRJeEU4TlNmRG55UnpkSTU4VHN2ODVrNzVNQ2lKcHp3UXQzR01JbVJKRUpQVHNqbk9QRDFmY2cxS09TY3J0WllHU3FpU3EzeUlMUFNXOGlhX3ROSXRzbU5rMlRKMWFXOVcweklZNDFERGZkcEN1VWJyNUlob1lYcHRSMUJmSTl2a2ZUdlI2aFRUVU00V3FIVkk?oc=5",
+   "ms": 1797173578000,
+   "time": "12/13 22:52"
+  },
+  {
    "t": "'I don't trust U.S. fiat currency' — Outgoing Texas comptroller buys $500 million in gold bars as insurance against dollar debasement",
    "src": "Fortune",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUWg0c1NzTVdmOGFPSW83eWpBV0NGQzVrbFNsT1huVk9SbExDbEdCRDdYMVU5aHFYbVhYbVBFWERxYzltQWlVem9QalBIc1NUNjl1MUwzOTdOMkFXdFZvODFHTDRfWGZkUjVIa011QWZiTkRhakVIbWIxR0VnRGl0OXVOczdZdUlIczZaeHhqWkt3Y3hNcExIdmRza2M3amtlSnVOQzEzSkVKUG8?oc=5",
    "ms": 1797102060000,
    "time": "12/13 03:01"
-  },
-  {
-   "t": "META_TITLE_QUOTE",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9LRXk3WmZ5Y1MwZVR2TUhJNEJYakk2Z3ZPbHkyWklVNkdJTnB3bjBpb0ctRzhrUzNhUmstaFJfUkJ0SVZ3VmRGTVJGS3F3aG95?oc=5",
-   "ms": 1797077811000,
-   "time": "12/12 20:16"
-  },
-  {
-   "t": "Gold and Silver Hit Downside Targets: What Comes Next?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-and-silver-hit-downside-targets-what-comes-next-200693429",
-   "ms": 1797068400000,
-   "time": "12/12 17:40"
   },
   {
    "t": "Gold holds the line while silver suffers chart damage",
@@ -71,7 +71,7 @@
   },
   {
    "t": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
    "ms": 1797022482000,
    "time": "12/12 04:54"
@@ -84,6 +84,13 @@
    "time": "12/12 04:37"
   },
   {
+   "t": "Fed's Waller says he supported quarter-point hike, with projections sending the right hawkish signal",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZEZReXh0Q19jZ3FuZVFQRE9UVEJTODJxYjdKeHBvd3lGb2lLamkzWjljakRDSHNwMnY5NG51LXhHRlpxa1c4OWtwTDEtdmd1Q0psa01yTjRTZDdEMXdrWThVdC1zZ0wxakF6ZlpUTHdXajA3M0QycHo1ZEl2RXF3cm9OZWFQcGFlaURvY1VDR2RHeDcxLWhoZm5LV0VrR3JiN2Nsd0JyVWdPblpqUkg2UjBRNjhmN3U2TThYTEZUdldGa1R1?oc=5",
+   "ms": 1797020863000,
+   "time": "12/12 04:27"
+  },
+  {
    "t": "Gold price rebounds as dollar, Treasury yields retreat; on track for weekly loss",
    "src": "mining.com",
    "url": "https://www.mining.com/web/gold-price-rebounds-as-dollar-treasury-yields-retreat-on-track-for-weekly-loss/",
@@ -91,25 +98,18 @@
    "time": "12/12 03:32"
   },
   {
-   "t": "Gold, Silver Outlook: US Dollar Breaks Ranks as AI Trade Unravels",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQUZnYkl4UlhZSlRLdnhpNjYyakNYZ011UENpdjAtSjFtbE4wNC16eGNzUmF1Z3p4LWtpQ2lWOUx3Q2NZMjB5QzA5d3BVTG9Fdm9Ka3NlQ3RQeGM5LURVUHJQUWxjV0NHNkk4bk12T1lUQXNtLXFYTUZDZEVMamVhWjVKT0IxdTlaU01pTzFJTFdFbFRMZEJYYzIzcl90WHcxOG1VU2Q2cjEtaWM?oc=5",
-   "ms": 1797015375000,
-   "time": "12/12 02:56"
+   "t": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RN1BIOUNLUDBEY3R1bEdmZXhvcFF1YXhFZTFOTVhDbS1zREl0MmZsTkRaWTVmdDYwRG1COU1kTFM1bHNUSFhxeVU4SnFRRzVndnZIallrSl8tUVNCWnFLeDBmaG5Ec3hRQ3g2by1hUDYtVWpna3ZhT05yNVdtczDSAYQBQVVfeXFMT0lHTTVLalJFVlozbGNsd1ZyVndNMl91RmpkMFFGd1cySXRCSlFQZW9URGRjdlNDbGVRUTZsUkVTQ1VkZmlzdV9BV0g1T1ZWTFYxd3NJTXB3UUlZcTFaSloyWlVaQ3EzUmdrU3lIS3ZrZ0VQYWpKbEJaX0xWYkhtd1g3NHgx?oc=5",
+   "ms": 1797015171000,
+   "time": "12/12 02:52"
   },
   {
-   "t": "Gold Roughly Flat As Investors Assess Fed's Rate Hike Projections",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNU3RubC1pTXZ0ZnI4QkMtN1B3cGJ4UWcyOGoxOGNYQWpNb1I2RWxaeTJtZ0pqUlVxUnA4LWZWLVVFZHlBdjdUOFpRSjB3bWY2d0NPNFl1bTNNZDZqbUh1VFgyTHh0RC01ZmZJbDNkbm16ZkdOZ2tfM1gtYUZOYTJfSGlyT20zTmhROE0xMUp0VUFqSkttT0tFcA?oc=5",
-   "ms": 1797014100000,
-   "time": "12/12 02:35"
-  },
-  {
-   "t": "Gold’s Resilience Against a Hawkish Fed Suggests Selling Pressure Is Exhausted",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-resilience-against-a-hawkish-fed-suggests-selling-pressure-is-exhausted-200693423",
-   "ms": 1797012060000,
-   "time": "12/12 02:01"
+   "t": "Fed policymakers express concerns about inflation path",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOVN6bW1wWjN2S2Zkck5VSUk1c19mSGhha2NQZm1GZ2ZVV2xXOWN1R1FEa2tBbF85amo5U2lCVEJhRGJlbXVkVjRaaDN2cm85Y1pwRkhJZnJQSzdrYU4zQ0pwVXY2TGgyeXMzUzBFMzVJN0RKVjFUS1JSZjRScHlPRDZvcko1NG8xTWswV0pYRF9mZjhEdHZBZkpBUHgwZmpVWjZsY0ppMDk?oc=5",
+   "ms": 1797015122000,
+   "time": "12/12 02:52"
   }
  ]
 }
