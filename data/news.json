@@ -1,11 +1,67 @@
 {
- "updated": "2026-12-14 21:50 SGT",
+ "updated": "2026-12-15 00:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price outlook: will another pullback come before the recovery?",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPX3B3Wm9RSXZxU0dWMXRpWkFkUHd1VTd3NHpBMWE4MDNEWkhrRm9ReUZHX0hDa19KRzdMRWNuMDFhNTh6OFN3U3pQM2ItUmJfRWhuUkJQWTFnLU12c3h5aDJnWHJlejNWaW1DclJwdXdjeXF0dkMwX1lKT3pMa1hIQ2pXbGpKTVNsbEN2TW9YUU9ZUjZCWVNZTWlNMA?oc=5",
+   "ms": 1797261165000,
+   "time": "12/14 23:12"
+  },
+  {
+   "t": "Gold Miners Promise More Bang Than Gold Itself. Retirees Should Know It Works in Both Directions.",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbjRkNGI4U3BuZ2NOVmxSOGtUNzNINUVueHYxZUJRclJ1aUhYNG40NFZnWHV0S1ZJTUZVNWVDb3hOUXZCdFhkb21ZVi1QdUppNkxWc3gwZW1QdUhmZjI1ZkYyUU0xbFJxbXd4QzI4WlpLVDYySXcyRVp4eDdoR0c5VnNXdkg4akFzeFZ4LVBxaTliaUVDSDd6R2pKeERpT3Vu?oc=5",
+   "ms": 1797260449000,
+   "time": "12/14 23:00"
+  },
+  {
+   "t": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSFVfbWFWQlJWZlJJU3BnUzJJXzAtWDRIX2ptcWphQnFVbDdBRl9rMVpudjZZTFE3QkU3VDdCbXNHak1yMXI3alRWaGJNdm1WbGNwZm5qMVZCNFlEa2wzNmo0ODhscHBPaHNNS0dNYmZPYzVUZEVwVUNQRWpic2lTc0RtTV9SSVZEMWpFN2c5LUQ2bkgxbUcwZmhEcFB3RnRsbGxlNw?oc=5",
+   "ms": 1797258783000,
+   "time": "12/14 22:33"
+  },
+  {
+   "t": "Current price of gold as of December 14, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zUjEzNC1iUy04YVloSHZvWE9qTHhkSl85bkxzN1dLTF9BQjRWOGw1ZVVVX3pBR2l2bi1PbGd5QVo0bHp4SFdWNUFIcWZXc29CSElvTXBaZVYwc2swWUM5Q2pZRXdSakxqWlBieDFB?oc=5",
+   "ms": 1797257580000,
+   "time": "12/14 22:13"
+  },
+  {
+   "t": "Comex Silver Bulls Most Bearish in Nearly 3 Years",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVnVaUFhRV015QmJjMG9rU1R4RVlxMXZwUURHYTlGcUhCVktuU0MwZHZTR0tValFISXUxMGRKRUNZQjBLQVlCTXBLOXpkdGVQTE5oSkVTQXdtVTY1SFYxeHNsODNZUjhRbzU2NGJrdVJQeGJBZ2hXMkVBeFRCSkhlT2I2YklJYXVZb2NLZmU3LWY0TGN0UEE?oc=5",
+   "ms": 1797257086000,
+   "time": "12/14 22:04"
+  },
+  {
+   "t": "Breaking: Canada headline CPI rose by 2.4% YoY in November",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbExHcTJTLTQxOXQ3dzZQQzZ6azJMNTgtSWx3VmhSMFRyaERrN3ZEVGR5bGxIc3NWTWh6NGE2Y3ZmMFRaTi0xY0xfdlpDYThIQnl0bHlKOWhjLU9NRFZvN241VHZONFlreVhCMmNrVnFEYUg1eDc5VDE1ZXRURnZwZzNVTlFCa2FGdk1Db29XNW5Ea183OV9sNGZKeGtFT1ExRlpfc2luT1pXWWZtc3c?oc=5",
+   "ms": 1797255376000,
+   "time": "12/14 21:36"
+  },
+  {
+   "t": "Gold struggles to attract buyers amid hawkish Fed outlook, strong US Dollar",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM1hNZVZtMVRDUVdGZ1A3QmN5LTNTdktMc0dEc2dQQlZ0TUlSb2YtT2RVemxSa3VZVEdzQzBjUmc2dFhiQ0FRR2dlc3BlSE5LTzNhR245UHFwXy0wbldfZVlrV05lOS1HbXZBSHFGZzdERWFrSHFwZW9rUFdURTAxSXdiVGMtS1R2N1NYOWFNUklaSE5oNUUxWUZFRkNvejJlbFdMX1ZCOGZNalp0N0J2S2tWZWFTY2NV?oc=5",
+   "ms": 1797254927000,
+   "time": "12/14 21:28"
+  },
+  {
+   "t": "India's goods trade deficit widens to record on oil, gold imports",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUXJfek5fdlpDTVBrckNFZDNoOFZscThDVW9waVp4b3A4VlpBUER3VnhOV0xpOFlFMkVWNEg2b1U2SjR5WXZRN2Q2LXhsalB1NHFyVTVPcVROZzBPaVZWVEpueXB4YkxfZDk2bkdLcTFMTThBYU1IOU5pYmc5TFViRDVTMWtHNFhNS0d6SzNfTjZIRzhCMm1acGlzOEF1Rk9rX2FWa1hQcUZ2c0ZwOXc?oc=5",
+   "ms": 1797252039000,
+   "time": "12/14 20:40"
+  },
   {
    "t": "Gold prices today, Monday, December 14, 2026: Gold prices remain under $3,800 as G20 Leaders' Summit begins this week",
    "src": "Yahoo Finance",
@@ -21,18 +77,25 @@
    "time": "12/14 20:15"
   },
   {
+   "t": "Gold Price Outlook: Could Another Pullback Come Before the Next Rally?",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOa1dMQnlOVFZZVDNzSFlNa0pzQlBDM1hTSFQzc0NjaS1IUTMyY2h2bVd4TnY4SE5HSklMeVVJamw1aWRVeVdOX2M3a3VPay1keXpUSS1lc3RlVVlJOHN0aDNRektselNMcnEyNUhRSWNHdHVuWXluQ3QzRDQ0Q1ljdGlwZ2sxWENRRHhEREtYYTgzVGE2RXNNZl9YTUNSTk9uanVhdzIzYjNwNlotc0NDY1p2MA?oc=5",
+   "ms": 1797249065000,
+   "time": "12/14 19:51"
+  },
+  {
+   "t": "US Dollar: Limited upside despite hawkish Fed - OCBC",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQejNNbTBfd2FTb0R0aFlMdjVPU1hfc3lFaldrRDQxcl9NX0xRc1Q3NVdNZ2xZQUEzMm9BU1pUUjM2ZVVhQVpNdHZfOXlCR3lWSEJFM01FcERiTnd1Z0RyQlROLWlpbEdra21Ja0didVdPS0ZyWXk2QUV6eXZUejhMVGtkdUxQYURFa0FJVVVDaHVHZ2dYUXV3?oc=5",
+   "ms": 1797248854000,
+   "time": "12/14 19:47"
+  },
+  {
    "t": "Gold falls as rising oil prices stoke rate hike fears",
    "src": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSXRObjVLaVl3djVRaFFNb2tlNm1ZM0hCNF9QN05aRVo4dk9FRGJlSmw2c3JqVUpuQzNzRUJyLVBmb3hTZzA4WkxqWEhDS0pOZjJoZXhJRU9SbDNaTVRwYjU1dUFnTEpobWl1WGtsWnJITEx1d1kweDBoSlFyanJTa0NYdGcyRUdteWZtNW1WMTdKcTBOenc?oc=5",
    "ms": 1797246655000,
    "time": "12/14 19:10"
-  },
-  {
-   "t": "Gold struggles to attract buyers amid hawkish Fed outlook, strong US Dollar",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM1hNZVZtMVRDUVdGZ1A3QmN5LTNTdktMc0dEc2dQQlZ0TUlSb2YtT2RVemxSa3VZVEdzQzBjUmc2dFhiQ0FRR2dlc3BlSE5LTzNhR245UHFwXy0wbldfZVlrV05lOS1HbXZBSHFGZzdERWFrSHFwZW9rUFdURTAxSXdiVGMtS1R2N1NYOWFNUklaSE5oNUUxWUZFRkNvejJlbFdMX1ZCOGZNalp0N0J2S2tWZWFTY2NV?oc=5",
-   "ms": 1797246576000,
-   "time": "12/14 19:09"
   },
   {
    "t": "Gold Price Forecast: Will a Stronger US Dollar Keep Sellers in Control?",
@@ -47,69 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNa1JLVzFlUS1kcjJPM2FIWTRYRjd4emk5XzJ4b25oX0U3S3RYSkxkT0tmNERlc2hYVTZSLVlYem9TamQ3Z0tMbG02SzhNQkwxanl0ZG5OOEdORTFweGFyb2xpVnRYcXpRWDRnOTlsZlZ2dlNKbXFua3E4UkNNR2NFbnpHS1FQX1Vo?oc=5",
    "ms": 1797242590000,
    "time": "12/14 18:03"
-  },
-  {
-   "t": "Gold Prices Decline as Stronger US Dollar and Expectations of Further Fed Rate Hikes Weigh on Demand",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMjlhMlU0SlhHWTY0LXFOZlAybjhoQ3UwOHZtZjNWWXphbVg2SWFzTmZfYUFtVE9GaHItVUozTTloUFhjeWtsZHJSQzJzY1ljZ3BaUVktbVMtTjV4TFA4UXZDVVVDREZaM0NvWi15d1RqVE5fUmhRY0VraENQOEttWmdnMzcyT21UZS13MGRMalg3YzR2MWEzcjNCdUNLNURvSWEw?oc=5",
-   "ms": 1797242493000,
-   "time": "12/14 18:01"
-  },
-  {
-   "t": "Canada CPI Preview: Inflation is seen slowing down in November",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbExHcTJTLTQxOXQ3dzZQQzZ6azJMNTgtSWx3VmhSMFRyaERrN3ZEVGR5bGxIc3NWTWh6NGE2Y3ZmMFRaTi0xY0xfdlpDYThIQnl0bHlKOWhjLU9NRFZvN241VHZONFlreVhCMmNrVnFEYUg1eDc5VDE1ZXRURnZwZzNVTlFCa2FGdk1Db29XNW5Ea183OV9sNGZKeGtFT1ExRlpfc2luT1pXWWZtc3c?oc=5",
-   "ms": 1797240600000,
-   "time": "12/14 17:30"
-  },
-  {
-   "t": "Gold Price Outlook: Could Another Pullback Come Before the Next Rally?",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOa1dMQnlOVFZZVDNzSFlNa0pzQlBDM1hTSFQzc0NjaS1IUTMyY2h2bVd4TnY4SE5HSklMeVVJamw1aWRVeVdOX2M3a3VPay1keXpUSS1lc3RlVVlJOHN0aDNRektselNMcnEyNUhRSWNHdHVuWXluQ3QzRDQ0Q1ljdGlwZ2sxWENRRHhEREtYYTgzVGE2RXNNZl9YTUNSTk9uanVhdzIzYjNwNlotc0NDY1p2MA?oc=5",
-   "ms": 1797239190000,
-   "time": "12/14 17:06"
-  },
-  {
-   "t": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQW1OMjVFaGZIdllsNkZnd0EzZndqVWROYlFCbGlEV0dsN2FaMWhYRVVyc1VmZnVaVmkyUDV3YXNZZUlZdmpScGtwX0htSkt5OW9jOU1ZRnBIaFBUTDYwYnpTSmdqWk5zSVdXLU4wR283OVZPVzhjSzlIb29iMWlyYmhlTnJ3UjdxQ1JzMDJNcnZIWm1MODQxbnBUdTlydzl2WGFqSXpLWHNiOFdvU2FEN1ZIQ3dCbWQ4MUpEWWV1VFdudw?oc=5",
-   "ms": 1797238056000,
-   "time": "12/14 16:47"
-  },
-  {
-   "t": "Gold Falls As Dollar Hovers Near 21-Month High Amid Further Fed Tightening Bets By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdmVJWDd3MUJvU3N0S0E4N3NqYjZnMDFTNGVmeTg1d3kwcklxRUV5V0pyYmVvZnUxYU9RS3Z6TEtIUU5NWTNXWVQxd2tRdkUxaUJjMVZBMm8xY0VxbnFMQVpNR3RFRkp4OFYxY010SjgwVzVCUGprVXFIMHZWU2hJbEF4NnFiY2xYVlhvTm5qWEF2WW8xS3I3V2JValVzdGRrMmJURS1peWJ2VzJMWjRVWlRwUlV4V3RVNndhdFRRb0JDMXRKMGFyRktlVWhvUQ?oc=5",
-   "ms": 1797227118000,
-   "time": "12/14 13:45"
-  },
-  {
-   "t": "Gold slips as stronger dollar, hawkish Fed outlook weigh",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOa29yVkVuanNxaWJEVGo4dGhFQmRlVmxrcWdYOVJDaWo5NFFzNEhCTnpEeGVaWWJUR1lzNENYTmU5ZU8wVU13eXF6TnhPSlZ3cGU5X3FPUkhjSlFhLWlFUFZ6YmNkQ1AzalV3c0Jwem1PRnhrYkRkX1owYjZ4VEEzMW1MR3JudThtZFlfM2U5SlVITHRfNDhpME54WUJUd0M0aW1sanhVeVlPNUo5QV9qTQ?oc=5",
-   "ms": 1797221332000,
-   "time": "12/14 12:08"
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD sellers to retain control in the final full week of 2026",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMGdiMG0yUWtJY1FUdV9DeXZnbjBTbUg1NjdfbHJuUWUyNkJZY1MxdGUzSE5HNTJkamJpTDBEN3h2NFRuMHhtQ2VmNkktR0V0WnlMMTRuN2pHWGlPOWhnMk9ZMktlMDRDMTBLZmR1Qklvb0ctTURjZXA1VGpld0VEN3VnaWp0MEU4RTA5NUNjZG5yTkI2NmZzZ0dxeG9uYktMcVpuN21ZcENXTC1JZWljMFh5LVpEYl9uckQ4OVRRc09JOXMxakJQcVlNQQ?oc=5",
-   "ms": 1797219829000,
-   "time": "12/14 11:43"
-  },
-  {
-   "t": "US Dollar Index (DXY) sits near March 2025 high, around 105.50 amid Fed bets, Iran risks",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDFPa1pqeE4zWTVGWUJ4cDFjak5FOWNCREFydUVpMnk2VzNYNWo5bUxHdnVWY0JOd1V1eWJUcnZuN1VXZVdHR2VWOWxLQWRPUGk1RFMxV0tBbDg3RGNBNXRjWmIxTTBkcWw5RGR4d0xMcURFblh6eHgtb0JGQWw5YS1MOXRBS0JXNUdKbU5aNzcyTWtxRmNDQWhVMTR2cHNRUHBEanRkUjFzT0VDTlF1SW9IMENxTXhuOU9JeHczQkZpMHJo?oc=5",
-   "ms": 1797217591000,
-   "time": "12/14 11:06"
-  },
-  {
-   "t": "US President Donald Trump signals possible veto of key defense bill over Iran limits",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNDJoTW9YREpvUF9PWnpvQzR3akJQVklyS2k4WHhqUkxSOGliY3BaMEdpV05PTFdHTFN1cGE4dHB5ckswRkdfWGQ0SE9OeUhiMG11bk9HRm5sblpnYzJlRzMwNGdEcjRBYUJxSm41N2daZElUczItY3RhNVF4cmE4UVJkeGFpSFhJMTJNbnlfRHVrQkswMlVjMGtMajUyWmlkM0sxeGhfOTRsUDFid085eVBDTWVUN1ZvWk5uM200ejZXd0VlZHc?oc=5",
-   "ms": 1797214610000,
-   "time": "12/14 10:16"
   }
  ]
 }
