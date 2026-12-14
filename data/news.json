@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-14 10:11 SGT",
+ "updated": "2026-12-14 11:48 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold declines to near $3,700 as hawkish Fed outlook weighs",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQ3VfWVpJbWRRQ3c3RlhGd1NlWGRYR0NwbkxRSHg5cVYyZ01ROEdyNzRqYnpGdGZqTW91cnU2QjNpQmI0TUFBSTNmQzd4dnA5dnNNQzBpV21CRWRMVnNLSVFfWkhfMGVkdExLRXNDSE5aZFZJaHJKS3Nra1hGZGJOWWlhT1JhN2ZWaDBRWFhFa3BqMVNDbmM2ZFJ0TUV1R0xCUGc?oc=5",
+   "ms": 1797214072000,
+   "time": "12/14 10:07"
+  },
   {
    "t": "Fed's Kashkari says he is not seeing signs AI industry is a bubble",
    "src": "Reuters",
@@ -26,6 +33,13 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUWg0c1NzTVdmOGFPSW83eWpBV0NGQzVrbFNsT1huVk9SbExDbEdCRDdYMVU5aHFYbVhYbVBFWERxYzltQWlVem9QalBIc1NUNjl1MUwzOTdOMkFXdFZvODFHTDRfWGZkUjVIa011QWZiTkRhakVIbWIxR0VnRGl0OXVOczdZdUlIczZaeHhqWkt3Y3hNcExIdmRza2M3amtlSnVOQzEzSkVKUG8?oc=5",
    "ms": 1797102060000,
    "time": "12/13 03:01"
+  },
+  {
+   "t": "Gold and US Dollar: What Historical December Trends Reveal",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcjJRSG9sS2NqV0FFcUdLRUFxNmdPMTdWdUlJd3lWOGJsdnJ5OTZZRHhXNUVqU2hTRWRlQ2QyMWRhWWZkb3hEQmMtdFNwc2FKNThjaWZfbGdQd1ZYVFdLdWd3eEJZNWkwdDJXZ3J3d2xZR0I2M1pRZUF5RGhOVzduMEJQRkVmYzFxVDl0WmFicy1pRk5ZMXg3bDhIbDZ0dkRHcEo3RQ?oc=5",
+   "ms": 1797047849000,
+   "time": "12/12 11:57"
   },
   {
    "t": "Gold holds the line while silver suffers chart damage",
@@ -57,7 +71,7 @@
   },
   {
    "t": "Gold Reserve Sues Abu Dhabi Royal’s Firm Over Venezuela Mine",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMjJ0RlloVF92ajluSktrTUUwRktpWU95b3ZEQ3dta2xpMTl1OHpLLTNFeWJ3dDBjQjAzcGsyMlBMM3F5THprV2laSVpCOXY2dG9GUzYzeXlwMzdpXzVfNzlVR3JmZUpJUnVMMGR6ODVvcFhlcVhwSEdYdDRHXzRSajQ5Q2dzd2VudERUSndpd2c1SHEzb3FNR2JwdWdJZjVnWS1kMGRpX2pHWXVfd3R1Yw?oc=5",
    "ms": 1797028253000,
    "time": "12/12 06:30"
@@ -96,20 +110,6 @@
    "url": "https://www.mining.com/web/gold-price-rebounds-as-dollar-treasury-yields-retreat-on-track-for-weekly-loss/",
    "ms": 1797017573000,
    "time": "12/12 03:32"
-  },
-  {
-   "t": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RN1BIOUNLUDBEY3R1bEdmZXhvcFF1YXhFZTFOTVhDbS1zREl0MmZsTkRaWTVmdDYwRG1COU1kTFM1bHNUSFhxeVU4SnFRRzVndnZIallrSl8tUVNCWnFLeDBmaG5Ec3hRQ3g2by1hUDYtVWpna3ZhT05yNVdtczDSAYQBQVVfeXFMT0lHTTVLalJFVlozbGNsd1ZyVndNMl91RmpkMFFGd1cySXRCSlFQZW9URGRjdlNDbGVRUTZsUkVTQ1VkZmlzdV9BV0g1T1ZWTFYxd3NJTXB3UUlZcTFaSloyWlVaQ3EzUmdrU3lIS3ZrZ0VQYWpKbEJaX0xWYkhtd1g3NHgx?oc=5",
-   "ms": 1797015171000,
-   "time": "12/12 02:52"
-  },
-  {
-   "t": "Fed policymakers express concerns about inflation path",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOVN6bW1wWjN2S2Zkck5VSUk1c19mSGhha2NQZm1GZ2ZVV2xXOWN1R1FEa2tBbF85amo5U2lCVEJhRGJlbXVkVjRaaDN2cm85Y1pwRkhJZnJQSzdrYU4zQ0pwVXY2TGgyeXMzUzBFMzVJN0RKVjFUS1JSZjRScHlPRDZvcko1NG8xTWswV0pYRF9mZjhEdHZBZkpBUHgwZmpVWjZsY0ppMDk?oc=5",
-   "ms": 1797015122000,
-   "time": "12/12 02:52"
   }
  ]
 }

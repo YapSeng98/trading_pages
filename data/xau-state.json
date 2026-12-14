@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-14 10:11 SGT",
+ "updated": "2026-12-14 11:48 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3711.7,
- "priceTime": "2026-12-14 10:00 SGT",
+ "price": 3702.7,
+ "priceTime": "2026-12-14 11:45 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3732.6,
   "high": 3747.4,
-  "low": 3709.9,
-  "changeFromPrevClose": -18.6,
-  "changePct": -0.5,
+  "low": 3701.6,
+  "changeFromPrevClose": -27.5,
+  "changePct": -0.74,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -53,7 +53,7 @@
  ],
  "thisWeek": {
   "high": 3747.4,
-  "low": 3709.9
+  "low": 3703.4
  },
  "previousWeek": {
   "open": 3799.7,
@@ -175,22 +175,22 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-11 00:00 SGT",
-   "rsi": 47.9,
-   "atr": 20.44,
-   "ema20": 3717,
-   "ema50": 3726.2,
-   "ema200": 3724.1,
+   "rsi": 48.7,
+   "atr": 20.35,
+   "ema20": 3716.7,
+   "ema50": 3725.7,
+   "ema200": 3724,
    "emaOrder": "交错",
    "range": {
     "top": 3831.4,
     "bottom": 3641.2,
-    "positionPct": 37
+    "positionPct": 38
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向下",
     "level": 3755.9,
-    "barsAgo": 32
+    "barsAgo": 33
    },
    "turnsUpAbove": 3740,
    "turnsDownBelow": 3683.5
@@ -200,21 +200,21 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-14 10:00 SGT",
-   "rsi": 36.3,
-   "atr": 9.26,
-   "ema20": 3727,
-   "ema50": 3721.1,
-   "ema200": 3726.7,
+   "rsi": 31.8,
+   "atr": 8.79,
+   "ema20": 3718.7,
+   "ema50": 3718.7,
+   "ema200": 3725.7,
    "emaOrder": "交错",
    "range": {
-    "top": 3747.4,
-    "bottom": 3709.9,
+    "top": 3722.6,
+    "bottom": 3701.6,
     "positionPct": 5
    },
    "lastBreak": {
-    "kind": "转折",
+    "kind": "延续",
     "direction": "向下",
-    "level": 3715.9,
+    "level": 3703.4,
     "barsAgo": 0
    },
    "turnsUpAbove": 3747.4,
@@ -224,13 +224,13 @@
  "resistance": [
   {
    "price": 3740,
-   "what": "昨日高点、1小时前高、4小时近期小高点、1小时近期小高点",
-   "strength": 6
+   "what": "昨日高点、1小时前高、4小时近期小高点",
+   "strength": 5
   },
   {
-   "price": 3747.7,
-   "what": "4小时区间中点",
-   "strength": 1
+   "price": 3747.4,
+   "what": "1小时近期小高点、4小时区间中点",
+   "strength": 2
   },
   {
    "price": 3755.9,
