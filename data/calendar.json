@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 15:35 SGT",
+ "updated": "2026-12-15 10:10 SGT",
  "source": "ForexFactory weekly calendar (this week only); times in Singapore time",
  "events": [
   {
@@ -23,7 +23,7 @@
    "impact": "high",
    "title": "PPI m/m",
    "zh": "PPI 月率",
-   "forecast": "-0.2%",
+   "forecast": "-0.1%",
    "previous": "0.3%"
   },
   {
@@ -59,7 +59,7 @@
    "impact": "medium",
    "title": "Philly Fed Manufacturing Index",
    "zh": "费城联储制造业指数",
-   "forecast": "11.8",
+   "forecast": "12.3",
    "previous": "6.3"
   },
   {
