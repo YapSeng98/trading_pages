@@ -338,6 +338,55 @@ function buildSnapshots(cal, ownerId, holdings, prices, wanted, done, now) {
 
 // ---------------------------------------------------------------- one run
 // opt: { db, fetch, env, now (ms), cal, log }. Returns counts. Throws only for a missing DB secret (the caller exits 1).
+// ---------------------------------------------------------------- MY: a typed name -> its Bursa number (008)
+// EODHD prices Bursa by number (MAXIS -> 6012.KLSE), so a holding without a number used to ask for MAXIS.KLSE and get
+// nothing. With 008 run: the Bursa list (EODHD exchange-symbol-list/KLSE, 1 call) fills inv_symbol_dir when empty and
+// again on Sundays when a week old; each MY holding without a number is matched in order: the owner's alias, a number
+// typed as the symbol, ONE list match (the code, or the name's first word: MAXIS -> Maxis Berhad). One match is priced
+// (state auto, for the owner to confirm in the form); several or none: needs_code with candidates, and NO price call.
+const DIR_SQL = {
+  has: `select to_regclass('public.inv_symbol_dir') is not null and to_regclass('public.inv_symbol_alias') is not null
+          and to_regclass('public.inv_symbol_status') is not null as ok`,
+  info: `select count(*)::int as n, max(fetched_at) as at from public.inv_symbol_dir where market = 'MY'`,
+  put: `insert into public.inv_symbol_dir (market, code, name, isin, currency, type, source, fetched_at)
+    select 'MY', x.code, x.name, x.isin, x.currency, x.type, 'SRC_MY', x.fetched_at
+    from jsonb_to_recordset($1::jsonb) as x(code text, name text, isin text, currency text, type text, fetched_at timestamptz)
+    on conflict (market, code) do update set name = excluded.name, isin = excluded.isin, currency = excluded.currency, type = excluded.type,
+      source = excluded.source, fetched_at = excluded.fetched_at`,
+  prune: `delete from public.inv_symbol_dir where market = 'MY' and fetched_at < $1::timestamptz`,
+  aliases: `select alias, code from public.inv_symbol_alias where user_id = $1 and market = 'MY'`,
+  find: `select code, name from public.inv_symbol_dir where market = 'MY'
+           and (upper(code) = $1 or upper(split_part(regexp_replace(name, '[^A-Za-z0-9 ]', ' ', 'g'), ' ', 1)) = $1)
+         order by length(name), code limit 11`,
+  state: `insert into public.inv_symbol_status (user_id, market, symbol, state, code, candidates, reason, checked_at)
+    select $1, 'MY', x.symbol, x.state, x.code, x.candidates, x.reason, $2::timestamptz
+    from jsonb_to_recordset($3::jsonb) as x(symbol text, state text, code text, candidates jsonb, reason text)
+    on conflict (user_id, market, symbol) do update set state = excluded.state, code = excluded.code, candidates = excluded.candidates,
+      reason = excluded.reason, checked_at = excluded.checked_at`,
+};
+const DIR_OK = (r) => r && /^[A-Za-z0-9.^=/_:-]{1,40}$/.test(String(r.Code || '')) && r.Name && String(r.Name).length <= 200;
+function dirRows(list, now) {
+  return (Array.isArray(list) ? list : []).filter(DIR_OK).map((r) => ({ code: String(r.Code), name: String(r.Name).trim().slice(0, 200),
+    isin: /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(String(r.Isin || '')) ? String(r.Isin) : null,
+    currency: /^[A-Z]{3,5}$/.test(String(r.Currency || '')) ? String(r.Currency) : null,
+    type: r.Type ? String(r.Type).slice(0, 40) : null, fetched_at: iso(now) })).filter((r) => r.name.length >= 1);
+}
+// the directory needs a call: empty, or a week old on a Sunday (SGT; Bursa is shut, the day's EODHD calls are free)
+function dirDue(info, now) {
+  if (!info || !info.n) return true;
+  const wd = new Date(now + 8 * HOUR).getUTCDay(), at = info.at ? Date.parse(info.at instanceof Date ? info.at.toISOString() : info.at) : 0;
+  return wd === 0 && now - at > 6 * DAY;
+}
+// the state of one MY symbol without a number
+function matchMy(symbol, aliases, found) {
+  const s = String(symbol).toUpperCase();
+  if (aliases.has(s)) return { state: 'ok', code: aliases.get(s), reason: null, candidates: null };
+  if (/^\d{4}[A-Z0-9]{0,2}$/.test(s)) return { state: 'ok', code: s, reason: null, candidates: null };
+  if (found.length === 1) return { state: 'auto', code: found[0].code, reason: ('matched ' + found[0].name + ': confirm').slice(0, 120), candidates: null };
+  if (found.length > 1) return { state: 'needs_code', code: null, reason: 'several Bursa matches: pick one', candidates: found.slice(0, 10).map((f) => ({ code: f.code, name: f.name })) };
+  return { state: 'needs_code', code: null, reason: 'not in the Bursa list by this name: pick it in the form', candidates: null };
+}
+
 // 'reserved' (counted now), 'refused' (a cap would be passed), or 'old' (009 not run yet: the job counts at the end)
 async function reserve(db, budgetId, n, src, share, now) {
   const cap = (lim) => (lim ? Math.floor(lim * share) : null);
@@ -372,9 +421,49 @@ async function run(opt) {
     statusRows.set(id, merged);
   };
 
+  // MY names without a Bursa number (008): look them up, and price only what has a number
+  let priced = holdings;
+  if ((await db.query(DIR_SQL.has)).rows[0].ok) {
+    const my = cal.sources.SRC_MY, key = my && my.key ? env[my.key] : '', budgetId = (my && my.budget) || 'SRC_MY';
+    const info = (await db.query(DIR_SQL.info)).rows[0];
+    if (my && key && dirDue(info, now)) {
+      const b = budgetLeft(budgetId, my, statusRows.has(budgetId) ? statusRows : status, now, Number(job.budgetShare) || 0.9);
+      const rsv = b.left >= 1 ? await reserve(db, budgetId, 1, my, Number(job.budgetShare) || 0.9, now) : 'refused';
+      if (rsv === 'refused') counts.directory = 'budget';
+      else {
+        try {
+          const list = await getJson(fetchFn, `https://eodhd.com/api/exchange-symbol-list/KLSE?api_token=${encodeURIComponent(key)}&fmt=json`, job);
+          const rows = dirRows(list, now);
+          if (rows.length >= 50) {                       // a short or empty answer never replaces the list
+            await tx(db, async () => { await db.query(DIR_SQL.put, [JSON.stringify(rows)]); await db.query(DIR_SQL.prune, [iso(now)]); });
+            counts.directory = `ok ${rows.length}`;
+          } else counts.directory = 'too short: kept';
+        } catch (e) { counts.directory = category(e); }
+        const bs = budgetLeft(budgetId, my, statusRows.has(budgetId) ? statusRows : status, now, 1);
+        touch(budgetId, { calls_day: bs.day, calls_count: bs.usedDay + 1, month_start: bs.month, month_count: bs.usedMonth + 1 });
+        if (rsv !== 'reserved') taken.set(budgetId, (taken.get(budgetId) || 0) + 1);
+      }
+    }
+    const need = holdings.filter((h) => h.market === 'MY' && !h.quote_code);
+    if (need.length) {
+      const aliases = new Map((await db.query(DIR_SQL.aliases, [owner.user_id])).rows.map((a) => [String(a.alias).toUpperCase(), a.code]));
+      const states = [], code = new Map();
+      for (const h of need) {
+        const m = matchMy(h.symbol, aliases, aliases.has(String(h.symbol).toUpperCase()) ? [] : (await db.query(DIR_SQL.find, [String(h.symbol).toUpperCase()])).rows);
+        states.push({ symbol: h.symbol, state: m.state, code: m.code, candidates: m.candidates ? JSON.stringify(m.candidates) : null, reason: m.reason });
+        if (m.code) code.set(h.symbol, m.code);
+      }
+      const seen = new Set();
+      const uniq = states.filter((x) => (seen.has(x.symbol) ? false : seen.add(x.symbol)));
+      await db.query(DIR_SQL.state, [owner.user_id, iso(now), JSON.stringify(uniq.map((x) => ({ ...x, candidates: x.candidates ? JSON.parse(x.candidates) : null })))]);
+      counts.codes = uniq.reduce((o, x) => { o[x.state] = (o[x.state] || 0) + 1; return o; }, {});
+      priced = holdings.filter((h) => !(h.market === 'MY' && !h.quote_code && !code.has(h.symbol))).map((h) => (h.market === 'MY' && !h.quote_code ? { ...h, quote_code: code.get(h.symbol) } : h));
+    }
+  }
+
   for (const [id, src] of Object.entries(cal.sources)) {
     if (id.startsWith('_')) continue;
-    const reqs = requestsFor(id, src, cal, holdings, approxCurrency);
+    const reqs = requestsFor(id, src, cal, priced, approxCurrency);
     if (!reqs.length) { counts.sources[id] = 'nothing held'; continue; }
     const why = due(id, src, cal, status, now);
     if (why) { counts.sources[id] = why; continue; }

@@ -127,7 +127,8 @@ function build() {
       });
     });
     rows.sort((a, b) => (b.valC == null ? -1 : b.valC) - (a.valC == null ? -1 : a.valC));
-    let note = !rows.length ? ['No holdings yet', '还没有持仓'] : ms.state === 'OPEN' ? [(delayed ? 'Delayed · ' : '') + 'as at ' + sgt(newest) + ' SGT', (delayed ? '延迟 · ' : '') + '截至 ' + sgt(newest) + ' SGT'] : ['Prices at ' + sgt(newest, true), '价格截至 ' + sgt(newest, true)];
+    // nothing priced yet (newest 0): say so, never a 1970 time
+    let note = !rows.length ? ['No holdings yet', '还没有持仓'] : !newest ? ['Nothing priced yet', '尚无价格'] : ms.state === 'OPEN' ? [(delayed ? 'Delayed · ' : '') + 'as at ' + sgt(newest) + ' SGT', (delayed ? '延迟 · ' : '') + '截至 ' + sgt(newest) + ' SGT'] : ['Prices at ' + sgt(newest, true), '价格截至 ' + sgt(newest, true)];
     if (home && home.leftOut.count) note = [note[0] + ' · ' + home.leftOut.count + ' left out', note[1] + ' · ' + home.leftOut.count + ' 个未计入'];
     const also = ordered.slice(1).map((b) => F.fmtMoney(b.value, b.currency));
     OFFICE.zones[id] = { id, rows, home, blocks: ordered, status: delayed ? 'DELAYED' : ms.state, ms, next: nextChange(id, ms), note, also,
@@ -936,7 +937,12 @@ const badgeNode = (st) => ap(el('span', 'bdg b-' + st), el('i'), document.create
 const kv = (k, v, cls) => ap(el('div'), el('dt', null, k), el('dd', cls, v));
 const ud = (c) => (c == null ? '' : nz(c) ? 'down' : 'up');
 let card = null, opener = null;
-function chartCanvas(host, hcss, label, drawFn) { const dpr = Math.min(2, devicePixelRatio || 1), wcss = Math.min(344, innerWidth - 48), c = el('canvas', 'chart'); c.width = wcss * dpr; c.height = hcss * dpr; c.setAttribute('role', 'img'); c.setAttribute('aria-label', label); host.appendChild(c); drawFn(c.getContext('2d'), c.width, c.height, 12.5 * dpr); return c; }
+// A card chart takes its card's width (CSS: canvas.chart is 100% wide, its height follows), and only its pixel buffer
+// scales, by min(2, DPR): it never overflows the card (spec invest-index-card-design.md §7; it was 684 px in a 360 px card).
+// The buffer is drawn for the card's content width (read when the host is in the page; else the card's, less padding).
+function chartCanvas(host, hcss, label, drawFn) { const dpr = Math.min(2, devicePixelRatio || 1), c = el('canvas', 'chart'); host.appendChild(c);
+  const card = document.getElementById('cardB'), w0 = host.clientWidth || (card && card.clientWidth ? card.clientWidth : 0) || Math.min(344, innerWidth - 48), wcss = Math.max(160, Math.floor(w0));
+  c.width = Math.round(wcss * dpr); c.height = Math.round(hcss * dpr); c.setAttribute('role', 'img'); c.setAttribute('aria-label', label); drawFn(c.getContext('2d'), c.width, c.height, 12.5 * dpr); return c; }
 function blockNode(id, hx) {
   const z = OFFICE.zones[id], mk = MKT[id], d = el('div'), t = el(hx, null, tr(mk.name[0], mk.name[1])); if (hx === 'h2') t.id = 'cardT';
   ap(d, ap(el('div', 'zh'), t, badgeNode(z.status)), el('p', 'meta', (z.next ? tr(z.next[0], z.next[1]) + ' · ' : '') + tr(z.note[0], z.note[1])));

@@ -334,3 +334,72 @@ test('P-price: a new holding gets its price at once from inv-price-now (Supabase
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-code: a MY name finds its Bursa number: one match fills it, several give a pick-list, a saved name is used, a search by company name', async () => {
+  // a stand-in for Supabase in the page: a made-up Bursa list (008's inv_symbol_dir), the owner's aliases; holdings and aliases saved are recorded
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__h = []; window.__a = [];
+    const DIR = [['6012', 'Maxis Berhad'], ['4677', 'YTL Corporation Berhad'], ['6742', 'YTL Power International Berhad'], ['5109', 'YTL Hospitality REIT'], ['1155', 'Malayan Banking Berhad'], ['0099', 'Scicom (MSC) Berhad']].map(([code, name]) => ({ code, name }));
+    const J = (b, s) => new Response(b === null ? '' : JSON.stringify(b), { status: s || 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); o = o || {}; if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      const m = o.method || 'GET', b = o.body ? JSON.parse(o.body) : null, url = new URL(u), q = url.searchParams;
+      if (u.includes('/functions/v1/')) return Promise.resolve(J({ ok: false, reason: 'budget', message: 'Next update 12:35 SGT.' }));
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_symbol_alias') && m === 'POST') { window.__a.push(b); return Promise.resolve(J(null, 201)); }
+      if (u.includes('/inv_symbol_alias')) return Promise.resolve(J(q.get('alias') === 'eq.MAYBANK' ? [{ code: '1155' }] : []));
+      if (u.includes('/inv_symbol_dir')) { const or = q.get('or'), nm = q.get('name');
+        const hit = (d) => or ? (or.includes('code.eq.' + d.code + ',') || d.name.toUpperCase().startsWith(or.split('name.ilike.')[1].replace(/[*)]/g, ''))) : d.name.toUpperCase().includes(nm.slice(6).replace(/\\*/g, '').toUpperCase());
+        return Promise.resolve(J(DIR.filter(hit).sort((x, y) => x.name.localeCompare(y.name)))); }
+      if (u.includes('/inv_holdings') && m === 'POST') { window.__h.push(b); return Promise.resolve(J(null, 201)); }
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.getElementById('holding-form') && !!document.getElementById('code-pick')`), 'the MY form, with its lookup box');
+    const type = (o) => js(`(() => { ${Object.entries(o).map(([k, v]) => `{ const e = document.getElementById(${JSON.stringify(k)}); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('change')); }`).join(' ')} })()`);
+    const saved = (n) => until(`window.__h.length === ${n}`);
+    // one match: MAXIS -> 6012 · Maxis Berhad, filled in; Save keeps the pick as an alias
+    await type({ 'f-symbol': 'maxis', 'f-shares': '1000', 'f-cost': '4.00' });
+    assert.ok(await until(`/^Bursa number 6012 · Maxis Berhad/.test((document.getElementById('code-found') || {}).textContent || '')`), 'found and shown');
+    assert.equal(await js(`document.getElementById('f-quote').value`), '6012');
+    await js(`document.getElementById('f-save').click()`);
+    assert.ok(await saved(1), 'saved');
+    assert.deepEqual(await js(`[window.__h[0].symbol, window.__h[0].quote_code, window.__a]`), ['MAXIS', '6012', [{ market: 'MY', alias: 'MAXIS', code: '6012' }]]);
+    // several: YTL -> a pick-list, Save asks once; the pick fills the number
+    assert.ok(await until(`!!document.getElementById('holding-form') && document.getElementById('f-symbol').value === ''`), 'the form is empty again');
+    await type({ 'f-symbol': 'YTL', 'f-shares': '1000', 'f-cost': '2.10' });
+    assert.ok(await until(`document.querySelectorAll('#code-list button').length === 3`), 'three YTL names');
+    assert.deepEqual(await js(`[...document.querySelectorAll('#code-list button')].map((b) => b.textContent)`), ['4677 · YTL Corporation Berhad', '5109 · YTL Hospitality REIT', '6742 · YTL Power International Berhad'], 'by name');
+    await js(`document.getElementById('f-save').click()`);
+    assert.ok(await until(`/^Several Bursa names match YTL: pick one above/.test((document.getElementById('code-hint') || {}).textContent || '')`), 'Save asks once');
+    assert.equal(await js(`window.__h.length`), 1, 'nothing saved yet');
+    await js(`document.querySelector('#code-list button[data-code="4677"]').click()`);
+    assert.equal(await js(`document.getElementById('f-quote').value`), '4677');
+    await js(`document.getElementById('f-save').click()`);
+    assert.ok(await saved(2));
+    assert.deepEqual(await js(`[window.__h[1].symbol, window.__h[1].quote_code, window.__a[1]]`), ['YTL', '4677', { market: 'MY', alias: 'YTL', code: '4677' }]);
+    // the owner's saved name: MAYBANK -> 1155 at once; no second alias
+    assert.ok(await until(`!!document.getElementById('holding-form') && document.getElementById('f-symbol').value === ''`));
+    await type({ 'f-symbol': 'MAYBANK', 'f-shares': '100', 'f-cost': '9.80' });
+    await js(`document.getElementById('f-save').click()`);
+    assert.ok(await saved(3));
+    assert.deepEqual(await js(`[window.__h[2].quote_code, window.__a.length]`), ['1155', 2]);
+    // no name starts with it: search by company name, pick
+    assert.ok(await until(`!!document.getElementById('holding-form') && document.getElementById('f-symbol').value === ''`));
+    await type({ 'f-symbol': 'MBB', 'f-shares': '100', 'f-cost': '9.80' });
+    assert.ok(await until(`/^No Bursa name starts with MBB/.test((document.getElementById('code-pick') || {}).textContent || '')`));
+    await js(`(() => { document.getElementById('code-q').value = 'malayan'; document.getElementById('code-go').click(); })()`);
+    assert.ok(await until(`!!document.querySelector('#code-list button[data-code="1155"]')`), 'found by company name');
+    await js(`document.querySelector('#code-list button[data-code="1155"]').click()`);
+    await js(`document.getElementById('f-save').click()`);
+    assert.ok(await saved(4));
+    assert.deepEqual(await js(`[window.__h[3].symbol, window.__h[3].quote_code, window.__a[2]]`), ['MBB', '1155', { market: 'MY', alias: 'MBB', code: '1155' }]);
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

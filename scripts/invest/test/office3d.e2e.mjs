@@ -296,3 +296,43 @@ test('O-late: a 3D start that fails at its very end releases its window listener
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('O-fit: card charts take the card\'s width (phone and laptop), their pixels scale by DPR only; "Nothing priced yet", never a 1970 time', async () => {
+  for (const [width, dpr] of [[360, 3], [1366, 2]]) {
+    await js(`localStorage.clear()`).catch(() => {});
+    await send('Emulation.setDeviceMetricsOverride', { width, height: width < 500 ? 780 : 900, deviceScaleFactor: dpr, mobile: width < 500 });
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}` });
+    assert.ok(await until(`!!(window.__io && window.__io.renderer && window.__io.frames > 0)`, 30000), '3D started');
+    for (const open of [`window.__io.openCard('holding', 'MY:0')`, `window.__io.openCard('trend', 'BTC')`]) {
+      await js(open);
+      const fit = await js(`(() => { const b = document.getElementById('cardB'), cs = getComputedStyle(b), inner = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        return [...b.querySelectorAll('canvas.chart')].map((c) => { const r = c.getBoundingClientRect(); return { w: Math.round(r.width), inner: Math.round(inner), buf: c.width, scale: +(c.width / r.width).toFixed(2) }; }); })()`);
+      assert.ok(fit.length >= 1, 'a chart in the card: ' + open);
+      for (const f of fit) {
+        assert.ok(f.w <= f.inner + 1 && f.w >= f.inner - 2, `${width} px: the chart is the card's width (${f.w} of ${f.inner})`);
+        assert.ok(Math.abs(f.scale - Math.min(2, dpr)) <= 0.15, `${width} px: its pixels scale by min(2, DPR) (${f.scale})`);
+      }
+      await js(`document.getElementById('cardX').click()`);
+    }
+  }
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  // nothing priced: a signed-in owner with one MY holding and no price yet (a stand-in for Supabase in the page)
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J([{ id: 'h1', market: 'MY', symbol: 'MAXIS', quote_code: null, shares: '1000', unit: 'unit', avg_cost: '4', currency: 'MYR', account: '', note: null }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0)`, 30000), '3D started with nothing priced');
+    await js(`window.__io.openCard('block', 'MY')`);
+    const t = await js(`document.getElementById('cardB').textContent`);
+    assert.ok(t.includes('Nothing priced yet') && !/1 Jan|1970|07:30/.test(t), 'the MY card: ' + t.slice(0, 300));
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

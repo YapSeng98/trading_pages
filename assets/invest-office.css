@@ -224,3 +224,5 @@ body.zoomed-out .tag{padding:3px 8px 3px 7px}
 body.strat-alert #nav button[data-view="strat"] { box-shadow: 0 0 0 2px #22d3ee, 0 0 16px rgba(34, 211, 238, .8); }
 @keyframes stratPulse { 50% { box-shadow: 0 0 0 2px #22d3ee, 0 0 34px 8px rgba(34, 211, 238, .9); } }
 @media (prefers-reduced-motion: reduce) { .tag.alert { animation: none; } }
+/* card charts: the card's width, never wider; the pixel buffer alone follows the screen's density (3d.js chartCanvas) */
+canvas.chart{display:block;width:100%;max-width:100%;height:auto}

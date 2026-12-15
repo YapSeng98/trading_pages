@@ -132,7 +132,7 @@
     document.body.classList.add('o3d');
     if (office) { $('o3d-css').disabled = false; $('office3d').hidden = false; office.resume(); office.update(); return; }
     if (officeLoading) return;
-    var css = h('link', { rel: 'stylesheet', href: 'assets/invest-office.css?v=4', id: 'o3d-css' });
+    var css = h('link', { rel: 'stylesheet', href: 'assets/invest-office.css?v=5', id: 'o3d-css' });
     var cssReady = new Promise(function (res) { css.addEventListener('load', res); css.addEventListener('error', res); });
     document.head.appendChild(css);
     var host = h('div', { id: 'office3d' }); document.body.appendChild(host);
@@ -143,7 +143,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=6'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=7'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -356,7 +356,9 @@
       h('div', { class: 'grid2' }, [
         h('label', {}, ['Market', market]),
         h('label', {}, ['Currency', currency]),
-        h('label', {}, ['Symbol', h('input', { id: 'f-symbol', value: e.symbol || '', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', maxlength: '20', placeholder: e.market === 'MY' ? 'e.g. MAYBANK' : e.market === 'GOLD' ? 'e.g. XAU' : 'e.g. D05' })]),
+        h('label', {}, ['Symbol', h('input', { id: 'f-symbol', value: e.symbol || '', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', maxlength: '20', placeholder: e.market === 'MY' ? 'e.g. MAYBANK' : e.market === 'GOLD' ? 'e.g. XAU' : 'e.g. D05',
+          onchange: function () { if (($('f-market') || {}).value === 'MY') lookCode(this.value); } })]),
+        e.market === 'MY' ? h('div', { id: 'code-pick', class: 'code-pick', 'aria-live': 'polite' }) : null,
         unitSel,
         h('label', {}, [e.market === 'MY' || e.market === 'SG' ? 'Units held (not lots)' : e.market === 'GOLD' ? 'Amount held' : 'Quantity held', h('input', { id: 'f-shares', value: e.shares || '', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 = watch only' })]),
         h('label', {}, ['Average cost per ' + unitWord + ', fees included', h('input', { id: 'f-cost', value: e.avg_cost || '', inputmode: 'decimal', autocomplete: 'off' })]),
@@ -369,10 +371,59 @@
         h('label', { id: 'f-adv-box', hidden: !adv }, ['Exchange code for the price source (Bursa: the 4-digit code, e.g. 1155)', h('input', { id: 'f-quote', value: e.quote_code || '', autocomplete: 'off', maxlength: '40' })])]),
       h('p', { class: 'hint', text: 'Average cost includes buying fees, e.g. 1,000 units at RM 9.80 plus RM 12 fees: type 9.812. A new symbol shows "no price yet" until the price job runs.' }),
       st.confirmUnits ? h('p', { class: 'warnbox', id: 'units-hint', text: st.confirmUnits + ' Press Save again to keep it.' }) : null,
+      st.confirmCode ? h('p', { class: 'warnbox', id: 'code-hint', text: st.confirmCode }) : null,
       st.formErr ? h('p', { class: 'err', id: 'form-err', role: 'alert', text: st.formErr }) : null,
       h('div', { class: 'row-btns' }, [h('button', { class: 'primary', id: 'f-save', text: e.id ? 'Save changes' : 'Save', onclick: save }),
         e.id ? h('button', { text: 'Cancel', onclick: function () { st.editing = null; st.formErr = ''; st.confirmUnits = ''; render(); } }) : null])]);
+    if (e.market === 'MY' && st.codeLook) setTimeout(function () { drawCodePick(); }, 0);     // keep what was found across a redraw
     return form;
+  }
+  // ---------------------------------------------------------------- MY: a name -> its Bursa number (008, the job's list)
+  // When a MY symbol is typed: the owner's saved name (alias), else the Bursa list (inv_symbol_dir, filled by the price
+  // job): one match fills the Exchange code; several give a pick-list; none offer a search by company name. A pick is kept
+  // as an alias on Save, so the same name is found at once next time. Before 008 or its list: nothing shows, as before.
+  function codeRest(path) { return token().then(function (t) { return call('/rest/v1/' + path, { token: t }); }); }
+  function lookCode(sym, byName) {
+    sym = String(sym || '').trim().toUpperCase();
+    if (FAKE || !sym || /^\d{4}[A-Z0-9]{0,2}$/.test(sym) || (($('f-quote') || {}).value || '').trim()) { if (!byName) { st.codeLook = null; drawCodePick(); } return Promise.resolve(st.codeLook); }
+    var q = encodeURIComponent, look = { symbol: sym, state: 'busy', items: [], picked: null };
+    st.codeLook = look; drawCodePick();
+    var aliasP = byName ? Promise.resolve([]) : codeRest('inv_symbol_alias?select=code&market=eq.MY&alias=eq.' + q(sym) + '&limit=1');
+    return aliasP.then(function (a) {
+      if (a && a.length) { look.state = 'alias'; look.picked = { code: a[0].code, name: '' }; return look; }
+      var find = byName ? 'name=ilike.' + q('*' + byName.replace(/[*,()]/g, ' ').trim() + '*') : 'or=(' + q('code.eq.' + sym + ',name.ilike.' + sym + '*') + ')';
+      return codeRest('inv_symbol_dir?select=code,name&market=eq.MY&' + find + '&order=name&limit=6').then(function (d) {
+        look.items = (d || []).slice(0, 5); look.more = (d || []).length > 5;
+        look.state = look.items.length === 1 && !byName ? 'one' : look.items.length ? 'many' : 'none';
+        if (look.state === 'one') look.picked = look.items[0];
+        return look;
+      });
+    }).then(function (lk) { if (st.codeLook === lk) { if (lk.picked) fillCode(lk.picked.code); drawCodePick(); } return lk; },
+      function () { if (st.codeLook === look) { st.codeLook = null; drawCodePick(); } return null; });   // 008 not run, or offline: as before
+  }
+  function fillCode(code) {
+    var f = $('f-quote'); if (f) f.value = code;
+    var box = $('f-adv-box'), b = $('f-adv'); if (box && box.hidden) { box.hidden = false; st.advOpen = true; if (b) { b.setAttribute('aria-expanded', 'true'); b.textContent = '▾ Advanced: exchange code'; } }
+  }
+  function drawCodePick() {
+    var box = $('code-pick'), lk = st.codeLook; if (!box) return;
+    box.textContent = '';
+    if (!lk) return;
+    var pick = function (it) { lk.picked = it; lk.state = 'picked'; st.confirmCode = ''; var c = $('code-hint'); if (c) c.remove(); fillCode(it.code); drawCodePick(); };
+    if (lk.state === 'busy') box.appendChild(h('p', { class: 'hint', text: 'Looking up ' + lk.symbol + ' in the Bursa list…' }));
+    else if (lk.state === 'alias') box.appendChild(h('p', { class: 'hint', text: 'Bursa number ' + lk.picked.code + ' (as you chose for ' + lk.symbol + ' before).' }));
+    else if (lk.picked) box.appendChild(h('p', { class: 'hint', id: 'code-found' }, ['Bursa number ' + lk.picked.code + ' · ' + lk.picked.name + ' ',
+      h('button', { type: 'button', class: 'link', text: 'Not this one', onclick: function () { lk.picked = null; lk.state = lk.items.length > 1 ? 'many' : 'none'; fillCode(''); drawCodePick(); } })]));
+    else {
+      box.appendChild(h('p', { class: 'hint', text: lk.state === 'many' ? 'Several Bursa names match ' + lk.symbol + ': pick one.' : 'No Bursa name starts with ' + lk.symbol + '. Search by company name (e.g. Malayan for MAYBANK):' }));
+      if (lk.items.length) box.appendChild(h('div', { class: 'row-btns', id: 'code-list' }, lk.items.map(function (it) { return h('button', { type: 'button', 'data-code': it.code, text: it.code + ' · ' + it.name, onclick: function () { pick(it); } }); })));
+      var qi = h('input', { id: 'code-q', autocomplete: 'off', maxlength: '40', 'aria-label': 'Company name to search', placeholder: 'Company name' });
+      box.appendChild(h('div', { class: 'row-btns' }, [qi, h('button', { type: 'button', id: 'code-go', text: 'Search', onclick: function () { var v = qi.value.trim(); if (v.length >= 2) lookCode(lk.symbol, v); } })]));
+    }
+  }
+  // the owner's pick, kept as an alias for next time (008); a failure here never undoes the saved holding
+  function keepAlias(sym, code) {
+    return token().then(function (t) { return call('/rest/v1/inv_symbol_alias?on_conflict=user_id,market,alias', { method: 'POST', token: t, body: { market: 'MY', alias: sym, code: code }, prefer: 'resolution=merge-duplicates,return=minimal' }); }).catch(function () {});
   }
   function readForm() {
     var v = function (id) { var el = $(id); return el ? el.value : ''; };
@@ -401,10 +452,18 @@
     r.shares = sh.value; r.avg_cost = r.avg_cost === '' ? null : F.parseNum(r.avg_cost, 'Average cost').value; r.quote_code = r.quote_code || null;
     var hint = F.unitsHint(r.market, r.shares);
     if (hint && st.confirmUnits !== hint) { st.confirmUnits = hint; st.editing = r; render(); return; }
+    // a MY name with no Bursa number: look it up first (once); one match fills it, several ask once, none save as is
+    if (r.market === 'MY' && !r.quote_code && !FAKE && !/^\d{4}[A-Z0-9]{0,2}$/.test(r.symbol)) {
+      var lk = st.codeLook;
+      if (!lk || lk.symbol !== r.symbol || lk.state === 'busy') { lookCode(r.symbol).then(function (x) { if (x && x.picked) save(); else if (x && x.state === 'many') { st.confirmCode = 'Several Bursa names match ' + r.symbol + ': pick one above, or press Save again to keep it without a number.'; st.editing = readForm(); render(); } else { st.codeLook = x || { symbol: r.symbol, state: 'none', items: [] }; save(); } }); return; }
+      if (lk.state === 'many' && !st.confirmCode) { st.confirmCode = 'Several Bursa names match ' + r.symbol + ': pick one above, or press Save again to keep it without a number.'; st.editing = readForm(); render(); return; }
+    }
+    var alias = r.market === 'MY' && r.quote_code && st.codeLook && st.codeLook.picked && st.codeLook.symbol === r.symbol && st.codeLook.state !== 'alias' && !/^\d{4}[A-Z0-9]{0,2}$/.test(r.symbol) ? st.codeLook.picked : null;
     var btn = $('f-save'); if (btn) btn.disabled = true;
     var isNew = !FAKE && !havePrice(r.market, r.symbol);       // a symbol with no price yet: ask for one at once
     api.save(r).then(function () {
-      st.editing = null; st.confirmUnits = ''; st.formErr = ''; st.note = 'Saved ' + r.symbol + '.';
+      st.editing = null; st.confirmUnits = ''; st.confirmCode = ''; st.formErr = ''; st.codeLook = null; st.note = 'Saved ' + r.symbol + '.';
+      if (alias) keepAlias(r.symbol, alias.code);
       if (!isNew) return refresh();
       st.note = 'Saved ' + r.symbol + '. Getting its price…'; render();
       return priceNow(r.market, r.symbol).then(function (res) {
