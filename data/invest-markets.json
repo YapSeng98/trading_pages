@@ -1,6 +1,14 @@
 {
   "_about": "Investment Office (invest.html and scripts/invest/sync.js). Market hours, holidays, sources and the owner's working defaults. Public: never put a holding, symbol list, key or account id in this file. Hours and holidays from the Investment Analyst (review/invest-office-data.md §2, checked 2026-12-10); add each year's holidays every December, and Bursa's moon-sighting days when Bursa announces them.",
   "version": 1,
+  "bursaShortNames": {
+    "_about": "Bursa short names whose company name starts differently (MAYBANK = Malayan Banking Berhad). Name starts only, never codes: the code comes from the Bursa list (008); two matches give a pick-list. Names whose first word is the short name (MAXIS, CIMB, TENAGA) need no entry.",
+    "MAYBANK": "Malayan Banking", "PBBANK": "Public Bank", "HLBANK": "Hong Leong Bank", "HLFG": "Hong Leong Financial", "RHBBANK": "RHB Bank",
+    "AMBANK": "AMMB Holdings", "PCHEM": "Petronas Chemicals", "PETGAS": "Petronas Gas", "PETDAG": "Petronas Dagangan", "TM": "Telekom Malaysia",
+    "KLK": "Kuala Lumpur Kepong", "IOICORP": "IOI Corporation", "HAPSENG": "Hap Seng Consolidated", "PMETAL": "Press Metal", "HARTA": "Hartalega",
+    "TOPGLOV": "Top Glove", "MAHB": "Malaysia Airports", "GENM": "Genting Malaysia", "GENP": "Genting Plantations", "YTLPOWR": "YTL Power",
+    "SIMEPROP": "Sime Darby Property", "KLCC": "KLCC Property", "BURSA": "Bursa Malaysia"
+  },
   "_aboutSignals": "The Strategist's settings per market (review/invest-strategist-rules.md §2). holdingType: cash (physical gold or a gold account, spot crypto, stocks without margin) or financed (CFD, margin, perpetual futures). Gold and FX are financed (traded leveraged); gold gets trend facts only, never a signal. Only the 7 tested coins bought spot can give a Signal (review/invest-alerts.md §5). shorts: false on every market (shorts showed no edge); true only if the owner overrides, and only gold and crypto can short.",
   "defaults": {
     "_about": "The owner's step 1 choices (WAITING invest-office-kickoff, recommended answers used until the owner confirms). Change them here only.",
@@ -57,7 +65,7 @@
     "_about": "Each market's benchmark for the Strategist brief (rules §0). Prices and daily bars come from the market's source; quote codes for KLCI await the Analyst (pipeline §7).",
     "US": [{ "symbol": "SPY", "name": "S&P 500 (SPY)" }],
     "SG": [{ "symbol": "ES3", "name": "STI (ES3)" }],
-    "MY": [{ "symbol": "KLCI", "name": "FBM KLCI", "quote_code": null }],
+    "MY": [{ "symbol": "KLCI", "name": "FBM KLCI", "quote_code": null, "code": null, "after": "17:00", "_code": "EODHD index code, e.g. XXX.INDX: unconfirmed until tested with the key (review/invest-index-data.md §1); null = KLCI waits" }],
     "GOLD": [{ "symbol": "XAU", "name": "XAUUSD" }],
     "CRYPTO": [{ "symbol": "BTC", "name": "Bitcoin" }, { "symbol": "ETH", "name": "Ether" }]
   },
@@ -72,8 +80,8 @@
   "sources": {
     "_about": "One entry per source. The code format turns a holding's symbol or exchange code into the source's code. Limits are the free plans' (Analyst §1); the job uses at most 90% of each. Times are SGT.",
     "SRC_US":     { "name": "Finnhub", "kind": "finnhub", "key": "INV_SRC_FINNHUB_KEY", "format": "{symbol}", "delayMin": 15, "perMinute": 60, "every": "run", "whileOpen": true },
-    "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 20, "perDay": 20, "budget": "EODHD", "slots": ["12:35", "17:10"], "maxTickers": 8 },
-    "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "maxTickers": 4, "tradingDaysOnly": true },
+    "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["20:45", "21:45"], "mode": "eod", "rotate": "day", "addReserve": 2, "_mode": "EODHD's live quote for Bursa is empty on the free plan, so MY is priced from end-of-day data: EODHD updates each exchange 2-3 hours after its close (eodhd.com, historical data API page, checked 2026-12-15); Bursa closes 17:00, so 20:45 SGT, with one retry at 21:45 if the day's bar is not out yet" },
+    "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "rotate": "month", "tradingDaysOnly": true },
     "SRC_CRYPTO": { "name": "Coinbase", "kind": "coinbase", "format": "{symbol}-{currency}", "delayMin": 0, "every": "run" },
     "SRC_GOLD":   { "name": "EODHD (spot gold)", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["08:30", "20:30"], "priceUnit": "oz" },
     "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 }

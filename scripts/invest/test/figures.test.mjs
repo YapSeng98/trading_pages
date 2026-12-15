@@ -197,3 +197,18 @@ test('F-9: 100,000 random books: rows add up, value - cost = PnL, allocations ad
   }
   assert.equal(books, 100000, `seed ${SEED.map((x) => x.toString(16)).join(' ')}`);
 });
+
+test('F-days: the day change is one price date\'s (oneDay, the page and the snapshots): an older row is listed, not mixed in; figures 1.1.0', () => {
+  // MAXIS 1000 x 4.10 (prev 4.05), priced Thu 10 Dec: day +50.00 of 4,050.00. TENAGA 100 x 13.50 (prev 13.00), priced Wed 9 Dec: +50.00 of 1,300.00.
+  const a = F.line(H('MAXIS', 'MY', 'MYR', '1000', '4'), P('4.10', '4.05', 'MYR', 'unit', { price_date: '2026-12-10' }), CLOSED);
+  const b = F.line(H('TENAGA', 'MY', 'MYR', '100', '13'), P('13.50', '13.00', 'MYR', 'unit', { price_date: '2026-12-09' }), CLOSED);
+  const one = F.block([a, b], { oneDay: true });
+  assert.deepEqual([one.dayChange, one.prevValue, F.fmtPct(one.dayReturn), one.dayDate], [5000, 405000, '+1.23%', '2026-12-10'], 'only MAXIS: +50.00 of 4,050.00 = +1.23%, dated 10 Dec');
+  assert.deepEqual(one.dayOthers, [{ symbol: 'TENAGA', account: '', date: '2026-12-09' }], 'TENAGA is listed, not counted');
+  assert.deepEqual([one.value, one.pnl], [545000, 15000], 'value and PnL still count both: 4,100.00 + 1,350.00 = 5,450.00; cost 4,000.00 + 1,300.00 = 5,300.00; PnL +150.00');
+  const all = F.block([a, b]);
+  assert.deepEqual([all.dayChange, all.prevValue, all.dayDate, all.dayOthers], [10000, 535000, null, []], 'without oneDay (figures 1.0.0): every priced row');
+  assert.equal(F.VERSION, '1.1.0', 'the rule change is in the version the snapshots store');
+  const same = F.block([a, F.line(H('X', 'MY', 'MYR', '10', '1'), P('2', '1.90', 'MYR', 'unit', { price_date: '2026-12-10' }), CLOSED)], { oneDay: true });
+  assert.deepEqual([same.dayChange, same.dayOthers.length], [5100, 0], 'one date: everything counts (+50.00 + 10 x 0.10)');
+});

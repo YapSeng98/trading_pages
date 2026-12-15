@@ -91,5 +91,85 @@
       c.fillStyle = DIM; c.fillRect(zero - 1, y + px * 1.6, 2, rows.length * (bh + 10));
     }
   };
+  /* ------------------------------------------------------------------ priceChart: the side card's chart (UI/UX spec
+     review/invest-index-card-design.md §2, mock card.js abb42a358e6f, ported as is). g: 2D context of a canvas whose pixel
+     buffer is its CSS size x dpr. d: {bars [{t,o,h,l,c}], kind 'candle'|'line', ref {v,label}, last, dec, intraday, sample,
+     sel, state ''|'loading'|'none', msg, lang}. Returns {x0, bw, n} so the caller maps a pointer to a bar. */
+  var PC = { ink: '#F1FAFF', dim: '#9CC3DC', muted: '#A09CC9', grid: 'rgba(125,211,252,.12)', up: '#34D399', dn: '#F87171', line: '#7DD3FC', amber: '#FBBF24', tag: '#E2E8F0', tagInk: '#0B1020', sel: '#7DD3FC', surf: 'rgba(16,13,40,.96)' };
+  var SGT = 8 * 36e5, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var sg = function (t) { return new Date(t + SGT); };
+  var hhmm = function (t) { var d = sg(t); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
+  var dShort = function (t, L) { var d = sg(t); return L === 'zh' ? (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日' : d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+  var mon = function (t, L) { var m = sg(t).getUTCMonth(); return L === 'zh' ? (m + 1) + '月' : MON[m]; };
+  var num = function (v, dec) { return v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); };
+  var T = function (L, en, zh) { return L === 'zh' ? zh : en; };
+  function priceChart(g, W, H, d, dpr) {
+    var u = dpr, px = 12 * u, L = d.lang;
+    var font = function (w, s) { g.font = w + ' ' + (s || px) + 'px ' + FONT; };
+    g.clearRect(0, 0, W, H); g.textBaseline = 'middle';
+    var pill = function (txt, x, y, bg, ink, align) {          // a label on a solid backing: readable over any candle
+      font(700); var tw = g.measureText(txt).width, pw = tw + 10 * u, ph = px + 6 * u, lx = align === 'right' ? x - pw : align === 'center' ? x - pw / 2 : x;
+      g.fillStyle = bg; g.beginPath(); g.roundRect(lx, y - ph / 2, pw, ph, 4 * u); g.fill(); g.fillStyle = ink; g.textAlign = 'left'; g.fillText(txt, lx + 5 * u, y + 0.5 * u); return { x: lx, w: pw };
+    };
+    if (d.state === 'none') {                                   // no data for this period: an empty frame that says why
+      g.setLineDash([4 * u, 4 * u]); g.strokeStyle = 'rgba(160,156,201,.5)'; g.lineWidth = u; g.beginPath(); g.roundRect(u, u, W - 2 * u, H - 2 * u, 8 * u); g.stroke(); g.setLineDash([]);
+      g.textAlign = 'center'; font(700, 13 * u); g.fillStyle = PC.ink; g.fillText(d.msg[0], W / 2, H / 2 - 10 * u); font(500); g.fillStyle = PC.muted; g.fillText(d.msg[1], W / 2, H / 2 + 10 * u);
+      return null;
+    }
+    var b = d.bars, n = b.length, cand = d.kind === 'candle', lo = Infinity, hi = -Infinity;
+    b.forEach(function (k) { lo = Math.min(lo, cand ? k.l : k.c); hi = Math.max(hi, cand ? k.h : k.c); });
+    if (d.ref) { lo = Math.min(lo, d.ref.v); hi = Math.max(hi, d.ref.v); }
+    var pad = (hi - lo) * 0.08 || hi * 0.01; lo -= pad; hi += pad;
+    var raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).find(function (s) { return s >= raw; });
+    var tdec = step < 1 ? Math.min(d.dec, Math.max(0, -Math.floor(Math.log10(step)) + (step * Math.pow(10, -Math.floor(Math.log10(step))) % 1 ? 1 : 0))) : 0;
+    var ticks = []; for (var v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+    font(700); var gut = Math.max.apply(null, ticks.map(function (t) { return g.measureText(num(t, tdec)).width; }).concat([g.measureText(num(d.last, d.dec)).width])) + 16 * u;
+    var x0 = 2 * u, x1 = W - gut, y0 = 10 * u, y1 = H - 24 * u, bw = (x1 - x0) / n;
+    var Y = function (val) { return y1 - (val - lo) / (hi - lo) * (y1 - y0); }, X = function (i) { return x0 + bw * (i + 0.5); };
+    if (d.state === 'loading') g.globalAlpha = 0.35;
+    // grid + price axis (right). Labels near the last-price tag are skipped, so they never collide.
+    var yLast = Y(d.last), ySel = d.sel != null && d.state !== 'loading' ? Y(b[d.sel].c) : null; font(500); g.textAlign = 'left';
+    ticks.forEach(function (t) { var yy = Math.round(Y(t)) + 0.5; g.strokeStyle = PC.grid; g.lineWidth = u; g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy); g.stroke(); if (Math.abs(yy - yLast) > px * 1.3 && (ySel == null || Math.abs(yy - ySel) > px * 1.3)) { g.fillStyle = PC.dim; g.fillText(num(t, tdec), x1 + 8 * u, yy); } });
+    // date axis (bottom): labels at least 56 px apart, never past either edge
+    var marks = [], prevKey = null;
+    b.forEach(function (k, i) { var key = d.intraday ? sg(k.t).getUTCHours() : n > 70 ? sg(k.t).getUTCMonth() : i; if (key !== prevKey) marks.push(i); prevKey = key; });
+    var lastX = -1e9; font(500); g.fillStyle = PC.dim; g.textAlign = 'center';
+    marks.forEach(function (i) { var txt = d.intraday ? hhmm(b[i].t) : n > 70 ? mon(b[i].t, L) : dShort(b[i].t, L), w = g.measureText(txt).width, x = Math.min(Math.max(X(i), x0 + w / 2), x1 - w / 2);
+      if (x - w / 2 < lastX + 14 * u || (!d.intraday && n <= 70 && x - lastX < 56 * u)) return; if (d.sel != null && Math.abs(x - X(d.sel)) < w + 30 * u) { lastX = x + w / 2; return; } g.fillText(txt, x, y1 + 13 * u); lastX = x + w / 2; });
+    // the reference line: dashed, labelled in words (prev close / where the period started)
+    if (d.ref) { var yr = Math.round(Y(d.ref.v)) + 0.5; g.setLineDash([5 * u, 4 * u]); g.strokeStyle = PC.muted; g.lineWidth = u; g.beginPath(); g.moveTo(x0, yr); g.lineTo(x1, yr); g.stroke(); g.setLineDash([]);
+    }
+    // marks
+    if (cand) {
+      var body = Math.max(u, Math.min(bw * 0.62, 14 * u));
+      b.forEach(function (k, i) { var up = k.c >= k.o, col = up ? PC.up : PC.dn, cx = Math.round(X(i)) + 0.5, t0 = Y(Math.max(k.o, k.c)), t1 = Y(Math.min(k.o, k.c));
+        g.strokeStyle = col; g.fillStyle = col; g.lineWidth = Math.max(u, Math.min(1.5 * u, bw * 0.12)); g.beginPath(); g.moveTo(cx, Y(k.h)); g.lineTo(cx, t0); g.moveTo(cx, t1); g.lineTo(cx, Y(k.l)); g.stroke();
+        if (up) { g.lineWidth = 1.25 * u; g.strokeRect(cx - body / 2, t0, body, Math.max(1.5 * u, t1 - t0)); } else g.fillRect(cx - body / 2, t0, body, Math.max(1.5 * u, t1 - t0)); });
+    } else if (n <= 5) {                                        // thin data (2-5 points a day): dots, not a fake line
+      g.strokeStyle = 'rgba(125,211,252,.5)'; g.lineWidth = 1.5 * u; g.setLineDash([2 * u, 3 * u]); g.beginPath(); b.forEach(function (k, i) { if (i) g.lineTo(X(i), Y(k.c)); else g.moveTo(X(i), Y(k.c)); }); g.stroke(); g.setLineDash([]);
+      b.forEach(function (k, i) { g.fillStyle = PC.line; g.beginPath(); g.arc(X(i), Y(k.c), 4.5 * u, 0, 7); g.fill(); });
+    } else {
+      g.beginPath(); b.forEach(function (k, i) { if (i) g.lineTo(X(i), Y(k.c)); else g.moveTo(X(i), Y(k.c)); });
+      g.strokeStyle = PC.line; g.lineWidth = 2 * u; g.lineJoin = 'round'; g.stroke();
+      g.lineTo(X(n - 1), y1); g.lineTo(X(0), y1); g.closePath(); var gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(125,211,252,.22)'); gr.addColorStop(1, 'rgba(125,211,252,0)'); g.fillStyle = gr; g.fill();
+    }
+    // last price: a faint dotted line and a solid tag on the axis
+    g.setLineDash([2 * u, 3 * u]); g.strokeStyle = 'rgba(241,250,255,.35)'; g.lineWidth = u; g.beginPath(); g.moveTo(x0, Math.round(yLast) + 0.5); g.lineTo(x1, Math.round(yLast) + 0.5); g.stroke(); g.setLineDash([]);
+    if (ySel == null || Math.abs(ySel - yLast) > px * 1.4) pill(num(d.last, d.dec), x1 + 3 * u, yLast, PC.tag, PC.tagInk);   // the crosshair tag wins a clash
+    // labels go on top of the marks, on solid backings. SAMPLE sits top-left; the ref label moves right when it would meet it.
+    var ys = y0 + px * 0.5; if (d.sample) pill(T(L, 'SAMPLE', '示例'), x0 + 4 * u, ys, 'rgba(40,30,8,.92)', PC.amber);
+    if (d.ref) { var yr2 = Y(d.ref.v), ly = yr2 - y0 > px * 1.6 ? yr2 - px * 0.95 : yr2 + px * 0.95, rt = d.ref.label + ' ' + num(d.ref.v, d.dec);
+      pill(rt, d.sample && Math.abs(ly - ys) < px * 1.6 ? x1 - 4 * u : x0 + 4 * u, ly, PC.surf, '#D9D6F2', d.sample && Math.abs(ly - ys) < px * 1.6 ? 'right' : 'left'); }
+    g.globalAlpha = 1;
+    // crosshair: snaps to the bar; its value and date sit in cyan tags on the two axes
+    if (d.sel != null && d.state !== 'loading') { var k = b[d.sel], sx = Math.round(X(d.sel)) + 0.5, sy = Math.round(Y(k.c)) + 0.5;
+      g.strokeStyle = 'rgba(241,250,255,.7)'; g.lineWidth = u; g.beginPath(); g.moveTo(sx, y0); g.lineTo(sx, y1); g.moveTo(x0, sy); g.lineTo(x1, sy); g.stroke();
+      g.fillStyle = PC.ink; g.beginPath(); g.arc(sx, sy, 3.5 * u, 0, 7); g.fill();
+      pill(num(k.c, d.dec), x1 + 3 * u, sy, PC.sel, PC.tagInk);
+      var dt = d.intraday ? hhmm(k.t) : dShort(k.t, L); font(700); var dw = g.measureText(dt).width + 10 * u; pill(dt, Math.min(Math.max(sx, x0 + dw / 2), x1 - dw / 2), y1 + 13 * u, PC.sel, PC.tagInk, 'center'); }
+    if (d.state === 'loading') { pill(d.msg[0], (x0 + x1) / 2, (y0 + y1) / 2, 'rgba(16,13,40,.95)', PC.ink, 'center'); }
+    return { x0: x0, bw: bw, n: n };
+  }
+  C.priceChart = priceChart;
   window.IO_CHARTS = C;
 })();

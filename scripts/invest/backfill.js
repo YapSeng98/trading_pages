@@ -1,24 +1,41 @@
 'use strict';
-// One-off back-fill of 220 daily bars (pipeline §7), run by hand on a Saturday: node scripts/invest/backfill.js
+// One-off back-fill of a year of daily bars (pipeline §7; the cards' 1M/YTD/1Y, review/invest-index-data.md §3), run by hand:
+//   node scripts/invest/backfill.js
 // Budget-aware (counts into inv_sync_status like the price job), idempotent (bars are upserted) and resumable (an instrument
-// with 220 bars already is skipped). Sources: EODHD end-of-day (US, MY, gold), Marketstack (SG), Coinbase candles (crypto).
-// FX is skipped. Needs INV_DB_URL (the price writer), INV_DB_CA and the source keys. Logs counts only. NOT RUN YET.
+// with 250 bars already is skipped). Sources: EODHD end-of-day (MY, gold, and US: SPY and US stocks as SYMBOL.US, from
+// EODHD's budget, since Finnhub's candles are not free), Marketstack (SG), Coinbase candles (crypto), Frankfurter (FX: one
+// free call per pair for the year, close only). Needs INV_DB_URL (the price writer), INV_DB_CA and the source keys. Logs counts only. NOT RUN YET.
 const fs = require('fs'), path = require('path');
 const core = require('./sync-core.js');
-const NEED = 220, MIN = 60e3, DAY = 864e5;
+const NEED = 250, MIN = 60e3, DAY = 864e5;
 const iso = (ms) => new Date(ms).toISOString();
 const n = (v) => (v == null || v === '' ? null : Number(v));
+// Before 009 (no inv_take_calls): this run's calls are ADDED to the counters at the end, and nothing else in the row is touched
+// (the job's last_ok_at, errors and back-off stay as they are).
+const ADD_CALLS = `insert into public.inv_sync_status (source, calls_day, calls_count, month_start, month_count, updated_at)
+  values ($1, $2::date, $3, $4::date, $3, $5::timestamptz)
+  on conflict (source) do update set
+    calls_count = case when public.inv_sync_status.calls_day = excluded.calls_day then public.inv_sync_status.calls_count + excluded.calls_count else excluded.calls_count end,
+    calls_day = excluded.calls_day,
+    month_count = case when public.inv_sync_status.month_start = excluded.month_start then public.inv_sync_status.month_count + excluded.month_count else excluded.month_count end,
+    month_start = excluded.month_start, updated_at = excluded.updated_at`;
 async function fetchBars(src, code, key, now, ctx) {
-  const from = iso(now - 340 * DAY).slice(0, 10);
+  const from = iso(now - 380 * DAY).slice(0, 10);
   if (src.kind === 'eodhd') { ctx.calls++; const j = await core.getJson(ctx.fetch, `https://eodhd.com/api/eod/${encodeURIComponent(code)}?api_token=${encodeURIComponent(key)}&fmt=json&from=${from}`, ctx.job); return (Array.isArray(j) ? j : []).map((b) => ({ d: b.date, o: n(b.open), h: n(b.high), l: n(b.low), c: n(b.close), v: n(b.volume) })); }
   if (src.kind === 'marketstack') { ctx.calls++; const j = await core.getJson(ctx.fetch, `https://api.marketstack.com/v1/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(code)}&limit=320`, ctx.job); return ((j && j.data) || []).map((b) => ({ d: String(b.date).slice(0, 10), o: n(b.open), h: n(b.high), l: n(b.low), c: n(b.close), v: n(b.volume) })); }
   if (src.kind === 'coinbase') {
     const out = []; const today = Math.floor(Date.parse(iso(now).slice(0, 10) + 'T00:00:00Z') / 1000);
-    for (const [a, b] of [[today - 300 * 86400, today - 1], [today - 340 * 86400, today - 300 * 86400 - 1]]) {
+    for (const [a, b] of [[today - 300 * 86400, today - 1], [today - 380 * 86400, today - 300 * 86400 - 1]]) {
       ctx.calls++; const j = await core.getJson(ctx.fetch, `https://api.exchange.coinbase.com/products/${encodeURIComponent(code)}/candles?granularity=86400&start=${iso(a * 1000)}&end=${iso(b * 1000)}`, ctx.job);
       (Array.isArray(j) ? j : []).forEach((x) => out.push({ d: iso(Number(x[0]) * 1000).slice(0, 10), o: n(x[3]), h: n(x[2]), l: n(x[1]), c: n(x[4]), v: n(x[5]) }));
     }
-    return out.filter((b) => Date.parse(b.d + 'T00:00:00Z') / 1000 < today);
+    const seen = new Set();                                         // one bar a day: the two windows may meet at an edge
+    return out.filter((b) => Date.parse(b.d + 'T00:00:00Z') / 1000 < today && !seen.has(b.d) && seen.add(b.d));
+  }
+  if (src.kind === 'frankfurter') {                                // close only: open = high = low = close
+    const pair = /^([A-Z]{3})([A-Z]{3})$/.exec(code); if (!pair) return [];
+    ctx.calls++; const j = await core.getJson(ctx.fetch, `https://api.frankfurter.dev/v1/${from}..?base=${pair[1]}&symbols=${pair[2]}`, ctx.job);
+    return Object.keys((j && j.rates) || {}).sort().map((d) => { const c = n(j.rates[d][pair[2]]); return { d, o: c, h: c, l: c, c, v: null }; }).filter((b) => b.c > 0);
   }
   return [];
 }
@@ -29,20 +46,27 @@ async function run(opt) {
   const holdings = (await db.query(core.SQL.holdings)).rows;
   const status = new Map((await db.query(core.SQL.status)).rows.map((s) => [s.source, s]));
   const have = new Map((await db.query('select market, symbol, count(*)::int as n from public.inv_price_daily group by market, symbol')).rows.map((r) => [r.market + '/' + r.symbol, r.n]));
-  const used = new Map();
+  const used = new Map(), taken = new Map(), share = Number(job.budgetShare) || 0.9;
   for (const [id, src] of Object.entries(cal.sources)) {
-    if (id.startsWith('_') || !['eodhd', 'marketstack', 'coinbase'].includes(src.kind)) continue;
-    const reqs = core.requestsFor(id, src, cal, holdings, null), key = src.key ? env[src.key] : '';
-    if (src.key && !key) { counts.errors++; continue; }
+    if (id.startsWith('_') || !['eodhd', 'marketstack', 'coinbase', 'finnhub', 'frankfurter'].includes(src.kind)) continue;
+    // US: Finnhub's daily candles are premium, so its history comes from EODHD end-of-day (SPY -> SPY.US), on EODHD's budget
+    const eod = cal.sources.SRC_MY || {}, via = src.kind === 'finnhub' ? { kind: 'eodhd', key: eod.key, budget: eod.budget || 'SRC_MY', perDay: eod.perDay, perMonth: eod.perMonth } : src;
+    const reqs = core.requestsFor(id, src, cal, holdings, cal.defaults && cal.defaults.approxCurrency).map((r) => (src.kind === 'finnhub' ? { ...r, code: r.code + '.US' } : r));
+    const key = via.key ? env[via.key] : '';
+    if (via.key && !key) { counts.errors++; continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
     for (const r of reqs) {
       const todo = r.rows.filter((row) => (have.get(row.market + '/' + row.symbol) || 0) < NEED);
       if (!todo.length) { counts.skipped++; continue; }
-      const budgetId = src.budget || id, b = core.budgetLeft(budgetId, src, status, now, Number(job.budgetShare) || 0.9), need = src.kind === 'coinbase' ? 2 : 1;
+      const budgetId = via.budget || id, b = core.budgetLeft(budgetId, via, status, now, Number(job.budgetShare) || 0.9), need = src.kind === 'coinbase' ? 2 : 1;
       if (b.left - (used.get(budgetId) || 0) < need) { counts.budget++; continue; }
+      // reserve the calls in the database first (009), against the same 90% caps as the job and inv-price-now, so the three
+      // never pass a free limit together; before 009: counted at the end (ADD_CALLS)
+      const rsv = await core.reserve(db, budgetId, need, via, share, now);
+      if (rsv === 'refused') { counts.budget++; continue; }
       const ctx = { fetch: opt.fetch || fetch, job, calls: 0 };
       try {
-        const bars = await fetchBars(src, r.code, key, now, ctx);
+        const bars = await fetchBars(via, r.code, key, now, ctx);
         const rows = []; todo.forEach((row) => bars.forEach((x) => rows.push({ market: row.market, symbol: row.symbol, bar_date: x.d, open: x.o, high: x.h, low: x.l, close: x.c, volume: x.v,
           currency: row.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', source: id, fetched_at: iso(now) })));
         const ok = rows.filter(core.goodBar); counts.refused += rows.length - ok.length;
@@ -50,14 +74,13 @@ async function run(opt) {
         counts.bars += ok.length; counts.instruments += todo.length;
       } catch (e) { counts.errors++; }
       used.set(budgetId, (used.get(budgetId) || 0) + ctx.calls);
+      if (rsv !== 'reserved') taken.set(budgetId, (taken.get(budgetId) || 0) + ctx.calls);   // reserved calls are counted already
       void market;
     }
   }
-  // the calls count into the same daily/monthly budgets the price job uses
-  for (const [budgetId, calls] of used) {
-    const src = Object.values(cal.sources).find((s) => (s.budget || '') === budgetId) || cal.sources[budgetId] || {}, b = core.budgetLeft(budgetId, src, status, now, 1);
-    await db.query(core.SQL.upsertStatus, [JSON.stringify([{ source: budgetId, calls_day: b.day, calls_count: b.usedDay + calls, month_start: b.month, month_count: b.usedMonth + calls, fail_count: (status.get(budgetId) || {}).fail_count || 0, updated_at: iso(now) }])]);
-  }
+  // calls made before 009 count into the same daily/monthly budgets the price job uses: only this run's calls, added
+  const day = iso(now).slice(0, 10), month = day.slice(0, 7) + '-01';
+  for (const [budgetId, calls] of taken) if (calls > 0) await db.query(ADD_CALLS, [budgetId, day, calls, month, iso(now)]);
   log(`back-fill: instruments ${counts.instruments}, bars ${counts.bars}, refused ${counts.refused}, complete already ${counts.skipped}, over budget ${counts.budget}, errors ${counts.errors}`);
   return counts;
 }

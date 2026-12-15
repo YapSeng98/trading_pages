@@ -66,6 +66,12 @@ async function world(now) {
   w.source = (u) => {
     const J2 = (b) => new Response(JSON.stringify(b), { status: 200 });
     const t = Math.floor(w.now / 1000) - 600;
+    if (u.includes('eodhd.com/api/eod/')) {
+      // EODHD has a day's bar about 3 hours after Bursa's 17:00 close: from 20:00 SGT the day's own bar is there
+      const days = [], sgtNow = new Date(w.now + 8 * 36e5), today = sgtNow.getUTCHours() >= 20 ? w.now : w.now - 864e5;
+      for (let t = today; days.length < 2; t -= 864e5) { const d = new Date(t + 8 * 36e5); if (d.getUTCDay() % 6) days.unshift(d.toISOString().slice(0, 10)); }
+      return J2([{ date: days[0], open: 2.3, high: 2.32, low: 2.28, close: 2.3, volume: 100 }, { date: days[1], open: 2.3, high: 2.37, low: 2.29, close: 2.35, volume: 120 }]);
+    }
     if (u.includes('eodhd.com/api/real-time/')) {      // every code asked for (the first in the path, the rest in s=)
       const codes = [decodeURIComponent(u.split('/real-time/')[1].split('?')[0]), ...(new URL(u).searchParams.get('s') || '').split(',').filter(Boolean)];
       const one = (code) => ({ code, close: code.includes('XAUUSD') ? 4010.5 : 2.35, previousClose: code.includes('XAUUSD') ? 4000 : 2.3, timestamp: t });
@@ -91,7 +97,7 @@ test('PN-1: one file, nothing to install, no key in it; its source settings agre
   assert.ok(!/^\s*import\s/m.test(src) && !/require\(/.test(src), 'no imports: it pastes into the dashboard editor as one file');
   assert.match(src, /if \(typeof Deno !== 'undefined'\) Deno\.serve\(/);
   assert.ok(!/sb_secret_|service_role"|eyJ[A-Za-z0-9_-]{20,}/.test(src), 'no key or token in the file');
-  for (const [id, s] of Object.entries(PN.CAL.sources)) for (const k of ['kind', 'key', 'format', 'delayMin', 'perDay', 'perMonth', 'perMinute', 'budget', 'slots', 'priceUnit'])
+  for (const [id, s] of Object.entries(PN.CAL.sources)) for (const k of ['kind', 'key', 'format', 'delayMin', 'perDay', 'perMonth', 'perMinute', 'budget', 'slots', 'priceUnit', 'mode'])
     assert.deepEqual(s[k], CALJSON.sources[id][k], `${id}.${k}`);
   for (const [m, x] of Object.entries(PN.CAL.markets)) assert.deepEqual([x.source, x.currency, x.kind], [CALJSON.markets[m].source, CALJSON.markets[m].currency, CALJSON.markets[m].kind], m);
   assert.deepEqual([PN.CAL.budgetShare, PN.CAL.suspectRatios.map(String), String(PN.CAL.suspectTolerance)], [CALJSON.job.budgetShare, CALJSON.job.suspectRatios.map((x) => String(Number(x))), CALJSON.job.suspectTolerance]);
@@ -116,10 +122,10 @@ test('PN-3: YTL (MY) right after adding: one EODHD call from the shared daily bu
   const w = await world(T('2026-12-15T14:20:00+08:00'));
   const r = await ask(w, { market: 'MY', symbol: 'YTL' });
   assert.equal(r.status, 200); assert.equal(r.body.ok, true);
-  assert.deepEqual([r.body.price.price, r.body.price.prev_close, r.body.price.currency, r.body.price.source, r.body.price.delayed_by], ['2.35000000', '2.30000000', 'MYR', 'SRC_MY', 20]);
-  assert.deepEqual(w.calls.map((u) => u.replace(/api_token=[^&]+/, 'api_token=KEY')), ['https://eodhd.com/api/real-time/4677.KLSE?api_token=KEY&fmt=json']);
+  assert.deepEqual([r.body.price.price, r.body.price.prev_close, r.body.price.currency, r.body.price.source, r.body.price.delayed_by, r.body.price.as_of], ['2.35000000', '2.30000000', 'MYR', 'SRC_MY', 0, '2026-12-14T09:00:00+00:00'], 'the last close (Mon 14 Dec, 17:00 MYT)');
+  assert.deepEqual(w.calls.map((u) => u.replace(/api_token=[^&]+/, 'api_token=KEY')), ['https://eodhd.com/api/eod/4677.KLSE?api_token=KEY&fmt=json&from=2026-12-03'], 'one end-of-day call: Bursa\'s live quote is empty on the free plan');
   assert.ok(w.calls[0].includes('api_token=eod-test') && !JSON.stringify(r.body).includes('eod-test'), 'the key is used server-side and never returned');
-  assert.deepEqual(await priceRow(w, 'MY', 'YTL'), { price: '2.35000000', source: 'SRC_MY', delayed_by: 20, unit: 'unit', fetched_at: (await priceRow(w, 'MY', 'YTL')).fetched_at });
+  assert.deepEqual(await priceRow(w, 'MY', 'YTL'), { price: '2.35000000', source: 'SRC_MY', delayed_by: 0, unit: 'unit', fetched_at: (await priceRow(w, 'MY', 'YTL')).fetched_at });
   assert.deepEqual(await counter(w, 'EODHD'), { d: '2026-12-15', n: 1, mn: 1 }, 'one call from EODHD\'s one budget (MY and gold)');
   // asked again within 10 minutes: the stored price, no call
   const again = await ask(w, { market: 'MY', symbol: 'YTL' });
@@ -127,11 +133,11 @@ test('PN-3: YTL (MY) right after adding: one EODHD call from the shared daily bu
 });
 
 test('PN-4: free calls used up: "next update" with the job\'s next slot after the budget resets, never an error, no call', async () => {
-  const w = await world(T('2026-12-15T17:30:00+08:00'));                       // a Tuesday, after the 17:10 slot
+  const w = await world(T('2026-12-15T17:30:00+08:00'));                       // a Tuesday afternoon
   await w.pg.query(`insert into public.inv_sync_status (source, calls_day, calls_count) values ('EODHD', '2026-12-15', 18)`);
   const r = await ask(w, { market: 'MY', symbol: 'YTL' });
-  assert.deepEqual([r.status, r.body.ok, r.body.reason, r.body.next, r.body.nextDay], [200, false, 'budget', '12:35', 'Wed']);
-  assert.equal(r.body.message, 'The free price calls are used up for now: next update Wed 12:35 SGT.');
+  assert.deepEqual([r.status, r.body.ok, r.body.reason, r.body.next, r.body.nextDay], [200, false, 'budget', '20:45', 'Wed'], 'the day\'s calls are gone: the job\'s evening close after the reset');
+  assert.equal(r.body.message, 'The free price calls are used up for now: next update Wed 20:45 SGT.');
   assert.deepEqual([w.calls.length, await priceRow(w, 'MY', 'YTL'), (await counter(w, 'EODHD')).n], [0, undefined, 18], 'nothing called, stored or counted');
   // gold shares the budget: its next slot after the reset (08:00 SGT) is 08:30
   const g = await ask(w, { market: 'GOLD', symbol: 'XAU-G' });
@@ -143,7 +149,7 @@ test('PN-4: free calls used up: "next update" with the job\'s next slot after th
   // Friday after the last MY slot: the next weekday is Monday
   const f = await world(T('2026-12-18T18:00:00+08:00'));
   await f.pg.query(`insert into public.inv_sync_status (source, calls_day, calls_count) values ('EODHD', '2026-12-18', 18)`);
-  assert.deepEqual((await ask(f, { market: 'MY', symbol: 'YTL' })).body.message, 'The free price calls are used up for now: next update Mon 12:35 SGT.');
+  assert.deepEqual((await ask(f, { market: 'MY', symbol: 'YTL' })).body.message, 'The free price calls are used up for now: next update Mon 20:45 SGT.');
 });
 
 test('PN-5: every market: one quote each, the job\'s counting (Coinbase 2), its checks, never over a newer price', async () => {
@@ -195,7 +201,7 @@ test('PN-7: 009 on its own: atomic caps, a new day starts again, only the servic
   // the job, run while the function took 2 calls between its read and its write, keeps both (it adds, never overwrites)
   const { db } = { db: { query: async (q, p) => { if (/insert into public\.inv_sync_status/.test(q)) await w.pg.query(`select public.inv_take_calls('EODHD', 2, null, null, '2026-12-16T03:00:00Z')`); const r = await w.pg.query(q, p || []); return { rows: r.rows, affectedRows: r.affectedRows, rowCount: r.affectedRows }; } } };
   const before = (await counter(w, 'EODHD')).n;
-  const c = await sync.run({ db, cal: CALJSON, env: { INV_SRC_EODHD_KEY: 'k', INV_SRC_FINNHUB_KEY: 'k', INV_SRC_MARKETSTACK_KEY: 'k' }, now: T('2026-12-16T12:35:00+08:00'), fetch: async (u) => w.source(u) });
+  const c = await sync.run({ db, cal: CALJSON, env: { INV_SRC_EODHD_KEY: 'k', INV_SRC_FINNHUB_KEY: 'k', INV_SRC_MARKETSTACK_KEY: 'k' }, now: T('2026-12-16T20:50:00+08:00'), fetch: async (u) => w.source(u) });
   const used = c.sources.SRC_MY && /^ok/.test(c.sources.SRC_MY) ? 1 : 0, gold = c.sources.SRC_GOLD && /^ok/.test(c.sources.SRC_GOLD) ? 1 : 0;
   assert.ok(used >= 1, JSON.stringify(c.sources));
   const after = (await counter(w, 'EODHD')).n;
@@ -205,7 +211,7 @@ test('PN-7: 009 on its own: atomic caps, a new day starts again, only the servic
 test('PN-8: the job\'s next slot helper: weekdays for exchanges, every day for gold', () => {
   const s = (iso, m) => { const x = PN.nextUpdate(PN.CAL.sources[PN.CAL.markets[m].source], m, T(iso)); return x && (x.day ? x.day + ' ' : '') + x.time; };
   assert.deepEqual([s('2026-12-15T10:00:00+08:00', 'MY'), s('2026-12-15T13:00:00+08:00', 'MY'), s('2026-12-19T09:00:00+08:00', 'MY'), s('2026-12-19T09:00:00+08:00', 'GOLD'), s('2026-12-15T10:00:00+08:00', 'US')],
-    ['12:35', '17:10', 'Mon 12:35', '20:30', null]);
+    ['20:45', '20:45', 'Mon 20:45', '20:30', null]);
 });
 
 test('PN-9: "never over a newer price" holds in one statement: a job write between the function\'s read and its save stays', async () => {
@@ -222,21 +228,22 @@ test('PN-9: "never over a newer price" holds in one statement: a job write betwe
 });
 
 test('PN-10: the job reserves its calls first: with inv-price-now taking calls during its run, the two never pass the 90% cap', async () => {
-  const w = await world(T('2026-12-16T12:35:00+08:00'));
+  const w = await world(T('2026-12-16T20:50:00+08:00'));
   const env = { INV_SRC_EODHD_KEY: 'k', INV_SRC_FINNHUB_KEY: 'k', INV_SRC_MARKETSTACK_KEY: 'k' };
-  // MY needs 2 calls (YTL, NEWCO): start 2 under the cap of 18; the function tries to take 2 when the job first calls EODHD
-  await w.pg.query(`insert into public.inv_sync_status (source, calls_day, calls_count) values ('EODHD', '2026-12-16', 16)`);
+  // MY's evening close: YTL and NEWCO need 2, gold's two unserved slots are kept (2), 4 left of 18; the function tries to
+  // take 2 when the job first calls EODHD
+  await w.pg.query(`insert into public.inv_sync_status (source, calls_day, calls_count) values ('EODHD', '2026-12-16', 14)`);
   let fnTook = null;
-  const fetchFn = async (u) => { if (u.includes('eodhd.com') && fnTook === null) fnTook = (await w.pg.query(`select public.inv_take_calls('EODHD', 2, 18, null, '2026-12-16T04:35:00Z') as v`)).rows[0].v; return w.source(u); };
+  const fetchFn = async (u) => { if (u.includes('eodhd.com') && fnTook === null) fnTook = (await w.pg.query(`select public.inv_take_calls('EODHD', 2, 18, null, '2026-12-16T12:50:00Z') as v`)).rows[0].v; return w.source(u); };
   const wrap = (pg) => ({ query: async (q, p) => { const r = await pg.query(q, p || []); return { rows: r.rows, affectedRows: r.affectedRows, rowCount: r.affectedRows }; } });
   const c = await sync.run({ db: wrap(w.pg), cal: CALJSON, env, now: w.now, fetch: fetchFn });
   const n = (await counter(w, 'EODHD')).n;
   assert.ok(n <= 18, `EODHD calls today ${n}, cap 18 (job: ${JSON.stringify(c.sources)}, the function's take: ${fnTook})`);
-  assert.equal(fnTook, -1, 'the job had reserved first: the function is told "next update"');
-  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD], ['ok 2', 'budget'], 'MY priced (2 calls), gold waits: the cap is reached, not passed');
+  assert.equal(fnTook, 0, 'the job had reserved its 2 first; the function got the last 2');
+  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD, n], ['ok 2', 'budget', 18], 'MY priced (2), the function 2, gold refused: the cap is reached, never passed');
   // before 009 is run the job counts the old way (no inv_take_calls), and still runs
-  const o = await world(T('2026-12-16T12:35:00+08:00'));
+  const o = await world(T('2026-12-16T20:50:00+08:00'));
   await o.pg.query(`drop function public.inv_take_calls(text, integer, integer, integer, timestamptz)`);
   const oc = await sync.run({ db: wrap(o.pg), cal: CALJSON, env, now: o.now, fetch: async (u) => o.source(u) });
-  assert.deepEqual([oc.sources.SRC_MY, oc.sources.SRC_GOLD, (await counter(o, 'EODHD')).n], ['ok 2', 'ok 2', 3]);
+  assert.deepEqual([oc.sources.SRC_MY, oc.sources.SRC_GOLD, (await counter(o, 'EODHD')).n], ['ok 2', 'ok 2', 3], 'MY 2 + gold 1 (its 08:30 call not yet made today)');
 });

@@ -105,7 +105,7 @@ for (const width of [390, 1366]) {
     // Gold: 50 g at US$4,000/oz = 6,430.15 + 2 oz = 8,000.00 -> 14,430.15 / +3,430.15 (+31.18%) / day +72.12 (+0.50%)
     assert.deepEqual([b['GOLD/USD'].value, b['GOLD/USD'].pnl, b['GOLD/USD'].day], ['US$14,430.15', '+US$3,430.15 (+31.18%)', '+US$72.12 (+0.50%)']);
     // Crypto, 8 dp: 11,990.55 / +4,583.14 (+61.87%) / day +76.97 (+0.65%) since 08:00 SGT
-    assert.deepEqual([b['CRYPTO/USD'].value, b['CRYPTO/USD'].pnl, b['CRYPTO/USD'].day, b['CRYPTO/USD'].dayLabel], ['US$11,990.55', '+US$4,583.14 (+61.87%)', '+US$76.97 (+0.65%)', 'Day change since 08:00 SGT']);
+    assert.deepEqual([b['CRYPTO/USD'].value, b['CRYPTO/USD'].pnl, b['CRYPTO/USD'].day, b['CRYPTO/USD'].dayLabel], ['US$11,990.55', '+US$4,583.14 (+61.87%)', '+US$76.97 (+0.65%)', 'Day change since 08:00 SGT (Thu 10 Dec)']);   // dated, also while open (the Accountant, 15 Dec)
     // US closed (02:30 New York): the day change is dated by the prices themselves (their close, Thu 10 Dec), not by
     // the calendar's last session (Wed 9 Dec), and the block says the two differ. The watch row is outside the totals.
     assert.deepEqual([b['US/USD'].state, b['US/USD'].value, b['US/USD'].pnl, b['US/USD'].day, b['US/USD'].dayLabel], ['CLOSED', 'US$25.00', '+US$2.50 (+11.11%)', '+US$0.04 (+0.16%)', 'Day change (Thu 10 Dec)']);
@@ -427,6 +427,75 @@ test('P-eod: an end-of-day price (EODHD "NA" live) says "End-of-day price … la
     await js(`(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; }; set('f-market', 'MY'); set('f-symbol', 'MAXIS'); set('f-quote', '6012'); set('f-shares', '1000'); set('f-cost', '2.10'); document.getElementById('f-save').click(); })()`);
     assert.ok(await until(`/^Saved MAXIS\\. End-of-day price 2\\.35 MYR, last close \\w{3} \\d{1,2} \\w{3}\\.$/.test((document.getElementById('banner') || {}).textContent || '')`), 'the note says end of day and its day');
     assert.ok(await until(`/last close \\w{3} \\d{1,2} \\w{3}/.test((document.querySelector('.ln[data-symbol="MAXIS"]') || {}).textContent || '')`), 'the row says its close day, never just a time');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-plan: many MY stocks: the free plan\'s pace in one line, and an older close says how old it is; the Bursa lookup can\'t take a filter', async () => {
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__dir = [];
+    const J = (b, s) => new Response(b === null ? '' : JSON.stringify(b), { status: s || 200, headers: { 'content-type': 'application/json' } });
+    const day = (n) => { const d = []; for (let t = Date.now() - 864e5; d.length < n; t -= 864e5) { const x = new Date(t + 8 * 36e5); if (x.getUTCDay() % 6) d.push(x.toISOString().slice(0, 10)); } return d; };
+    const H = Array.from({ length: 20 }, (_, i) => ({ id: 'h' + i, market: 'MY', symbol: 'S' + String(i).padStart(2, '0'), quote_code: String(7000 + i), shares: '100', unit: 'unit', avg_cost: '1', currency: 'MYR', account: '', note: null }));
+    const old = day(4)[3];   // 4 weekdays back: older than the latest session
+    const P = [{ market: 'MY', symbol: 'S00', price: '1.10', prev_close: '1.00', currency: 'MYR', unit: 'unit', as_of: old + 'T09:00:00Z', source: 'SRC_MY', delayed_by: 0, status: 'ok' }];
+    window.fetch = (u, o) => { u = String(u); o = o || {}; if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_symbol_dir')) { window.__dir.push(decodeURIComponent(u)); return Promise.resolve(J([])); }
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.blk[data-key="MY/MYR"]')`), 'the MY block');
+    assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /Free plan: 20 MY stocks → each updates every 2 trading days \(the close, about 20:45 SGT\)\./);
+    assert.match(await js(`document.querySelector('.ln[data-symbol="S00"]').textContent`), /last close \w{3} \d{1,2} \w{3} · \d trading days old/, 'an older close says how old it is');
+    // the reviewer's nit: a typed symbol with a comma or brackets never reaches the filter; a clean one is trimmed and upper-cased
+    const type = (v) => js(`(() => { const e = document.getElementById('f-symbol'); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('change')); })()`);
+    await type('ytl,code.eq.1'); await type('x)'); await type('(abc');
+    await type('  maxis ');
+    assert.ok(await until(`window.__dir.length >= 1`), 'one lookup');
+    assert.deepEqual(await js(`window.__dir.map((u) => u.split('inv_symbol_dir?')[1])`), ['select=code,name&market=eq.MY&or=(code.eq.MAXIS,name.ilike.MAXIS*)&order=name&limit=6'], 'only the clean symbol was looked up');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-days: a block\'s day change is one price date\'s: dated, the row priced another day listed and left out (2D; the 3D in O-days)', async () => {
+  const now = Date.now(), d0 = new Date(now - 36e5).toISOString(), d1 = new Date(now - 3 * 864e5).toISOString();
+  const lab = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso));
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    const H = [{ id: 'h1', market: 'MY', symbol: 'MAXIS', quote_code: '6012', shares: '1000', unit: 'unit', avg_cost: '4', currency: 'MYR', account: '', note: null },
+      { id: 'h2', market: 'MY', symbol: 'TENAGA', quote_code: '5347', shares: '100', unit: 'unit', avg_cost: '13', currency: 'MYR', account: '', note: null }];
+    const P = [{ market: 'MY', symbol: 'MAXIS', price: '4.10', prev_close: '4.05', currency: 'MYR', unit: 'unit', as_of: '${d0}', source: 'SRC_MY', delayed_by: 0, status: 'ok' },
+      { market: 'MY', symbol: 'TENAGA', price: '13.50', prev_close: '13.00', currency: 'MYR', unit: 'unit', as_of: '${d1}', source: 'SRC_MY', delayed_by: 0, status: 'ok' }];
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.blk[data-key="MY/MYR"] .ln[data-symbol="TENAGA"]')`), 'the MY block');
+    const my = (await js(BLOCK_TEXT))['MY/MYR'];
+    // MAXIS only: 1000 x (4.10 - 4.05) = +50.00 of 4,050.00 = +1.23%; TENAGA (+50.00, priced 3 days earlier) is left out of it
+    assert.deepEqual([my.day, my.dayLabel, my.value], ['+RM 50.00 (+1.23%)', 'Day change (' + lab(d0) + ')', 'RM 5,450.00']);
+    assert.ok(my.notes.includes('1 holding priced ' + lab(d1) + ' (TENAGA), not in this day\'s change.'), my.notes);
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
     await js(`localStorage.clear()`).catch(() => {});

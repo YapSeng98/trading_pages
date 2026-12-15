@@ -28,7 +28,7 @@ export const CAL = {
   },
   sources: {
     SRC_US: { kind: 'finnhub', key: 'INV_SRC_FINNHUB_KEY', format: '{symbol}', delayMin: 15, perMinute: 60, every: 'run' },
-    SRC_MY: { kind: 'eodhd', key: 'INV_SRC_EODHD_KEY', format: '{code}.KLSE', delayMin: 20, perDay: 20, budget: 'EODHD', slots: ['12:35', '17:10'] },
+    SRC_MY: { kind: 'eodhd', key: 'INV_SRC_EODHD_KEY', format: '{code}.KLSE', delayMin: 0, perDay: 20, budget: 'EODHD', slots: ['20:45', '21:45'], mode: 'eod' },   // Bursa: end of day (live is empty on the free plan)
     SRC_SG: { kind: 'marketstack', key: 'INV_SRC_MARKETSTACK_KEY', format: '{code}.XSES', delayMin: 0, perMonth: 100, slots: ['17:40'], tradingDaysOnly: true },
     SRC_CRYPTO: { kind: 'coinbase', format: '{symbol}-{currency}', delayMin: 0, every: 'run' },
     SRC_GOLD: { kind: 'eodhd', key: 'INV_SRC_EODHD_KEY', format: 'XAUUSD.FOREX', delayMin: 0, perDay: 20, budget: 'EODHD', slots: ['08:30', '20:30'], priceUnit: 'oz' },
@@ -201,10 +201,10 @@ export async function handle(req, deps) {
     }
     // one quote, checked and stored
     let qt = null;
-    try { qt = await quote(src.kind, row.quote_code && src.kind === 'frankfurter' ? row.quote_code : codeFor(src, row), key, market, now, deps.fetch); }
+    try { qt = src.mode === 'eod' ? await eodQuote(codeFor(src, row), key, market, now, deps.fetch) : await quote(src.kind, row.quote_code && src.kind === 'frankfurter' ? row.quote_code : codeFor(src, row), key, market, now, deps.fetch); }
     catch (e) { outcome = 'source ' + (e && e.message ? e.message : 'error'); say(200, { ok: false, reason: 'source', message: 'The price source did not answer: the next price run will try again.' }); }
     let c = check(qt, row, stored, now);
-    if (c.bad && src.kind === 'eodhd') {
+    if (c.bad && src.kind === 'eodhd' && src.mode !== 'eod') {
       // EODHD's live feed answered "NA": one end-of-day call, from the same shared budget
       const t2 = await rest('/rest/v1/rpc/inv_take_calls', { method: 'POST', body: JSON.stringify({ p_source: budget, p_n: 1, p_day_cap: cap(src.perDay), p_month_cap: cap(src.perMonth) }) });
       if (t2.ok && Number(t2.json) >= 0) {
@@ -213,7 +213,7 @@ export async function handle(req, deps) {
         if (c.bad) { outcome = 'no data (live and end of day)'; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : 'EODHD has no live or end-of-day price for this code yet: the next price run will try again.' }); }
       } else { outcome = 'free limit (end of day)'; say(200, { ok: false, reason: 'budget', message: 'The live price was not available and the free calls are used up for now: the next price run will try again.' }); }
     }
-    if (c.bad) { outcome = c.bad; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : 'No price for this symbol from the source yet.' }); }
+    if (c.bad) { outcome = c.bad; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : src.mode === 'eod' ? 'EODHD has no end-of-day price for this code yet: the next price run will try again.' : 'No price for this symbol from the source yet.' }); }
     const price = { market, symbol, price: qt.price, prev_close: qt.prev_close, currency: qt.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit',
       as_of: new Date(qt.as_of).toISOString(), fetched_at: new Date(now).toISOString(), source: mk.source, delayed_by: src.delayMin || 0, status: c.status };
     // stored in one statement, never over a newer price (009: inv_store_price); it returns what is stored now

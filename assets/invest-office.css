@@ -226,3 +226,26 @@ body.strat-alert #nav button[data-view="strat"] { box-shadow: 0 0 0 2px #22d3ee,
 @media (prefers-reduced-motion: reduce) { .tag.alert { animation: none; } }
 /* card charts: the card's width, never wider; the pixel buffer alone follows the screen's density (3d.js chartCanvas) */
 canvas.chart{display:block;width:100%;max-width:100%;height:auto}
+/* the index / instrument card (UI/UX spec v1; mock card.css 52be5ec3e759, the rules marked NEW), scoped to .icard */
+.icard .quote{margin:6px 0 10px}
+.icard .lvl{font-size:30px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.icard .lvl .unit{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.icard .chg{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px}
+.icard .fresh{margin-top:6px;color:#cfd8ee;font-size:12.5px}
+.icard .f-live{color:#34D399}.icard .f-old,.icard .f-sample{color:#FBBF24}
+.icard .pill{font-size:12px;font-weight:750;padding:1px 7px;border-radius:99px;letter-spacing:.02em;vertical-align:4px;margin-left:8px}
+.icard .pill.sample{color:#FBBF24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45)}
+.icard .chips{display:flex;gap:6px;margin:4px 0 10px}
+.icard .chips button{flex:1;min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(125,211,252,.45);background:transparent;color:#dff3ff;font-weight:700;font-size:14px}
+.icard .chips button[aria-pressed="true"]{background:#9fd8ff;border-color:#9fd8ff;color:#0b1020;font-weight:800}
+.icard .chips button[aria-disabled="true"]{border-style:dashed;border-color:rgba(160,156,201,.65);color:var(--muted);font-weight:600;cursor:help}
+.icard .ro{height:56px;font-variant-numeric:tabular-nums}
+.icard .ro .r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;height:20px}
+.icard .ro .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:16px 19px;column-gap:8px}
+.icard .ro .when{font-size:13px;font-weight:700;color:#f1faff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.icard .ro .when em{font-style:normal;color:var(--holo);font-weight:750;margin-right:4px}
+.icard .ro .rc{flex:none;text-align:right;font-size:13px;font-weight:750;white-space:nowrap}
+.icard .ro .k{color:var(--muted);font-size:12px}.icard .ro .v{font-size:13px;font-weight:700;color:#f1faff;white-space:nowrap}
+.icard .chartbox{position:relative}
+.icard .note{color:var(--muted);font-size:12.5px;margin:6px 0 0}.icard .note b{color:#dcd9f5;font-weight:650}
+.icard .src{color:var(--muted);font-size:12.5px;margin:10px 0 0}

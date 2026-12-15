@@ -123,7 +123,8 @@ function build() {
           last: p ? F.fmtPrice(p.price, id) : '—', lastN: p ? Number(p.price) : null, prevN: p && p.prev_close ? Number(p.prev_close) : null,
           dayPct: l.prevV > 0 ? F.fmtPct({ num: l.dayChg, den: l.prevV }) : null, dayC: l.dayChg, pnlC: l.pnl, pnlPct: l.pnlPct ? F.fmtPct(l.pnlPct) : null,
           valC: l.value, costC: l.cost, weight: w[h.symbol + '|' + (h.account || '')] || null, delayed: l.flags.delayed,
-          asOf: p && p.as_of ? Date.parse(p.as_of) : null, source: p ? p.source : null, delayMin: p ? p.delayed_by : null });
+          asOf: p && p.as_of ? Date.parse(p.as_of) : null, source: p ? p.source : null, delayMin: p ? p.delayed_by : null,
+          pdate: l.flags.date, inDay: l.dayChg != null && (!b.dayDate || l.flags.date === b.dayDate), dayDate: b.dayDate || null });
       });
     });
     rows.sort((a, b) => (b.valC == null ? -1 : b.valC) - (a.valC == null ? -1 : a.valC));
@@ -133,24 +134,29 @@ function build() {
     const also = ordered.slice(1).map((b) => F.fmtMoney(b.value, b.currency));
     OFFICE.zones[id] = { id, rows, home, blocks: ordered, status: delayed ? 'DELAYED' : ms.state, ms, next: nextChange(id, ms), note, also,
       cur: home ? home.currency : mk.home, val: home ? home.value : 0, cost: home ? home.cost : 0, pnl: home ? home.pnl : 0, pnlPct: home && home.pnlPct ? F.fmtPct(home.pnlPct) : null,
-      day: home ? home.dayChange : null, dayPct: home && home.dayReturn ? F.fmtPct(home.dayReturn) : null };
+      day: home ? home.dayChange : null, dayPct: home && home.dayReturn ? F.fmtPct(home.dayReturn) : null,
+      dayDate: home ? home.dayDate || null : null, dayOut: home ? home.dayOthers || [] : [] };
   });
   OFFICE.held = ['US', 'SG', 'MY', 'CRYPTO', 'GOLD', 'FX'].filter((id) => OFFICE.zones[id].rows.length);
-  // 2F: the trend walls. Index levels and coins other than BTC are SAMPLE; BTC and gold use the page's own (fake) prices.
+  // 2F: the trend walls, from the job's own benchmark prices (review/invest-index-data.md §1): SPY (Finnhub) for the S&P 500,
+  // ES3 (Marketstack) for the STI, KLCI (EODHD), gold, BTC. In practice mode the index levels are SAMPLE (none in the made-up
+  // prices); signed in, a benchmark not priced yet waits ("waiting for the first price"), nothing is made up for it.
   const px = (m, s) => d.prices.find((p) => p.market === m && p.symbol === s);
-  // Signed in (the real page) nothing is made up: an index shows the price job's own benchmark row (SPY for the S&P 500,
-  // ES3 for the STI, KLCI) or waits for its first price. The fixed levels below are practice mode's (?fake=1) only.
   const btc = px('CRYPTO', 'BTC'), xau = px('GOLD', 'XAU') || px('GOLD', 'XAU-OZ'), spy = px('US', 'SPY'), es3 = px('SG', 'ES3'), klci = px('MY', 'KLCI');
-  const idx = (row, practice) => (opt.fake && !row ? practice : { p: row });
+  const idx = (row, sampleLast, samplePrev) => (row || !opt.fake ? { p: row } : { last: sampleLast, prev: samplePrev });
   const T = [
-    { id: 'US', mk: 'US', name: opt.fake ? ['US · S&P 500', '美国 · 标普 500'] : ['US · S&P 500 (via SPY ETF)', '美国 · 标普 500（以 SPY ETF 代表）'], sym: opt.fake ? 'S&P 500' : 'SPY',
-      ...idx(spy, { last: 6000, prev: 5978.4 }), unit: opt.fake ? ['points', '点'] : ['US$ per SPY share', '美元 / 每股 SPY'] },
-    { id: 'SG', mk: 'SG', name: opt.fake ? ['Singapore · STI', '新加坡 · 海峡时报指数'] : ['Singapore · STI (via ES3 ETF)', '新加坡 · 海峡时报指数（以 ES3 ETF 代表）'], sym: opt.fake ? 'STI' : 'ES3',
-      ...idx(es3, { last: 3900, prev: 3911.7 }), unit: opt.fake ? ['points', '点'] : ['S$ per ES3 unit', '新元 / 每单位 ES3'] },
-    { id: 'MY', mk: 'MY', name: ['Malaysia · FBM KLCI', '马来西亚 · 富时综合指数'], sym: 'FBM KLCI', ...idx(klci, { last: 1600, prev: 1596.8 }), unit: ['points', '点'] },
-    { id: 'GOLD', mk: 'GOLD', name: ['XAUUSD', 'XAUUSD'], sym: 'XAUUSD', p: xau, unit: ['US$ / troy oz', '美元 / 金衡盎司'] },
-    { id: 'BTC', mk: 'CRYPTO', name: ['Bitcoin · BTC/USD', '比特币 · BTC/USD'], sym: 'BTC/USD', p: btc, unit: ['US$ per coin', '每枚美元'] },
-    { id: 'COINS', mk: 'CRYPTO', name: ['Crypto · main coins', '加密货币 · 主要币种'], sym: 'BTC · ETH · SOL · BNB · XRP', unit: ['US$ per coin', '每枚美元'],
+    { id: 'US', mk: 'US', name: spy || !opt.fake ? ['US · S&P 500 (via SPY ETF)', '美国 · 标普 500（以 SPY ETF 代表）'] : ['US · S&P 500', '美国 · 标普 500'], sym: spy || !opt.fake ? 'SPY' : 'S&P 500', ...idx(spy, 6000, 5978.4),
+      unit: spy || !opt.fake ? ['US$ per SPY share', '美元 / 每股 SPY'] : ['points', '点'], key: ['US', 'SPY'], src: ['Source: Finnhub, SPY ETF (the index itself is not free) · ~15 min delayed while open.', '来源：Finnhub SPY ETF（指数本身不免费）· 开市时延迟约 15 分钟。'] },
+    { id: 'SG', mk: 'SG', name: es3 || !opt.fake ? ['Singapore · STI (via ES3 ETF)', '新加坡 · 海峡时报指数（以 ES3 ETF 代表）'] : ['Singapore · STI', '新加坡 · 海峡时报指数'], sym: es3 || !opt.fake ? 'ES3' : 'STI', ...idx(es3, 3900, 3911.7),
+      unit: es3 || !opt.fake ? ['S$ per ES3 unit', '新元 / 每单位 ES3'] : ['points', '点'], key: ['SG', 'ES3'], src: ['Source: Marketstack, ES3 ETF (no free STI source) · end of day.', '来源：Marketstack ES3 ETF（无免费 STI 数据）· 每日收盘。'] },
+    { id: 'MY', mk: 'MY', name: ['Malaysia · FBM KLCI', '马来西亚 · 富时综合指数'], sym: 'FBM KLCI', ...idx(klci, 1600, 1596.8), unit: ['points', '点'], key: ['MY', 'KLCI'],
+      src: ['Source: EODHD, FBM KLCI index · the close, once a day about 20:45 SGT.', '来源：EODHD 富时综合指数 · 每日收盘价，约 20:45 SGT 更新一次。'] },
+    { id: 'GOLD', mk: 'GOLD', name: ['XAUUSD', 'XAUUSD'], sym: 'XAUUSD', p: xau, unit: ['US$ / troy oz', '美元 / 金衡盎司'], key: ['GOLD', xau ? xau.symbol : 'XAU'],
+      src: ['Source: EODHD spot gold · 2 updates a day on the free plan.', '来源：EODHD 现货黄金 · 免费方案每日更新 2 次。'] },
+    { id: 'BTC', mk: 'CRYPTO', name: ['Bitcoin · BTC/USD', '比特币 · BTC/USD'], sym: 'BTC/USD', p: btc, unit: ['US$ per coin', '每枚美元'], key: ['CRYPTO', 'BTC'],
+      src: ['Source: Coinbase · day starts 08:00 SGT (00:00 UTC).', '来源：Coinbase · 每日从 08:00 SGT（00:00 UTC）起算。'] },
+    { id: 'COINS', mk: 'CRYPTO', name: ['Crypto · main coins', '加密货币 · 主要币种'], sym: 'BTC · ETH · SOL · BNB · XRP', unit: ['US$ per coin', '每枚美元'], key: ['CRYPTO', 'BTC'],
+      src: opt.fake ? ['Source: Coinbase (BTC); the other coins are SAMPLE.', '来源：Coinbase（BTC）；其他币种为示例。'] : ['Source: Coinbase.', '来源：Coinbase。'],
       coins: [['BTC', btc ? Number(btc.price) : 97000, btc ? Number(btc.prev_close) : 96500, true], ['ETH', 3500, 3462.1], ['SOL', 200, 204.6], ['BNB', 650, 647.2], ['XRP', 2.2, 2.17]] },
   ];
   T.forEach((t) => {
@@ -161,15 +167,16 @@ function build() {
       t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms); return;
     }
     if (t.p) { t.last = Number(t.p.price); t.prev = Number(t.p.prev_close) > 0 ? Number(t.p.prev_close) : null; t.real = true; t.at = t.p.as_of ? sgt(Date.parse(t.p.as_of)) : ''; }
-    if (t.coins && !opt.fake) {     // signed in: only coins with a real price (BTC; ETH as a benchmark), never the made-up ones
+    // Signed in, nothing is made up: the coins are only those with a real price (BTC, and ETH as a benchmark), and the
+    // charts wait for real daily bars (realWall, from the page's series). Practice mode keeps its SAMPLE coins and candles.
+    if (t.coins && !opt.fake) {
       const eth = px('CRYPTO', 'ETH');
       t.coins = [['BTC', btc], ['ETH', eth]].filter((c) => c[1] && Number(c[1].price) > 0).map((c) => [c[0], Number(c[1].price), Number(c[1].prev_close) > 0 ? Number(c[1].prev_close) : Number(c[1].price), true]);
       if (!t.coins.length) { Object.assign(t, { waiting: true, coins: null, last: null, prev: null, ser: null, day: null, d30: null, hi: null, lo: null }); t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms); return; }
-      t.real = true;
+      t.real = true; t.p = btc || eth;
     }
-    if (t.coins) { t.last = t.coins[0][1]; t.prev = t.coins[0][2]; t.coins = t.coins.map((c) => ({ s: c[0], last: c[1], prev: c[2], real: !!c[3] && (!opt.fake || !!btc), ser: opt.fake ? CH.series('coin' + c[0], c[1], c[2], 30) : null })); t.coins.forEach((c) => { c.d30 = c.ser ? (c.last / c.ser[0].o - 1) * 100 : null; }); }
+    if (t.coins) { t.last = t.coins[0][1]; t.prev = t.coins[0][2]; t.coins = t.coins.map((c) => ({ s: c[0], last: c[1], prev: c[2], real: !!c[3], ser: opt.fake ? CH.series('coin' + c[0], c[1], c[2], 30) : null })); t.coins.forEach((c) => { c.d30 = c.ser ? (c.last / c.ser[0].o - 1) * 100 : null; }); }
     t.day = t.prev ? (t.last / t.prev - 1) * 100 : null;
-    // the 30-day candles are made up: practice mode only (signed in, the charts wait for the price history)
     if (opt.fake) { t.ser = CH.series('trend' + t.id, t.last, t.prev || t.last, 30); t.d30 = (t.last / t.ser[0].o - 1) * 100; t.hi = Math.max(...t.ser.map((k) => k.h)); t.lo = Math.min(...t.ser.map((k) => k.l)); }
     else Object.assign(t, { ser: null, d30: null, hi: null, lo: null });
     t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms);
@@ -177,6 +184,24 @@ function build() {
   OFFICE.trends = T;
 }
 build();
+// The freshness line (UI/UX spec §4), judged by the price's measured age: Live only for a price with no stated delay that
+// is under 2 minutes old (BTC between runs is "As at", never "Live"); a stated delay; the last close when the market is shut;
+// end of day (SG) or a reference rate (FX); an old price past its next expected update (amber). Returns [kind, words].
+function fresh(t) {
+  if (t.waiting) return ['wait', WAITING()];
+  if (!t.real || !t.p || !t.p.as_of) return ['sample', tr('SAMPLE level', '示例点位')];
+  const at = Date.parse(t.p.as_of), age = NOW - at, delay = Number(t.p.delayed_by) || 0, src = (CAL.sources || {})[t.p.source] || {};
+  const day = sgt(at, true).replace(/,? \d\d:\d\d$/, ''), hm = sgt(at) + ' SGT';
+  const every = src.every === 'run' ? 60 * 60000 : src.everyHours ? src.everyHours * 3600000 + 30 * 60000 : 26 * 3600000;
+  if (t.mk === 'FX') return ['close', tr('Reference rate · ' + day + ' · not a dealing quote', '参考汇率 · ' + day + ' · 非成交报价')];
+  if (t.mk === 'SG') return ['close', tr('End of day · ' + day, '收盘数据 · ' + day)];
+  if (age > every) return ['old', tr('Old price · as at ' + sgt(at, true), '旧价格 · 截至 ' + sgt(at, true))];
+  if (t.status !== 'OPEN' && t.mk !== 'CRYPTO') return ['close', tr('Last close · ' + day, '最近收盘 · ' + day)];
+  if (delay === 0 && age >= 0 && age < 2 * 60000) return ['live', tr('Live · ' + hm, '实时 · ' + hm)];
+  if (delay > 0) return ['delayed', tr(delay + '-min delayed · as at ' + hm, '延迟 ' + delay + ' 分钟 · 截至 ' + hm)];
+  return ['asat', tr('As at ' + hm, '截至 ' + hm)];
+}
+const FRESH_ICON = { live: '● ', delayed: '◷ ', asat: '◷ ', close: '■ ', old: '▲ ', wait: '◷ ', sample: '' };
 const nz = (c) => c != null && c < 0;
 const arrowC = (c) => (c == null ? '' : c < 0 ? '▼ ' : '▲ ');
 const arrowP = (s) => (!s ? '' : s.charAt(0) === '-' ? '▼ ' : '▲ ');
@@ -188,6 +213,13 @@ const pctN = (v) => (!okN(v) ? '—' : (v < 0 ? '−' : '+') + Math.abs(v).toFix
 const arw = (v) => (!okN(v) ? '' : v < 0 ? '▼ ' : '▲ ');
 const upWord = (v) => (!okN(v) ? '' : v < 0 ? tr('Down', '下跌') : tr('Up', '上涨'));
 const WAITING = () => tr('waiting for the first price', '等待第一个价格');
+// a price date ('YYYY-MM-DD', the market's own day) as 'Thu 10 Dec'; the rows priced on another day than the block's total
+const dayL = (d) => (d ? new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(d + 'T12:00:00Z')) : '');
+function otherDays(list) {
+  const by = new Map(); list.forEach((o) => { const k = o.date || ''; if (!by.has(k)) by.set(k, []); by.get(k).push(o.symbol + (o.account ? ' · ' + o.account : '')); });
+  return [...by.keys()].sort().map((k) => { const n = by.get(k).length, when = k ? dayL(k) : tr('with no date', '无日期');
+    return tr(n + ' holding' + (n > 1 ? 's' : '') + ' priced ' + when + ' (' + by.get(k).join(', ') + '), not in this day\'s change', n + ' 个持仓价格日期为 ' + when + '（' + by.get(k).join('、') + '），不计入当日盈亏'); }).join(tr('; ', '；')) + tr('.', '。');
+}
 
 /* ================================================================ renderer, camera, light (AI Office app.js:108-190) */
 const stage = $('stage');
@@ -347,8 +379,8 @@ function drawBlock(b) {
   const nx = 40 + c.measureText(name).width + 24; Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(z.cur + (z.also.length ? tr(' · also ', ' · 另有 ') + z.also.join(', ') : ''), nx, 84);
   badge(c, W - 40, 70, 40, z.status, 'r'); if (z.next) { Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'right'; c.fillText(tr(z.next[0], z.next[1]), W - 40, 124); }
   // the three figures, then the allocation donut
-  const tiles = [[tr('Value', '市值'), money(z.val, z.cur), INK], [tr('Day PnL', '当日盈亏'), arrowC(z.day) + money(z.day, z.cur, true), z.day == null ? DIM : nz(z.day) ? DNC : UPC, z.dayPct], [tr('Total PnL', '总盈亏'), arrowC(z.pnl) + money(z.pnl, z.cur, true), nz(z.pnl) ? DNC : UPC, z.pnlPct]];
-  tiles.forEach((t, i) => { const x = 40 + i * 420; hud(c, x, 156, 400, 170, mk.css); c.textAlign = 'left'; Fnt(c, 30, 600); c.fillStyle = DIM; c.fillText(t[0] + (t[3] ? '  ' + t[3] : ''), x + 24, 196); c.fillStyle = t[2]; fitText(c, t[1], 360, 58, 800, 34); c.fillText(t[1], x + 24, 270); });
+  const tiles = [[tr('Value', '市值'), money(z.val, z.cur), INK], [tr('Day PnL', '当日盈亏') + (z.dayDate ? ' · ' + dayL(z.dayDate) : ''), arrowC(z.day) + money(z.day, z.cur, true), z.day == null ? DIM : nz(z.day) ? DNC : UPC, z.dayPct], [tr('Total PnL', '总盈亏'), arrowC(z.pnl) + money(z.pnl, z.cur, true), nz(z.pnl) ? DNC : UPC, z.pnlPct]];
+  tiles.forEach((t, i) => { const x = 40 + i * 420; hud(c, x, 156, 400, 170, mk.css); c.textAlign = 'left'; const lb = t[0] + (t[3] ? '  ' + t[3] : ''); fitText(c, lb, 360, 30, 600, 20); c.fillStyle = DIM; c.fillText(lb, x + 24, 196); c.fillStyle = t[2]; fitText(c, t[1], 360, 58, 800, 34); c.fillText(t[1], x + 24, 270); });
   const parts = z.rows.filter((r) => r.valC != null && !r.other).map((r) => ({ k: r.sym, v: r.valC }));
   hud(c, 1300, 156, 708, 170, mk.css);
   if (parts.length) CH.donut(c, 1390, 241, 70, parts, { px: 28, col: mk.css, unit: tr('priced', '已计价'), lw: 470, max: 4 }); else { Fnt(c, 30, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('Nothing priced yet', '暂无计价'), 1330, 241); }
@@ -375,7 +407,7 @@ function drawBlock(b) {
 }
 // 2F: a market's trend wall. Plain facts: level, day change, the 30-day move. Never a signal.
 function drawTrend(b) {
-  const t = b.t, mk = MKT[t.mk], col = t.id === 'BTC' ? '#F7931A' : mk.css, c = b.tex.g, W = 2048, H = b.tex.h; c.save(); holoBg(c, W, H, col); c.textBaseline = 'middle';
+  const t = OFFICE.trends.find((x) => x.id === b.id) || b.t, mk = MKT[t.mk], col = t.id === 'BTC' ? '#F7931A' : mk.css, c = b.tex.g, W = 2048, H = b.tex.h; c.save(); holoBg(c, W, H, col); c.textBaseline = 'middle';
   c.textAlign = 'left'; c.fillStyle = INK; Fnt(c, 64, 800); c.fillText(tr(t.name[0], t.name[1]).toUpperCase(), 40, 74);
   badge(c, W - 40, 70, 38, t.status, 'r'); if (t.next) { Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'right'; c.fillText(tr(t.next[0], t.next[1]), W - 40, 122); }
   const dcol = t.day < 0 ? DNC : UPC;
@@ -386,24 +418,25 @@ function drawTrend(b) {
   } else {
     c.textAlign = 'left'; Fnt(c, 30, 750); c.fillStyle = HOL; [tr('Coin', '币种'), tr('Price', '价格'), tr('Day', '当日'), tr('30 days', '30 天')].forEach((hd, i) => { c.textAlign = i ? 'right' : 'left'; c.fillText(hd, [40, 520, 720, 930][i], 168); });
     t.coins.forEach((k, i) => { const yy = 222 + i * 68; c.textAlign = 'left'; Fnt(c, 38, 800); c.fillStyle = INK; c.fillText(k.s, 40, yy); Fnt(c, 36, 600); c.textAlign = 'right'; c.fillText(lvl(k.last), 520, yy);
-      const dd = (k.last / k.prev - 1) * 100; c.fillStyle = dd < 0 ? DNC : UPC; c.fillText((dd < 0 ? '▼ ' : '▲ ') + pctN(dd), 720, yy); c.fillStyle = k.d30 < 0 ? DNC : UPC; c.fillText((k.d30 < 0 ? '▼ ' : '▲ ') + pctN(k.d30), 930, yy);
+      const dd = (k.last / k.prev - 1) * 100; c.fillStyle = dd < 0 ? DNC : UPC; c.fillText((dd < 0 ? '▼ ' : '▲ ') + pctN(dd), 720, yy); c.fillStyle = k.d30 == null ? DIM : k.d30 < 0 ? DNC : UPC; c.fillText(arw(k.d30) + pctN(k.d30), 930, yy);
       if (k.ser) CH.spark(c, 960, yy - 24, 300, 48, k.ser.map((q) => q.c), k.d30 < 0 ? DNC : UPC, 3, false); });
   }
-  // period chips: 1M is the sample we have; 1D and 1Y come with the data step
-  const chips = [['1D', false], ['1M', true], ['1Y', false]], cx0 = t.coins ? 1300 : 1240;
-  chips.forEach((k, i) => { const x = cx0 + i * 130, y = 196; c.beginPath(); c.roundRect(x, y - 30, 112, 60, 14); c.fillStyle = k[1] ? '#9FD8FF' : 'rgba(125,211,252,.08)'; c.fill(); c.strokeStyle = 'rgba(125,211,252,.45)'; c.lineWidth = 2; c.stroke(); c.fillStyle = k[1] ? '#0B1020' : DIM; Fnt(c, 32, 800); c.textAlign = 'center'; c.fillText(k[0], x + 56, y + 2); });
-  Fnt(c, 26, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('1D and 1Y come with live data', '1D 和 1Y 在接入实时数据后提供'), cx0, 262);
-  if (!t.coins && t.ser) CH.candles(c, 40, 380, 1260, 660, t.ser, { px: 34, glow: 1, title: t.sym + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
-  else if (!t.coins) { Fnt(c, 44, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(t.sym + ' · ' + (t.waiting ? WAITING() : tr('daily chart comes with the price history', '日线图待价格历史接入后显示')), 60, 700); }
-  else if (t.coins && t.coins[0].ser) CH.candles(c, 40, 590, 1260, 450, t.coins[0].ser, { px: 30, glow: 1, title: 'BTC' + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
-  else if (t.coins) { Fnt(c, 40, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText('BTC · ' + tr('daily chart comes with the price history', '日线图待价格历史接入后显示'), 60, 800); }
+  // the wall can't be tapped, so no chips: the freshness line (spec §6), with its icon and time
+  { const f = fresh(t), cx0 = t.coins ? 1300 : 1240; Fnt(c, 34, 750); c.textAlign = 'left'; c.fillStyle = f[0] === 'live' ? UPC : f[0] === 'old' || f[0] === 'sample' ? AMBER : DIM; c.fillText(FRESH_ICON[f[0]] + f[1], cx0, 210); }
+
+  if (!t.coins && t.ser) CH.candles(c, 40, 380, 1260, 660, t.ser, { px: 34, glow: 1, title: t.sym + (t.realBars ? tr(' · daily · last 30 days', ' · 日线 · 近 30 天') : tr(' · daily · SAMPLE', ' · 日线 · 示例')) });
+  else if (!t.coins) { Fnt(c, 44, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(t.sym + ' · ' + (t.waiting ? WAITING() : tr('daily bars start with the back-fill run', '日线待回补运行后显示')), 60, 700); }
+  else if (t.coins && (t.coins[0].ser || t.ser)) CH.candles(c, 40, 590, 1260, 450, t.coins[0].ser || t.ser, { px: 30, glow: 1, title: 'BTC' + (t.realBars ? tr(' · daily · last 30 days', ' · 日线 · 近 30 天') : tr(' · daily · SAMPLE', ' · 日线 · 示例')) });
+  else if (t.coins) { Fnt(c, 40, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText('BTC · ' + tr('daily bars start with the back-fill run', '日线待回补运行后显示'), 60, 800); }
   // the plain-fact panel
   hud(c, 1360, 380, 648, 660, col); c.textAlign = 'left'; Fnt(c, 32, 750); c.fillStyle = HOL; c.fillText(tr('30-day trend', '30 天走势'), 1390, 424);
   c.fillStyle = t.d30 < 0 ? DNC : UPC; Fnt(c, 72, 800); c.fillText(arw(t.d30) + upWord(t.d30) + ' ' + pctN(t.d30).replace(/^[+−]/, ''), 1390, 510);
   if (t.ser) CH.spark(c, 1390, 570, 588, 200, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 5, true);
   Fnt(c, 32, 600); c.fillStyle = DIM; [[tr('30-day high', '30 天最高'), lvl(t.hi)], [tr('30-day low', '30 天最低'), lvl(t.lo)], [tr('Today', '今日'), arw(t.day) + pctN(t.day)]].forEach((k, i) => { const yy = 830 + i * 58; c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(k[0], 1390, yy); c.textAlign = 'right'; c.fillStyle = INK; c.fillText(k[1], 1978, yy); });
   Fnt(c, 26, 600); c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(tr('Facts only: no forecast, no signal.', '只列事实：不预测，不给信号。'), 1390, 1008);
-  if (opt.fake) { Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('Chart: made-up 30-day history (practice mode)', '图表：虚构的 30 天走势（练习模式）'), 40, H - 40); sampleTag(c, W - 40, H - 40, 30); }
+  Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left';
+  if (opt.fake) { c.fillText(tr('Chart: made-up 30-day history (practice mode)', '图表：虚构的 30 天走势（练习模式）'), 40, H - 40); sampleTag(c, W - 40, H - 40, 30); }
+  else if (t.realBars) c.fillText(tr('Chart: daily closes kept by the price job', '图表：价格任务保存的每日收盘'), 40, H - 40);
   c.restore(); b.tex.tex.needsUpdate = true;
 }
 // 1F hub: every market held, each in its own currency, and a heatmap of the day's moves.
@@ -413,9 +446,9 @@ function drawHub(b) {
   const ids = OFFICE.held, cells = [];
   ids.forEach((id, i) => { const z = OFFICE.zones[id], mk = MKT[id], y = 220 + i * 128;
     c.fillStyle = mk.css; c.fillRect(40, y - 44, 12, 96); c.textAlign = 'left'; c.fillStyle = INK; Fnt(c, 44, 800); c.fillText(tr(mk.name[0], mk.name[1]), 72, y - 18); Fnt(c, 32, 600); c.fillStyle = DIM; c.fillText(money(z.val, z.cur) + (z.also.length ? ' + ' + z.also.join(', ') : ''), 72, y + 26);
-    c.textAlign = 'right'; Fnt(c, 36, 700); c.fillStyle = z.day == null ? DIM : nz(z.day) ? DNC : UPC; c.fillText(tr('Day ', '当日 ') + arrowC(z.day) + money(z.day, z.cur, true), 1100, y - 18);
+    c.textAlign = 'right'; Fnt(c, 36, 700); c.fillStyle = z.day == null ? DIM : nz(z.day) ? DNC : UPC; c.fillText(tr('Day ', '当日 ') + (z.dayDate ? dayL(z.dayDate) + ' ' : '') + arrowC(z.day) + money(z.day, z.cur, true), 1100, y - 18);
     c.fillStyle = nz(z.pnl) ? DNC : UPC; c.fillText(tr('Total ', '总计 ') + arrowC(z.pnl) + money(z.pnl, z.cur, true) + (z.pnlPct ? ' (' + z.pnlPct + ')' : ''), 1100, y + 26);
-    z.rows.forEach((r) => { if (r.dayPct) cells.push({ k: r.sym, v: Number(r.dayPct.replace('%', '')) }); }); });
+    z.rows.forEach((r) => { if (r.dayPct && r.inDay) cells.push({ k: r.sym, v: Number(r.dayPct.replace('%', '')) }); }); });   // one day only: rows priced another day stay out
   hud(c, 1160, 170, 848, H - 260, ZC.HUB.css); c.textAlign = 'left'; Fnt(c, 32, 750); c.fillStyle = HOL; c.fillText(tr('Heatmap · day % of each holding', '热力图 · 各持仓当日涨跌'), 1190, 214);
   if (cells.length) CH.heat(c, 1190, 250, 788, H - 380, cells, { px: 34 });
   Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(opt.fake ? tr('Price PnL (excl. dividends) · sample prices · no total across currencies', '价格盈亏（不含股息）· 示例价格 · 不跨币种合计') : tr('Price PnL (excl. dividends) · no total across currencies', '价格盈亏（不含股息）· 不跨币种合计'), 40, H - 40);
@@ -596,7 +629,7 @@ function station(o) {     // {id, zone, x, y, z, name, role, trend?, node}
   const hex = ZC[o.zone].hex, wide = 1.3, g = new THREE.Group(); g.position.set(o.x, o.y, o.z);
   const top = mesh(deskGeo.top, M.desk, 0, 0.95, 0, g); top.scale.x = wide;
   [-1, 1].forEach((s) => mesh(deskGeo.side, M.deskDark, s * 1.55 * wide, 0.45, 0, g)); const mod = mesh(deskGeo.modesty, M.deskDark, 0, 0.62, 0.55, g); mod.scale.x = wide;
-  mesh(deskGeo.key, new THREE.MeshStandardMaterial({ color: 0x1d1f25, emissive: new THREE.Color(hex), emissiveIntensity: 0.35, roughness: 0.45 }), 0, 1.05, 0.3, g, false);
+  mesh(deskGeo.key, new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(0.35).add(new THREE.Color(0x1d1f25).multiplyScalar(0.6)) }), 0, 1.05, 0.3, g, false);   // the lit keyboard: a plain colour (its old glow, 0.35 of the zone hue), so the bake merges all seven
   mesh(deskGeo.mug, M.white, 1.15 * wide, 1.13, 0.2, g, false); mesh(new THREE.BoxGeometry(3.2 * wide, 0.05, 0.04), glow(hex, 2.0), 0, 0.88, 0.79, g, false);
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(5.2 * wide, 4.2), new THREE.MeshBasicMaterial({ map: SHADOW_TEX, color: new THREE.Color(hex).multiplyScalar(0.35), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.025, -0.3); g.add(pool);
   const under = contactShadow(4.4 * wide, 3.9, 0.42); under.position.set(0, 0.02, -0.35); g.add(under);
@@ -961,7 +994,8 @@ function chartCanvas(host, hcss, label, drawFn) { const dpr = Math.min(2, device
 function blockNode(id, hx) {
   const z = OFFICE.zones[id], mk = MKT[id], d = el('div'), t = el(hx, null, tr(mk.name[0], mk.name[1])); if (hx === 'h2') t.id = 'cardT';
   ap(d, ap(el('div', 'zh'), t, badgeNode(z.status)), el('p', 'meta', (z.next ? tr(z.next[0], z.next[1]) + ' · ' : '') + tr(z.note[0], z.note[1])));
-  ap(d, ap(el('dl', 'tot'), kv(tr('Value', '市值'), money(z.val, z.cur)), kv(tr('Day PnL', '当日盈亏'), arrowC(z.day) + money(z.day, z.cur, true) + (z.dayPct ? ' (' + z.dayPct + ')' : ''), ud(z.day)), kv(tr('Total PnL', '总盈亏'), arrowC(z.pnl) + money(z.pnl, z.cur, true) + (z.pnlPct ? ' (' + z.pnlPct + ')' : ''), ud(z.pnl))));
+  ap(d, ap(el('dl', 'tot'), kv(tr('Value', '市值'), money(z.val, z.cur)), kv(tr('Day PnL', '当日盈亏') + (z.dayDate ? ' · ' + dayL(z.dayDate) : ''), arrowC(z.day) + money(z.day, z.cur, true) + (z.dayPct ? ' (' + z.dayPct + ')' : ''), ud(z.day)), kv(tr('Total PnL', '总盈亏'), arrowC(z.pnl) + money(z.pnl, z.cur, true) + (z.pnlPct ? ' (' + z.pnlPct + ')' : ''), ud(z.pnl))));
+  if (z.dayOut.length) d.appendChild(el('p', 'meta dayout', otherDays(z.dayOut)));
   if (z.also.length) d.appendChild(el('p', 'meta', tr('Also held in another currency: ', '另有其他币种持仓：') + z.also.join(', ')));
   const tb = el('tbody'), hr = ap(el('tr'), el('th', null, tr('Symbol', '代码')), el('th', null, tr('Value', '市值')), el('th', null, tr('Day', '当日')), el('th', null, tr('PnL', '盈亏')));
   z.rows.forEach((r, i) => { const b = el('button', 'sym', r.sym + (r.other ? ' · ' + r.cur : '')); b.type = 'button'; b.addEventListener('click', () => openCard('holding', id + ':' + i, b)); const c0 = ap(el('td'), b, el('small', null, r.qty));
@@ -972,27 +1006,179 @@ function holdingNode(id, row) {
   const z = OFFICE.zones[id], r = z.rows[row], d = el('div'), t = el('h2', null, r.sym); t.id = 'cardT';
   ap(d, ap(el('div', 'zh'), t, badgeNode(r.delayed ? 'DELAYED' : z.ms.state)), el('p', 'meta', tr(MKT[id].name[0], MKT[id].name[1]) + ' · ' + r.cur + (r.st !== 'OK' ? ' · ' + (r.st === 'WATCH' ? tr('watch only, not counted', '仅关注，不计入') : tr('left out: ', '未计入：') + r.reason) : '')));
   ap(d, el('h3', 'sec', tr('Position', '持仓')), ap(el('dl', 'tot'), kv(tr('Shares', '数量'), r.qty), kv(tr('Average cost', '平均成本'), r.avg), kv(tr('Cost', '成本'), money(r.costC, r.cur)), kv(tr('Weight in block', '板块占比'), r.weight ? r.weight + '%' : '—')));
-  ap(d, el('h3', 'sec', tr('Price and PnL', '价格与盈亏')), ap(el('dl', 'tot'), kv(tr('Last price', '最新价'), r.last), kv(tr('Value', '市值'), money(r.valC, r.cur)), kv(tr('Day', '当日'), r.dayC == null ? '—' : arrowC(r.dayC) + money(r.dayC, r.cur, true) + (r.dayPct ? ' (' + r.dayPct + ')' : ''), ud(r.dayC)), kv(tr('Total PnL', '总盈亏'), r.pnlC == null ? '—' : arrowC(r.pnlC) + money(r.pnlC, r.cur, true) + (r.pnlPct ? ' (' + r.pnlPct + ')' : ''), ud(r.pnlC))));
+  ap(d, el('h3', 'sec', tr('Price and PnL', '价格与盈亏')), ap(el('dl', 'tot'), kv(tr('Last price', '最新价'), r.last), kv(tr('Value', '市值'), money(r.valC, r.cur)), kv(tr('Day', '当日') + (r.dayC != null && !r.inDay && r.pdate ? ' · ' + dayL(r.pdate) : ''), r.dayC == null ? '—' : arrowC(r.dayC) + money(r.dayC, r.cur, true) + (r.dayPct ? ' (' + r.dayPct + ')' : ''), ud(r.dayC)), kv(tr('Total PnL', '总盈亏'), r.pnlC == null ? '—' : arrowC(r.pnlC) + money(r.pnlC, r.cur, true) + (r.pnlPct ? ' (' + r.pnlPct + ')' : ''), ud(r.pnlC))));
+  if (r.dayC != null && !r.inDay) d.appendChild(el('p', 'meta dayout', tr('Priced ' + (r.pdate ? dayL(r.pdate) : 'with no date') + ', not in this day\'s change (' + dayL(r.dayDate) + ').', '价格日期 ' + (r.pdate ? dayL(r.pdate) : '未知') + '，不计入当日盈亏（' + dayL(r.dayDate) + '）。')));
   ap(d, ap(el('dl', 'tot'), kv(tr('Dividend', '股息'), tr('Not known yet', '暂未知'))));
   if (r.lastN != null && opt.fake) { const ser = CH.series(id + r.sym, r.lastN, r.prevN || r.lastN, 30), box = el('div', 'charts'); chartCanvas(box, 190, r.sym + tr(' daily candles, sample', ' 日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, ser, { px, title: r.sym + tr(' · daily · SAMPLE', ' · 日线 · 示例') })); ap(d, el('h3', 'sec', tr('Chart', '图表')), box); }
+  else if (r.lastN != null) {      // signed in: the last month of real daily bars (006), once the back-fill or the job has kept them
+    const k = id + '/' + r.sym, g = SERIES.get(k), box = el('div', 'charts');
+    if (g && g.bars && g.bars.length >= 2) { const bars = g.bars.slice(-22); setTimeout(() => chartCanvas(box, 190, r.sym + tr(' daily, last month', ' 日线，近一月'), (gc, w, h) => CH.priceChart(gc, w, h, { bars, kind: bars.length > 60 ? 'line' : 'candle', ref: { v: bars[0].o, label: tr('1 month ago', '1 个月前') }, last: bars[bars.length - 1].c, dec: r.lastN < 10 ? 4 : 2, lang }, Math.min(2, devicePixelRatio || 1))), 0); }
+    else { box.appendChild(el('p', 'meta', NOHIST() + tr('.', '。'))); loadSeries({ key: [id, r.sym], id: 'h:' + k, mk: id }); }
+    ap(d, el('h3', 'sec', tr('Chart', '图表')), box);
+  }
   ap(d, el('p', 'meta', r.asOf ? (opt.fake ? tr('Source: sample prices (practice mode) · as at ', '来源：示例价格（练习模式）· 截至 ') : tr('Source: ', '来源：') + (r.source || '') + tr(' · as at ', ' · 截至 ')) + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '') : tr('No price yet', '暂无价格')),
     el('p', 'hint2', tr('Price PnL (excl. dividends). The chart is made up until the data step; the figures above are the page\'s own.', '价格盈亏（不含股息）。接入数据前图表为虚构；上方数字来自页面本身。')));
   const back = el('button', 'act', tr('All ', '全部 ') + tr(MKT[id].name[0], MKT[id].name[1])); back.type = 'button'; back.addEventListener('click', () => openCard('block', id, back)); d.appendChild(back);
   return d;
 }
+/* ---------------------------------------------------------------- the index / instrument card (UI/UX spec v1, §1-4)
+   Quote, freshness line, chips 1D · 5D · 1M · YTD · 1Y, read-out, chart (CH.priceChart) with a crosshair, notes. Data:
+   the page's series(market, symbol) -> { bars: daily bars (006), ticks: the job's samples (011) }; practice mode: SAMPLE bars.
+   Each chip turns on only when its data exists, else it says why. The chip and crosshair survive the 2-minute refresh. */
+const SERIES = new Map(), CARD_ST = new Map(), PERIODS = ['1D', '5D', '1M', 'YTD', '1Y'], PZH = { '1D': '1日', '5D': '5日', '1M': '1月', 'YTD': '今年', '1Y': '1年' };
+const OVER = { '1D': ['Today', '当日'], '5D': ['Over 5 days', '5 日'], '1M': ['Over 1 month', '1 个月'], 'YTD': ['This year', '今年以来'], '1Y': ['Over 1 year', '1 年'] };
+const START = { '5D': ['Close 5 days ago', '5 日前收盘'], '1M': ['Close 1 month ago', '1 个月前收盘'], 'YTD': ['Last year\'s final close', '去年最后收盘'], '1Y': ['Close 1 year ago', '1 年前收盘'] };
+const DAYNONE = { MY: ['End-of-day data only on the free plan: one close a day, about 20:45 SGT', '免费方案只有每日收盘数据：每天一个收盘价，约新加坡时间 20:45'], SG: ['End-of-day data only: one close a day, about 17:40 SGT', '只有每日收盘数据：每天一个收盘价，约新加坡时间 17:40'], FX: ['Daily reference rate only: one a day', '只有每日参考汇率：每天一个'] };
+// No daily bars yet: they start with the one-time back-fill run (an owner step); each trading day's close then adds one.
+const NOHIST = () => tr('No daily history yet: it starts when the one-time back-fill runs; each trading day then adds its close after the evening price run', '尚无日线历史：一次性回补运行后开始；之后每个交易日晚间价格任务后加入当日收盘价');
+function sampleBars(t) {      // practice mode: 250 made-up sessions ending at the level shown (weekdays, or every day for 24/7)
+  const n = 250, ser = CH.series('card' + t.id, t.last, t.prev || t.last, n), out = []; let at = Date.parse(new Date(NOW + 8 * 3600000).toISOString().slice(0, 10) + 'T04:00:00Z');
+  while (out.length < n) { const wd = new Date(at + 8 * 3600000).getUTCDay(); if (t.mk === 'CRYPTO' || t.mk === 'GOLD' || (wd > 0 && wd < 6)) out.unshift(at); at -= 86400000; }
+  return ser.map((k, i) => ({ t: out[i], o: k.o, h: k.h, l: k.l, c: k.c }));
+}
+function seriesOf(t) {        // what the card can draw now: { bars, ticks, sample } (cached; loaded by loadSeries)
+  if (t.waiting) return { bars: [], ticks: [], sample: false };
+  const k = t.key ? t.key.join('/') : t.id, got = SERIES.get(k);
+  if (got && got.bars) return got;
+  if (opt.fake) return { bars: sampleBars(t), ticks: [], sample: true };            // SAMPLE in practice mode only; a real card waits
+  return { bars: [], ticks: [], sample: false, loading: !!(got && got.loading) };
+}
+function loadSeries(t) {
+  const src = opt.data().series, k = t.key ? t.key.join('/') : null;
+  if (!src || !k || t.waiting || opt.fake) return;
+  const got = SERIES.get(k); if (got && (got.loading || NOW - (got.at || 0) < 110000)) return;
+  SERIES.set(k, Object.assign({}, got || {}, { loading: true }));
+  Promise.resolve(src(t.key[0], t.key[1])).then((r) => {
+    const bars = ((r && r.bars) || []).map((b) => ({ t: Date.parse(b.bar_date + 'T12:00:00+08:00'), o: +b.open, h: +b.high, l: +b.low, c: +b.close })).filter((b) => b.c > 0).sort((a, b) => a.t - b.t);
+    const ticks = ((r && r.ticks) || []).map((x) => ({ t: Date.parse(x.ts), c: +x.price })).filter((x) => x.c > 0).sort((a, b) => a.t - b.t);
+    SERIES.set(k, { bars, ticks, sample: false, at: NOW, noTicksTable: !!(r && r.noTicksTable) });
+    OFFICE.trends.filter((x) => x.key && x.key.join('/') === k).forEach((x) => { realWall(x); const b = boards.find((q) => q.kind === 'trend' && q.id === x.id); if (b) drawTrend(b); });
+    if (card && card.kind === 'trend') { const x = OFFICE.trends.find((q) => q.id === card.id); if (x && x.key && x.key.join('/') === k) openCard('trend', card.id); }
+    else if (card && card.kind === 'holding' && card.id.split(':')[0] === t.key[0]) openCard('holding', card.id);
+    kick();
+  }, () => { SERIES.set(k, { bars: null, ticks: null, at: NOW }); });
+}
+function realWall(t) {        // the wall's 30-day chart from real bars, once they exist
+  const g = SERIES.get(t.key ? t.key.join('/') : ''); if (!g || !g.bars || g.bars.length < 5 || t.coins) return;
+  // the last 30 calendar days, and their change from the close before them (none yet: no 30-day figure)
+  const start = new Date(Date.parse(barDay(NOW) + 'T00:00:00Z') - 30 * 864e5).toISOString().slice(0, 10), base = g.bars.filter((k) => barDay(k.t) <= start).pop();
+  const in30 = g.bars.filter((k) => barDay(k.t) > start); if (in30.length < 5) return;
+  t.ser = in30.map((b) => ({ o: b.o, h: b.h, l: b.l, c: b.c })); t.realBars = true;
+  t.hi = Math.max(...t.ser.map((k) => k.h)); t.lo = Math.min(...t.ser.map((k) => k.l)); t.d30 = t.last && base ? (t.last / base.c - 1) * 100 : null;
+}
+// The periods by CALENDAR date (SGT), never by bar count (crypto trades every day, stocks on weekdays), except 5D: the last
+// 5 trading sessions (the bars' own dates; crypto: 5 days). The base is the close before the period: 5D: the session
+// before them (crypto: 5 days ago); 1M: the same day last month; YTD: last year's final
+// close; 1Y: the same day last year. With no bar that old yet, the history's first close is the base and the period says
+// "Since <date>" (partial). 1D: the market's own current session (F.marketState: US from today's open, crypto from 00:00
+// UTC, gold from the 17:00 New York roll), against the previous close.
+const barDay = (ms) => new Date(ms + 8 * 3600000).toISOString().slice(0, 10);
+function periodBase(p, today) {
+  const [y, m, d] = today.split('-').map(Number), at = (Y, M, D) => { const last = new Date(Date.UTC(Y, M, 0)).getUTCDate(); return new Date(Date.UTC(Y, M - 1, Math.min(D, last))).toISOString().slice(0, 10); };
+  if (p === '5D') return new Date(Date.UTC(y, m - 1, d - 5)).toISOString().slice(0, 10);
+  if (p === '1M') return m === 1 ? at(y - 1, 12, d) : at(y, m - 1, d);
+  if (p === 'YTD') return (y - 1) + '-12-31';
+  return at(y - 1, m, d);                                         // 1Y
+}
+function slicePeriod(t, S, p) {
+  if (p === '1D') {
+    const ms = F.marketState(CAL, t.mk, NOW), day = ms && ms.session;
+    const pts = S.ticks.filter((x) => (day ? F.priceDate(CAL, t.mk, new Date(x.t).toISOString()) === day : x.t >= NOW - 24 * 3600000)); if (pts.length < 2) return null;
+    const ref = t.prev || pts[0].c;
+    return { bars: pts.map((x) => ({ t: x.t, o: x.c, h: x.c, l: x.c, c: x.c })), kind: 'line', intraday: true, ref: { v: ref, label: t.mk === 'CRYPTO' ? tr('Day open 08:00', '日开盘 08:00') : tr('Prev close', '昨收') } };
+  }
+  const all = S.bars; if (all.length < 2) return null;
+  let base = null, bars, partial = false;
+  if (p === '5D' && t.mk !== 'CRYPTO') { bars = all.slice(-5); base = all.length > 5 ? all[all.length - 6] : null; }   // 5 trading sessions, by the bars' own dates
+  else {
+    const start = periodBase(p, barDay(NOW));
+    for (const k of all) { if (barDay(k.t) <= start) base = k; else break; }
+    bars = all.filter((k) => barDay(k.t) > start);
+  }
+  if (!base) { base = bars[0]; bars = bars.slice(1); partial = true; }   // the history starts inside the period
+  if (!base || !bars.length) return null;
+  return { bars, kind: t.mk === 'FX' || bars.length > 60 ? 'line' : 'candle', partial,
+    ref: { v: base.c, t: base.t, label: partial ? tr('First close in the history', '历史中的第一个收盘价') : p === '5D' && t.mk !== 'CRYPTO' ? tr('Close 5 sessions ago', '5 个交易日前收盘') : tr(START[p][0], START[p][1]) } };
+}
 function trendNode(id) {
-  const t = OFFICE.trends.find((x) => x.id === id), d = el('div'), h2 = el('h2', null, tr(t.name[0], t.name[1])); h2.id = 'cardT';
-  ap(d, ap(el('div', 'zh'), h2, badgeNode(t.status)), el('p', 'meta', (t.next ? tr(t.next[0], t.next[1]) + ' · ' : '') + tr(t.unit[0], t.unit[1])));
+  const t = OFFICE.trends.find((x) => x.id === id), d = el('div', 'icard'), h2 = el('h2', null, tr(t.name[0], t.name[1])); h2.id = 'cardT';
+  loadSeries(t);
+  const S = seriesOf(t), dec = t.mk === 'FX' ? 4 : 2, num = (v) => (v == null || !isFinite(v) ? '—' : v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+  const st = CARD_ST.get(id) || { p: '1M', sel: null }; CARD_ST.set(id, st);
+  ap(d, ap(el('div', 'zh'), h2, badgeNode(t.status)), el('p', 'meta', (t.next ? tr(t.next[0], t.next[1]) : '')));
+  // the quote: level, unit, change on its own session's date, freshness
+  const q = el('div', 'quote'), lv = el('div', 'lvl', lvl(t.last)); ap(lv, el('span', 'unit', ' ' + tr(t.unit[0], t.unit[1]))); if (!t.real && !t.waiting) ap(lv, el('span', 'pill sample', tr('SAMPLE', '示例')));
+  const ch = t.last != null && t.prev ? t.last - t.prev : null, f = fresh(t);
+  const cg = el('div', 'chg ' + (ch == null ? '' : ch < 0 ? 'down' : 'up'), ch == null ? tr('No day change yet', '暂无当日变动') : arw(ch) + (ch < 0 ? '−' : '+') + num(Math.abs(ch)) + ' (' + pctN(t.day) + ')' + (t.p && t.p.as_of ? tr(' on ', ' · ') + sgt(Date.parse(t.p.as_of), true).replace(/,? \d\d:\d\d$/, '') : ''));
+  const fr = el('div', 'fresh f-' + f[0], FRESH_ICON[f[0]] + f[1]); fr.id = 'card-fresh';
+  ap(d, ap(q, lv, cg, fr));
+  // chips: on only with data; else a reason under them
   const chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', tr('Period', '周期'));
-  [['1D', false], ['1M', true], ['1Y', false]].forEach(([p, on]) => { const b = el('button', null, p); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); if (!on) { b.disabled = true; b.title = tr('Comes with live data', '接入实时数据后提供'); } chips.appendChild(b); });
-  ap(d, chips, el('p', 'meta', tr('1D and 1Y come with live data.', '1D 和 1Y 在接入实时数据后提供。')));
-  ap(d, ap(el('dl', 'tot'), kv(tr('Level', '点位'), lvl(t.last) + (t.waiting ? ' · ' + WAITING() : t.real ? '' : tr(' · sample', ' · 示例'))), kv(tr('Today', '今日'), arw(t.day) + pctN(t.day), t.day < 0 ? 'down' : 'up'), kv(tr('Over 30 days', '30 天'), arw(t.d30) + upWord(t.d30) + ' ' + pctN(t.d30).slice(1), t.d30 < 0 ? 'down' : 'up'), kv(tr('30-day range', '30 天区间'), lvl(t.lo) + ' – ' + lvl(t.hi))));
+  const why = el('p', 'note why'); why.setAttribute('aria-live', 'polite'); why.hidden = true;
+  const ro = el('div', 'ro'); ro.setAttribute('aria-live', 'polite');
+  const box = el('div', 'chartbox'), note = el('p', 'note'), tot = el('dl', 'tot');
+  const reason = (p) => {
+    if (S.loading) return [tr('Loading…', '加载中…'), ''];
+    if (p === '1D') return t.mk === 'GOLD' ? [tr('Only 2 updates a day on the free plan, about 08:30 and 20:30 SGT', '免费方案每日只更新 2 次，约新加坡时间 08:30 和 20:30'), ''] : DAYNONE[t.mk] ? [tr(DAYNONE[t.mk][0], DAYNONE[t.mk][1]), '']
+      : (S.noTicksTable ? [tr('Not set up yet: it starts after the intraday-prices database step (011), then fills every 30 minutes', '尚未设置：日内价格数据库步骤（011）完成后开始，之后每 30 分钟更新'), '']
+        : [tr('Fills from the price runs every 30 minutes while the market is open', '开市期间每 30 分钟随价格任务更新'), '']);
+    return [NOHIST(), ''];
+  };
+  if (!slicePeriod(t, S, st.p)) st.p = PERIODS.find((p) => slicePeriod(t, S, p)) || st.p;
+  PERIODS.forEach((p) => {
+    const b = el('button', null, lang === 'zh' ? PZH[p] : p), has = !!slicePeriod(t, S, p); b.type = 'button'; b.dataset.p = p;
+    if (!has) { b.setAttribute('aria-disabled', 'true'); b.title = reason(p)[0]; }
+    b.addEventListener('click', () => { if (!has) { why.hidden = false; why.textContent = (lang === 'zh' ? PZH[p] : p) + tr(': no data yet. ', '：暂无数据。') + reason(p)[0] + tr('.', '。'); return; }
+      why.hidden = true; st.p = p; st.sel = null; draw(); });
+    chips.appendChild(b);
+  });
+  const src = el('p', 'src', tr(t.src[0], t.src[1]) + (S.sample ? tr(' The chart is SAMPLE.', ' 图表为示例。') : ''));
+  ap(d, chips, why, ro, box, note, tot, src);
+  let geo = null, cv = null, cur = null;
+  function readout() {
+    ro.textContent = ''; if (!cur) return;
+    const i = st.sel == null ? cur.bars.length - 1 : st.sel, k = cur.bars[i], pv = i ? cur.bars[i - 1].c : cur.ref.v, base = cur.intraday ? cur.ref.v : pv, chg = (k.c / base - 1) * 100;
+    const when = el('div', 'when'); if (st.sel == null) ap(when, el('em', null, tr('Latest ', '最新 ')));
+    when.appendChild(document.createTextNode(cur.intraday ? sgt(k.t, true) + ' SGT' : sgt(k.t, true).replace(/,? \d\d:\d\d$/, '')));
+    const rc = el('div', 'rc ' + (chg < 0 ? 'down' : 'up'), (cur.intraday ? tr('Since ref ', '较参考 ') : tr('Day ', '当日 ')) + arw(chg) + pctN(chg));
+    const gr = el('div', 'grid'), cols = cur.intraday ? [[tr('Price', '价格'), k.c]] : t.mk === 'FX' ? [[tr('Rate', '汇率'), k.c]] : [[tr('Open', '开盘'), k.o], [tr('High', '最高'), k.h], [tr('Low', '最低'), k.l], [tr('Close', '收盘'), k.c]];
+    cols.forEach((c) => gr.appendChild(el('div', 'k', c[0]))); cols.forEach((c) => gr.appendChild(el('div', 'v', num(c[1]))));
+    ap(ro, ap(el('div', 'r1'), when, rc), gr);
+  }
+  function draw() {
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === st.p)));
+    const dd = slicePeriod(t, S, st.p);
+    box.textContent = ''; note.textContent = ''; tot.textContent = ''; cur = dd;
+    if (!dd) { ap(box, el('p', 'note', t.waiting ? WAITING() : reason(st.p)[0])); readout(); return; }
+    if (st.sel != null && st.sel >= dd.bars.length) st.sel = null;
+    cv = chartCanvas(box, PHONE ? 184 : 236, tr(t.name[0], t.name[1]) + ', ' + st.p, (g, w, h) => {
+      geo = CH.priceChart(g, w, h, Object.assign({}, dd, { last: dd.bars[dd.bars.length - 1].c, dec, sample: S.sample, sel: st.sel, lang }), Math.min(2, devicePixelRatio || 1)); });
+    cv.tabIndex = 0; cv.style.touchAction = 'pan-y';
+    const pick = (ev) => { if (!geo) return; const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * (cv.width / r.width); st.sel = Math.max(0, Math.min(geo.n - 1, Math.floor((x - geo.x0) / geo.bw))); redraw(); };
+    cv.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' || ev.buttons) pick(ev); });
+    cv.addEventListener('pointerdown', pick);
+    cv.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') { st.sel = null; redraw(); } });
+    cv.addEventListener('keydown', (ev) => { const n = geo ? geo.n : 0, s0 = st.sel == null ? n - 1 : st.sel;
+      if (ev.key === 'ArrowLeft') st.sel = Math.max(0, s0 - 1); else if (ev.key === 'ArrowRight') st.sel = Math.min(n - 1, s0 + 1); else if (ev.key === 'Home') st.sel = 0; else if (ev.key === 'End') st.sel = n - 1;
+      else if (ev.key === 'Escape' && st.sel != null) { st.sel = null; ev.stopPropagation(); } else return; ev.preventDefault(); redraw(); });
+    const first = dd.bars[0], lastB = dd.bars[dd.bars.length - 1], hi = Math.max(...dd.bars.map((k) => k.h)), lo = Math.min(...dd.bars.map((k) => k.l)), pc = (lastB.c / dd.ref.v - 1) * 100;
+    const overL = dd.partial ? tr('Since ', '自 ') + sgt(dd.ref.t, true).replace(/,? \d\d:\d\d$/, '') : tr(OVER[st.p][0], OVER[st.p][1]);
+    ap(tot, kv(overL, arw(pc) + upWord(pc) + ' ' + pctN(pc).slice(1), pc < 0 ? 'down' : 'up'), kv(tr('Range', '区间'), num(lo) + ' – ' + num(hi)));
+    ap(note, el('b', null, tr('Dashed line: ', '虚线：')));
+    note.appendChild(document.createTextNode(dd.ref.label + (dd.intraday ? '' : ' (' + sgt(dd.ref.t, true).replace(/,? \d\d:\d\d$/, '') + ')') + tr('. ', '。')));
+    if (st.p === '1Y' && S.bars.length < 250) note.appendChild(document.createTextNode(tr('Building: ' + S.bars.length + ' of 250 days.', '累积中：' + S.bars.length + ' / 250 天。')));
+    if (dd.intraday && dd.bars.length <= 5) note.appendChild(document.createTextNode(tr('Only ' + dd.bars.length + ' updates today on the free plan.', '免费方案今日仅 ' + dd.bars.length + ' 次更新。')));
+    readout();
+  }
+  function redraw() {          // the crosshair moves: the same canvas, drawn again
+    if (!cv || !cur) return draw(); const g = cv.getContext('2d');
+    geo = CH.priceChart(g, cv.width, cv.height, Object.assign({}, cur, { last: cur.bars[cur.bars.length - 1].c, dec, sample: S.sample, sel: st.sel, lang }), Math.min(2, devicePixelRatio || 1)); readout();
+  }
   if (t.coins) { const tb = el('tbody'); t.coins.forEach((k) => { const dd = (k.last / k.prev - 1) * 100; ap(tb, ap(el('tr'), el('td', null, k.s), el('td', null, lvl(k.last) + (k.real ? '' : '*')), el('td', dd < 0 ? 'down' : 'up', (dd < 0 ? '▼ ' : '▲ ') + pctN(dd)), el('td', k.d30 == null ? '' : k.d30 < 0 ? 'down' : 'up', arw(k.d30) + pctN(k.d30)))); });
     ap(d, ap(el('table'), ap(el('thead'), ap(el('tr'), el('th', null, tr('Coin', '币种')), el('th', null, tr('Price', '价格')), el('th', null, tr('Day', '当日')), el('th', null, tr('30 days', '30 天')))), tb), opt.fake ? el('p', 'meta', tr('* sample price', '* 示例价格')) : null); }
-  const box = el('div', 'charts'); if (opt.fake && (t.coins || t.ser)) chartCanvas(box, 200, t.sym + tr(' daily candles, last 30 days, sample', ' 近 30 天日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, t.coins ? t.coins[0].ser : t.ser, { px, title: (t.coins ? 'BTC' : t.sym) + tr(' · 1M · SAMPLE', ' · 1M · 示例') }));
-  if (opt.fake && t.ser) chartCanvas(box, 120, tr('Closing line, sample', '收盘线，示例'), (g, w, h) => CH.spark(g, 10, 10, w - 20, h - 20, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true));
-  if (!opt.fake) box.appendChild(el('p', 'meta', t.waiting ? WAITING() : tr('The daily chart comes with the price history.', '日线图待价格历史接入后显示。')));
-  return ap(d, box, el('p', 'hint2', opt.fake ? tr('Facts only: what the market did. No forecast and no signal. Charts are made up in practice mode.', '只列事实：市场的实际表现。不预测，不给信号。练习模式的图表为虚构。') : tr('Facts only: what the market did. No forecast and no signal.', '只列事实：市场的实际表现。不预测，不给信号。')));
+  ap(d, el('p', 'hint2', tr('Facts only: what the market did. No forecast and no signal.', '只列事实：市场的实际表现。不预测，不给信号。')));
+  setTimeout(draw, 0);         // once the card is in the page, so the chart takes its width
+  return d;
 }
 function strategyNode() {
   BRIEF = briefFrom(opt.data().briefs) || BRIEF;
@@ -1116,7 +1302,7 @@ buildOffice();
 scene.traverse((o) => { if (o.isInstancedMesh && o.count === 0) o.visible = false; });
 if (PHONE) scene.traverse((o) => { const t = o.isMesh && o.material.map; if (t && t.image && t.image.width === 256 && t.image.height === 32) o.visible = false; });   // the bridges' running light: a laptop extra (R8 phone budget)
 redrawAll();
-const baked = K.bakeStatic(scene);
+const baked = K.bakeStatic(scene, { shadows: renderer.shadowMap.enabled });   // no shadows on a phone: fewer batches
 renderChrome(); tickClock(); setInterval(tickClock, 30000);
 controls.target.set(0, 0, -5); camera.position.copy(controls.target).add(CAM_OFFSET); controls.update(); applyViewOffset();
 sceneReady = true;
@@ -1124,9 +1310,10 @@ const v0 = qs.get('view'); goView(VIEWS[v0] ? v0 : 'overview', true);
 const c0 = qs.get('card'); if (c0) { const i = c0.indexOf(':'), k = c0.slice(0, i), id = c0.slice(i + 1); const map = { b: 'block', h: 'holding', t: 'trend' }; if (map[k]) openCard(map[k], id); else if (c0 === 'strat' || c0 === 'hub' || c0 === 'clock') openCard(c0, c0); }
 if (qs.get('walk') === '1') setWalk(true);
 kick();
-window.__io = { get frames() { return frameN; }, get view() { return activeView; }, fpPos() { return fpCam.position.toArray().map((x) => +x.toFixed(2)); }, renderer, scene, camera, controls, VIEWS, goView, life, lift, bots, OFFICE, stats, baked, openCard, setWalk, get fps() { return fpsNow; }, get quality() { return quality; }, get raf() { return raf; },
+OFFICE.trends.forEach((t) => loadSeries(t));      // the cards' and walls' real history, signed in (practice mode: SAMPLE)
+window.__io = { slicePeriod, seriesOf, get frames() { return frameN; }, get view() { return activeView; }, fpPos() { return fpCam.position.toArray().map((x) => +x.toFixed(2)); }, renderer, scene, camera, controls, VIEWS, goView, life, lift, bots, OFFICE, stats, baked, openCard, setWalk, get fps() { return fpsNow; }, get quality() { return quality; }, get raf() { return raf; },
   advance(sec) { for (let i = 0; i < sec * 30; i++) { life.update(1 / 30, i / 30); terrace.update(1 / 30, i / 30); } kick(); } };
-function update() { build(); redrawAll(); renderChrome(); if (card) openCard(card.kind, card.id); kick(); }
+function update() { build(); OFFICE.trends.forEach((t) => { realWall(t); loadSeries(t); }); redrawAll(); renderChrome(); if (card) openCard(card.kind, card.id); kick(); }
 return {
   update,
   pause() { paused = true; closeCard(); holo.hide(true); if (raf) { cancelAnimationFrame(raf); raf = 0; } },

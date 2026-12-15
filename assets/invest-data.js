@@ -78,7 +78,7 @@
       return ma !== mb ? ma - mb : a < b ? -1 : 1;
     });
     var blocks = keys.map(function (k) {
-      var items = groups[k], b = F.block(items.map(function (x) { return x.l; }));
+      var items = groups[k], b = F.block(items.map(function (x) { return x.l; }), { oneDay: true });   // the totals: one price date's day change
       b.key = k; b.items = items; b.state = F.marketState(cal, items[0].h.market, t);
       return b;
     });

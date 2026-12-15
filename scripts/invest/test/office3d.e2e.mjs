@@ -119,6 +119,7 @@ for (const width of [390, 1366]) {
       cams.add(await settled());
       const st = await js('window.__io.stats');
       assert.ok(st.draws[1] > 0 && st.draws[1] <= cap, `${floors[i]}: up to ${st.draws[1]} draw calls (cap ${cap})`);
+      if (width < 500) assert.ok(st.draws[1] <= cap - 10, `${floors[i]}: up to ${st.draws[1]} draw calls on a phone: keep 10 under the cap (room for the décor, no 151 flakes)`);
       assert.ok(st.tris[1] > 0 && st.tris[1] <= 500000, `${floors[i]}: ${st.tris[1]} triangles in the heaviest frame (budget 500k, shadows included)`);
     }
     assert.equal(cams.size, floors.length, 'each floor view has its own camera');
@@ -331,6 +332,123 @@ test('O-fit: card charts take the card\'s width (phone and laptop), their pixels
     await js(`window.__io.openCard('block', 'MY')`);
     const t = await js(`document.getElementById('cardB').textContent`);
     assert.ok(t.includes('Nothing priced yet') && !/1 Jan|1970|07:30/.test(t), 'the MY card: ' + t.slice(0, 300));
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('O-live: signed in, nothing is SAMPLE: real index levels (SPY, ES3) or "waiting" (KLCI); cards draw real bars and the job\'s 1D samples', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } }), now = Date.now(), iso = (t) => new Date(t).toISOString();
+    const P = [{ market: 'US', symbol: 'SPY', price: '600.12', prev_close: '603.40', currency: 'USD', unit: 'unit', as_of: iso(now - 20 * 6e4), source: 'SRC_US', delayed_by: 15, status: 'ok' },
+      { market: 'SG', symbol: 'ES3', price: '3.95', prev_close: '3.94', currency: 'SGD', unit: 'unit', as_of: iso(now - 20 * 36e5), source: 'SRC_SG', delayed_by: 0, status: 'ok' },
+      { market: 'CRYPTO', symbol: 'BTC', price: '97120.45', prev_close: '96500', currency: 'USD', unit: 'unit', as_of: iso(now - 30e3), source: 'SRC_CRYPTO', delayed_by: 0, status: 'ok' },
+      { market: 'MY', symbol: 'MAXIS', price: '4.10', prev_close: '4.05', currency: 'MYR', unit: 'unit', as_of: iso(now - 36e5), source: 'SRC_MY', delayed_by: 20, status: 'ok' }];
+    const bars = Array.from({ length: 40 }, (_, i) => { const d = new Date(now - (40 - i) * 864e5).toISOString().slice(0, 10), c = 580 + i; return { bar_date: d, open: c - 1, high: c + 2, low: c - 2, close: c }; }).reverse();
+    const ticks = Array.from({ length: 240 }, (_, i) => ({ ts: iso(now - (240 - i) * 30 * 6e4), price: String(601 + i / 100) }));   // 5 days, every 30 min: the session's own are picked
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J([{ id: 'h1', market: 'MY', symbol: 'MAXIS', quote_code: '6012', shares: '1000', unit: 'unit', avg_cost: '4', currency: 'MYR', account: '', note: null }]));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_price_daily')) return Promise.resolve(J(u.includes('symbol=eq.SPY') ? bars : []));
+      if (u.includes('/inv_price_ticks')) return Promise.resolve(J(u.includes('symbol=eq.SPY') ? ticks : []));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: iso(now) }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d` });   // on the site first, for its storage
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    const from = events.length;
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0)`, 30000), '3D started: ' + JSON.stringify(errors(from)).slice(0, 600) + ' ' + await js(`(document.getElementById('banner') || {}).textContent + ' | ' + document.body.className`));
+    const card = async (kind, id) => { await js(`window.__io.openCard(${JSON.stringify(kind)}, ${JSON.stringify(id)})`); await until(`document.getElementById('cardB').textContent.length > 20`); return js(`document.getElementById('cardB').textContent`); };
+    const us = await card('trend', 'US');
+    assert.ok(us.includes('600.12') && us.includes('via SPY ETF') && /15-min delayed · as at|Last close · /.test(us), 'SPY, its level and its freshness (open: the 15-min delay; shut: the last close): ' + us.slice(0, 300));
+    assert.ok(await until(`!!document.querySelector('#cardB canvas.chart')`), 'a real chart');
+    const chips = await js(`[...document.querySelectorAll('#cardB .chips button')].map((b) => b.dataset.p + ':' + (b.getAttribute('aria-disabled') ? 'off' : 'on'))`);
+    assert.deepEqual(chips, ['1D:on', '5D:on', '1M:on', 'YTD:' + (new Date().getUTCMonth() === 0 && new Date().getUTCDate() < 15 ? 'off' : 'on'), '1Y:on'], '1D from the job\'s samples, 1M/1Y from the daily bars');
+    await js(`document.querySelector('#cardB .chips button[data-p="1Y"]').click()`);
+    assert.match(await js(`document.getElementById('cardB').textContent`), /Building: 40 of 250 days/);
+    const my = await card('trend', 'MY');
+    assert.ok(my.includes('waiting for the first price') && !/1,600/.test(my), 'KLCI not priced yet: waiting, not a sample level');
+    assert.deepEqual(await js(`(() => { const x = window.__io.seriesOf({ id: 'NEW', mk: 'US', real: false, last: 100, prev: 99 }); return [x.sample, x.bars.length]; })()`), [false, 0], 'signed in, a trend with no real level gets no sample bars: it waits');
+    assert.ok(my.includes('the close, once a day about 20:45 SGT') && !my.includes('17:10'), 'KLCI\'s source line: the evening close (20:45), not 17:10');
+    const st = await card('strat', 'strat');
+    for (const [k, t] of [['US', us], ['MY', my], ['strat', st], ['body', await js(`document.body.textContent`)]]) assert.ok(!/SAMPLE|示例|made-up|Made-up/.test(t), `no sample text signed in (${k})`);
+    const coins = await card('trend', 'COINS');
+    assert.ok(coins.includes('BTC') && !/\b(ETH|SOL|BNB|XRP)\b/.test(coins), 'only coins with a real price (here BTC alone): ' + coins.slice(0, 200));
+    const btc = await card('trend', 'BTC');
+    assert.match(btc, /Live · \d\d:\d\d SGT/, 'BTC 30 s old: Live');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('O-periods: 5D/1M/YTD/1Y by calendar date from the close before the period (crypto every day, stocks weekdays); US 1D from today\'s session only', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  // Thu 10 Dec 2026, 23:00 SGT = 10:00 New York: the US session of 10 Dec is open
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent('2026-12-10T23:00:00+08:00')}` });
+  assert.ok(await until(`!!(window.__io && window.__io.slicePeriod && window.__io.frames > 0)`, 30000), '3D started');
+  const r = await js(`(() => {
+    const at = (d) => Date.parse(d + 'T12:00:00+08:00'), day = (t) => new Date(t + 8 * 36e5).toISOString().slice(0, 10);
+    const make = (from, to, weekdays) => { const out = []; for (let t = at(from); t <= at(to); t += 864e5) { const w = new Date(t).getUTCDay(); if (!weekdays || (w > 0 && w < 6)) out.push({ t, o: out.length + 0.5, h: out.length + 2, l: out.length, c: out.length + 1 }); } return out; };
+    const sp = window.__io.slicePeriod, S = (bars, ticks) => ({ bars, ticks: ticks || [] });
+    const pick = (x) => x && { n: x.bars.length, first: day(x.bars[0].t), last: day(x.bars[x.bars.length - 1].t), base: x.ref.v, baseDay: x.ref.t ? day(x.ref.t) : null, label: x.ref.label, partial: !!x.partial, open0: x.bars[0].o };
+    const crypto = make('2025-11-01', '2026-12-10', false), stock = make('2025-06-02', '2026-12-10', true), young = make('2026-06-01', '2026-12-10', false);
+    const closeOn = (bars, d) => bars.find((k) => day(k.t) === d).c;
+    const ticks = ['2026-12-09T15:00:00Z', '2026-12-09T20:00:00Z', '2026-12-10T14:40:00Z', '2026-12-10T14:50:00Z'].map((ts, i) => ({ t: Date.parse(ts), c: 600 + i }));
+    return { c1M: pick(sp({ mk: 'CRYPTO' }, S(crypto), '1M')), c5D: pick(sp({ mk: 'CRYPTO' }, S(crypto), '5D')), sYTD: pick(sp({ mk: 'US' }, S(stock), 'YTD')), s1Y: pick(sp({ mk: 'US' }, S(stock), '1Y')),
+      y1Y: pick(sp({ mk: 'CRYPTO' }, S(young), '1Y')), us1D: pick(sp({ mk: 'US', prev: 599 }, S([], ticks), '1D')),
+      s5D: pick(sp({ mk: 'US' }, S(stock), '5D')), mon5D: pick(sp({ mk: 'SG' }, S(make('2026-10-01', '2026-12-07', true)), '5D')),
+      want: { c1M: closeOn(crypto, '2026-11-10'), sYTD: closeOn(stock, '2025-12-31'), s1Y: closeOn(stock, '2025-12-10'), y1Y: closeOn(young, '2026-06-01') } };
+  })()`);
+  const { open0, ...c1M } = r.c1M;
+  assert.deepEqual(c1M, { n: 30, first: '2026-11-11', last: '2026-12-10', base: r.want.c1M, baseDay: '2026-11-10', label: 'Close 1 month ago', partial: false }, 'crypto 1M: 30 calendar days, from the close of 10 Nov');
+  assert.deepEqual([r.c5D.n, r.c5D.first, r.c5D.baseDay], [5, '2026-12-06', '2026-12-05'], 'crypto 5D: 5 days');
+  assert.deepEqual([r.s5D.n, r.s5D.first, r.s5D.baseDay, r.s5D.label], [5, '2026-12-04', '2026-12-03', 'Close 5 sessions ago'], 'stocks 5D (Thu): 5 trading sessions, Fri 4 to Thu 10 Dec, from Thu 3 Dec\'s close');
+  assert.deepEqual([r.mon5D.n, r.mon5D.first, r.mon5D.last, r.mon5D.baseDay], [5, '2026-12-01', '2026-12-07', '2026-11-30'], 'bars ending on a Monday: still 5 sessions (Tue 1 to Mon 7 Dec), by the bars\' own dates');
+  assert.deepEqual([r.sYTD.first, r.sYTD.base, r.sYTD.baseDay, r.sYTD.label], ['2026-01-01', r.want.sYTD, '2025-12-31', 'Last year\'s final close'], 'YTD: from last year\'s final close, not the first bar\'s open');
+  assert.deepEqual([r.s1Y.baseDay, r.s1Y.base], ['2025-12-10', r.want.s1Y], 'stocks 1Y: from the close a year ago');
+  assert.deepEqual([r.y1Y.partial, r.y1Y.baseDay, r.y1Y.base, r.y1Y.label], [true, '2026-06-01', r.want.y1Y, 'First close in the history'], 'a short history says where it starts');
+  assert.ok(open0 !== r.want.c1M && r.c1M.base === r.want.c1M, 'the first bar\'s Day % (the crosshair: ref.v for bar 0) is from the previous close, not its own open');
+  assert.deepEqual([r.us1D.n, r.us1D.first, r.us1D.base], [2, '2026-12-10', 599], 'US 1D: only the open session of 10 Dec (New York), against the previous close');
+});
+
+test('O-days: the zone\'s Day PnL is one price date\'s: dated; the row priced another day is listed, out of the heatmap, and its card says so', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const now = Date.now(), d0 = new Date(now - 36e5).toISOString(), d1 = new Date(now - 3 * 864e5).toISOString();
+  const lab = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso));
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    const H = [{ id: 'h1', market: 'MY', symbol: 'MAXIS', quote_code: '6012', shares: '1000', unit: 'unit', avg_cost: '4', currency: 'MYR', account: '', note: null },
+      { id: 'h2', market: 'MY', symbol: 'TENAGA', quote_code: '5347', shares: '100', unit: 'unit', avg_cost: '13', currency: 'MYR', account: '', note: null }];
+    const P = [{ market: 'MY', symbol: 'MAXIS', price: '4.10', prev_close: '4.05', currency: 'MYR', unit: 'unit', as_of: '${d0}', source: 'SRC_MY', delayed_by: 0, status: 'ok' },
+      { market: 'MY', symbol: 'TENAGA', price: '13.50', prev_close: '13.00', currency: 'MYR', unit: 'unit', as_of: '${d1}', source: 'SRC_MY', delayed_by: 0, status: 'ok' }];
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d` });
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.MY && window.__io.OFFICE.zones.MY.rows.length === 2)`, 30000), '3D started with the two MY rows');
+    await js(`window.__io.openCard('block', 'MY')`); await until(`document.getElementById('cardB').textContent.length > 20`);
+    const card = await js(`document.getElementById('cardB').textContent`);
+    assert.ok(card.includes('Day PnL · ' + lab(d0)) && card.includes('+RM 50.00 (+1.23%)') && card.includes('1 holding priced ' + lab(d1) + ' (TENAGA), not in this day\'s change.'), card.slice(0, 400));
+    assert.deepEqual(await js(`window.__io.OFFICE.zones.MY.rows.map((r) => r.sym + ':' + r.inDay).sort()`), ['MAXIS:true', 'TENAGA:false'], 'the heatmap takes MAXIS only');
+    const i = await js(`window.__io.OFFICE.zones.MY.rows.findIndex((r) => r.sym === 'TENAGA')`);
+    await js(`window.__io.openCard('holding', 'MY:${i}')`); await until(`/TENAGA/.test(document.getElementById('cardB').textContent)`);
+    const hc = await js(`document.getElementById('cardB').textContent`);
+    assert.ok(hc.includes('Day · ' + lab(d1)) && hc.includes('Priced ' + lab(d1) + ', not in this day\'s change (' + lab(d0) + ').'), hc.slice(0, 400));
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     await js(`localStorage.clear()`).catch(() => {});

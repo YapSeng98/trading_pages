@@ -1,6 +1,6 @@
 -- 3D Investment Office · 007 watchlist, open trades, and the link to the journal (PM requirements T3, T4, T5:
 -- review/invest-trading-ux-requirements.md; design: review/invest-trades-design.md).
---   inv_limits     the free sources' caps per market (MY 8, SG 4), changeable without a migration
+--   inv_limits     optional caps per market (none seeded since 2026-12-15), changeable without a migration
 --   inv_watchlist  what the owner watches besides holdings; the database refuses an add over its market's cap
 --   inv_trades     forex, XAUUSD and crypto trades: entry, SL, TP, size, open/close, fees, swap, result in R and money
 --   inv_close_trade(...)  closes a trade AND writes its one journal row (pnl_trades), in one transaction
@@ -30,10 +30,8 @@ create table if not exists public.inv_limits (
   constraint inv_limits_max_chk    check (max_symbols between 0 and 500),
   constraint inv_limits_reason_chk check (char_length(reason) between 1 and 120)
 );
-insert into public.inv_limits (market, max_symbols, reason) values
-  ('MY', 8, 'EODHD free plan: 20 calls a day, 2 per ticker'),
-  ('SG', 4, 'Marketstack free plan: 100 calls a month')
-on conflict (market) do nothing;                -- a value changed later (e.g. MY 7 with KLCI) is kept on a rerun
+-- No caps are seeded (owner, 2026-12-15: "don't limit how much MY stock I can add"; 010 removes them where 007 already
+-- ran). The free call limits are met by the price job's rotation instead. A cap, if ever wanted again, is one row here.
 
 -- ---------------------------------------------------------------- the watchlist
 create table if not exists public.inv_watchlist (

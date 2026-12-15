@@ -8,7 +8,7 @@ select
     and tablename in ('inv_limits', 'inv_watchlist', 'inv_trades'))                                     as rls_on,          -- true
   case when to_regclass('public.inv_limits') is null then null else (xpath('/row/c/text()', query_to_xml(
     'select string_agg(market || ''='' || max_symbols, '','' order by market) as c from public.inv_limits',
-    false, true, '')))[1]::text end                                                                      as caps,            -- MY=8,SG=4 (null after the undo)
+    false, true, '')))[1]::text end                                                                      as caps,            -- null: no caps seeded since 2026-12-15 (null after the undo too)
   (select count(*) from pg_policies where schemaname = 'public'
     and tablename in ('inv_limits', 'inv_watchlist', 'inv_trades'))                                     as policies,        -- 12 (13 with 005)
   (select count(*) from information_schema.role_table_grants where table_schema = 'public'

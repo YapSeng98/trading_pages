@@ -24,11 +24,11 @@ test('MY-ND: EODHD answers "NA" for the three .KLSE codes: the job says no data 
     if (u.includes('/real-time/')) { const first = decodeURIComponent(u.split('/real-time/')[1].split('?')[0]), rest = (new URL(u).searchParams.get('s') || '').split(',').filter(Boolean);
       return new Response(JSON.stringify([first, ...rest].map((code) => ({ code, timestamp: 'NA', gmtoffset: 0, open: 'NA', high: 'NA', low: 'NA', close: 'NA', volume: 'NA', previousClose: 'NA', change: 'NA', change_p: 'NA' }))), { status: 200 }); }
     return new Response('[]', { status: 200 }); };
-  const now = Date.parse('2026-12-15T17:16:00+08:00');   // the live run: Monday, the 17:10 MY slot
+  const now = Date.parse('2026-12-15T20:50:00+08:00');   // MY's slot is now the evening end of day (20:45 SGT); was the 17:10 live run (Developer, 2026-12-15)
   const c = await core.run({ db, cal: CAL, env: ENV, now, fetch });
   const st = (await pg.query(`select source, last_ok_at, last_error from public.inv_sync_status where source = 'SRC_MY'`)).rows[0] || {};
   const my = (await pg.query(`select count(*)::int as n from public.inv_prices where market = 'MY'`)).rows[0].n;
-  assert.ok(urls.some((u) => /real-time\/6012\.KLSE/.test(u)), 'EODHD was asked for 6012.KLSE: ' + urls.map((u) => u.replace(/api_token=[^&]+/, 'api_token=KEY')).join(' '));
+  assert.ok(urls.some((u) => /(real-time|eod)\/6012\.KLSE/.test(u)), 'EODHD was asked for 6012.KLSE: ' + urls.map((u) => u.replace(/api_token=[^&]+/, 'api_token=KEY')).join(' '));
   assert.equal(my, 0, 'no MY price stored (as live)');
   assert.match(String(c.sources.SRC_MY), /no data 3/, `the run says the 3 codes had no data (got "${c.sources.SRC_MY}")`);
   assert.ok(st.last_error, `SRC_MY records why there is no price (got last_ok_at ${st.last_ok_at}, last_error ${st.last_error})`);

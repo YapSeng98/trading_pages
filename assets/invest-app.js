@@ -121,18 +121,31 @@
   var SCENE_SCRIPTS = ['three.r180.js', 'three-addons-v4.r180.js', 'kit.js', 'charts.js'];      // v4
   function loadScripts(list) {
     return list.reduce(function (p, src) {
-      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=4'; sc.onload = res; sc.onerror = function () { rej(new Error('script')); }; document.head.appendChild(sc); }); });
+      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=5'; sc.onload = res; sc.onerror = function () { rej(new Error('script')); }; document.head.appendChild(sc); }); });
     }, Promise.resolve());
   }
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   st.view = Q.get('show') === '2d' || Q.get('show') === '3d' ? Q.get('show') : ls(VIEWKEY) === '2d' ? '2d' : '3d';
   function setView(v, why) { st.view = v; ls(VIEWKEY, v); if (why) st.note = why; render(); if (v === '2d') window.scrollTo(0, 0); }
-  function officeData() { return { cal: st.cal, data: st.data, now: now(), briefs: (st.data && st.data.briefs) || [] }; }
+  function officeData() { return { cal: st.cal, data: st.data, now: now(), briefs: (st.data && st.data.briefs) || [], series: FAKE ? null : series }; }
+  // A card's history: the last 260 daily bars (006) and the last 36 hours of the job's samples (011, when run). Owner-only,
+  // read with the sign-in token; a table not there yet gives an empty list, never an error.
+  var seriesCache = {};
+  function series(market, symbol) {
+    var k = market + '/' + symbol, c = seriesCache[k]; if (c && Date.now() - c.at < 110000) return c.p;
+    var q = encodeURIComponent, since = new Date(now() - 36 * 3600000).toISOString();
+    var p = token().then(function (t) {
+      var missing = {}, get = function (path) { return call('/rest/v1/' + path, { token: t }).catch(function (e) { if (e && e.status === 404) missing[path.split('?')[0]] = true; return []; }); };
+      return Promise.all([get('inv_price_daily?select=bar_date,open,high,low,close&market=eq.' + q(market) + '&symbol=eq.' + q(symbol) + '&order=bar_date.desc&limit=260'),
+        get('inv_price_ticks?select=ts,price&market=eq.' + q(market) + '&symbol=eq.' + q(symbol) + '&ts=gte.' + q(since) + '&order=ts.asc&limit=500')]).then(function (r) { r.noTicks = !!missing.inv_price_ticks; return r; });
+    }).then(function (r) { return { bars: (r[0] || []).slice().reverse(), ticks: r[1] || [], noTicksTable: !!r.noTicks }; });   // 404: 011 not run yet
+    seriesCache[k] = { at: Date.now(), p: p }; return p;
+  }
   function show3d() {
     document.body.classList.add('o3d');
     if (office) { $('o3d-css').disabled = false; $('office3d').hidden = false; office.resume(); office.update(); return; }
     if (officeLoading) return;
-    var css = h('link', { rel: 'stylesheet', href: 'assets/invest-office.css?v=5', id: 'o3d-css' });
+    var css = h('link', { rel: 'stylesheet', href: 'assets/invest-office.css?v=6', id: 'o3d-css' });
     var cssReady = new Promise(function (res) { css.addEventListener('load', res); css.addEventListener('error', res); });
     document.head.appendChild(css);
     var host = h('div', { id: 'office3d' }); document.body.appendChild(host);
@@ -143,7 +156,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=7'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=8'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -263,18 +276,35 @@
     var label = s + (s === 'CLOSED' && b.state.why === 'holiday' ? ' · holiday' : '');
     return h('span', { class: 'badge ' + s.toLowerCase(), text: label });
   }
+  // trading days between a price's own session and the market's latest one (weekdays; 0 = up to date). MY and SG prices
+  // rotate on the free plan (review/invest-unlimited-my.md), so an older close says how old it is.
+  function sessionsBehind(market, date) {
+    if (market !== 'MY' && market !== 'SG' && market !== 'US') return 0;
+    var last = (F.marketState(st.cal, market, now()) || {}).session; if (!last || !date || date >= last) return 0;
+    var n = 0, t = Date.parse(date + 'T12:00:00Z'), end = Date.parse(last + 'T12:00:00Z');
+    while (t < end && n < 60) { t += 864e5; var wd = new Date(t).getUTCDay(); if (wd > 0 && wd < 6) n++; }
+    return n;
+  }
+  // the free plan's pace for a market with many stocks: one line, e.g. "Free plan: 30 MY stocks -> each updates every 2 trading days"
+  function planLine(market, count) {
+    // MY: EODHD's 18 a day less gold 2, KLCI 1 and 2 kept for adds = 13 closes an evening; SG: Marketstack's 90 a month = about 4 a day
+    var per = market === 'MY' ? 13 : market === 'SG' ? 4 : 0; if (!per || !count) return '';
+    var every = Math.ceil(count / per);
+    return 'Free plan: ' + count + ' ' + market + ' stock' + (count > 1 ? 's' : '') + ' → ' + (every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days') + (market === 'SG' ? ' (end of day).' : ' (the close, about 20:45 SGT).');
+  }
   function blockCard(b) {
     var market = b.items[0].h.market, cur = b.currency, name = (MARKETS[market] || {}).name || market;
-    // Outside the session the day change is the prices' own day: their date, not the calendar's, and say so when
-    // they differ (from each other, or from the market's last session).
-    var pdates = [], seenD = {};
-    b.items.forEach(function (x) { var d = x.l.status === 'OK' && x.l.dayChg != null && x.p && x.p.price_date; if (d && !seenD[d]) { seenD[d] = 1; pdates.push(d); } });
-    pdates.sort();
+    // The day change is one day's (assets/invest-figures.js, oneDay): the block's latest price date, shown in its label.
+    // Rows priced on another day are listed, never mixed in; outside the session, say when that date is not the
+    // market's last session.
     var closedDay = '', dateNote = '';
-    if (b.state.state !== 'OPEN' && pdates.length) {
-      closedDay = ' (' + (pdates.length > 1 ? dayLabel(pdates[0]) + ' to ' + dayLabel(pdates[pdates.length - 1]) : dayLabel(pdates[0])) + ')';
-      if (pdates.length > 1) dateNote = 'The prices here are from different days (' + pdates.map(dayLabel).join(', ') + '), so the day change mixes them.';
-      else if (b.state.session && pdates[0] !== b.state.session) dateNote = 'The prices are from ' + dayLabel(pdates[0]) + '; the market\'s last session was ' + dayLabel(b.state.session) + '.';
+    if (b.dayDate) {
+      closedDay = ' (' + dayLabel(b.dayDate) + ')';
+      if (b.dayOthers.length) {
+        var byDate = {}; b.dayOthers.forEach(function (o) { var k = o.date || ''; (byDate[k] = byDate[k] || []).push(o.symbol + (o.account ? ' · ' + o.account : '')); });
+        dateNote = Object.keys(byDate).sort().map(function (k) { var n = byDate[k].length;
+          return n + ' holding' + (n > 1 ? 's' : '') + ' priced ' + (k ? dayLabel(k) : 'with no date') + ' (' + byDate[k].join(', ') + '), not in this day\'s change'; }).join('; ') + '.';
+      } else if (b.state.state !== 'OPEN' && b.state.session && b.dayDate !== b.state.session) dateNote = 'The prices are from ' + dayLabel(b.dayDate) + '; the market\'s last session was ' + dayLabel(b.state.session) + '.';
     }
     var dayNote = market === 'CRYPTO' ? ' since 08:00 SGT' : '';
     var figs = h('div', { class: 'blk-figs' }, [
@@ -292,6 +322,7 @@
     if (b.delayedCount) notes.push('Includes ' + b.delayedCount + ' delayed price' + (b.delayedCount > 1 ? 's' : '') + '.');
     if (dateNote) notes.push(dateNote);
     if (b.suspectCount) notes.push(b.suspectCount + ' price' + (b.suspectCount > 1 ? 's' : '') + ' marked suspect by the price job.');
+    if (!FAKE && (market === 'MY' || market === 'SG')) { var nSym = {}; ((st.data && st.data.holdings) || []).forEach(function (x) { if (x.market === market) nSym[x.symbol] = 1; }); var pl = planLine(market, Object.keys(nSym).length); if (pl) notes.push(pl); }
     var lines = h('div', { class: 'lines' });
     b.items.slice().sort(function (x, y) { return (x.l.status === 'WATCH') - (y.l.status === 'WATCH') || (x.h.symbol < y.h.symbol ? -1 : 1); })
       .forEach(function (x) { lines.appendChild(lineRow(x)); });
@@ -315,9 +346,11 @@
     var l = x.l, hd = x.h, p = x.p, cur = hd.currency;
     var unit = hd.unit === 'g' ? ' g' : hd.unit === 'oz' ? ' oz' : hd.market === 'CRYPTO' ? '' : ' units';
     var priceTxt = p ? F.fmtPrice(p.price, hd.market) + ' ' + p.currency + (p.unit === 'oz' ? '/oz' : '') + (p.source === 'FAKE' ? ' (sample price)' : '') : '';
-    // a price from an earlier session (an end-of-day price while the market is open) says its day, never just a time
+    // a price from an earlier session (an end-of-day price while the market is open) says its day, never just a time; a
+    // close more than a session behind says how old it is (MY and SG rotate on the free plan)
     var earlier = p && p.price_date && (F.marketState(st.cal, hd.market, now()) || {}).session > p.price_date;
-    var when = p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
+    var behind = earlier ? sessionsBehind(hd.market, p.price_date) : 0;
+    var when = p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + (behind > 1 ? ' · ' + behind + ' trading days old' : '') : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));
@@ -387,14 +420,21 @@
   function codeRest(path) { return token().then(function (t) { return call('/rest/v1/' + path, { token: t }); }); }
   function lookCode(sym, byName) {
     sym = String(sym || '').trim().toUpperCase();
-    if (FAKE || !sym || /^\d{4}[A-Z0-9]{0,2}$/.test(sym) || (($('f-quote') || {}).value || '').trim()) { if (!byName) { st.codeLook = null; drawCodePick(); } return Promise.resolve(st.codeLook); }
+    // only a valid symbol goes into a filter (a comma or a bracket could add PostgREST conditions); a name search keeps letters,
+    // digits, spaces, dots and & only
+    if (FAKE || !SYMBOL_RE.test(sym) || /^\d{4}[A-Z0-9]{0,2}$/.test(sym) || (($('f-quote') || {}).value || '').trim()) { if (!byName) { st.codeLook = null; drawCodePick(); } return Promise.resolve(st.codeLook); }
+    if (byName) { byName = String(byName).replace(/[^A-Za-z0-9 .&]/g, ' ').replace(/\s+/g, ' ').trim(); if (byName.length < 2) return Promise.resolve(st.codeLook); }
+    var shortName = !byName && st.cal && st.cal.bursaShortNames && st.cal.bursaShortNames[sym];   // MAYBANK -> Malayan Banking
     var q = encodeURIComponent, look = { symbol: sym, state: 'busy', items: [], picked: null };
     st.codeLook = look; drawCodePick();
     var aliasP = byName ? Promise.resolve([]) : codeRest('inv_symbol_alias?select=code&market=eq.MY&alias=eq.' + q(sym) + '&limit=1');
     return aliasP.then(function (a) {
       if (a && a.length) { look.state = 'alias'; look.picked = { code: a[0].code, name: '' }; return look; }
-      var find = byName ? 'name=ilike.' + q('*' + byName.replace(/[*,()]/g, ' ').trim() + '*') : 'or=(' + q('code.eq.' + sym + ',name.ilike.' + sym + '*') + ')';
+      var find = byName ? 'name=ilike.' + q('*' + byName + '*') : 'or=(' + q('code.eq.' + sym + ',name.ilike.' + sym + '*') + ')';
       return codeRest('inv_symbol_dir?select=code,name&market=eq.MY&' + find + '&order=name&limit=6').then(function (d) {
+        if ((!d || !d.length) && shortName) return codeRest('inv_symbol_dir?select=code,name&market=eq.MY&name=ilike.' + q(shortName + '*') + '&order=name&limit=6');
+        return d;
+      }).then(function (d) {
         look.items = (d || []).slice(0, 5); look.more = (d || []).length > 5;
         look.state = look.items.length === 1 && !byName ? 'one' : look.items.length ? 'many' : 'none';
         if (look.state === 'one') look.picked = look.items[0];

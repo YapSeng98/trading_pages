@@ -20,7 +20,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';   // 1.1.0: a block's day change counts only the lines on its latest price date (oneDay; page and snapshots)
   var OZ_G = '31.1034768';                       // grams in a troy ounce, exact
   var PNL_LABEL = 'price PnL (excl. dividends)';
   var CHECK_MARKETS = { US: 1, SG: 1, MY: 1 };   // R6 applies to stocks
@@ -106,8 +106,9 @@
   }
 
   // ---------------------------------------------------------------- one block: one market + currency
-  function block(lines) {
-    lines = lines || [];
+  // opt.oneDay (the page's totals and the snapshots): the day change counts only the lines priced on the block's latest price date.
+  function block(lines, opt) {
+    lines = lines || []; opt = opt || {};
     var key = null, ok = [], out = [], watch = 0, reasons = {};
     lines.forEach(function (l) {
       var k = l.market + '/' + l.currency;
@@ -119,14 +120,20 @@
     });
     var sum = function (arr, f) { return arr.reduce(function (s, l) { return s + (l[f] == null ? 0 : l[f]); }, 0); };
     var value = sum(ok, 'value'), cost = sum(ok, 'cost'), pnl = value - cost;
-    var withPrev = ok.filter(function (l) { return l.prevV != null; });
+    var priced = ok.filter(function (l) { return l.prevV != null; });
+    // oneDay (the page and the stored snapshots): the day change is one day's: only the lines priced on the block's latest
+    // price date (flags.date) count; the others are listed (dayOthers), never mixed in. Lines with no date count only when
+    // no line has one. Without oneDay: every priced line counts (figures 1.0.0).
+    var dayDate = !opt.oneDay ? null : priced.reduce(function (m, l) { var d = l.flags && l.flags.date; return d && (!m || d > m) ? d : m; }, null);
+    var withPrev = dayDate ? priced.filter(function (l) { return l.flags.date === dayDate; }) : priced;
+    var dayOthers = dayDate ? priced.filter(function (l) { return l.flags.date !== dayDate; }).map(function (l) { return { symbol: l.symbol, account: l.account || '', date: (l.flags && l.flags.date) || null }; }) : [];
     var dayChange = sum(withPrev, 'dayChg'), prevValue = sum(withPrev, 'prevV');
     var first = lines[0] || {};
     return {
       market: first.market || null, currency: first.currency || null,
       value: value, cost: cost, pnl: pnl, pnlPct: cost > 0 ? { num: pnl, den: cost } : null,
       dayChange: withPrev.length ? dayChange : null, prevValue: withPrev.length ? prevValue : null,
-      dayReturn: prevValue > 0 ? { num: dayChange, den: prevValue } : null,
+      dayReturn: prevValue > 0 ? { num: dayChange, den: prevValue } : null, dayDate: dayDate, dayOthers: dayOthers,
       alloc: allocate(ok),
       leftOut: { count: out.length, cost: sum(out, 'cost'), reasons: reasons },
       delayedCount: ok.filter(function (l) { return l.flags && l.flags.delayed; }).length,

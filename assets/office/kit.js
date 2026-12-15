@@ -1141,15 +1141,18 @@ function sig(m, full = false) {
     +m.vertexColors, +m.polygonOffset, m.polygonOffsetFactor, +m.wireframe, +!!m.flatShading, m.transmission ?? '', +m.fog].join('|');
 }
 
-function bakeStatic(scene) {
+// opt.shadows === false (the renderer draws no shadows, as on a phone): the shadow flags change nothing, so meshes that
+// differ only in them share one mesh too.
+function bakeStatic(scene, opt = {}) {
   scene.updateMatrixWorld(true);
+  const shadows = opt.shadows !== false;
   const groups = new Map();
   const skip = (o) => { for (let p = o; p; p = p.parent) if (p.userData.live || !p.visible) return true; return false; };
   scene.traverse((o) => {
     if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.children.length || Array.isArray(o.material) || skip(o)) return;
     const geo = o.geometry, m = o.material;
     if (!geo.attributes.position || geo.morphAttributes.position || o.matrixWorld.determinant() < 0 || (m.vertexColors && !geo.attributes.color)) return;
-    const key = [sig(m), +o.castShadow, +o.receiveShadow, o.renderOrder, o.layers.mask].join('#');
+    const key = [sig(m), shadows ? +o.castShadow : '', shadows ? +o.receiveShadow : '', o.renderOrder, o.layers.mask].join('#');
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(o);
   });

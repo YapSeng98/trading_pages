@@ -15,7 +15,7 @@ const PN = await import(pathToFileURL(path.join(ROOT, 'supabase', 'functions', '
 const CAL = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'invest-markets.json'), 'utf8'));
 const ENV = { INV_SRC_EODHD_KEY: 'eod-test', INV_SRC_FINNHUB_KEY: 'fh-test', INV_SRC_MARKETSTACK_KEY: 'ms-test' };
 const NA = (code) => ({ code, timestamp: 'NA', open: 'NA', high: 'NA', low: 'NA', close: 'NA', volume: 'NA', previousClose: 'NA' });
-const EOD = [{ date: '2026-12-11', open: 9.9, high: 10.1, low: 9.8, close: 10.0, volume: 1000 }, { date: '2026-12-12', open: 10.0, high: 10.3, low: 9.9, close: 10.2, volume: 1200 }];
+const EOD = [{ date: '2026-12-14', open: 9.9, high: 10.1, low: 9.8, close: 10.0, volume: 1000 }, { date: '2026-12-15', open: 10.0, high: 10.3, low: 9.9, close: 10.2, volume: 1200 }];
 
 async function world(rows) {
   const { pg, db } = await makeDb();
@@ -35,21 +35,22 @@ const fetchWith = (w, eod) => async (u) => {
 const status = async (w, src) => (await w.pg.query(`select last_ok_at, last_error from public.inv_sync_status where source = $1`, [src])).rows[0] || {};
 const calls = async (w) => ((await w.pg.query(`select calls_count from public.inv_sync_status where source = 'EODHD'`)).rows[0] || {}).calls_count;
 
-test('ND-1: MY live "NA" -> one end-of-day call per code from the same budget; priced as the last close; the run says so', async () => {
+test('ND-1: MY at the evening slot: one end-of-day call per code (no live call: it is empty), the day\'s close; gold\'s live "NA" falls back too', async () => {
   const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR'), ('${A}', 'MY', 'MAYBANK', '1155', 1000, 'unit', 9.8, 'MYR'), ('${A}', 'MY', 'SCICOM', '0099', 1000, 'unit', 0.9, 'MYR')`);
-  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T17:16:00+08:00'), fetch: fetchWith(w, true) });
-  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD, c.eod], ['ok 3', 'ok 1', 4], 'MY 3 and gold (the XAU benchmark; its live feed said NA too) from end of day');
+  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T20:50:00+08:00'), fetch: fetchWith(w, true) });
+  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD, c.eod], ['ok 3', 'ok 1', 1], 'MY 3 from end of day directly; gold (the XAU benchmark) falls back from its live "NA"');
+  assert.ok(!w.urls.some((u) => /real-time\/[^?]*KLSE/.test(u)), 'no live call for MY');
   assert.deepEqual(w.urls.filter((u) => u.includes('/api/eod/')).map((u) => u.split('/api/eod/')[1].split('?')[0]).sort(), ['0099.KLSE', '1155.KLSE', '6012.KLSE', 'XAUUSD.FOREX']);
   const p = (await w.pg.query(`select symbol, price::text as price, prev_close::text as prev, as_of from public.inv_prices where market = 'MY' order by symbol`)).rows;
-  assert.deepEqual(p.map((r) => [r.symbol, r.price, r.prev, r.as_of.toISOString()]), [['MAXIS', '10.20000000', '10.00000000', '2026-12-12T09:00:00.000Z'],
-    ['MAYBANK', '10.20000000', '10.00000000', '2026-12-12T09:00:00.000Z'], ['SCICOM', '10.20000000', '10.00000000', '2026-12-12T09:00:00.000Z']], 'the last close, at 17:00 MYT of its day');
-  assert.equal(await calls(w), 1 + 3 + 3 + 1 + 1, 'EODHD: the Bursa list (008, first run) + 3 live + 3 end of day, gold live + end of day: all from the one budget');
+  assert.deepEqual(p.map((r) => [r.symbol, r.price, r.prev, r.as_of.toISOString()]), [['MAXIS', '10.20000000', '10.00000000', '2026-12-15T09:00:00.000Z'],
+    ['MAYBANK', '10.20000000', '10.00000000', '2026-12-15T09:00:00.000Z'], ['SCICOM', '10.20000000', '10.00000000', '2026-12-15T09:00:00.000Z']], 'today\'s close, at 17:00 MYT');
+  assert.equal(await calls(w), 1 + 1 + 3 + 1 + 1, 'EODHD: the Bursa list and the index list (008, first run) + 3 MY end of day + gold live + end of day: one budget');
   assert.deepEqual([(await status(w, 'SRC_MY')).last_error], [null], 'priced: no error');
 });
 
 test('ND-2: no live and no end-of-day data: "no data N" in the run and as last_error, never ok; the same for US, SG and gold', async () => {
   const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR'), ('${A}', 'US', 'AAPL', null, 10, 'unit', 150, 'USD'), ('${A}', 'SG', 'D05', null, 100, 'unit', 38, 'SGD')`);
-  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T17:45:00+08:00'), fetch: fetchWith(w, false) });
+  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T20:50:00+08:00'), fetch: fetchWith(w, false) });
   assert.match(c.sources.SRC_MY, /^ok 0, no data 1$/);
   assert.match(c.sources.SRC_SG, /^ok 0, no data 2$/, 'D05 and the ES3 benchmark');
   assert.match(c.sources.SRC_GOLD, /^ok 0, no data 1$/, 'gold\'s live "NA" -> end of day -> nothing either');
@@ -59,7 +60,7 @@ test('ND-2: no live and no end-of-day data: "no data N" in the run and as last_e
   assert.equal((await status(w, 'SRC_US')).last_error, 'no data 2');
 });
 
-test('ND-3: inv-price-now: live "NA" -> one end-of-day call (2 from the budget), stored and labelled end of day; none -> a plain message', async () => {
+test('ND-3: inv-price-now: MY is one end-of-day call (Bursa\'s live quote is empty), stored and labelled end of day; none -> a plain message', async () => {
   const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR')`);
   const J = (b, st = 200) => new Response(b === undefined ? '' : JSON.stringify(b), { status: st });
   let eod = true;
@@ -79,9 +80,31 @@ test('ND-3: inv-price-now: live "NA" -> one end-of-day call (2 from the budget),
   };
   const ask = () => PN.handle(new Request('https://db.example.test/functions/v1/inv-price-now', { method: 'POST', headers: { authorization: 'Bearer t', 'content-type': 'application/json' }, body: JSON.stringify({ market: 'MY', symbol: 'MAXIS' }) }), deps).then((r) => r.json());
   const r = await ask();
-  assert.deepEqual([r.ok, r.eod, r.price.price, r.price.as_of.slice(0, 19)], [true, true, '10.20000000', '2026-12-12T09:00:00'], JSON.stringify(r));
-  assert.equal(await calls(w), 2, 'the live call and the end-of-day call, from the same budget');
+  assert.deepEqual([r.ok, r.price.price, r.price.as_of.slice(0, 19)], [true, '10.20000000', '2026-12-15T09:00:00'], JSON.stringify(r));
+  assert.equal(await calls(w), 1, 'one end-of-day call, from the same budget');
   await w.pg.query(`delete from public.inv_prices`); eod = false;
   const n = await ask();
-  assert.deepEqual([n.ok, n.reason, n.message], [false, 'no price', 'EODHD has no live or end-of-day price for this code yet: the next price run will try again.']);
+  assert.deepEqual([n.ok, n.reason, n.message], [false, 'no price', 'EODHD has no end-of-day price for this code yet: the next price run will try again.']);
+});
+
+test('ND-4: the evening close: not out at 20:45 -> kept as the last close, retried at 21:45; once in, no more calls that day', async () => {
+  const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR')`);
+  let bars = [EOD[0]];                                                     // only Mon 14 Dec: Tue's bar is not out yet
+  const f = async (u) => (u.includes('/api/eod/') && u.includes('KLSE') ? new Response(JSON.stringify(bars), { status: 200 }) : fetchWith(w, true)(u));
+  const run = (iso) => core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse(iso), fetch: f });
+  const n = () => w.urls.length;
+  const eodCalls = async () => (await w.pg.query(`select 1`)) && 0;
+  void eodCalls;
+  const c1 = await run('2026-12-15T20:50:00+08:00');
+  assert.match(c1.sources.SRC_MY, /^ok 1, not out yet 1$/);
+  assert.deepEqual([(await status(w, 'SRC_MY')).last_error, !!(await status(w, 'SRC_MY')).last_ok_at], ['end of day not out yet 1', false], 'not done for the day');
+  bars = EOD;                                                              // out by the retry
+  const c2 = await run('2026-12-15T21:50:00+08:00');
+  assert.equal(c2.sources.SRC_MY, 'ok 1');
+  assert.equal((await w.pg.query(`select as_of from public.inv_prices where symbol = 'MAXIS'`)).rows[0].as_of.toISOString(), '2026-12-15T09:00:00.000Z', 'today\'s close');
+  const before = n();
+  const c3 = await run('2026-12-15T22:30:00+08:00');
+  assert.equal(c3.sources.SRC_MY, 'not due');
+  assert.ok(!w.urls.slice(before).some((u) => u.includes('/api/eod/') && u.includes('KLSE')), 'no more MY calls that day');
+  assert.ok(!w.urls.slice(before).some((u) => u.includes('exchange-symbol-list')), 'and the Bursa list is not asked again that day (it came back short)');
 });

@@ -1,6 +1,6 @@
 -- 3D Investment Office · 002 UNDO. Disable the workflow "Investment prices" FIRST (GitHub → Actions → Disable), so no
 -- run reconnects. Then this removes the job's login and its policies; rows it wrote stay (001's undo drops them).
--- Then delete the GitHub secret INV_DB_URL (the owner, in repository settings). Undo 003 first if it was run.
+-- Then delete the GitHub secret INV_DB_URL (the owner, in repository settings). Undo 003 and 011 first if they were run.
 -- Safe to run twice, and after 001's undo. Written 2026-12-10, NOT RUN.
 
 begin;
@@ -11,6 +11,9 @@ declare t text;
 begin
   if to_regclass('public.inv_news') is not null then
     raise exception 'inv_news still exists: run 003_inv_news.undo.sql first';
+  end if;
+  if to_regclass('public.inv_price_ticks') is not null then        -- its writer policies and grants hold the role
+    raise exception 'inv_price_ticks still exists: run 011_inv_price_ticks.undo.sql first';
   end if;
   -- policies exist only while their tables do
   if to_regclass('public.inv_owner') is not null then
