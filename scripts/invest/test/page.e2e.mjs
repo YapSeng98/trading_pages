@@ -403,3 +403,32 @@ test('P-code: a MY name finds its Bursa number: one match fills it, several give
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-eod: an end-of-day price (EODHD "NA" live) says "End-of-day price … last close <day>", in the note and on the row', async () => {
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); const H = [], P = [];
+    const J = (b, s) => new Response(b === null ? '' : JSON.stringify(b), { status: s || 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); o = o || {}; if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      const m = o.method || 'GET', b = o.body ? JSON.parse(o.body) : null;
+      if (u.includes('/functions/v1/inv-price-now')) { const p = { market: 'MY', symbol: 'MAXIS', price: '2.35', prev_close: '2.30', currency: 'MYR', unit: 'unit', as_of: new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10) + 'T09:00:00Z', source: 'SRC_MY', delayed_by: 20, status: 'ok' }; P.push(p); return Promise.resolve(J({ ok: true, eod: true, price: p })); }
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings') && m === 'POST') { H.push(Object.assign({ id: 'h' + (H.length + 1) }, b, { shares: String(b.shares), avg_cost: b.avg_cost == null ? null : String(b.avg_cost) })); return Promise.resolve(J(null, 201)); }
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.getElementById('holding-form')`));
+    await js(`(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; }; set('f-market', 'MY'); set('f-symbol', 'MAXIS'); set('f-quote', '6012'); set('f-shares', '1000'); set('f-cost', '2.10'); document.getElementById('f-save').click(); })()`);
+    assert.ok(await until(`/^Saved MAXIS\\. End-of-day price 2\\.35 MYR, last close \\w{3} \\d{1,2} \\w{3}\\.$/.test((document.getElementById('banner') || {}).textContent || '')`), 'the note says end of day and its day');
+    assert.ok(await until(`/last close \\w{3} \\d{1,2} \\w{3}/.test((document.querySelector('.ln[data-symbol="MAXIS"]') || {}).textContent || '')`), 'the row says its close day, never just a time');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

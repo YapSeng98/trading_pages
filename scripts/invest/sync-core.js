@@ -106,6 +106,23 @@ const SOURCES = {
     return rows.filter((x) => x && num(x.close) && Number(x.timestamp)).map((x) => ({ code: String(x.code), price: num(x.close), prev_close: num(x.previousClose), as_of: Number(x.timestamp) * 1000, currency: cur,
       day: market === 'MY' ? { o: x.open, h: x.high, l: x.low, c: x.close, v: x.volume } : null }));   // gold's day rolls at 17:00 New York: its bars come from the back-fill
   },
+  // EODHD end of day (free plan: a year of daily bars): the last completed bar, for a code whose live quote came back "NA".
+  // Its time is the session's close in that market (MY 17:00 MYT; gold 17:00 New York), so the page says "last close <day>".
+  async eodhdEod(reqs, key, ctx, src, market) {
+    const out = [], from = new Date(ctx.now - 12 * DAY).toISOString().slice(0, 10);
+    for (const r of reqs) {
+      let j = null;                                                   // one code failing here never loses the live prices
+      try { j = await getJson(ctx.fetch, `https://eodhd.com/api/eod/${encodeURIComponent(r.code)}?api_token=${encodeURIComponent(key)}&fmt=json&from=${from}`, ctx.job); } catch (e) { j = null; }
+      ctx.calls++;
+      const bars = (Array.isArray(j) ? j : []).filter((b) => b && num(b.close) && /^\d{4}-\d\d-\d\d$/.test(String(b.date))).sort((a, b) => (a.date < b.date ? -1 : 1));
+      const last = bars[bars.length - 1], prev = bars[bars.length - 2];
+      if (!last) { ctx.noData++; continue; }
+      const at = Date.parse(last.date + (market === 'MY' ? 'T09:00:00Z' : 'T22:00:00Z'));
+      out.push({ code: r.code, price: num(last.close), prev_close: prev ? num(prev.close) : null, as_of: Math.min(at, ctx.now), currency: market === 'MY' ? 'MYR' : 'USD', eod: true,
+        bars: market === 'MY' ? bars.slice(-3).map((b) => ({ d: b.date, o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume })) : null });
+    }
+    return out;
+  },
   async marketstack(reqs, key, ctx) {
     const out = [];
     for (const r of reqs) {
@@ -480,7 +497,22 @@ async function run(opt) {
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
     const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0 };
     try {
-      const quotes = await SOURCES[src.kind](reqs, key, ctx, src, market);
+      let quotes = await SOURCES[src.kind](reqs, key, ctx, src, market);
+      const same = (r, q) => r.code === q.code || r.code.toUpperCase() === String(q.code).toUpperCase();
+      const usable = (r) => quotes.some((q) => same(r, q) && !check({ ...q }, r.rows[0], null, now, job).bad);
+      if (src.kind === 'eodhd') {
+        const na = reqs.filter((r) => !usable(r));         // the codes the live feed gave nothing usable for ("NA")
+        if (na.length) {
+          // one end-of-day call each, from the same budget (reserved like the live calls; the counts below include them)
+          const b2 = budgetLeft(budgetId, src, statusRows.has(budgetId) ? statusRows : status, now, share);
+          const r2 = b2.left - needed >= na.length ? await reserve(db, budgetId, na.length, src, share, now) : 'refused';
+          if (r2 !== 'refused') {
+            const eod = await SOURCES.eodhdEod(na, key, ctx, src, market);
+            quotes = quotes.filter((q) => !na.some((r) => same(r, q))).concat(eod);
+            counts.eod = (counts.eod || 0) + eod.length;
+          } else counts.eodBudget = (counts.eodBudget || 0) + na.length;
+        }
+      }
       let good = 0;
       for (const q of quotes) {
         const req = reqs.find((r) => r.code === q.code || r.code.toUpperCase() === String(q.code).toUpperCase());
@@ -496,8 +528,13 @@ async function run(opt) {
           good++;
         }
       }
-      counts.sources[id] = `ok ${good}` + (ctx.noData ? `, no data ${ctx.noData}` : '');
-      touch(id, { last_ok_at: iso(now), last_error: null, fail_count: 0, backoff_until: null });
+      // every request that ends with no stored price is "no data", whatever the reason (an "NA" quote, a filtered row, a
+      // refused check): said in the run and kept as the source's last_error. None priced at all is not "ok".
+      const missing = reqs.filter((r) => !r.rows.some((row) => priceRows.some((x) => x.market === row.market && x.symbol === row.symbol))).length;
+      counts.sources[id] = `ok ${good}` + (missing ? `, no data ${missing}` : '');
+      if (!missing) touch(id, { last_ok_at: iso(now), last_error: null, fail_count: 0, backoff_until: null });
+      else if (good) touch(id, { last_ok_at: iso(now), last_error: `no data ${missing}`, last_error_at: iso(now), fail_count: 0, backoff_until: null });
+      else touch(id, { last_error: `no data ${missing}`, last_error_at: iso(now), fail_count: ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1, backoff_until: null });
     } catch (e) {
       const cat = category(e);
       const fails = ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1;

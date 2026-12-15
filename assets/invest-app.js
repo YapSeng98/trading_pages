@@ -315,7 +315,9 @@
     var l = x.l, hd = x.h, p = x.p, cur = hd.currency;
     var unit = hd.unit === 'g' ? ' g' : hd.unit === 'oz' ? ' oz' : hd.market === 'CRYPTO' ? '' : ' units';
     var priceTxt = p ? F.fmtPrice(p.price, hd.market) + ' ' + p.currency + (p.unit === 'oz' ? '/oz' : '') + (p.source === 'FAKE' ? ' (sample price)' : '') : '';
-    var when = p && p.as_of ? (l.flags.closed ? 'last close ' + dayLabel(p.price_date) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
+    // a price from an earlier session (an end-of-day price while the market is open) says its day, never just a time
+    var earlier = p && p.price_date && (F.marketState(st.cal, hd.market, now()) || {}).session > p.price_date;
+    var when = p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));
@@ -467,7 +469,7 @@
       if (!isNew) return refresh();
       st.note = 'Saved ' + r.symbol + '. Getting its price…'; render();
       return priceNow(r.market, r.symbol).then(function (res) {
-        if (res && res.ok && res.price) { mergePrice(res.price); st.note = 'Saved ' + r.symbol + '. Price ' + F.fmtPrice(res.price.price, r.market) + ' ' + res.price.currency + ', ' + priceTime(res.price, r.market) + '.'; }
+        if (res && res.ok && res.price) { mergePrice(res.price); st.note = 'Saved ' + r.symbol + '. ' + (res.eod ? 'End-of-day price ' : 'Price ') + F.fmtPrice(res.price.price, r.market) + ' ' + res.price.currency + ', ' + priceTime(res.price, r.market) + '.'; }
         else st.note = 'Saved ' + r.symbol + '. ' + (res && res.message ? res.message : 'Its price comes with the next price run.');
         return refresh();                                  // one render with the note, the price already in place
       });
@@ -524,8 +526,8 @@
   function havePrice(market, symbol) { return ((st.data && st.data.prices) || []).some(function (p) { return p.market === market && p.symbol === symbol; }); }
   function mergePrice(p) { st.data.prices = (st.data.prices || []).filter(function (x) { return !(x.market === p.market && x.symbol === p.symbol); }).concat([p]); }
   function priceTime(p, market) {
-    var c = F.marketState(st.cal, market, now()), closed = c.state !== 'OPEN' && market !== 'CRYPTO';
-    return closed ? 'last close ' + dayLabel(F.priceDate(st.cal, market, p.as_of)) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT';
+    var c = F.marketState(st.cal, market, now()), pd = F.priceDate(st.cal, market, p.as_of), closed = (c.state !== 'OPEN' && market !== 'CRYPTO') || (c.session && pd && pd < c.session);
+    return closed ? 'last close ' + dayLabel(pd) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT';
   }
   function priceNow(market, symbol) {
     return token().then(function (t) {

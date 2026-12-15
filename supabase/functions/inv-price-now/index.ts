@@ -11,7 +11,8 @@
 //      limit, EODHD's one daily budget shared by MY and gold). None left: answers "next update 12:35", never an error;
 //   5. fetches one quote (Finnhub, EODHD, Marketstack, Coinbase, Frankfurter), checks it as the job does, stores it in
 //      inv_prices in one statement, never over a newer one (009: inv_store_price), and returns what is stored, so the
-//      page shows the price and the PnL at once.
+//      page shows the price and the PnL at once. When EODHD's live feed answers "NA" (it does for some Bursa codes), one
+//      end-of-day call takes its place, from the same budget, and the answer says end of day.
 // Keys: Supabase function secrets INV_SRC_FINNHUB_KEY, INV_SRC_EODHD_KEY, INV_SRC_MARKETSTACK_KEY (never in the page).
 // Supabase gives SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY itself. Optional: INV_SITE_ORIGIN (CORS).
 // Logs counts and outcomes only: never a symbol, key, token or price. Needs migration 009 (and 001, 002).
@@ -106,6 +107,14 @@ export async function quote(kind, code, key, market, now, fetchFn) {
   }
   return null;
 }
+// EODHD end of day: the last completed bar, for a code whose live quote came back "NA" (as sync-core.js eodhdEod). Its time
+// is the session's close (MY 17:00 MYT, gold 17:00 New York), so the page says "last close <day>".
+export async function eodQuote(code, key, market, now, fetchFn) {
+  const j = await getJson(fetchFn, `https://eodhd.com/api/eod/${encodeURIComponent(code)}?api_token=${encodeURIComponent(key)}&fmt=json&from=${new Date(now - 12 * DAY).toISOString().slice(0, 10)}`);
+  const bars = (Array.isArray(j) ? j : []).filter((b) => b && num(b.close) && /^\d{4}-\d\d-\d\d$/.test(String(b.date))).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const last = bars[bars.length - 1], prev = bars[bars.length - 2];
+  return last ? { price: num(last.close), prev_close: prev ? num(prev.close) : null, as_of: Math.min(Date.parse(last.date + (market === 'MY' ? 'T09:00:00Z' : 'T22:00:00Z')), now), currency: market === 'MY' ? 'MYR' : 'USD', eod: true } : null;
+}
 // the job's checks on a quote (sync-core.js check)
 export function check(q, row, stored, now) {
   if (!q || !q.price || Number(q.price) <= 0) return { bad: 'bad data' };
@@ -194,7 +203,16 @@ export async function handle(req, deps) {
     let qt = null;
     try { qt = await quote(src.kind, row.quote_code && src.kind === 'frankfurter' ? row.quote_code : codeFor(src, row), key, market, now, deps.fetch); }
     catch (e) { outcome = 'source ' + (e && e.message ? e.message : 'error'); say(200, { ok: false, reason: 'source', message: 'The price source did not answer: the next price run will try again.' }); }
-    const c = check(qt, row, stored, now);
+    let c = check(qt, row, stored, now);
+    if (c.bad && src.kind === 'eodhd') {
+      // EODHD's live feed answered "NA": one end-of-day call, from the same shared budget
+      const t2 = await rest('/rest/v1/rpc/inv_take_calls', { method: 'POST', body: JSON.stringify({ p_source: budget, p_n: 1, p_day_cap: cap(src.perDay), p_month_cap: cap(src.perMonth) }) });
+      if (t2.ok && Number(t2.json) >= 0) {
+        try { qt = await eodQuote(codeFor(src, row), key, market, now, deps.fetch); } catch (e) { qt = null; }
+        c = check(qt, row, stored, now);
+        if (c.bad) { outcome = 'no data (live and end of day)'; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : 'EODHD has no live or end-of-day price for this code yet: the next price run will try again.' }); }
+      } else { outcome = 'free limit (end of day)'; say(200, { ok: false, reason: 'budget', message: 'The live price was not available and the free calls are used up for now: the next price run will try again.' }); }
+    }
     if (c.bad) { outcome = c.bad; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : 'No price for this symbol from the source yet.' }); }
     const price = { market, symbol, price: qt.price, prev_close: qt.prev_close, currency: qt.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit',
       as_of: new Date(qt.as_of).toISOString(), fetched_at: new Date(now).toISOString(), source: mk.source, delayed_by: src.delayMin || 0, status: c.status };
@@ -202,8 +220,8 @@ export async function handle(req, deps) {
     const w = await rest('/rest/v1/rpc/inv_store_price', { method: 'POST', body: JSON.stringify({ p_row: price }) });
     if (!w.ok || !w.json || !w.json.as_of) say(503, { ok: false, reason: 'store', message: 'The price could not be stored: the next price run will update it.' });
     const kept = Date.parse(w.json.as_of) > qt.as_of;
-    outcome = kept ? 'kept newer' : 'ok';
-    return out(200, kept ? { ok: true, price: w.json, kept: true } : { ok: true, price: w.json });
+    outcome = (kept ? 'kept newer' : 'ok') + (qt.eod ? ' (end of day)' : '');
+    return out(200, Object.assign({ ok: true, price: w.json }, kept ? { kept: true } : {}, qt.eod && !kept ? { eod: true } : {}));
   } catch (e) {
     if (e instanceof Answer) { if (e.status >= 400) outcome = e.body.reason; return out(e.status, e.body); }
     return out(500, { ok: false, reason: 'error', message: 'Something went wrong: the next price run will update it.' });

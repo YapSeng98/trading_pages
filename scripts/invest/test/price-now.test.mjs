@@ -66,7 +66,11 @@ async function world(now) {
   w.source = (u) => {
     const J2 = (b) => new Response(JSON.stringify(b), { status: 200 });
     const t = Math.floor(w.now / 1000) - 600;
-    if (u.includes('eodhd.com')) return J2({ code: u.split('/real-time/')[1].split('?')[0], close: u.includes('XAUUSD') ? 4010.5 : 2.35, previousClose: u.includes('XAUUSD') ? 4000 : 2.3, timestamp: t });
+    if (u.includes('eodhd.com/api/real-time/')) {      // every code asked for (the first in the path, the rest in s=)
+      const codes = [decodeURIComponent(u.split('/real-time/')[1].split('?')[0]), ...(new URL(u).searchParams.get('s') || '').split(',').filter(Boolean)];
+      const one = (code) => ({ code, close: code.includes('XAUUSD') ? 4010.5 : 2.35, previousClose: code.includes('XAUUSD') ? 4000 : 2.3, timestamp: t });
+      return J2(codes.length > 1 ? codes.map(one) : one(codes[0]));
+    }
     if (u.includes('finnhub.io')) return J2({ c: 251.2, pc: 249, t });
     if (u.includes('marketstack.com')) return J2({ data: [{ date: '2026-12-11T00:00:00+0000', close: 39.1, price_currency: 'SGD' }, { date: '2026-12-10T00:00:00+0000', close: 38.8 }] });
     if (u.includes('/ticker')) return J2({ price: '3550.10', time: new Date(w.now - 5000).toISOString() });
@@ -229,10 +233,10 @@ test('PN-10: the job reserves its calls first: with inv-price-now taking calls d
   const n = (await counter(w, 'EODHD')).n;
   assert.ok(n <= 18, `EODHD calls today ${n}, cap 18 (job: ${JSON.stringify(c.sources)}, the function's take: ${fnTook})`);
   assert.equal(fnTook, -1, 'the job had reserved first: the function is told "next update"');
-  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD], ['ok 1', 'budget'], 'MY priced (2 calls; the stand-in answers one), gold waits: the cap is reached, not passed');
+  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD], ['ok 2', 'budget'], 'MY priced (2 calls), gold waits: the cap is reached, not passed');
   // before 009 is run the job counts the old way (no inv_take_calls), and still runs
   const o = await world(T('2026-12-16T12:35:00+08:00'));
   await o.pg.query(`drop function public.inv_take_calls(text, integer, integer, integer, timestamptz)`);
   const oc = await sync.run({ db: wrap(o.pg), cal: CALJSON, env, now: o.now, fetch: async (u) => o.source(u) });
-  assert.deepEqual([oc.sources.SRC_MY, oc.sources.SRC_GOLD, (await counter(o, 'EODHD')).n], ['ok 1', 'ok 2', 3]);
+  assert.deepEqual([oc.sources.SRC_MY, oc.sources.SRC_GOLD, (await counter(o, 'EODHD')).n], ['ok 2', 'ok 2', 3]);
 });

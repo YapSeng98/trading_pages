@@ -1,0 +1,87 @@
+// The owner's MY stocks with no price (QA 2026-12-15, my-no-data.test.mjs): EODHD's live feed answered "NA". Here: the
+// end-of-day fallback in the job and in inv-price-now (1 call each, from the shared budget), and "no data" recorded for
+// every source, never a silent ok. PGlite with 008 and 009; made-up answers.
+//   node --test --test-concurrency=1 scripts/invest/test/no-data-eod.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import { ROOT, A, makeDb } from './pglite-db.mjs';
+const require = createRequire(import.meta.url);
+const core = require(path.join(ROOT, 'scripts', 'invest', 'sync-core.js'));
+const PN = await import(pathToFileURL(path.join(ROOT, 'supabase', 'functions', 'inv-price-now', 'index.ts')).href);
+const CAL = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'invest-markets.json'), 'utf8'));
+const ENV = { INV_SRC_EODHD_KEY: 'eod-test', INV_SRC_FINNHUB_KEY: 'fh-test', INV_SRC_MARKETSTACK_KEY: 'ms-test' };
+const NA = (code) => ({ code, timestamp: 'NA', open: 'NA', high: 'NA', low: 'NA', close: 'NA', volume: 'NA', previousClose: 'NA' });
+const EOD = [{ date: '2026-12-11', open: 9.9, high: 10.1, low: 9.8, close: 10.0, volume: 1000 }, { date: '2026-12-12', open: 10.0, high: 10.3, low: 9.9, close: 10.2, volume: 1200 }];
+
+async function world(rows) {
+  const { pg, db } = await makeDb();
+  for (const f of ['008_inv_symbol_codes.sql', '009_inv_price_now.sql']) await pg.exec(fs.readFileSync(path.join(ROOT, 'supabase', 'invest', f), 'utf8'));
+  await pg.exec(`insert into public.inv_holdings (user_id, market, symbol, quote_code, shares, unit, avg_cost, currency) values ${rows};`);
+  return { pg, db, urls: [] };
+}
+const fetchWith = (w, eod) => async (u) => {
+  w.urls.push(u.replace(/(api_token|access_key|token)=[^&]+/, '$1=KEY'));
+  const J = (b) => new Response(JSON.stringify(b), { status: 200 });
+  if (u.includes('/real-time/')) { const first = decodeURIComponent(u.split('/real-time/')[1].split('?')[0]), rest = (new URL(u).searchParams.get('s') || '').split(',').filter(Boolean); const all = [first, ...rest].map(NA); return J(all.length > 1 ? all : all[0]); }
+  if (u.includes('/api/eod/')) return J(eod ? EOD : []);
+  if (u.includes('finnhub.io')) return J({ c: 0, d: null, dp: null, h: 0, l: 0, o: 0, pc: 0, t: 0 });   // Finnhub's "no data"
+  if (u.includes('marketstack.com')) return J({ data: [] });
+  return J([]);
+};
+const status = async (w, src) => (await w.pg.query(`select last_ok_at, last_error from public.inv_sync_status where source = $1`, [src])).rows[0] || {};
+const calls = async (w) => ((await w.pg.query(`select calls_count from public.inv_sync_status where source = 'EODHD'`)).rows[0] || {}).calls_count;
+
+test('ND-1: MY live "NA" -> one end-of-day call per code from the same budget; priced as the last close; the run says so', async () => {
+  const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR'), ('${A}', 'MY', 'MAYBANK', '1155', 1000, 'unit', 9.8, 'MYR'), ('${A}', 'MY', 'SCICOM', '0099', 1000, 'unit', 0.9, 'MYR')`);
+  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T17:16:00+08:00'), fetch: fetchWith(w, true) });
+  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD, c.eod], ['ok 3', 'ok 1', 4], 'MY 3 and gold (the XAU benchmark; its live feed said NA too) from end of day');
+  assert.deepEqual(w.urls.filter((u) => u.includes('/api/eod/')).map((u) => u.split('/api/eod/')[1].split('?')[0]).sort(), ['0099.KLSE', '1155.KLSE', '6012.KLSE', 'XAUUSD.FOREX']);
+  const p = (await w.pg.query(`select symbol, price::text as price, prev_close::text as prev, as_of from public.inv_prices where market = 'MY' order by symbol`)).rows;
+  assert.deepEqual(p.map((r) => [r.symbol, r.price, r.prev, r.as_of.toISOString()]), [['MAXIS', '10.20000000', '10.00000000', '2026-12-12T09:00:00.000Z'],
+    ['MAYBANK', '10.20000000', '10.00000000', '2026-12-12T09:00:00.000Z'], ['SCICOM', '10.20000000', '10.00000000', '2026-12-12T09:00:00.000Z']], 'the last close, at 17:00 MYT of its day');
+  assert.equal(await calls(w), 1 + 3 + 3 + 1 + 1, 'EODHD: the Bursa list (008, first run) + 3 live + 3 end of day, gold live + end of day: all from the one budget');
+  assert.deepEqual([(await status(w, 'SRC_MY')).last_error], [null], 'priced: no error');
+});
+
+test('ND-2: no live and no end-of-day data: "no data N" in the run and as last_error, never ok; the same for US, SG and gold', async () => {
+  const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR'), ('${A}', 'US', 'AAPL', null, 10, 'unit', 150, 'USD'), ('${A}', 'SG', 'D05', null, 100, 'unit', 38, 'SGD')`);
+  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T17:45:00+08:00'), fetch: fetchWith(w, false) });
+  assert.match(c.sources.SRC_MY, /^ok 0, no data 1$/);
+  assert.match(c.sources.SRC_SG, /^ok 0, no data 2$/, 'D05 and the ES3 benchmark');
+  assert.match(c.sources.SRC_GOLD, /^ok 0, no data 1$/, 'gold\'s live "NA" -> end of day -> nothing either');
+  for (const src of ['SRC_MY', 'SRC_SG', 'SRC_GOLD']) { const s = await status(w, src); assert.ok(/^no data \d+$/.test(s.last_error) && !s.last_ok_at, `${src}: ${JSON.stringify(s)}`); }
+  const u = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T23:00:00+08:00'), fetch: fetchWith(w, false) });
+  assert.match(u.sources.SRC_US, /^ok 0, no data 2$/, 'AAPL and SPY: Finnhub\'s zero quote is no data');
+  assert.equal((await status(w, 'SRC_US')).last_error, 'no data 2');
+});
+
+test('ND-3: inv-price-now: live "NA" -> one end-of-day call (2 from the budget), stored and labelled end of day; none -> a plain message', async () => {
+  const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR')`);
+  const J = (b, st = 200) => new Response(b === undefined ? '' : JSON.stringify(b), { status: st });
+  let eod = true;
+  const deps = {
+    now: () => Date.parse('2026-12-15T17:20:00+08:00'), env: (k) => ({ SUPABASE_URL: 'https://db.example.test', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a', ...ENV })[k],
+    fetch: async (u) => fetchWith(w, eod)(u),
+    rest: async (u, init = {}) => {
+      const url = new URL(u), p = url.pathname;
+      if (p === '/auth/v1/user') return J({ id: A });
+      if (p.startsWith('/rest/v1/rpc/')) { const fn = p.slice(13), args = { ...JSON.parse(init.body), ...(/take_calls|allow/.test(fn) ? { p_now: new Date(deps.now()).toISOString() } : {}) }, ks = Object.keys(args);
+        const r = await w.pg.query(`select public.${fn}(${ks.map((k, i) => `${k} => $${i + 1}`).join(', ')}) as v`, ks.map((k) => (args[k] && typeof args[k] === 'object' ? JSON.stringify(args[k]) : args[k]))); return J(r.rows[0].v); }
+      const t = p.slice(9), cols = url.searchParams.get('select'), vals = [], where = [];
+      for (const [k, v] of url.searchParams) if (v.startsWith('eq.')) { vals.push(v.slice(3)); where.push(`${k} = $${vals.length}`); }
+      try { const r = await w.pg.query(`select ${cols} from public.${t} where ${where.join(' and ')} limit 1`, vals); return J(r.rows.map((x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v instanceof Date ? v.toISOString() : v])))); }
+      catch (e) { return J({ message: e.message }, 404); }
+    },
+  };
+  const ask = () => PN.handle(new Request('https://db.example.test/functions/v1/inv-price-now', { method: 'POST', headers: { authorization: 'Bearer t', 'content-type': 'application/json' }, body: JSON.stringify({ market: 'MY', symbol: 'MAXIS' }) }), deps).then((r) => r.json());
+  const r = await ask();
+  assert.deepEqual([r.ok, r.eod, r.price.price, r.price.as_of.slice(0, 19)], [true, true, '10.20000000', '2026-12-12T09:00:00'], JSON.stringify(r));
+  assert.equal(await calls(w), 2, 'the live call and the end-of-day call, from the same budget');
+  await w.pg.query(`delete from public.inv_prices`); eod = false;
+  const n = await ask();
+  assert.deepEqual([n.ok, n.reason, n.message], [false, 'no price', 'EODHD has no live or end-of-day price for this code yet: the next price run will try again.']);
+});
