@@ -138,11 +138,16 @@ function build() {
   OFFICE.held = ['US', 'SG', 'MY', 'CRYPTO', 'GOLD', 'FX'].filter((id) => OFFICE.zones[id].rows.length);
   // 2F: the trend walls. Index levels and coins other than BTC are SAMPLE; BTC and gold use the page's own (fake) prices.
   const px = (m, s) => d.prices.find((p) => p.market === m && p.symbol === s);
-  const btc = px('CRYPTO', 'BTC'), xau = px('GOLD', 'XAU-OZ');
+  // Signed in (the real page) nothing is made up: an index shows the price job's own benchmark row (SPY for the S&P 500,
+  // ES3 for the STI, KLCI) or waits for its first price. The fixed levels below are practice mode's (?fake=1) only.
+  const btc = px('CRYPTO', 'BTC'), xau = px('GOLD', 'XAU') || px('GOLD', 'XAU-OZ'), spy = px('US', 'SPY'), es3 = px('SG', 'ES3'), klci = px('MY', 'KLCI');
+  const idx = (row, practice) => (opt.fake && !row ? practice : { p: row });
   const T = [
-    { id: 'US', mk: 'US', name: ['US · S&P 500', '美国 · 标普 500'], sym: 'S&P 500', last: 6000, prev: 5978.4, unit: ['points', '点'] },
-    { id: 'SG', mk: 'SG', name: ['Singapore · STI', '新加坡 · 海峡时报指数'], sym: 'STI', last: 3900, prev: 3911.7, unit: ['points', '点'] },
-    { id: 'MY', mk: 'MY', name: ['Malaysia · FBM KLCI', '马来西亚 · 富时综合指数'], sym: 'FBM KLCI', last: 1600, prev: 1596.8, unit: ['points', '点'] },
+    { id: 'US', mk: 'US', name: opt.fake ? ['US · S&P 500', '美国 · 标普 500'] : ['US · S&P 500 (via SPY ETF)', '美国 · 标普 500（以 SPY ETF 代表）'], sym: opt.fake ? 'S&P 500' : 'SPY',
+      ...idx(spy, { last: 6000, prev: 5978.4 }), unit: opt.fake ? ['points', '点'] : ['US$ per SPY share', '美元 / 每股 SPY'] },
+    { id: 'SG', mk: 'SG', name: opt.fake ? ['Singapore · STI', '新加坡 · 海峡时报指数'] : ['Singapore · STI (via ES3 ETF)', '新加坡 · 海峡时报指数（以 ES3 ETF 代表）'], sym: opt.fake ? 'STI' : 'ES3',
+      ...idx(es3, { last: 3900, prev: 3911.7 }), unit: opt.fake ? ['points', '点'] : ['S$ per ES3 unit', '新元 / 每单位 ES3'] },
+    { id: 'MY', mk: 'MY', name: ['Malaysia · FBM KLCI', '马来西亚 · 富时综合指数'], sym: 'FBM KLCI', ...idx(klci, { last: 1600, prev: 1596.8 }), unit: ['points', '点'] },
     { id: 'GOLD', mk: 'GOLD', name: ['XAUUSD', 'XAUUSD'], sym: 'XAUUSD', p: xau, unit: ['US$ / troy oz', '美元 / 金衡盎司'] },
     { id: 'BTC', mk: 'CRYPTO', name: ['Bitcoin · BTC/USD', '比特币 · BTC/USD'], sym: 'BTC/USD', p: btc, unit: ['US$ per coin', '每枚美元'] },
     { id: 'COINS', mk: 'CRYPTO', name: ['Crypto · main coins', '加密货币 · 主要币种'], sym: 'BTC · ETH · SOL · BNB · XRP', unit: ['US$ per coin', '每枚美元'],
@@ -156,9 +161,17 @@ function build() {
       t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms); return;
     }
     if (t.p) { t.last = Number(t.p.price); t.prev = Number(t.p.prev_close) > 0 ? Number(t.p.prev_close) : null; t.real = true; t.at = t.p.as_of ? sgt(Date.parse(t.p.as_of)) : ''; }
-    if (t.coins) { t.last = t.coins[0][1]; t.prev = t.coins[0][2]; t.coins = t.coins.map((c) => ({ s: c[0], last: c[1], prev: c[2], real: !!c[3] && !!btc, ser: CH.series('coin' + c[0], c[1], c[2], 30) })); t.coins.forEach((c) => { c.d30 = (c.last / c.ser[0].o - 1) * 100; }); }
-    t.ser = CH.series('trend' + t.id, t.last, t.prev || t.last, 30); t.day = t.prev ? (t.last / t.prev - 1) * 100 : null; t.d30 = (t.last / t.ser[0].o - 1) * 100;
-    t.hi = Math.max(...t.ser.map((k) => k.h)); t.lo = Math.min(...t.ser.map((k) => k.l));
+    if (t.coins && !opt.fake) {     // signed in: only coins with a real price (BTC; ETH as a benchmark), never the made-up ones
+      const eth = px('CRYPTO', 'ETH');
+      t.coins = [['BTC', btc], ['ETH', eth]].filter((c) => c[1] && Number(c[1].price) > 0).map((c) => [c[0], Number(c[1].price), Number(c[1].prev_close) > 0 ? Number(c[1].prev_close) : Number(c[1].price), true]);
+      if (!t.coins.length) { Object.assign(t, { waiting: true, coins: null, last: null, prev: null, ser: null, day: null, d30: null, hi: null, lo: null }); t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms); return; }
+      t.real = true;
+    }
+    if (t.coins) { t.last = t.coins[0][1]; t.prev = t.coins[0][2]; t.coins = t.coins.map((c) => ({ s: c[0], last: c[1], prev: c[2], real: !!c[3] && (!opt.fake || !!btc), ser: opt.fake ? CH.series('coin' + c[0], c[1], c[2], 30) : null })); t.coins.forEach((c) => { c.d30 = c.ser ? (c.last / c.ser[0].o - 1) * 100 : null; }); }
+    t.day = t.prev ? (t.last / t.prev - 1) * 100 : null;
+    // the 30-day candles are made up: practice mode only (signed in, the charts wait for the price history)
+    if (opt.fake) { t.ser = CH.series('trend' + t.id, t.last, t.prev || t.last, 30); t.d30 = (t.last / t.ser[0].o - 1) * 100; t.hi = Math.max(...t.ser.map((k) => k.h)); t.lo = Math.min(...t.ser.map((k) => k.l)); }
+    else Object.assign(t, { ser: null, d30: null, hi: null, lo: null });
     t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms);
   });
   OFFICE.trends = T;
@@ -325,7 +338,7 @@ function hud(c, x, y, w, hh, col) {
   c.fillStyle = 'rgba(125,211,252,.05)'; c.fillRect(x, y, w, hh); c.strokeStyle = col; c.lineWidth = 3;
   [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + hh, 1, -1], [x + w, y + hh, -1, -1]].forEach((k) => { c.beginPath(); c.moveTo(k[0] + k[2] * 26, k[1]); c.lineTo(k[0], k[1]); c.lineTo(k[0], k[1] + k[3] * 26); c.stroke(); });
 }
-const sampleTag = (c, x, y, px, align) => { Fnt(c, px, 800); c.textAlign = align || 'right'; c.fillStyle = AMBER; c.fillText(tr('SAMPLE', '示例'), x, y); };
+const sampleTag = (c, x, y, px, align) => { if (!opt.fake) return; Fnt(c, px, 800); c.textAlign = align || 'right'; c.fillStyle = AMBER; c.fillText(tr('SAMPLE', '示例'), x, y); };
 // 1F: a market block's wall. Every holding: symbol, shares, average cost, last, day %, day PnL, total PnL, value, weight.
 const COLS = [['sym', 40, 'l', 300], ['qty', 540, 'r', 220], ['avg', 740, 'r', 180], ['last', 940, 'r', 180], ['dayPct', 1130, 'r', 170], ['dayC', 1370, 'r', 220], ['pnlC', 1640, 'r', 250], ['valC', 1880, 'r', 220], ['weight', 2008, 'r', 110]];
 function drawBlock(b) {
@@ -374,22 +387,23 @@ function drawTrend(b) {
     c.textAlign = 'left'; Fnt(c, 30, 750); c.fillStyle = HOL; [tr('Coin', '币种'), tr('Price', '价格'), tr('Day', '当日'), tr('30 days', '30 天')].forEach((hd, i) => { c.textAlign = i ? 'right' : 'left'; c.fillText(hd, [40, 520, 720, 930][i], 168); });
     t.coins.forEach((k, i) => { const yy = 222 + i * 68; c.textAlign = 'left'; Fnt(c, 38, 800); c.fillStyle = INK; c.fillText(k.s, 40, yy); Fnt(c, 36, 600); c.textAlign = 'right'; c.fillText(lvl(k.last), 520, yy);
       const dd = (k.last / k.prev - 1) * 100; c.fillStyle = dd < 0 ? DNC : UPC; c.fillText((dd < 0 ? '▼ ' : '▲ ') + pctN(dd), 720, yy); c.fillStyle = k.d30 < 0 ? DNC : UPC; c.fillText((k.d30 < 0 ? '▼ ' : '▲ ') + pctN(k.d30), 930, yy);
-      CH.spark(c, 960, yy - 24, 300, 48, k.ser.map((q) => q.c), k.d30 < 0 ? DNC : UPC, 3, false); });
+      if (k.ser) CH.spark(c, 960, yy - 24, 300, 48, k.ser.map((q) => q.c), k.d30 < 0 ? DNC : UPC, 3, false); });
   }
   // period chips: 1M is the sample we have; 1D and 1Y come with the data step
   const chips = [['1D', false], ['1M', true], ['1Y', false]], cx0 = t.coins ? 1300 : 1240;
   chips.forEach((k, i) => { const x = cx0 + i * 130, y = 196; c.beginPath(); c.roundRect(x, y - 30, 112, 60, 14); c.fillStyle = k[1] ? '#9FD8FF' : 'rgba(125,211,252,.08)'; c.fill(); c.strokeStyle = 'rgba(125,211,252,.45)'; c.lineWidth = 2; c.stroke(); c.fillStyle = k[1] ? '#0B1020' : DIM; Fnt(c, 32, 800); c.textAlign = 'center'; c.fillText(k[0], x + 56, y + 2); });
   Fnt(c, 26, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('1D and 1Y come with live data', '1D 和 1Y 在接入实时数据后提供'), cx0, 262);
   if (!t.coins && t.ser) CH.candles(c, 40, 380, 1260, 660, t.ser, { px: 34, glow: 1, title: t.sym + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
-  else if (!t.coins) { Fnt(c, 44, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(t.sym + ' · ' + WAITING(), 60, 700); }
-  else CH.candles(c, 40, 590, 1260, 450, t.coins[0].ser, { px: 30, glow: 1, title: 'BTC' + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
+  else if (!t.coins) { Fnt(c, 44, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(t.sym + ' · ' + (t.waiting ? WAITING() : tr('daily chart comes with the price history', '日线图待价格历史接入后显示')), 60, 700); }
+  else if (t.coins && t.coins[0].ser) CH.candles(c, 40, 590, 1260, 450, t.coins[0].ser, { px: 30, glow: 1, title: 'BTC' + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
+  else if (t.coins) { Fnt(c, 40, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText('BTC · ' + tr('daily chart comes with the price history', '日线图待价格历史接入后显示'), 60, 800); }
   // the plain-fact panel
   hud(c, 1360, 380, 648, 660, col); c.textAlign = 'left'; Fnt(c, 32, 750); c.fillStyle = HOL; c.fillText(tr('30-day trend', '30 天走势'), 1390, 424);
   c.fillStyle = t.d30 < 0 ? DNC : UPC; Fnt(c, 72, 800); c.fillText(arw(t.d30) + upWord(t.d30) + ' ' + pctN(t.d30).replace(/^[+−]/, ''), 1390, 510);
   if (t.ser) CH.spark(c, 1390, 570, 588, 200, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 5, true);
   Fnt(c, 32, 600); c.fillStyle = DIM; [[tr('30-day high', '30 天最高'), lvl(t.hi)], [tr('30-day low', '30 天最低'), lvl(t.lo)], [tr('Today', '今日'), arw(t.day) + pctN(t.day)]].forEach((k, i) => { const yy = 830 + i * 58; c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(k[0], 1390, yy); c.textAlign = 'right'; c.fillStyle = INK; c.fillText(k[1], 1978, yy); });
   Fnt(c, 26, 600); c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(tr('Facts only: no forecast, no signal.', '只列事实：不预测，不给信号。'), 1390, 1008);
-  Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('Chart: made-up 30-day history until the data step', '图表：接入数据前为虚构的 30 天走势'), 40, H - 40); sampleTag(c, W - 40, H - 40, 30);
+  if (opt.fake) { Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('Chart: made-up 30-day history (practice mode)', '图表：虚构的 30 天走势（练习模式）'), 40, H - 40); sampleTag(c, W - 40, H - 40, 30); }
   c.restore(); b.tex.tex.needsUpdate = true;
 }
 // 1F hub: every market held, each in its own currency, and a heatmap of the day's moves.
@@ -426,7 +440,8 @@ function drawClock(b) {
   c.restore(); b.tex.tex.needsUpdate = true;
 }
 // 2F Strategy desk (the owner's Market Strategist). SAMPLE content only, clearly labelled; private behind sign-in like the rest.
-let BRIEF = {
+const NO_BRIEF = { trend: [], signals: [], news: [], pattern: [['No brief yet: one comes at each market open', '还没有简报：每个市场开市时生成'], ['', '']] };
+let BRIEF = !opt.fake ? NO_BRIEF : {
   trend: [['US', ['Up over 30 days, above its 20-day average', '30 天上涨，位于 20 日均线上方']], ['SG', ['Flat, inside last month\'s range', '横盘，处于上月区间内']], ['MY', ['Slightly up, low volume', '小幅上涨，成交清淡']], ['GOLD', ['Up, near its 30-day high', '上涨，接近 30 天高点']], ['CRYPTO', ['Mixed: BTC up, SOL down', '分化：BTC 涨，SOL 跌']]],
   signals: [{ m: 'US', s: 'S&P 500', dir: 'up', entry: '5,980', stop: '5,900', target: '6,150', risk: 'Medium', conf: 62 }, { m: 'GOLD', s: 'XAUUSD', dir: 'up', entry: '3,990', stop: '3,940', target: '4,080', risk: 'Medium', conf: 58 },
     { m: 'SG', s: 'D05', dir: 'flat', entry: '—', stop: '—', target: '—', risk: 'Low', conf: 50 }, { m: 'CRYPTO', s: 'BTC/USD', dir: 'up', entry: '96,500', stop: '93,800', target: '101,000', risk: 'High', conf: 55 },
@@ -478,12 +493,12 @@ function drawMonitor(m) {
     else { Fnt(c, 26, 700); c.fillStyle = DIM; c.fillText('BTC · ' + WAITING(), 24, 160); }
   } else if (t) {
     Fnt(c, 26, 800); c.fillStyle = INK; c.fillText(t.sym, 24, 36); sampleTag(c, 488, 36, 22);
-    if (i === 0 && t.ser) CH.candles(c, 20, 60, 472, 240, t.ser, { px: 22, title: tr('30 days', '30 天') }); else if (i === 0) { Fnt(c, 26, 700); c.fillStyle = DIM; c.fillText(WAITING(), 24, 160); } else { Fnt(c, 60, 800); c.fillStyle = INK; c.fillText(lvl(t.last), 24, 120); Fnt(c, 30, 700); c.fillStyle = t.day < 0 ? DNC : UPC; c.fillText(arw(t.day) + pctN(t.day), 24, 180); CH.spark(c, 24, 210, 464, 90, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true); }
+    if (i === 0 && t.ser) CH.candles(c, 20, 60, 472, 240, t.ser, { px: 22, title: tr('30 days', '30 天') }); else if (i === 0) { Fnt(c, 26, 700); c.fillStyle = DIM; c.fillText(WAITING(), 24, 160); } else { Fnt(c, 60, 800); c.fillStyle = INK; c.fillText(lvl(t.last), 24, 120); Fnt(c, 30, 700); c.fillStyle = t.day < 0 ? DNC : UPC; c.fillText(arw(t.day) + pctN(t.day), 24, 180); if (t.ser) CH.spark(c, 24, 210, 464, 90, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true); }
   } else if (z && z.rows.length) {
     const r0 = z.rows.find((r) => r.lastN != null) || z.rows[0];
     Fnt(c, 26, 800); c.fillStyle = INK; c.fillText(tr(MKT[s.zone].name[0], MKT[s.zone].name[1]).toUpperCase(), 24, 36); badge(c, 488, 36, 20, z.status, 'r');
-    if (i === 0 && r0.lastN != null) { CH.candles(c, 20, 64, 472, 236, CH.series(s.zone + r0.sym, r0.lastN, r0.prevN || r0.lastN, 30), { px: 22, title: r0.sym + tr(' · daily · SAMPLE', ' · 日线 · 示例') }); }
-    else if (i === 1 || r0.lastN == null) z.rows.slice(0, 4).forEach((r, j) => { const y = 92 + j * 54; Fnt(c, 26, 800); c.textAlign = 'left'; c.fillStyle = INK; c.fillText(r.sym, 24, y); Fnt(c, 24, 600); c.textAlign = 'right'; c.fillStyle = r.pnlC == null ? DIM : nz(r.pnlC) ? DNC : UPC; c.fillText(r.pnlC == null ? (r.st === 'WATCH' ? tr('watch', '关注') : '—') : money(r.pnlC, r.cur, true), 488, y); });
+    if (i === 0 && r0.lastN != null && opt.fake) { CH.candles(c, 20, 64, 472, 236, CH.series(s.zone + r0.sym, r0.lastN, r0.prevN || r0.lastN, 30), { px: 22, title: r0.sym + tr(' · daily · SAMPLE', ' · 日线 · 示例') }); }
+    else if (i <= 1 || r0.lastN == null) z.rows.slice(0, 4).forEach((r, j) => { const y = 92 + j * 54; Fnt(c, 26, 800); c.textAlign = 'left'; c.fillStyle = INK; c.fillText(r.sym, 24, y); Fnt(c, 24, 600); c.textAlign = 'right'; c.fillStyle = r.pnlC == null ? DIM : nz(r.pnlC) ? DNC : UPC; c.fillText(r.pnlC == null ? (r.st === 'WATCH' ? tr('watch', '关注') : '—') : money(r.pnlC, r.cur, true), 488, y); });
     else { Fnt(c, 24, 600); c.fillStyle = DIM; c.fillText(tr('Day PnL', '当日盈亏'), 24, 92); Fnt(c, 50, 800); c.fillStyle = z.day == null ? DIM : nz(z.day) ? DNC : UPC; c.fillText(arrowC(z.day) + money(z.day, z.cur, true), 24, 150); Fnt(c, 24, 600); c.fillStyle = DIM; c.fillText(tr('Total ', '总计 ') + money(z.pnl, z.cur, true), 24, 210); Fnt(c, 22, 600); c.fillText(tr(z.note[0], z.note[1]), 24, 280); }
   } else { Fnt(c, 30, 800); c.fillStyle = INK; c.fillText(tr('PORTFOLIO', '投资组合'), 24, 40); OFFICE.held.forEach((id, j) => { const zz = OFFICE.zones[id]; Fnt(c, 24, 700); c.textAlign = 'left'; c.fillStyle = MKT[id].css; c.fillText(tr(MKT[id].short[0], MKT[id].short[1]), 24, 94 + j * 46); c.textAlign = 'right'; c.fillStyle = nz(zz.pnl) ? DNC : UPC; c.fillText(money(zz.pnl, zz.cur, true), 488, 94 + j * 46); }); }
   c.restore(); MON.atlas.tex.needsUpdate = true;
@@ -915,14 +930,14 @@ function holoData(key) {
   const [kind, id] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
   if (kind === 'bot') {
     const b = bots.get(id); if (!b) return null; const st = botStatus(b), away = b.away && b.away.away, mk = MKT[b.zone] || (b.trend && MKT[b.trend]);
-    const watching = b.zone === 'STRAT' ? tr('Writing today\'s brief (sample)', '撰写今日简报（示例）') : b.zone === 'HUB' ? tr('Watching every market', '关注所有市场') : tr('Watching ', '关注 ') + (mk ? tr(mk.name[0], mk.name[1]) : '');
+    const watching = b.zone === 'STRAT' ? (opt.fake ? tr('Writing today\'s brief (sample)', '撰写今日简报（示例）') : tr('Writing today\'s brief', '撰写今日简报')) : b.zone === 'HUB' ? tr('Watching every market', '关注所有市场') : tr('Watching ', '关注 ') + (mk ? tr(mk.name[0], mk.name[1]) : '');
     const zst = b.zone === 'HUB' || b.zone === 'STRAT' ? null : b.trend ? OFFICE.trends.find((x) => x.id === b.trend).status : OFFICE.zones[b.zone].status;
     return { title: tr(b.name[0], b.name[1]), dept: b.role, css: ZC[b.zone].css, status: away ? tr('On a break', '休息中') : st === 'working' ? tr('At the desk', '在岗') : tr('Free', '空闲'), statusCss: away ? '#fb923c' : st === 'working' ? '#34d399' : '#a5a3c8',
       secs: [{ h: tr('Now', '现在'), big: away ? b.away.text + (zst ? tr(' · market ', ' · 市场') + tr(STATUS[zst].w[0], STATUS[zst].w[1]).toLowerCase() : '') : watching }].concat(b.zone === 'STRAT' ? [{ h: tr('Does', '职责'), lines: [[tr('Daily analysis, signals, chart patterns', '每日分析、信号、图表形态'), '']] }] : []), open: tr('Open its desk', '打开其工作台') };
   }
   if (kind === 'block') { const z = OFFICE.zones[id], mk = MKT[id]; return { title: tr(mk.name[0], mk.name[1]), dept: tr('1F · my portfolio', '1F · 我的投资'), css: mk.css, status: tr(STATUS[z.status].w[0], STATUS[z.status].w[1]), statusCss: STATUS[z.status].col,
     secs: [{ h: z.cur, lines: [[tr('Value', '市值'), money(z.val, z.cur)], [tr('Day PnL', '当日盈亏'), arrowC(z.day) + money(z.day, z.cur, true), nz(z.day) ? 'down' : 'up'], [tr('Total PnL', '总盈亏'), arrowC(z.pnl) + money(z.pnl, z.cur, true) + (z.pnlPct ? ' (' + z.pnlPct + ')' : ''), nz(z.pnl) ? 'down' : 'up'], [tr('Holdings', '持仓'), String(z.rows.length)]] }], open: tr('Open the table', '打开表格') }; }
-  if (kind === 'trend') { const t = OFFICE.trends.find((x) => x.id === id); return { title: tr(t.name[0], t.name[1]), dept: tr('2F · market trend · sample chart', '2F · 市场走势 · 示例图表'), css: MKT[t.mk].css, status: tr(STATUS[t.status].w[0], STATUS[t.status].w[1]), statusCss: STATUS[t.status].col,
+  if (kind === 'trend') { const t = OFFICE.trends.find((x) => x.id === id); return { title: tr(t.name[0], t.name[1]), dept: opt.fake ? tr('2F · market trend · sample chart', '2F · 市场走势 · 示例图表') : tr('2F · market trend', '2F · 市场走势'), css: MKT[t.mk].css, status: tr(STATUS[t.status].w[0], STATUS[t.status].w[1]), statusCss: STATUS[t.status].col,
     secs: [{ h: tr('Facts', '事实'), lines: [[tr('Level', '点位'), lvl(t.last) + (t.waiting ? ' · ' + WAITING() : t.real ? '' : tr(' (sample)', '（示例）'))], [tr('Today', '今日'), arw(t.day) + pctN(t.day), t.day < 0 ? 'down' : 'up'], [tr('30 days', '30 天'), arw(t.d30) + pctN(t.d30), t.d30 < 0 ? 'down' : 'up']] }], open: tr('Open the chart', '打开图表') }; }
   const names = { hub: [['Portfolio hub', '投资组合中心'], ZC.HUB.css], clock: [['Market clock', '市场时钟'], ZC.F2.css], strat: [['Strategy desk', '策略台'], ZC.STRAT.css] }, n = names[kind]; if (!n) return null;
   return { title: tr(n[0][0], n[0][1]), dept: kind === 'strat' ? tr('Sample brief · not advice', '示例简报 · 非建议') : OFFICE.asOf, css: n[1], status: '', statusCss: n[1], secs: [], open: tr('Open', '打开') };
@@ -959,7 +974,7 @@ function holdingNode(id, row) {
   ap(d, el('h3', 'sec', tr('Position', '持仓')), ap(el('dl', 'tot'), kv(tr('Shares', '数量'), r.qty), kv(tr('Average cost', '平均成本'), r.avg), kv(tr('Cost', '成本'), money(r.costC, r.cur)), kv(tr('Weight in block', '板块占比'), r.weight ? r.weight + '%' : '—')));
   ap(d, el('h3', 'sec', tr('Price and PnL', '价格与盈亏')), ap(el('dl', 'tot'), kv(tr('Last price', '最新价'), r.last), kv(tr('Value', '市值'), money(r.valC, r.cur)), kv(tr('Day', '当日'), r.dayC == null ? '—' : arrowC(r.dayC) + money(r.dayC, r.cur, true) + (r.dayPct ? ' (' + r.dayPct + ')' : ''), ud(r.dayC)), kv(tr('Total PnL', '总盈亏'), r.pnlC == null ? '—' : arrowC(r.pnlC) + money(r.pnlC, r.cur, true) + (r.pnlPct ? ' (' + r.pnlPct + ')' : ''), ud(r.pnlC))));
   ap(d, ap(el('dl', 'tot'), kv(tr('Dividend', '股息'), tr('Not known yet', '暂未知'))));
-  if (r.lastN != null) { const ser = CH.series(id + r.sym, r.lastN, r.prevN || r.lastN, 30), box = el('div', 'charts'); chartCanvas(box, 190, r.sym + tr(' daily candles, sample', ' 日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, ser, { px, title: r.sym + tr(' · daily · SAMPLE', ' · 日线 · 示例') })); ap(d, el('h3', 'sec', tr('Chart', '图表')), box); }
+  if (r.lastN != null && opt.fake) { const ser = CH.series(id + r.sym, r.lastN, r.prevN || r.lastN, 30), box = el('div', 'charts'); chartCanvas(box, 190, r.sym + tr(' daily candles, sample', ' 日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, ser, { px, title: r.sym + tr(' · daily · SAMPLE', ' · 日线 · 示例') })); ap(d, el('h3', 'sec', tr('Chart', '图表')), box); }
   ap(d, el('p', 'meta', r.asOf ? (opt.fake ? tr('Source: sample prices (practice mode) · as at ', '来源：示例价格（练习模式）· 截至 ') : tr('Source: ', '来源：') + (r.source || '') + tr(' · as at ', ' · 截至 ')) + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '') : tr('No price yet', '暂无价格')),
     el('p', 'hint2', tr('Price PnL (excl. dividends). The chart is made up until the data step; the figures above are the page\'s own.', '价格盈亏（不含股息）。接入数据前图表为虚构；上方数字来自页面本身。')));
   const back = el('button', 'act', tr('All ', '全部 ') + tr(MKT[id].name[0], MKT[id].name[1])); back.type = 'button'; back.addEventListener('click', () => openCard('block', id, back)); d.appendChild(back);
@@ -972,23 +987,25 @@ function trendNode(id) {
   [['1D', false], ['1M', true], ['1Y', false]].forEach(([p, on]) => { const b = el('button', null, p); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); if (!on) { b.disabled = true; b.title = tr('Comes with live data', '接入实时数据后提供'); } chips.appendChild(b); });
   ap(d, chips, el('p', 'meta', tr('1D and 1Y come with live data.', '1D 和 1Y 在接入实时数据后提供。')));
   ap(d, ap(el('dl', 'tot'), kv(tr('Level', '点位'), lvl(t.last) + (t.waiting ? ' · ' + WAITING() : t.real ? '' : tr(' · sample', ' · 示例'))), kv(tr('Today', '今日'), arw(t.day) + pctN(t.day), t.day < 0 ? 'down' : 'up'), kv(tr('Over 30 days', '30 天'), arw(t.d30) + upWord(t.d30) + ' ' + pctN(t.d30).slice(1), t.d30 < 0 ? 'down' : 'up'), kv(tr('30-day range', '30 天区间'), lvl(t.lo) + ' – ' + lvl(t.hi))));
-  if (t.coins) { const tb = el('tbody'); t.coins.forEach((k) => { const dd = (k.last / k.prev - 1) * 100; ap(tb, ap(el('tr'), el('td', null, k.s), el('td', null, lvl(k.last) + (k.real ? '' : '*')), el('td', dd < 0 ? 'down' : 'up', (dd < 0 ? '▼ ' : '▲ ') + pctN(dd)), el('td', k.d30 < 0 ? 'down' : 'up', (k.d30 < 0 ? '▼ ' : '▲ ') + pctN(k.d30)))); });
-    ap(d, ap(el('table'), ap(el('thead'), ap(el('tr'), el('th', null, tr('Coin', '币种')), el('th', null, tr('Price', '价格')), el('th', null, tr('Day', '当日')), el('th', null, tr('30 days', '30 天')))), tb), el('p', 'meta', tr('* sample price', '* 示例价格'))); }
-  const box = el('div', 'charts'); if (t.coins || t.ser) chartCanvas(box, 200, t.sym + tr(' daily candles, last 30 days, sample', ' 近 30 天日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, t.coins ? t.coins[0].ser : t.ser, { px, title: (t.coins ? 'BTC' : t.sym) + tr(' · 1M · SAMPLE', ' · 1M · 示例') }));
-  if (t.ser) chartCanvas(box, 120, tr('Closing line, sample', '收盘线，示例'), (g, w, h) => CH.spark(g, 10, 10, w - 20, h - 20, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true));
-  return ap(d, box, el('p', 'hint2', tr('Facts only: what the market did. No forecast and no signal. Charts are made up until the data step.', '只列事实：市场的实际表现。不预测，不给信号。接入数据前图表为虚构。')));
+  if (t.coins) { const tb = el('tbody'); t.coins.forEach((k) => { const dd = (k.last / k.prev - 1) * 100; ap(tb, ap(el('tr'), el('td', null, k.s), el('td', null, lvl(k.last) + (k.real ? '' : '*')), el('td', dd < 0 ? 'down' : 'up', (dd < 0 ? '▼ ' : '▲ ') + pctN(dd)), el('td', k.d30 == null ? '' : k.d30 < 0 ? 'down' : 'up', arw(k.d30) + pctN(k.d30)))); });
+    ap(d, ap(el('table'), ap(el('thead'), ap(el('tr'), el('th', null, tr('Coin', '币种')), el('th', null, tr('Price', '价格')), el('th', null, tr('Day', '当日')), el('th', null, tr('30 days', '30 天')))), tb), opt.fake ? el('p', 'meta', tr('* sample price', '* 示例价格')) : null); }
+  const box = el('div', 'charts'); if (opt.fake && (t.coins || t.ser)) chartCanvas(box, 200, t.sym + tr(' daily candles, last 30 days, sample', ' 近 30 天日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, t.coins ? t.coins[0].ser : t.ser, { px, title: (t.coins ? 'BTC' : t.sym) + tr(' · 1M · SAMPLE', ' · 1M · 示例') }));
+  if (opt.fake && t.ser) chartCanvas(box, 120, tr('Closing line, sample', '收盘线，示例'), (g, w, h) => CH.spark(g, 10, 10, w - 20, h - 20, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true));
+  if (!opt.fake) box.appendChild(el('p', 'meta', t.waiting ? WAITING() : tr('The daily chart comes with the price history.', '日线图待价格历史接入后显示。')));
+  return ap(d, box, el('p', 'hint2', opt.fake ? tr('Facts only: what the market did. No forecast and no signal. Charts are made up in practice mode.', '只列事实：市场的实际表现。不预测，不给信号。练习模式的图表为虚构。') : tr('Facts only: what the market did. No forecast and no signal.', '只列事实：市场的实际表现。不预测，不给信号。')));
 }
 function strategyNode() {
   BRIEF = briefFrom(opt.data().briefs) || BRIEF;
   const d = el('div'), h2 = el('h2', null, tr("Today's brief", '今日简报')); h2.id = 'cardT';
-  ap(d, ap(el('div', 'zh'), h2, el('span', 'sample', tr('SAMPLE', '示例'))), el('p', 'meta', tr('Market Strategist · daily analysis, signals, chart patterns', '市场策略师 · 每日分析、信号、图表形态')));
+  ap(d, ap(el('div', 'zh'), h2, opt.fake ? el('span', 'sample', tr('SAMPLE', '示例')) : null), el('p', 'meta', tr('Market Strategist · daily analysis, signals, chart patterns', '市场策略师 · 每日分析、信号、图表形态')));
   ap(d, el('h3', 'sec', tr('Trend per market', '各市场走势'))); BRIEF.trend.forEach((k) => ap(d, ap(el('p'), el('b', null, tr(MKT[k[0]].short[0], MKT[k[0]].short[1]) + ' · '), document.createTextNode(tr(k[1][0], k[1][1])))));
   ap(d, el('h3', 'sec', tr('Signals', '信号')));
   BRIEF.signals.forEach((s) => ap(d, ap(el('div', 'sig'), ap(el('div', 'zh'), el('strong', null, s.s), el('span', s.dir === 'up' ? 'up' : s.dir === 'down' ? 'down' : 'meta', (s.dir === 'up' ? '▲ ' : s.dir === 'down' ? '▼ ' : '■ ') + dirWord(s.dir))),
     ap(el('dl'), el('dt', null, tr('Entry', '入场')), el('dd', null, s.entry), el('dt', null, tr('Stop', '止损')), el('dd', null, s.stop), el('dt', null, tr('Target', '目标')), el('dd', null, s.target), el('dt', null, tr('Risk', '风险')), el('dd', null, tr(s.risk, { Low: '低', Medium: '中', High: '高' }[s.risk] || s.risk)), el('dt', null, tr('Confidence', '信心')), el('dd', null, (typeof s.conf === 'number' ? s.conf + '%' : tr(s.conf, { high: '高', medium: '中', low: '低' }[s.conf] || s.conf)))))));
   ap(d, el('h3', 'sec', tr('Key headlines', '要闻'))); BRIEF.news.forEach((n) => d.appendChild(el('p', null, '• ' + tr(n[0], n[1]))));
   ap(d, el('h3', 'sec', tr('Chart pattern of the day', '今日图表形态')), el('p', null, tr(BRIEF.pattern[0][0], BRIEF.pattern[0][1])), el('p', 'meta', tr(BRIEF.pattern[1][0], BRIEF.pattern[1][1])));
-  return ap(d, el('p', 'hint2', tr('Made-up examples to show the layout. Not advice, not a live analysis. Private: shown only after sign-in, like the rest of the office.', '版面示例，内容虚构。不构成建议，也不是实时分析。私密：与办公室其他内容一样，仅在登录后显示。')));
+  return ap(d, el('p', 'hint2', opt.fake ? tr('Made-up examples to show the layout. Not advice, not a live analysis. Private: shown only after sign-in, like the rest of the office.', '版面示例，内容虚构。不构成建议，也不是实时分析。私密：与办公室其他内容一样，仅在登录后显示。')
+    : tr('Rule-based brief made by code (no AI). Not advice: you decide. Private: shown only after sign-in.', '规则生成的简报（非 AI）。不构成建议，由你决定。私密：仅在登录后显示。')));
 }
 function hubNode() {
   const d = el('div'), h2 = el('h2', null, tr('My portfolio', '我的投资组合')); h2.id = 'cardT'; ap(d, ap(el('div', 'zh'), h2), el('p', 'meta', tr('Each market in its own currency · as at ', '各市场按本币 · 截至 ') + OFFICE.asOf));
@@ -1032,7 +1049,7 @@ function renderChrome() {
   const k = $('kpis'); k.textContent = '';
   OFFICE.held.forEach((id) => { const z = OFFICE.zones[id], b = el('button', 'kpi'); b.type = 'button'; const i = el('i'); i.style.background = MKT[id].css; ap(b, i, el('span', null, tr(MKT[id].short[0], MKT[id].short[1])), el('b', ud(z.day), arrowC(z.day) + money(z.day, z.cur, true)));
     b.title = tr('Day PnL, ', '当日盈亏，') + tr(MKT[id].name[0], MKT[id].name[1]); b.addEventListener('click', () => { openCard('block', id, b); goView('b:' + id); }); k.appendChild(b); });
-  const lg = $('legend'); lg.textContent = ''; ['OPEN', 'LUNCH', 'CLOSED', 'DELAYED'].forEach((s) => lg.appendChild(badgeNode(s))); lg.appendChild(el('span', 'sample', tr('SAMPLE = made-up chart', 'SAMPLE = 虚构图表')));
+  const lg = $('legend'); lg.textContent = ''; ['OPEN', 'LUNCH', 'CLOSED', 'DELAYED'].forEach((s) => lg.appendChild(badgeNode(s))); if (opt.fake) lg.appendChild(el('span', 'sample', tr('SAMPLE = made-up chart', 'SAMPLE = 虚构图表')));
   buildNav();
 }
 let flat = false;
