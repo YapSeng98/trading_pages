@@ -132,9 +132,15 @@ function build() {
       coins: [['BTC', btc ? Number(btc.price) : 97000, btc ? Number(btc.prev_close) : 96500, true], ['ETH', 3500, 3462.1], ['SOL', 200, 204.6], ['BNB', 650, 647.2], ['XRP', 2.2, 2.17]] },
   ];
   T.forEach((t) => {
-    if (t.p) { t.last = Number(t.p.price); t.prev = Number(t.p.prev_close); t.real = true; t.at = sgt(Date.parse(t.p.as_of)); }
+    // live mode: a market can have no price row yet (the first price run writes what it can). Such a trend waits: no level,
+    // no chart, no change, and says so; nothing is made up for it. A missing previous close gives no day change.
+    if ('p' in t && !(t.p && Number(t.p.price) > 0)) {
+      Object.assign(t, { waiting: true, last: null, prev: null, ser: null, day: null, d30: null, hi: null, lo: null });
+      t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms); return;
+    }
+    if (t.p) { t.last = Number(t.p.price); t.prev = Number(t.p.prev_close) > 0 ? Number(t.p.prev_close) : null; t.real = true; t.at = t.p.as_of ? sgt(Date.parse(t.p.as_of)) : ''; }
     if (t.coins) { t.last = t.coins[0][1]; t.prev = t.coins[0][2]; t.coins = t.coins.map((c) => ({ s: c[0], last: c[1], prev: c[2], real: !!c[3] && !!btc, ser: CH.series('coin' + c[0], c[1], c[2], 30) })); t.coins.forEach((c) => { c.d30 = (c.last / c.ser[0].o - 1) * 100; }); }
-    t.ser = CH.series('trend' + t.id, t.last, t.prev, 30); t.day = (t.last / t.prev - 1) * 100; t.d30 = (t.last / t.ser[0].o - 1) * 100;
+    t.ser = CH.series('trend' + t.id, t.last, t.prev || t.last, 30); t.day = t.prev ? (t.last / t.prev - 1) * 100 : null; t.d30 = (t.last / t.ser[0].o - 1) * 100;
     t.hi = Math.max(...t.ser.map((k) => k.h)); t.lo = Math.min(...t.ser.map((k) => k.l));
     t.ms = F.marketState(CAL, t.mk, NOW); t.status = t.ms.state; t.next = nextChange(t.mk, t.ms);
   });
@@ -145,14 +151,20 @@ const nz = (c) => c != null && c < 0;
 const arrowC = (c) => (c == null ? '' : c < 0 ? '▼ ' : '▲ ');
 const arrowP = (s) => (!s ? '' : s.charAt(0) === '-' ? '▼ ' : '▲ ');
 const money = (c, cur, sign) => (c == null ? '—' : F.fmtMoney(c, cur, { sign: !!sign }));
-const lvl = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 4 : 2 });
-const pctN = (v) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2) + '%';
-const upWord = (v) => (v < 0 ? tr('Down', '下跌') : tr('Up', '上涨'));
+// every level, change and arrow copes with a missing number (no price yet): a dash, never a crash
+const okN = (v) => typeof v === 'number' && isFinite(v);
+const lvl = (v) => (!okN(v) ? '—' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 4 : 2 }));
+const pctN = (v) => (!okN(v) ? '—' : (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2) + '%');
+const arw = (v) => (!okN(v) ? '' : v < 0 ? '▼ ' : '▲ ');
+const upWord = (v) => (!okN(v) ? '' : v < 0 ? tr('Down', '下跌') : tr('Up', '上涨'));
+const WAITING = () => tr('waiting for the first price', '等待第一个价格');
 
 /* ================================================================ renderer, camera, light (AI Office app.js:108-190) */
 const stage = $('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, PHONE ? 1 : 1.5));
+// the pixel ratio is capped by total pixels as well, so a 2440-px DPR-2 screen draws about what a 1366 x 768 laptop does
+const MAXPIX = 1366 * 768 * 1.5 * 1.5, prFor = (q) => Math.max(0.5, Math.min(devicePixelRatio, q, Math.sqrt(MAXPIX / Math.max(1, innerWidth * innerHeight))));
+renderer.setPixelRatio(prFor(PHONE ? 1 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = !PHONE; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.08;
@@ -339,8 +351,8 @@ function drawTrend(b) {
   const dcol = t.day < 0 ? DNC : UPC;
   if (!t.coins) {
     c.textAlign = 'left'; c.fillStyle = INK; Fnt(c, 128, 800); const L = lvl(t.last); c.fillText(L, 40, 220); const lw = c.measureText(L).width;
-    Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(tr(t.unit[0], t.unit[1]), 60 + lw, 196); c.fillStyle = t.real ? DIM : AMBER; c.fillText(t.real ? (opt.fake ? tr('sample price · ', '示例价格 · ') : '') + t.at + ' SGT' : tr('SAMPLE level', '示例点位'), 60 + lw, 244);
-    c.fillStyle = dcol; Fnt(c, 46, 750); c.fillText((t.day < 0 ? '▼ ' : '▲ ') + pctN(t.day) + tr(' today', ' 今日'), 40, 318);
+    Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(tr(t.unit[0], t.unit[1]), 60 + lw, 196); c.fillStyle = t.real ? DIM : AMBER; c.fillText(t.waiting ? WAITING() : t.real ? (opt.fake ? tr('sample price · ', '示例价格 · ') : '') + t.at + ' SGT' : tr('SAMPLE level', '示例点位'), 60 + lw, 244);
+    c.fillStyle = dcol; Fnt(c, 46, 750); c.fillText(arw(t.day) + pctN(t.day) + tr(' today', ' 今日'), 40, 318);
   } else {
     c.textAlign = 'left'; Fnt(c, 30, 750); c.fillStyle = HOL; [tr('Coin', '币种'), tr('Price', '价格'), tr('Day', '当日'), tr('30 days', '30 天')].forEach((hd, i) => { c.textAlign = i ? 'right' : 'left'; c.fillText(hd, [40, 520, 720, 930][i], 168); });
     t.coins.forEach((k, i) => { const yy = 222 + i * 68; c.textAlign = 'left'; Fnt(c, 38, 800); c.fillStyle = INK; c.fillText(k.s, 40, yy); Fnt(c, 36, 600); c.textAlign = 'right'; c.fillText(lvl(k.last), 520, yy);
@@ -351,13 +363,14 @@ function drawTrend(b) {
   const chips = [['1D', false], ['1M', true], ['1Y', false]], cx0 = t.coins ? 1300 : 1240;
   chips.forEach((k, i) => { const x = cx0 + i * 130, y = 196; c.beginPath(); c.roundRect(x, y - 30, 112, 60, 14); c.fillStyle = k[1] ? '#9FD8FF' : 'rgba(125,211,252,.08)'; c.fill(); c.strokeStyle = 'rgba(125,211,252,.45)'; c.lineWidth = 2; c.stroke(); c.fillStyle = k[1] ? '#0B1020' : DIM; Fnt(c, 32, 800); c.textAlign = 'center'; c.fillText(k[0], x + 56, y + 2); });
   Fnt(c, 26, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('1D and 1Y come with live data', '1D 和 1Y 在接入实时数据后提供'), cx0, 262);
-  if (!t.coins) CH.candles(c, 40, 380, 1260, 660, t.ser, { px: 34, glow: 1, title: t.sym + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
+  if (!t.coins && t.ser) CH.candles(c, 40, 380, 1260, 660, t.ser, { px: 34, glow: 1, title: t.sym + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
+  else if (!t.coins) { Fnt(c, 44, 700); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(t.sym + ' · ' + WAITING(), 60, 700); }
   else CH.candles(c, 40, 590, 1260, 450, t.coins[0].ser, { px: 30, glow: 1, title: 'BTC' + tr(' · daily · last 30 days', ' · 日线 · 近 30 天') });
   // the plain-fact panel
   hud(c, 1360, 380, 648, 660, col); c.textAlign = 'left'; Fnt(c, 32, 750); c.fillStyle = HOL; c.fillText(tr('30-day trend', '30 天走势'), 1390, 424);
-  c.fillStyle = t.d30 < 0 ? DNC : UPC; Fnt(c, 72, 800); c.fillText((t.d30 < 0 ? '▼ ' : '▲ ') + upWord(t.d30) + ' ' + pctN(t.d30).replace(/^[+−]/, ''), 1390, 510);
-  CH.spark(c, 1390, 570, 588, 200, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 5, true);
-  Fnt(c, 32, 600); c.fillStyle = DIM; [[tr('30-day high', '30 天最高'), lvl(t.hi)], [tr('30-day low', '30 天最低'), lvl(t.lo)], [tr('Today', '今日'), (t.day < 0 ? '▼ ' : '▲ ') + pctN(t.day)]].forEach((k, i) => { const yy = 830 + i * 58; c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(k[0], 1390, yy); c.textAlign = 'right'; c.fillStyle = INK; c.fillText(k[1], 1978, yy); });
+  c.fillStyle = t.d30 < 0 ? DNC : UPC; Fnt(c, 72, 800); c.fillText(arw(t.d30) + upWord(t.d30) + ' ' + pctN(t.d30).replace(/^[+−]/, ''), 1390, 510);
+  if (t.ser) CH.spark(c, 1390, 570, 588, 200, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 5, true);
+  Fnt(c, 32, 600); c.fillStyle = DIM; [[tr('30-day high', '30 天最高'), lvl(t.hi)], [tr('30-day low', '30 天最低'), lvl(t.lo)], [tr('Today', '今日'), arw(t.day) + pctN(t.day)]].forEach((k, i) => { const yy = 830 + i * 58; c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(k[0], 1390, yy); c.textAlign = 'right'; c.fillStyle = INK; c.fillText(k[1], 1978, yy); });
   Fnt(c, 26, 600); c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(tr('Facts only: no forecast, no signal.', '只列事实：不预测，不给信号。'), 1390, 1008);
   Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('Chart: made-up 30-day history until the data step', '图表：接入数据前为虚构的 30 天走势'), 40, H - 40); sampleTag(c, W - 40, H - 40, 30);
   c.restore(); b.tex.tex.needsUpdate = true;
@@ -444,10 +457,11 @@ function drawMonitor(m) {
     Fnt(c, 26, 800); c.fillStyle = INK; c.fillText(i === 1 ? tr('SIGNALS', '信号') : i === 0 ? tr('TRENDS', '走势') : tr('PATTERN', '形态'), 24, 36); sampleTag(c, 488, 36, 22);
     if (i === 1) BRIEF.signals.slice(0, 4).forEach((x, j) => { Fnt(c, 24, 700); c.fillStyle = INK; c.textAlign = 'left'; c.fillText(x.s, 24, 92 + j * 56); c.fillStyle = x.dir === 'up' ? UPC : x.dir === 'down' ? DNC : DIM; c.textAlign = 'right'; c.fillText(dirWord(x.dir) + ' · ' + x.conf + '%', 488, 92 + j * 56); });
     else if (i === 0) BRIEF.trend.forEach((x, j) => { Fnt(c, 22, 700); c.fillStyle = MKT[x[0]].css; c.textAlign = 'left'; c.fillText(tr(MKT[x[0]].short[0], MKT[x[0]].short[1]), 24, 86 + j * 48); c.fillStyle = INK; Fnt(c, 20, 600); c.fillText(clip(c, tr(x[1][0], x[1][1]), 360), 120, 86 + j * 48); });
-    else CH.candles(c, 20, 60, 472, 240, OFFICE.trends[4].ser, { px: 22, title: 'BTC · ' + tr('daily', '日线') });
+    else if (OFFICE.trends[4].ser) CH.candles(c, 20, 60, 472, 240, OFFICE.trends[4].ser, { px: 22, title: 'BTC · ' + tr('daily', '日线') });
+    else { Fnt(c, 26, 700); c.fillStyle = DIM; c.fillText('BTC · ' + WAITING(), 24, 160); }
   } else if (t) {
     Fnt(c, 26, 800); c.fillStyle = INK; c.fillText(t.sym, 24, 36); sampleTag(c, 488, 36, 22);
-    if (i === 0) CH.candles(c, 20, 60, 472, 240, t.ser, { px: 22, title: tr('30 days', '30 天') }); else { Fnt(c, 60, 800); c.fillStyle = INK; c.fillText(lvl(t.last), 24, 120); Fnt(c, 30, 700); c.fillStyle = t.day < 0 ? DNC : UPC; c.fillText((t.day < 0 ? '▼ ' : '▲ ') + pctN(t.day), 24, 180); CH.spark(c, 24, 210, 464, 90, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true); }
+    if (i === 0 && t.ser) CH.candles(c, 20, 60, 472, 240, t.ser, { px: 22, title: tr('30 days', '30 天') }); else if (i === 0) { Fnt(c, 26, 700); c.fillStyle = DIM; c.fillText(WAITING(), 24, 160); } else { Fnt(c, 60, 800); c.fillStyle = INK; c.fillText(lvl(t.last), 24, 120); Fnt(c, 30, 700); c.fillStyle = t.day < 0 ? DNC : UPC; c.fillText(arw(t.day) + pctN(t.day), 24, 180); CH.spark(c, 24, 210, 464, 90, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true); }
   } else if (z && z.rows.length) {
     const r0 = z.rows.find((r) => r.lastN != null) || z.rows[0];
     Fnt(c, 26, 800); c.fillStyle = INK; c.fillText(tr(MKT[s.zone].name[0], MKT[s.zone].name[1]).toUpperCase(), 24, 36); badge(c, 488, 36, 20, z.status, 'r');
@@ -758,7 +772,7 @@ function drawTicker() {
   const c = ticker.g, W = 4096; c.fillStyle = '#05070F'; c.fillRect(0, 0, W, 64); c.textBaseline = 'middle'; c.textAlign = 'left'; let x = 24;
   const items = OFFICE.prices.filter((p) => p.market === 'FX').map((p) => [p.symbol.slice(0, 3) + '/' + p.symbol.slice(3), F.fmtPrice(p.price, 'FX'), p.prev_close ? (Number(p.price) / Number(p.prev_close) - 1) * 100 : 0])
     .concat(OFFICE.trends.filter((t) => !t.coins).map((t) => [t.sym, lvl(t.last), t.day]));
-  while (x < W - 200) for (const it of items) { Fnt(c, 34, 800); c.fillStyle = INK; c.fillText(it[0], x, 33); x += c.measureText(it[0]).width + 14; Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(it[1], x, 33); x += c.measureText(it[1]).width + 14; c.fillStyle = it[2] < 0 ? DNC : UPC; const d = (it[2] < 0 ? '▼ ' : '▲ ') + pctN(it[2]); c.fillText(d, x, 33); x += c.measureText(d).width + 60; if (x > W - 200) break; }
+  while (x < W - 200) for (const it of items) { Fnt(c, 34, 800); c.fillStyle = INK; c.fillText(it[0], x, 33); x += c.measureText(it[0]).width + 14; Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(it[1], x, 33); x += c.measureText(it[1]).width + 14; c.fillStyle = it[2] < 0 ? DNC : UPC; const d = arw(it[2]) + pctN(it[2]); c.fillText(d, x, 33); x += c.measureText(d).width + 60; if (x > W - 200) break; }
   ticker.tex.needsUpdate = true;
 }
 function redrawAll() { boards.forEach((b) => ({ block: drawBlock, trend: drawTrend, hub: drawHub, clock: drawClock, strat: drawStrategy })[b.kind](b)); monitors.forEach(drawMonitor); signs.forEach(drawSign); if (ticker) drawTicker(); }
@@ -892,7 +906,7 @@ function holoData(key) {
   if (kind === 'block') { const z = OFFICE.zones[id], mk = MKT[id]; return { title: tr(mk.name[0], mk.name[1]), dept: tr('1F · my portfolio', '1F · 我的投资'), css: mk.css, status: tr(STATUS[z.status].w[0], STATUS[z.status].w[1]), statusCss: STATUS[z.status].col,
     secs: [{ h: z.cur, lines: [[tr('Value', '市值'), money(z.val, z.cur)], [tr('Day PnL', '当日盈亏'), arrowC(z.day) + money(z.day, z.cur, true), nz(z.day) ? 'down' : 'up'], [tr('Total PnL', '总盈亏'), arrowC(z.pnl) + money(z.pnl, z.cur, true) + (z.pnlPct ? ' (' + z.pnlPct + ')' : ''), nz(z.pnl) ? 'down' : 'up'], [tr('Holdings', '持仓'), String(z.rows.length)]] }], open: tr('Open the table', '打开表格') }; }
   if (kind === 'trend') { const t = OFFICE.trends.find((x) => x.id === id); return { title: tr(t.name[0], t.name[1]), dept: tr('2F · market trend · sample chart', '2F · 市场走势 · 示例图表'), css: MKT[t.mk].css, status: tr(STATUS[t.status].w[0], STATUS[t.status].w[1]), statusCss: STATUS[t.status].col,
-    secs: [{ h: tr('Facts', '事实'), lines: [[tr('Level', '点位'), lvl(t.last) + (t.real ? '' : tr(' (sample)', '（示例）'))], [tr('Today', '今日'), (t.day < 0 ? '▼ ' : '▲ ') + pctN(t.day), t.day < 0 ? 'down' : 'up'], [tr('30 days', '30 天'), (t.d30 < 0 ? '▼ ' : '▲ ') + pctN(t.d30), t.d30 < 0 ? 'down' : 'up']] }], open: tr('Open the chart', '打开图表') }; }
+    secs: [{ h: tr('Facts', '事实'), lines: [[tr('Level', '点位'), lvl(t.last) + (t.waiting ? ' · ' + WAITING() : t.real ? '' : tr(' (sample)', '（示例）'))], [tr('Today', '今日'), arw(t.day) + pctN(t.day), t.day < 0 ? 'down' : 'up'], [tr('30 days', '30 天'), arw(t.d30) + pctN(t.d30), t.d30 < 0 ? 'down' : 'up']] }], open: tr('Open the chart', '打开图表') }; }
   const names = { hub: [['Portfolio hub', '投资组合中心'], ZC.HUB.css], clock: [['Market clock', '市场时钟'], ZC.F2.css], strat: [['Strategy desk', '策略台'], ZC.STRAT.css] }, n = names[kind]; if (!n) return null;
   return { title: tr(n[0][0], n[0][1]), dept: kind === 'strat' ? tr('Sample brief · not advice', '示例简报 · 非建议') : OFFICE.asOf, css: n[1], status: '', statusCss: n[1], secs: [], open: tr('Open', '打开') };
 }
@@ -935,11 +949,11 @@ function trendNode(id) {
   const chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', tr('Period', '周期'));
   [['1D', false], ['1M', true], ['1Y', false]].forEach(([p, on]) => { const b = el('button', null, p); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); if (!on) { b.disabled = true; b.title = tr('Comes with live data', '接入实时数据后提供'); } chips.appendChild(b); });
   ap(d, chips, el('p', 'meta', tr('1D and 1Y come with live data.', '1D 和 1Y 在接入实时数据后提供。')));
-  ap(d, ap(el('dl', 'tot'), kv(tr('Level', '点位'), lvl(t.last) + (t.real ? '' : tr(' · sample', ' · 示例'))), kv(tr('Today', '今日'), (t.day < 0 ? '▼ ' : '▲ ') + pctN(t.day), t.day < 0 ? 'down' : 'up'), kv(tr('Over 30 days', '30 天'), (t.d30 < 0 ? '▼ ' : '▲ ') + upWord(t.d30) + ' ' + pctN(t.d30).slice(1), t.d30 < 0 ? 'down' : 'up'), kv(tr('30-day range', '30 天区间'), lvl(t.lo) + ' – ' + lvl(t.hi))));
+  ap(d, ap(el('dl', 'tot'), kv(tr('Level', '点位'), lvl(t.last) + (t.waiting ? ' · ' + WAITING() : t.real ? '' : tr(' · sample', ' · 示例'))), kv(tr('Today', '今日'), arw(t.day) + pctN(t.day), t.day < 0 ? 'down' : 'up'), kv(tr('Over 30 days', '30 天'), arw(t.d30) + upWord(t.d30) + ' ' + pctN(t.d30).slice(1), t.d30 < 0 ? 'down' : 'up'), kv(tr('30-day range', '30 天区间'), lvl(t.lo) + ' – ' + lvl(t.hi))));
   if (t.coins) { const tb = el('tbody'); t.coins.forEach((k) => { const dd = (k.last / k.prev - 1) * 100; ap(tb, ap(el('tr'), el('td', null, k.s), el('td', null, lvl(k.last) + (k.real ? '' : '*')), el('td', dd < 0 ? 'down' : 'up', (dd < 0 ? '▼ ' : '▲ ') + pctN(dd)), el('td', k.d30 < 0 ? 'down' : 'up', (k.d30 < 0 ? '▼ ' : '▲ ') + pctN(k.d30)))); });
     ap(d, ap(el('table'), ap(el('thead'), ap(el('tr'), el('th', null, tr('Coin', '币种')), el('th', null, tr('Price', '价格')), el('th', null, tr('Day', '当日')), el('th', null, tr('30 days', '30 天')))), tb), el('p', 'meta', tr('* sample price', '* 示例价格'))); }
-  const box = el('div', 'charts'); chartCanvas(box, 200, t.sym + tr(' daily candles, last 30 days, sample', ' 近 30 天日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, t.coins ? t.coins[0].ser : t.ser, { px, title: (t.coins ? 'BTC' : t.sym) + tr(' · 1M · SAMPLE', ' · 1M · 示例') }));
-  chartCanvas(box, 120, tr('Closing line, sample', '收盘线，示例'), (g, w, h) => CH.spark(g, 10, 10, w - 20, h - 20, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true));
+  const box = el('div', 'charts'); if (t.coins || t.ser) chartCanvas(box, 200, t.sym + tr(' daily candles, last 30 days, sample', ' 近 30 天日线，示例'), (g, w, h, px) => CH.candles(g, 10, 8, w - 20, h - 16, t.coins ? t.coins[0].ser : t.ser, { px, title: (t.coins ? 'BTC' : t.sym) + tr(' · 1M · SAMPLE', ' · 1M · 示例') }));
+  if (t.ser) chartCanvas(box, 120, tr('Closing line, sample', '收盘线，示例'), (g, w, h) => CH.spark(g, 10, 10, w - 20, h - 20, t.ser.map((k) => k.c), t.d30 < 0 ? DNC : UPC, 3, true));
   return ap(d, box, el('p', 'hint2', tr('Facts only: what the market did. No forecast and no signal. Charts are made up until the data step.', '只列事实：市场的实际表现。不预测，不给信号。接入数据前图表为虚构。')));
 }
 function strategyNode() {
@@ -1024,7 +1038,7 @@ function offerFlat() {      // R7: a slow device is offered the 2D view, with th
   offer2D = true; const m = $('msg'), b = el('button', 'act', tr('Use the 2D view', '使用 2D 视图')); b.type = 'button'; b.addEventListener('click', () => { m.hidden = true; setFlat(true); });
   m.textContent = tr('This device is drawing slowly. The 2D view has the same figures. ', '此设备绘制较慢。2D 视图的数字相同。'); m.appendChild(b); m.hidden = false;
 }
-function setQuality(i) { quality = i; const pr = Math.min(devicePixelRatio, QUALITY[i]); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); composer.setPixelRatio(pr); settleUntil = performance.now() + 2000; slow = seen = 0; }
+function setQuality(i) { quality = i; const pr = prFor(QUALITY[i]); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); composer.setPixelRatio(pr); settleUntil = performance.now() + 2000; slow = seen = 0; }
 if (PHONE) setQuality(2);
 function kick() { lastInput = performance.now(); wake(); }
 function wake() { if (!raf && !flat && !paused && !document.hidden && sceneReady) raf = requestAnimationFrame(frame); }
@@ -1052,6 +1066,7 @@ function frame(now) {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
 addEventListener('resize', () => {
   const a = aspect(); fpCam.aspect = a; fpCam.updateProjectionMatrix(); Object.assign(camera, { left: -VIEW * a / 2, right: VIEW * a / 2, top: VIEW / 2, bottom: -VIEW / 2 });
+  const pr = prFor(QUALITY[quality]); renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
   applyViewOffset(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight); if (!userMoved && sceneReady) goView(activeView, true); kick();
 });
 

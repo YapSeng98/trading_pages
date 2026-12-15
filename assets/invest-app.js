@@ -136,13 +136,22 @@
     var cssReady = new Promise(function (res) { css.addEventListener('load', res); css.addEventListener('error', res); });
     document.head.appendChild(css);
     var host = h('div', { id: 'office3d' }); document.body.appendChild(host);
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=4'); })]).then(function (r) {
+    // any failure to load or to start the 3D (a missing price, a WebGL error, anything) falls back to the 2D view with a
+    // short note: never a blank page under the 3D top bar
+    var giveUp = function (e, words2) {
+      officeLoading = null; office = null; host.remove(); css.remove(); document.body.classList.remove('o3d');
+      try { console.error('3D office:', e); } catch (x) { /* no console */ }
+      setView('2d', words2);
+    };
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=5'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
-      office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
-        on2D: function (why) { setView('2d', why); },
-        onHoldings: function () { setView('2d'); var f = $('holding-form'); if (f) { f.scrollIntoView({ block: 'start' }); var s = $('f-symbol'); if (s) s.focus({ preventScroll: true }); } } });
+      try {
+        office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
+          on2D: function (why) { setView('2d', why); },
+          onHoldings: function () { setView('2d'); var f = $('holding-form'); if (f) { f.scrollIntoView({ block: 'start' }); var s = $('f-symbol'); if (s) s.focus({ preventScroll: true }); } } });
+      } catch (e) { giveUp(e, 'The 3D office could not start: showing the 2D view. Your figures are all here.'); return; }
       drawPopup();      // the Strategist's glow, now that the 3D is there
-    }, function () { officeLoading = null; host.remove(); css.remove(); setView('2d', 'The 3D office could not load here: showing the 2D view.'); });
+    }, function (e) { giveUp(e, 'The 3D office could not load here: showing the 2D view.'); });
   }
   function hide3d() {
     document.body.classList.remove('o3d');

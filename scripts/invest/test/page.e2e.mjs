@@ -200,15 +200,15 @@ test('P-brief: the Strategist popup in fake mode: the oldest new item first; Mar
   assert.match(await js(`document.getElementById('brief-panel').textContent`), /US 22:30 analysis missed\./);
 });
 
-test('P-cloud: signed out, the page asks for the publishable key, refuses a secret one, offers sign-in only, and calls no one', async () => {
+test('P-cloud: signed out, with the publishable key in the config the page offers sign-in only, and calls no one', async () => {
+  // Since go-live (2026-12-15) assets/invest-config.js holds the project's publishable key (P-build checks it is one, never a
+  // secret), so the page goes straight to sign-in; the key form only shows with an empty config.
   const from = events.length;
   await js(`localStorage.clear()`).catch(() => {});
   await open(390, '');
-  assert.ok(await js(`!!document.getElementById('key-form')`), 'asks for the key first');
-  await js(`(() => { document.getElementById('k-key').value = 'sb_secret_abc123'; [...document.querySelectorAll('#key-form button')][0].click(); })()`);
-  assert.match(await js(`document.querySelector('#key-form .err').textContent`), /^That is a SECRET key/);
-  await js(`(() => { document.getElementById('k-key').value = 'sb_publishable_test_only'; [...document.querySelectorAll('#key-form button')][0].click(); })()`);
-  assert.ok(await until(`!!document.getElementById('signin')`), 'then sign-in');
+  assert.ok(await until(`!!document.getElementById('signin')`), 'sign-in first');
+  assert.equal(await js(`!!document.getElementById('key-form')`), false, 'no key form: the key comes from the config');
+  assert.match(await js(`String((window.INVEST_CLOUD || {}).key || '')`), /^sb_publishable_[A-Za-z0-9_-]+$/, 'the page runs with a publishable key');
   const s = await js(`({ buttons: [...document.querySelectorAll('#signin button')].map((x) => x.textContent), reset: document.querySelector('#signin a').getAttribute('href') })`);
   assert.deepEqual(s, { buttons: ['Sign in'], reset: 'journal.html#cloud' }, 'no sign-up; the password reset is the journal\'s');
   assert.deepEqual(events.slice(from).filter((e) => e.method === 'Network.requestWillBeSent' && !e.params.request.url.startsWith(`http://127.0.0.1:${port}/`)).map((e) => e.params.request.url), [], 'nothing sent to Supabase before sign-in');
@@ -237,7 +237,10 @@ test('P-build: no inline script, a strict CSP, noindex, and no secret or service
     }
     assert.ok(!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(t), f + ': an account id');
   }
-  assert.match(fs.readFileSync(path.join(ROOT, 'assets', 'invest-config.js'), 'utf8'), /key: ""/, 'the key is typed once in the browser, not committed');
+  // since go-live the config holds the publishable key: it must be one (sb_publishable_…), never a secret or a JWT
+  const cfg = fs.readFileSync(path.join(ROOT, 'assets', 'invest-config.js'), 'utf8');
+  assert.match(cfg, /key: "sb_publishable_[A-Za-z0-9_-]+"/, 'the config key is a publishable key');
+  assert.ok(!/sb_secret_|eyJ[A-Za-z0-9_-]{10,}\./.test(cfg), 'no secret key and no JWT in the config');
 });
 
 test('P-copy: after a real sign-in, practice holdings are offered once, with a review; nothing is copied until Copy', async () => {

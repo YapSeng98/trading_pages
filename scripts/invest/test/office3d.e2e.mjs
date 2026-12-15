@@ -236,3 +236,30 @@ test('O-still: ?still=1 stops the idle life on a laptop too (R8)', async () => {
   await sleep(1500);
   assert.equal(await js('window.__io.frames'), f0, 'no frames while idle with ?still=1');
 });
+
+test('O-fallback: a 3D start error falls back to the 2D view with a short note, never a blank page', async () => {
+  // a stand-in fault: every canvas text call throws, which the 3D start uses at once (the 2D page draws no canvas)
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.break3d') === '1') CanvasRenderingContext2D.prototype.fillText = function () { throw new Error('test: 3D start error'); };` });
+  try {
+    await js(`localStorage.clear(); localStorage.setItem('test.break3d', '1')`).catch(() => {});
+    await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}` });
+    assert.ok(await until(`!document.body.classList.contains('o3d') && !document.getElementById('office3d') && !!document.getElementById('blocks')`, 30000), 'the 2D view, not a blank page');
+    assert.equal(await js(`document.getElementById('banner').textContent`), 'The 3D office could not start: showing the 2D view. Your figures are all here.');
+    assert.equal(await js(`getComputedStyle(document.getElementById('app')).display !== 'none'`), true);
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('O-pixels: a 2440-px DPR-2 screen draws about what a 1366 laptop does (the canvas is capped by total pixels)', async () => {
+  await js(`localStorage.clear()`).catch(() => {});
+  await send('Emulation.setDeviceMetricsOverride', { width: 2440, height: 1180, deviceScaleFactor: 2, mobile: false });
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}` });
+  assert.ok(await until(`!!(window.__io && window.__io.renderer && window.__io.frames > 0)`, 30000), '3D started');
+  const px = await js(`(() => { const c = document.querySelector('#office3d canvas'); return [c.width, c.height]; })()`);
+  assert.ok(px[0] * px[1] <= 1366 * 768 * 2.25 * 1.02, 'about a 1366 x 768 laptop at 1.5: ' + px.join(' x '));
+  assert.ok(px[0] >= 2000, 'still sharp enough: ' + px.join(' x '));
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+});
