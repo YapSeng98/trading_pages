@@ -1,0 +1,226 @@
+/* Investment Office 3D, v4: the AI Office's chrome (review/mock/invest-office/office.css) plus v4.css. Loaded only while 3D is on.
+   OPEN uses the theme's neutral cyan (CEO, 2026-12-11): red and green stay for profit and loss. */
+/* Investment Office blockout. The look follows the live AI Office (Agent Office/public/style.css):
+   the same tokens, glass surfaces, top bar, views bar, legend, hint, right panel, chips and hologram card.
+   Differences are deliberate and listed in invest-office-3d-design.md §2: 44px touch targets, 12px text floor. */
+:root{
+  --bg:#07061a;--glass:rgba(20,17,48,.72);--glass-strong:rgba(17,14,42,.9);
+  --line:rgba(167,139,250,.22);--line-strong:rgba(167,139,250,.45);
+  --text:#ecebff;--muted:#a09cc9;--violet:#a78bfa;--violet-strong:#8b5cf6;
+  --working:#34d399;--waiting:#fbbf24;--blocked:#f87171;--done:#60a5fa;--idle:#8b8ba7;
+  --holo:#7dd3fc;--radius:14px;--navh:64px;--panelw:380px;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+button:focus-visible,#gl:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+[hidden]{display:none!important}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0}
+body.card #stage{right:calc(var(--panelw) + 28px)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 75% 70% at 50% 52%,transparent 55%,rgba(3,2,12,.6) 100%)}
+#gl{width:100%;height:100%;display:block;touch-action:none}
+#hot{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#hot button{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none}
+#hot .dot{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:12px;font-size:13px;font-weight:600;background:var(--glass-strong);border:1px solid var(--line-strong);box-shadow:0 0 18px rgba(139,92,246,.35)}
+#hot .dot::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--waiting);box-shadow:0 0 8px var(--waiting);flex:none}
+#hot .floor::before{background:#9fd8ff;box-shadow:0 0 8px #9fd8ff}
+#hot .rect{background:transparent;border:1px solid transparent;border-radius:6px;padding:0;min-width:44px;min-height:44px}
+#hot .rect:hover,#hot .rect:focus-visible{border-color:rgba(125,211,252,.8);background:rgba(56,189,248,.08);box-shadow:0 0 22px rgba(56,189,248,.28)}
+
+/* ---------- glass surfaces ---------- */
+.topbar,.panel,.views,.hint,.legend,.pill,#msg,#cap span{background:var(--glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+.topbar,.panel,.views,.hint,.legend,.pill{position:fixed;z-index:10}
+
+/* ---------- top bar ---------- */
+.topbar{top:14px;left:14px;right:14px;height:62px;border-radius:var(--radius);display:flex;align-items:center;gap:18px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#2a2366,#15123a);border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 18px rgba(139,92,246,.35)}
+.logo span{width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 8px var(--violet)}
+.brand-name{font-weight:800;letter-spacing:.24em;font-size:15px;white-space:nowrap}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.kpis{flex:1;min-width:0;height:36px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:14px 8px;overflow:hidden}
+.kpi{height:36px;display:flex;align-items:center;gap:7px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05)}
+.kpi:hover{border-color:var(--line-strong)}
+.kpi b{font-size:13px;font-weight:750}
+.kpi span{font-size:12px;font-weight:700;letter-spacing:.03em}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex:none}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--waiting);box-shadow:0 0 10px var(--waiting);flex:none}
+.clock{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;padding-left:9px;border-left:1px solid var(--line)}
+.sound-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:12px;font-weight:600}
+.sound-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.sound-btn .wave{display:none}
+.sound-btn.on{color:#a7f3d0;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.12)}
+.sound-btn.on .wave{display:inline}.sound-btn.on .cross{display:none}
+.sound-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- views bar, hint, legend, stats ---------- */
+.views{left:14px;right:92px;bottom:14px;margin:0 auto;width:fit-content;max-width:calc(100vw - 120px);border-radius:12px;padding:5px;display:flex;align-items:center;gap:3px;overflow-x:auto;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.views button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;border:0;background:transparent;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.views button[aria-current="true"],.views button:hover{background:rgba(167,139,250,.16);color:var(--text)}
+.views button[aria-current="true"]{box-shadow:inset 0 0 0 1px rgba(167,139,250,.5)}
+.views b{font:750 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;padding:4px 5px;border-radius:5px;color:#d6ecff;background:rgba(159,216,255,.12);box-shadow:inset 0 0 0 1px rgba(159,216,255,.45)}
+.views button[aria-current="true"] b{background:#9fd8ff;color:#0b1020;box-shadow:none}
+.views .v-sep{flex:none;width:1px;height:18px;margin:0 4px;background:var(--line-strong)}
+.hint{left:14px;bottom:58px;margin:0;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.legend{right:92px;bottom:58px;display:flex;gap:8px;padding:5px 9px;border-radius:10px}
+.legend .bdg{padding:2px 8px 2px 6px}
+.pill{left:14px;bottom:14px;margin:0;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted)}
+#cap{display:none}
+
+/* ---------- status chip: a word and a shape, never colour alone (AI Office .chip, plus the shape) ---------- */
+.bdg{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 7px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.03em;white-space:nowrap;border:1px solid}
+.bdg i{width:10px;height:10px;border-radius:50%;flex:none;border:2px solid currentColor}
+.b-OPEN{color:var(--holo);background:rgba(125,211,252,.12)}.b-OPEN i{background:currentColor}
+.b-LUNCH{color:var(--done);background:rgba(96,165,250,.12)}.b-LUNCH i{background:linear-gradient(90deg,transparent 50%,currentColor 50%)}
+.b-CLOSED{color:var(--idle);background:rgba(139,139,167,.12)}
+.b-DELAYED{color:var(--waiting);background:rgba(251,191,36,.12)}
+.b-DELAYED i{border:0;border-radius:0;width:12px;height:11px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ---------- right panel (a bottom sheet on a phone) ---------- */
+.panel.right{right:14px;top:90px;bottom:100px;width:var(--panelw);border-radius:var(--radius);background:var(--glass-strong);overflow:auto;padding:16px 18px 22px;scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.3) transparent;-webkit-overflow-scrolling:touch}
+.close{position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -8px 0 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:20px;line-height:1;z-index:2}
+h2,h3{margin:0;font-size:17px;font-weight:750;line-height:1.25}
+h3{font-size:15px}
+.zh{display:flex;align-items:center;gap:10px;min-height:40px;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:12.5px;margin:4px 0 12px}
+.hint2{color:var(--muted);font-size:12.5px;margin:12px 0 0}
+.tot{margin:0 0 12px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);padding:2px 13px}
+.tot div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:40px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.tot div:last-child{border-bottom:0}
+.tot dt{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.tot dd{margin:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.up{color:var(--working)}.down{color:var(--blocked)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13.5px}
+th{color:var(--holo);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:0 4px;height:44px;border-bottom:1px solid rgba(255,255,255,.05)}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+td small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.act{width:100%;min-height:44px;margin-top:14px;border-radius:9px;border:1px solid rgba(125,211,252,.6);background:rgba(56,189,248,.16);color:#f1faff;font-weight:700;font-size:13px}
+.act:disabled{border-style:dashed;border-color:var(--line-strong);background:transparent;color:var(--muted);cursor:not-allowed}
+progress{width:100%;height:12px;accent-color:var(--waiting);margin:6px 0}
+.big{font-size:28px;font-weight:750;line-height:1.1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.big span{font-size:13px;font-weight:400;color:var(--muted)}
+
+/* ---------- hover hologram (AI Office holo.js + style.css .holo) ---------- */
+.holo{position:fixed;inset:0;z-index:9;pointer-events:none}
+.holo-card{position:absolute;left:0;top:0;width:min(300px,calc(100vw - 24px));padding:12px 14px 13px;border-radius:4px 14px 4px 14px;color:#dff3ff;font-size:12.5px;line-height:1.38;background:linear-gradient(160deg,rgba(10,30,58,.9),rgba(8,12,36,.92));border:1px solid rgba(125,211,252,.6);box-shadow:0 0 22px rgba(56,189,248,.28),inset 0 0 26px rgba(56,189,248,.1);opacity:0;clip-path:inset(46% 0 46% 0);transition:opacity .16s ease,clip-path .2s ease;overflow:hidden}
+.holo-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(125,211,252,.07) 0 1px,transparent 1px 3px)}
+.holo.on .holo-card{opacity:1;clip-path:inset(0)}
+.holo-beam{position:absolute;left:0;top:0;height:2px;transform-origin:0 50%;opacity:0;transition:opacity .16s ease;background:linear-gradient(90deg,rgba(125,211,252,.95),rgba(125,211,252,.15));box-shadow:0 0 8px rgba(56,189,248,.9)}
+.holo.on .holo-beam{opacity:1}
+.holo-head{display:flex;align-items:center;gap:9px}
+.holo-head i{width:10px;height:10px;border-radius:3px;flex:none}
+.holo-head b{display:block;font-size:13.5px;font-weight:750;color:#f1faff}
+.holo-head small,.holo-sec small{display:block;color:#9cc3dc;font-size:12px}
+.holo-head .bdg{margin-left:auto}
+.holo-sec{margin-top:9px;padding-top:8px;border-top:1px solid rgba(125,211,252,.22)}
+.holo-h{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc;margin-bottom:4px}
+.holo-task{color:#f1faff;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.holo-line{display:flex;justify-content:space-between;gap:10px;color:#dff3ff;font-variant-numeric:tabular-nums}
+.holo.pinned .holo-card{pointer-events:auto}
+.holo-open{margin-top:10px;width:100%;min-height:44px;border-radius:9px;border:1px solid rgba(125,211,252,.6);background:rgba(56,189,248,.16);color:#f1faff;font-weight:700;font-size:13px}
+
+/* ---------- 2D view: the same building as text, top floor first ---------- */
+#flat{position:fixed;inset:90px 0 0 0;overflow:auto;padding:4px 14px 32px;z-index:3}
+#flat section{max-width:1180px;margin:0 auto 18px}
+#flat h2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+#flat h2 b{font:750 12px/1 ui-monospace,"SF Mono",Menlo,monospace;padding:5px 6px;border-radius:5px;background:#9fd8ff;color:#0b1020}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.zc{background:var(--glass-strong);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;min-width:0}
+body.flat #stage,body.flat .views,body.flat #cap,body.flat #bAdd,body.flat #bMode,body.flat #stats,body.flat .hint,body.flat .legend,body.flat .kpis{display:none}
+#msg{position:fixed;left:50%;top:90px;transform:translateX(-50%);margin:0;border-color:var(--line-strong);border-radius:10px;padding:10px 14px;z-index:12;font-size:13px;max-width:92vw}
+
+@media (max-width:1520px){.hint{display:none}}
+@media (max-width:1280px){.brand-sub{display:none}}
+@media (max-width:1100px){.legend{display:none}.kpis .kpi:nth-child(n+4){display:none}}
+@media (max-width:760px){
+  .topbar{gap:8px;padding:0 10px;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px}
+  .kpis,#bAdd,.clock{display:none}
+  .brand{margin-right:auto}
+  .live{gap:6px}
+  .sound-btn{min-width:44px;min-height:44px;justify-content:center}
+  #sndT{display:none}
+  .pill{top:calc(78px + env(safe-area-inset-top));bottom:auto;left:8px;padding:6px 10px}
+  .views{left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;border-radius:0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+  .views button{flex:1;justify-content:center;min-height:52px;padding:0;font-size:13px}
+  .views .l,.views .v-sep{display:none}
+  .views b{font-size:13px;padding:6px 7px}
+  #cap{display:block;position:fixed;left:0;right:0;bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 8px);margin:0;text-align:center;font-size:13px;font-weight:650;z-index:4;pointer-events:none}
+  #cap span{display:inline-block;border-radius:10px;padding:7px 12px}
+  body.card #stage{right:0;bottom:calc(54vh + var(--navh))}
+  body.card #cap{display:none}
+  .panel.right{left:0;right:0;top:auto;width:auto;bottom:calc(var(--navh) + env(safe-area-inset-bottom));height:54vh;border-radius:16px 16px 0 0;padding:12px 14px 20px}
+  #flat{inset:calc(78px + env(safe-area-inset-top)) 0 0 0;padding:4px 10px 24px}
+}
+@media (max-width:420px){
+  .brand>div:last-child{display:none}
+  #liveText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .live-dot{width:10px;height:10px;background:none;border:2px solid var(--waiting)}
+}
+@media (prefers-reduced-motion:reduce){.holo-card,.holo-beam{transition:none}}
+
+.kpi .bdg{font-size:0;padding:0;gap:0;border:0;background:none}
+@media (pointer:coarse){.sound-btn,.views button,.kpi{min-height:44px}.sound-btn{min-width:44px;justify-content:center}}
+
+/* ---------- v4 (review/mock/invest-office/v4/v4.css) ---------- */
+/* v4 additions to ../office.css: the AI Office's robot tags, views-bar marks and hologram lines (Agent Office/public/style.css), text at 12 px or more. */
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;touch-action:none;outline:none}
+.credit{position:fixed;z-index:10;left:14px;bottom:122px;margin:0;font-size:12px;color:var(--muted);text-shadow:0 1px 4px #000;pointer-events:none}
+.hint{bottom:78px}
+.legend{bottom:78px}
+body.flat .credit,body.flat .legend,body.flat .views{display:none}
+.views .dv i{width:9px;height:9px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c);display:inline-block}
+.views button{min-height:44px}
+.views .wk[aria-pressed="true"]{background:rgba(167,139,250,.16);color:var(--text);box-shadow:inset 0 0 0 1px rgba(167,139,250,.5)}
+body.walking .hint,body.walking .legend{display:none}
+/* robot tags (CSS2D), as in the AI Office */
+.tag{pointer-events:auto;cursor:pointer;transform:translateY(-6px);display:flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:rgba(12,10,32,.72);border:1.5px solid rgba(167,139,250,.35);font:600 12px/1.2 Inter,-apple-system,"PingFang SC",sans-serif;color:#efeaff;white-space:nowrap;user-select:none;min-height:24px}
+.tag i{width:9px;height:9px;border-radius:50%;flex:none}
+.tag b{font-weight:750}
+.tag em{font-style:normal;font-size:13px;line-height:1}
+.tag em:empty{display:none}
+.tag.away{border-color:rgba(251,146,60,.55)}
+.tag.working i{animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+body.zoomed-out .tag{padding:3px 8px 3px 7px}
+
+/* hologram card lines (generic sections) */
+.holo-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#cfe8f7}
+.holo-line b{color:#f1faff;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.holo-line.up b{color:#34d399}.holo-line.down b{color:#f87171}
+.holo-head small,.holo-sec small,.holo-h,.holo-status{font-size:12px}
+/* the card: holdings rows are buttons */
+#cardB table button.sym{all:unset;cursor:pointer;font-weight:750;color:#e9e5ff;text-decoration:underline;text-decoration-color:rgba(125,211,252,.5);text-underline-offset:3px;display:inline-block;min-height:44px;line-height:44px}
+#cardB table button.sym:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+.chips{display:flex;gap:6px;margin:8px 0}
+.chips button{min-width:56px;min-height:44px;border-radius:10px;border:1px solid rgba(125,211,252,.35);background:rgba(125,211,252,.08);color:#dff3ff;font-weight:700}
+.chips button[aria-pressed="true"]{background:#9fd8ff;color:#0b1020}
+.chips button:disabled{opacity:.55;cursor:not-allowed}
+.sample{color:#fbbf24;font-weight:750}
+.sig{border:1px solid rgba(125,211,252,.25);border-radius:10px;padding:8px 10px;margin:8px 0;background:rgba(8,12,36,.5)}
+.sig dl{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:12px}
+.sig dt{color:var(--muted)}.sig dd{margin:0;font-variant-numeric:tabular-nums}
+.fps-chip{position:fixed;z-index:20;left:14px;top:84px;padding:6px 10px;border-radius:8px;background:rgba(12,10,32,.8);font:600 12px ui-monospace,Menlo,monospace;color:#9fd8ff}
+@media (max-width:1100px){.credit{display:none}}
+@media (max-width:760px){.views .lab,.views .v-sep,#bWalk{display:none}.views b{font-size:12px}.hint{display:none}.legend{display:none}}
+.views button{min-width:44px;justify-content:center}
+#cardB table button.sym{min-width:44px}
+@media (max-width:760px){body.zoomed-out .tag b{display:none}body.zoomed-out .tag{padding:3px 6px}}
+
+/* ---------- Developer, 2026-12-12: on a phone the card sheet sits exactly on the views bar (its measured height, --navh-real) ---------- */
+@media (max-width:760px){
+  .panel.right{bottom:var(--navh-real, calc(var(--navh) + env(safe-area-inset-bottom)));margin-bottom:0}
+  body.card #stage{bottom:calc(54vh + var(--navh-real, var(--navh)))}
+}
+
+/* ---------- Developer, 2026-12-13: a new brief makes the Strategist robot and the Strategy desk glow (unseen items) ---------- */
+.tag.alert { box-shadow: 0 0 0 2px #22d3ee, 0 0 22px 4px rgba(34, 211, 238, .7); animation: stratPulse 1.6s ease-in-out infinite; }
+body.strat-alert #nav button[data-view="strat"] { box-shadow: 0 0 0 2px #22d3ee, 0 0 16px rgba(34, 211, 238, .8); }
+@keyframes stratPulse { 50% { box-shadow: 0 0 0 2px #22d3ee, 0 0 34px 8px rgba(34, 211, 238, .9); } }
+@media (prefers-reduced-motion: reduce) { .tag.alert { animation: none; } }

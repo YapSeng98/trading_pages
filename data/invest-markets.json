@@ -1,0 +1,86 @@
+{
+  "_about": "Investment Office (invest.html and scripts/invest/sync.js). Market hours, holidays, sources and the owner's working defaults. Public: never put a holding, symbol list, key or account id in this file. Hours and holidays from the Investment Analyst (review/invest-office-data.md §2, checked 2026-12-10); add each year's holidays every December, and Bursa's moon-sighting days when Bursa announces them.",
+  "version": 1,
+  "_aboutSignals": "The Strategist's settings per market (review/invest-strategist-rules.md §2). holdingType: cash (physical gold or a gold account, spot crypto, stocks without margin) or financed (CFD, margin, perpetual futures). Gold and FX are financed (traded leveraged); gold gets trend facts only, never a signal. Only the 7 tested coins bought spot can give a Signal (review/invest-alerts.md §5). shorts: false on every market (shorts showed no edge); true only if the owner overrides, and only gold and crypto can short.",
+  "defaults": {
+    "_about": "The owner's step 1 choices (WAITING invest-office-kickoff, recommended answers used until the owner confirms). Change them here only.",
+    "approxCurrency": "SGD",
+    "approxOnlyAcrossMarkets": true,
+    "pnl": "paper",
+    "feesInAvgCost": true,
+    "dividends": "gross",
+    "sgPrices": "end of day",
+    "goldSource": "SRC_GOLD",
+    "access": "owner only",
+    "page": "invest.html"
+  },
+  "markets": {
+    "US": {
+      "name": "US", "kind": "exchange", "tz": "America/New_York", "currency": "USD",
+      "sessions": [["09:30", "16:00"]],
+      "half": { "2026-12-24": [["09:30", "13:00"]], "2027-11-26": [["09:30", "13:00"]] },
+      "closed": { "2026-12-25": "Christmas", "2027-01-01": "New Year's Day", "2027-01-18": "Martin Luther King Jr. Day" },
+      "source": "SRC_US", "noTradeCheckMin": 60,
+      "holdingType": "cash", "shorts": false
+    },
+    "SG": {
+      "name": "Singapore", "kind": "exchange", "tz": "Asia/Singapore", "currency": "SGD",
+      "sessions": [["09:00", "12:00"], ["13:00", "17:16"]],
+      "half": { "2026-12-24": [["09:00", "12:16"]], "2026-12-31": [["09:00", "12:16"]] },
+      "closed": { "2026-12-25": "Christmas Day", "2027-01-01": "New Year's Day", "2027-02-08": "Chinese New Year (Monday)" },
+      "source": "SRC_SG",
+      "holdingType": "cash", "shorts": false
+    },
+    "MY": {
+      "name": "Malaysia", "kind": "exchange", "tz": "Asia/Kuala_Lumpur", "currency": "MYR",
+      "sessions": [["09:00", "12:30"], ["14:30", "17:00"]],
+      "half": {},
+      "closed": { "2026-12-25": "Christmas Day" },
+      "source": "SRC_MY",
+      "holdingType": "cash", "shorts": false
+    },
+    "CRYPTO": { "name": "Crypto", "kind": "always", "currency": "USD", "source": "SRC_CRYPTO", "dayNote": "day change since 00:00 UTC (08:00 SGT)", "holdingType": "cash", "shorts": false },
+    "GOLD": {
+      "name": "XAUUSD", "kind": "weekly", "tz": "America/New_York", "currency": "USD",
+      "open": ["Sun", "18:00"], "close": ["Fri", "17:00"], "dailyBreak": ["17:00", "18:00"], "dayRoll": "17:00",
+      "source": "SRC_GOLD", "dayNote": "day from 17:00 New York",
+      "holdingType": "financed", "shorts": false
+    },
+    "FX": {
+      "name": "Forex", "kind": "weekly", "tz": "America/New_York", "currency": null,
+      "open": ["Sun", "17:00"], "close": ["Fri", "17:00"], "dayRoll": "17:00",
+      "source": "SRC_FX", "dayNote": "reference rates, not dealing quotes",
+      "holdingType": "financed", "shorts": false
+    }
+  },
+  "benchmarks": {
+    "_about": "Each market's benchmark for the Strategist brief (rules §0). Prices and daily bars come from the market's source; quote codes for KLCI await the Analyst (pipeline §7).",
+    "US": [{ "symbol": "SPY", "name": "S&P 500 (SPY)" }],
+    "SG": [{ "symbol": "ES3", "name": "STI (ES3)" }],
+    "MY": [{ "symbol": "KLCI", "name": "FBM KLCI", "quote_code": null }],
+    "GOLD": [{ "symbol": "XAU", "name": "XAUUSD" }],
+    "CRYPTO": [{ "symbol": "BTC", "name": "Bitcoin" }, { "symbol": "ETH", "name": "Ether" }]
+  },
+  "sessions": {
+    "_about": "FX session windows for the 3D office's rings, strip and map pins (spec invest-office-3d-design.md §14; Analyst's data §2). A convention, not exchange rules. All three are off from Friday 17:00 to Sunday 17:00 New York (the FX week).",
+    "list": [
+      { "id": "asia", "name": ["Asia", "亚洲"], "tz": "Asia/Tokyo", "open": "09:00", "close": "18:00", "pin": { "lat": 35.7, "lon": 139.7 } },
+      { "id": "london", "name": ["London", "伦敦"], "tz": "Europe/London", "open": "08:00", "close": "17:00", "pin": { "lat": 51.5, "lon": -0.1 } },
+      { "id": "newyork", "name": ["New York", "纽约"], "tz": "America/New_York", "open": "08:00", "close": "17:00", "pin": { "lat": 40.7, "lon": -74 } }
+    ]
+  },
+  "sources": {
+    "_about": "One entry per source. The code format turns a holding's symbol or exchange code into the source's code. Limits are the free plans' (Analyst §1); the job uses at most 90% of each. Times are SGT.",
+    "SRC_US":     { "name": "Finnhub", "kind": "finnhub", "key": "INV_SRC_FINNHUB_KEY", "format": "{symbol}", "delayMin": 15, "perMinute": 60, "every": "run", "whileOpen": true },
+    "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 20, "perDay": 20, "budget": "EODHD", "slots": ["12:35", "17:10"], "maxTickers": 8 },
+    "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "maxTickers": 4, "tradingDaysOnly": true },
+    "SRC_CRYPTO": { "name": "Coinbase", "kind": "coinbase", "format": "{symbol}-{currency}", "delayMin": 0, "every": "run" },
+    "SRC_GOLD":   { "name": "EODHD (spot gold)", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["08:30", "20:30"], "priceUnit": "oz" },
+    "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 }
+  },
+  "job": {
+    "timeoutMs": 10000, "retries": 1, "backoffBaseMin": 5, "backoffMaxMin": 120, "budgetShare": 0.9,
+    "stoppedAfterMinOpen": 60, "stoppedAfterMinClosed": 360,
+    "suspectRatios": ["0.5", "0.333333", "0.666667"], "suspectTolerance": "0.03"
+  }
+}

@@ -1,0 +1,80 @@
+# Investment Office prices (design: .claude/team/review/invest-office-design.md §2).
+# Fetches delayed prices for the owner's holdings into Supabase (inv_prices), keeps each source's status and budget
+# (inv_sync_status) and takes the daily snapshots (inv_snapshots), using the page's own figure module.
+#
+# OFF until the owner turns it on: every job needs the repository variable INV_ENABLED = true (Settings -> Secrets and
+# variables -> Actions -> Variables). Committing this file does not start anything.
+# Go-live (owner, design §5 step 3): the variable, the secrets below, and the environments inv-fast (wait timer 5 min)
+# and inv-slow (15 min) that pace the chain.
+#
+# Secrets: INV_DB_URL (the inv_price_writer login), INV_DB_CA (Supabase's CA certificate, PEM; required: TLS is always
+# verified), INV_SRC_FINNHUB_KEY, INV_SRC_EODHD_KEY, INV_SRC_MARKETSTACK_KEY.
+# The repository is public, so its run logs are too: the job logs counts only, never a symbol, quantity, id or URL.
+#
+# How it is started: GitHub's timer reaches this repository hours late, so each run starts the next one
+# (scripts/invest/next.sh), which waits in inv-fast or inv-slow first. The */30 timer below is only the backstop.
+# Its own concurrency group; it never commits, so it never races the market and quotes jobs' pushes.
+name: Investment Office prices
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: "Set by the job itself (scripts/invest/next.sh): fast or slow, the environment to wait in first."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: write      # the last step starts the next run
+
+jobs:
+  wait-fast:
+    if: vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.chain == 'fast'
+    runs-on: ubuntu-latest
+    environment: inv-fast
+    steps:
+      - run: echo "The wait is over."
+
+  wait-slow:
+    if: vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.chain == 'slow'
+    runs-on: ubuntu-latest
+    environment: inv-slow
+    steps:
+      - run: echo "The wait is over."
+
+  sync:
+    needs: [wait-fast, wait-slow]
+    if: >-
+      ${{ !cancelled() && vars.INV_ENABLED == 'true'
+          && (needs.wait-fast.result == 'success' || needs.wait-fast.result == 'skipped')
+          && (needs.wait-slow.result == 'success' || needs.wait-slow.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: invest-prices
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: 20
+      - name: Install the job's one package (pinned, no install scripts)
+        working-directory: scripts/invest
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fetch prices, write them, take the snapshots that are due
+        env:
+          INV_DB_URL: ${{ secrets.INV_DB_URL }}
+          INV_DB_CA: ${{ secrets.INV_DB_CA }}
+          INV_SRC_FINNHUB_KEY: ${{ secrets.INV_SRC_FINNHUB_KEY }}
+          INV_SRC_EODHD_KEY: ${{ secrets.INV_SRC_EODHD_KEY }}
+          INV_SRC_MARKETSTACK_KEY: ${{ secrets.INV_SRC_MARKETSTACK_KEY }}
+        run: node scripts/invest/sync.js
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/invest/next.sh

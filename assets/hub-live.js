@@ -283,14 +283,14 @@
       var lo = y.avgR * n - 1.96 * y.sd * Math.sqrt(n), hi = y.avgR * n + 1.96 * y.sd * Math.sqrt(n);
       var lv = ddNow >= y.maxDD ? "stop" : !n ? "wait" : tot < lo ? "low" : "ok";
       var word = (EN ? { stop: "stop", wait: "waiting for the first trade", low: "low", ok: "normal" } : { stop: "停用", wait: "等第一笔结束", low: "偏低", ok: "正常" })[lv];
-      var txt = EN ? (lv === "stop" ? " The record has fallen " + ddNow.toFixed(1) + "R from its peak, deeper than the replay's worst (" + y.maxDD + "R): stop trading this rule with real money."
-        : lv === "wait" ? " The comparison with the replay starts after the first trade. Stop line: a " + y.maxDD + "R fall from the peak."
+      var txt = EN ? (lv === "stop" ? " The record has fallen " + ddNow.toFixed(1) + "R from its peak, deeper than the replay's worst (" + (+y.maxDD.toFixed(1)) + "R): stop trading this rule with real money."
+        : lv === "wait" ? " The comparison with the replay starts after the first trade. Stop line: a " + (+y.maxDD.toFixed(1)) + "R fall from the peak."
         : lv === "low" ? " Below the replay's normal range after " + n + " trades (" + sgn(lo, 1) + " to " + sgn(hi, 1) + "R): halve the size and keep watching."
-        : " After " + n + " trades the replay is usually between " + sgn(lo, 1) + " and " + sgn(hi, 1) + "R. " + ddNow.toFixed(1) + "R below the peak; stop line " + y.maxDD + "R.")
-        : (lv === "stop" ? "纸面记录从高点回落 " + ddNow.toFixed(1) + "R，超过回放最深回撤 " + y.maxDD + "R：先停止用真钱做这个规则。"
-        : lv === "wait" ? "第一笔结束后开始和回放对照。停用线：从高点回落 " + y.maxDD + "R。"
+        : " After " + n + " trades the replay is usually between " + sgn(lo, 1) + " and " + sgn(hi, 1) + "R. " + ddNow.toFixed(1) + "R below the peak; stop line " + (+y.maxDD.toFixed(1)) + "R.")
+        : (lv === "stop" ? "纸面记录从高点回落 " + ddNow.toFixed(1) + "R，超过回放最深回撤 " + (+y.maxDD.toFixed(1)) + "R：先停止用真钱做这个规则。"
+        : lv === "wait" ? "第一笔结束后开始和回放对照。停用线：从高点回落 " + (+y.maxDD.toFixed(1)) + "R。"
         : lv === "low" ? "低于回放里 " + n + " 笔后的正常范围（" + sgn(lo, 1) + " 到 " + sgn(hi, 1) + "R）：先把手数减半，继续观察。"
-        : "回放里 " + n + " 笔后通常在 " + sgn(lo, 1) + " 到 " + sgn(hi, 1) + "R 之间。从高点回落 " + ddNow.toFixed(1) + "R，停用线 " + y.maxDD + "R。");
+        : "回放里 " + n + " 笔后通常在 " + sgn(lo, 1) + " 到 " + sgn(hi, 1) + "R 之间。从高点回落 " + ddNow.toFixed(1) + "R，停用线 " + (+y.maxDD.toFixed(1)) + "R。");
       hc.className = "rec-hc " + lv; while (hc.firstChild) hc.removeChild(hc.firstChild);
       hc.appendChild(el("b", null, tr("健康检查：", "Health check: ") + word + tr("。", ". "))); hc.appendChild(document.createTextNode(txt));
     }

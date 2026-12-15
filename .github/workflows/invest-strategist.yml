@@ -1,0 +1,45 @@
+# Investment Office: the free, code-only Strategist brief (no AI, no spending). Rules: .claude/team/review/invest-strategist-rules.md;
+# pipeline: invest-strategist-pipeline.md. Writes inv_briefs (005) from the daily bars (006) at each market open.
+# OFF until the owner turns it on: needs the repository variables INV_ENABLED = true and INV_STRAT_ENABLED = true.
+# Started by the price chain (scripts/invest/next.sh) within 90 minutes of an open; the timers below are only backstops.
+# Secrets: INV_BRIEF_DB_URL (the inv_brief_writer login), INV_DB_CA. The repository is public: logs show counts only.
+name: Investment Office brief
+
+on:
+  schedule:
+    - cron: "10 1 * * *"     # 09:10 SGT: Asia open (weekdays), weekend crypto (Sat, Sun)
+    - cron: "40 14 * * 1-5"  # 22:40 SGT: US open (winter)
+    - cron: "40 13 * * 1-5"  # 21:40 SGT: US open (US summer time)
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Force a run: asia_open, us_open or weekend (empty = whatever is due now)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  brief:
+    if: vars.INV_ENABLED == 'true' && vars.INV_STRAT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:
+      group: invest-strategist
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: 20
+      - working-directory: scripts/invest
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Write the brief that is due (one per market and run; a second start writes nothing)
+        env:
+          INV_BRIEF_DB_URL: ${{ secrets.INV_BRIEF_DB_URL }}
+          INV_DB_CA: ${{ secrets.INV_DB_CA }}
+          INV_RUN: ${{ inputs.run }}      # passed as data, never pasted into the shell; checked against RUNS in strategist-core.js
+        run: node scripts/invest/strategist.js

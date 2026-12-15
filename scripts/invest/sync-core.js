@@ -1,0 +1,446 @@
+'use strict';
+// Investment Office price job: one run (design §2). sync.js connects and calls run(); the tests call it with PGlite
+// and a fake fetch. The repository is public and its Actions logs are world-readable, so this file logs COUNTS ONLY:
+// never a symbol, exchange code, quantity, account id, URL or key, and inv_sync_status.last_error holds a short
+// category ("HTTP 429", "timeout"), never an error's own text.
+//
+// One run: read the owner's holdings -> for each source that is due (its market's hours, its slots, its budget and
+// back-off) fetch the quotes -> check each one -> write them in one transaction (an older quote never replaces a
+// newer one) -> update each source's status and the "_job" heartbeat -> take the daily snapshots that are due, with
+// the page's own figure module (assets/invest-figures.js).
+const F = require('../../assets/invest-figures.js');
+
+const SGT = 'Asia/Singapore';
+const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+
+// ---------------------------------------------------------------- small helpers
+function sgtWall(ms) {
+  const p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: SGT, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(ms)).forEach((x) => { p[x.type] = x.value; });
+  return { date: `${p.year}-${p.month}-${p.day}`, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+}
+const hm = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const sgtSlotMs = (date, slot) => Date.parse(`${date}T${slot}:00+08:00`);
+const iso = (ms) => new Date(ms).toISOString();
+// The short category stored as last_error and logged: never the error's own text (it can hold a URL or a code).
+function category(e) {
+  if (!e) return 'error';
+  if (e.http) return e.http >= 500 ? 'HTTP 5xx' : `HTTP ${e.http}`;
+  if (e.name === 'AbortError' || e.timeout) return 'timeout';
+  if (e.kind) return e.kind;
+  return 'network';
+}
+class SourceError extends Error { constructor(kind, http) { super(kind); this.kind = kind; this.http = http || 0; } }
+
+// ---------------------------------------------------------------- HTTP with a timeout and one retry
+async function getJson(fetchFn, url, job) {
+  let last;
+  for (let attempt = 0; attempt <= (job.retries ?? 1); attempt++) {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), job.timeoutMs || 10000);
+    try {
+      const r = await fetchFn(url, { signal: ac.signal, headers: { accept: 'application/json' } });
+      if (!r.ok) {
+        const err = new SourceError(r.status >= 500 ? 'HTTP 5xx' : `HTTP ${r.status}`, r.status);
+        if (r.status >= 500 && attempt < (job.retries ?? 1)) { last = err; continue; }
+        throw err;
+      }
+      try { return await r.json(); } catch { throw new SourceError('bad data'); }
+    } catch (e) {
+      if (e instanceof SourceError) throw e;
+      last = e.name === 'AbortError' ? new SourceError('timeout') : new SourceError('network');
+      if (attempt >= (job.retries ?? 1)) throw last;
+    } finally { clearTimeout(timer); }
+  }
+  throw last || new SourceError('network');
+}
+
+// ---------------------------------------------------------------- what each source is asked for
+function codeFor(src, h) {
+  return src.format.replace('{symbol}', h.symbol).replace('{code}', h.quote_code || h.symbol).replace('{currency}', h.currency);
+}
+// The quote requests a source needs: one per distinct code; each lists the (market, symbol) rows it prices.
+function requestsFor(sourceId, src, cal, holdings, approxCurrency) {
+  const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === sourceId);
+  const byCode = new Map();
+  const add = (code, row) => { if (!byCode.has(code)) byCode.set(code, { code, rows: [] }); const e = byCode.get(code); if (!e.rows.some((x) => x.symbol === row.symbol)) e.rows.push(row); };
+  for (const h of holdings) if (h.market === market) add(h.quote_code && src.kind === 'frankfurter' ? h.quote_code : codeFor(src, h), { market, symbol: h.symbol, currency: h.currency, unit: h.unit });
+  // each market's benchmarks for the Strategist brief (data/invest-markets.json); a benchmark with no known code waits
+  for (const b of ((cal.benchmarks || {})[market] || [])) {
+    if (market === 'MY' && !b.quote_code) continue;
+    const cur = (cal.markets[market] || {}).currency || 'USD', h = { symbol: b.symbol, quote_code: b.quote_code || null, currency: cur, unit: market === 'GOLD' ? 'oz' : 'unit' };
+    add(codeFor(src, h), { market, symbol: b.symbol, currency: cur, unit: h.unit });
+  }
+  // The approximate S$ total needs a rate for each other currency held (USDSGD, MYRSGD): FX rows, never holdings.
+  if (src.kind === 'frankfurter' && approxCurrency) {
+    const ccys = new Set(holdings.map((h) => h.currency).filter((c) => c && c !== approxCurrency && /^[A-Z]{3}$/.test(c)));
+    for (const c of ccys) add(c + approxCurrency, { market: 'FX', symbol: c + approxCurrency, currency: approxCurrency, unit: 'unit' });
+  }
+  const list = [...byCode.values()];
+  return src.maxTickers ? list.slice(0, src.maxTickers) : list;
+}
+
+// ---------------------------------------------------------------- the sources (each returns quotes; throws SourceError)
+// A quote: { code, price, prev_close, as_of (ms), currency }. Numbers stay text where the source gives text.
+const num = (v) => (v == null || v === '' || v === 'NA' || !isFinite(Number(v)) ? null : String(v));
+const SOURCES = {
+  async finnhub(reqs, key, ctx) {
+    const out = [];
+    for (const r of reqs) {
+      const j = await getJson(ctx.fetch, `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(r.code)}&token=${encodeURIComponent(key)}`, ctx.job);
+      ctx.calls++;
+      if (!j || !Number(j.c) || !Number(j.t)) { ctx.noData++; continue; }
+      out.push({ code: r.code, price: num(j.c), prev_close: num(j.pc), as_of: Number(j.t) * 1000, currency: 'USD', day: { o: j.o, h: j.h, l: j.l, c: j.c, v: null } });
+    }
+    return out;
+  },
+  async eodhd(reqs, key, ctx, src, market) {
+    if (!reqs.length) return [];
+    const [first, ...rest] = reqs.map((r) => r.code);
+    const url = `https://eodhd.com/api/real-time/${encodeURIComponent(first)}?api_token=${encodeURIComponent(key)}&fmt=json` + (rest.length ? `&s=${rest.map(encodeURIComponent).join(',')}` : '');
+    const j = await getJson(ctx.fetch, url, ctx.job);
+    ctx.calls += reqs.length;                                  // each ticker counts as one call (EODHD)
+    const rows = Array.isArray(j) ? j : [j];
+    const cur = market === 'MY' ? 'MYR' : 'USD';
+    return rows.filter((x) => x && num(x.close) && Number(x.timestamp)).map((x) => ({ code: String(x.code), price: num(x.close), prev_close: num(x.previousClose), as_of: Number(x.timestamp) * 1000, currency: cur,
+      day: market === 'MY' ? { o: x.open, h: x.high, l: x.low, c: x.close, v: x.volume } : null }));   // gold's day rolls at 17:00 New York: its bars come from the back-fill
+  },
+  async marketstack(reqs, key, ctx) {
+    const out = [];
+    for (const r of reqs) {
+      const j = await getJson(ctx.fetch, `https://api.marketstack.com/v1/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(r.code)}&limit=2`, ctx.job);
+      ctx.calls++;
+      const bars = (j && Array.isArray(j.data) ? j.data : []).filter((b) => num(b.close) && b.date).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+      if (!bars.length) { ctx.noData++; continue; }
+      // The bar's own currency where the source states it; else the exchange's (confirm with the key: design Open).
+      out.push({ code: r.code, price: num(bars[0].close), prev_close: bars[1] ? num(bars[1].close) : null, as_of: Date.parse(bars[0].date), currency: bars[0].price_currency || bars[0].currency || 'SGD',
+        bars: bars.map((b) => ({ d: String(b.date).slice(0, 10), o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume })) });
+    }
+    return out;
+  },
+  async coinbase(reqs, key, ctx) {
+    const out = [];
+    for (const r of reqs) {
+      const base = `https://api.exchange.coinbase.com/products/${encodeURIComponent(r.code)}`;
+      const t = await getJson(ctx.fetch, `${base}/ticker`, ctx.job);
+      const c = await getJson(ctx.fetch, `${base}/candles?granularity=86400`, ctx.job);
+      ctx.calls += 2;
+      if (!t || !num(t.price) || !t.time) { ctx.noData++; continue; }
+      // Day change since 00:00 UTC: today's daily candle opens at the previous day's close.
+      const today = Date.parse(new Date(ctx.now).toISOString().slice(0, 10) + 'T00:00:00Z') / 1000;
+      const candle = Array.isArray(c) ? c.find((x) => Array.isArray(x) && Number(x[0]) === today) : null;
+      out.push({ code: r.code, price: num(t.price), prev_close: candle ? num(candle[3]) : null, as_of: Date.parse(t.time), currency: r.code.split('-')[1] || 'USD',
+        bars: (Array.isArray(c) ? c : []).filter((x) => Array.isArray(x) && Number(x[0]) < today).slice(0, 3).map((x) => ({ d: new Date(Number(x[0]) * 1000).toISOString().slice(0, 10), o: x[3], h: x[2], l: x[1], c: x[4], v: x[5] })) });
+    }
+    return out;
+  },
+  async frankfurter(reqs, key, ctx) {
+    const out = [];
+    const start = new Date(ctx.now - 10 * DAY).toISOString().slice(0, 10);
+    for (const r of reqs) {
+      const pair = /^([A-Z]{3})([A-Z]{3})$/.exec(r.code);
+      if (!pair) { ctx.noData++; continue; }
+      const j = await getJson(ctx.fetch, `https://api.frankfurter.dev/v1/${start}..?base=${pair[1]}&symbols=${pair[2]}`, ctx.job);
+      ctx.calls++;
+      const days = Object.keys((j && j.rates) || {}).sort();
+      const last = days[days.length - 1], prev = days[days.length - 2];
+      if (!last || !num(j.rates[last][pair[2]])) { ctx.noData++; continue; }
+      // Reference rates are set around 16:00 CET; a rate for today fetched earlier than that is stamped with the fetch time.
+      out.push({ code: r.code, price: num(j.rates[last][pair[2]]), prev_close: prev ? num(j.rates[prev][pair[2]]) : null, as_of: Math.min(Date.parse(`${last}T15:00:00Z`), ctx.now), currency: pair[2] });
+    }
+    return out;
+  },
+};
+
+// ---------------------------------------------------------------- is a source due this run?
+function due(sourceId, src, cal, status, now) {
+  const st = status.get(sourceId) || {};
+  if (st.backoff_until && Date.parse(st.backoff_until) > now) return 'backing off';
+  const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === sourceId);
+  const ms = market ? F.marketState(cal, market, now) : { state: 'OPEN' };
+  const lastOk = st.last_ok_at ? Date.parse(st.last_ok_at) : 0;
+  if (src.slots) {
+    const w = sgtWall(now);
+    if (src.tradingDaysOnly || cal.markets[market].kind === 'exchange') {
+      const today = F.marketState(cal, market, sgtSlotMs(w.date, '12:00'));
+      if (today.why === 'holiday' || today.why === 'weekend') return 'not a trading day';
+    }
+    const passed = src.slots.filter((s) => hm(s) <= w.min).map((s) => sgtSlotMs(w.date, s));
+    if (!passed.length || lastOk >= Math.max(...passed)) return 'not due';
+    return '';
+  }
+  if (src.everyHours) return now - lastOk >= src.everyHours * HOUR ? '' : 'not due';
+  if (src.whileOpen) {
+    if (ms.state === 'OPEN') return '';
+    // After the close, until one run has fetched the closing price (its delay + 5 min after the close).
+    if (ms.why === 'after the close') {
+      const closeMin = Math.max(...((cal.markets[market].half || {})[ms.session] || cal.markets[market].sessions).map((s) => hm(s[1])));
+      const close = closeTimeMs(cal, market, ms.session, closeMin);
+      return close && lastOk < close + ((src.delayMin || 0) + 5) * MIN ? '' : 'not due';
+    }
+    return 'market closed';
+  }
+  return '';
+}
+function closeTimeMs(cal, market, date, closeMin) {
+  // the close, as an instant: search the day's minutes in the market's zone (DST-safe)
+  const tz = cal.markets[market].tz;
+  for (let off = -14; off <= 14; off++) {
+    const t = Date.parse(`${date}T00:00:00Z`) + closeMin * MIN - off * HOUR;
+    const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t)).forEach((x) => { p[x.type] = x.value; });
+    if (`${p.year}-${p.month}-${p.day}` === date && (Number(p.hour) % 24) * 60 + Number(p.minute) === closeMin) return t;
+  }
+  return 0;
+}
+
+// Budgets: at most `budgetShare` (90%) of each free limit, counted per UTC day and month in inv_sync_status.
+function budgetLeft(budgetId, src, status, now, share) {
+  const st = status.get(budgetId) || {};
+  const day = iso(now).slice(0, 10), month = day.slice(0, 7) + '-01';
+  const usedDay = st.calls_day && String(st.calls_day).slice(0, 10) === day ? st.calls_count : 0;
+  const usedMonth = st.month_start && String(st.month_start).slice(0, 10) === month ? st.month_count : 0;
+  let left = Infinity;
+  if (src.perDay) left = Math.min(left, Math.floor(src.perDay * share) - usedDay);
+  if (src.perMonth) left = Math.min(left, Math.floor(src.perMonth * share) - usedMonth);
+  if (src.perMinute) left = Math.min(left, Math.floor(src.perMinute * share));
+  return { left, day, month, usedDay, usedMonth };
+}
+
+// ---------------------------------------------------------------- checks on a quote
+function check(q, row, prevStored, now, job) {
+  if (!q.price || Number(q.price) <= 0) return { bad: 'bad data' };
+  if (q.prev_close != null && Number(q.prev_close) <= 0) q.prev_close = null;
+  if (!isFinite(q.as_of) || q.as_of > now + 5 * MIN) return { bad: 'bad time' };
+  // The expected currency: the holding's for a stock, the pair's second currency for FX.
+  if (row.market !== 'SG' && q.currency !== row.currency) return { bad: 'currency' };
+  // A drop to about 1/2, 1/3 or 2/3 of the last stored price: kept, but marked suspect (a split or a bad quote).
+  let status = 'ok';
+  if (prevStored && Number(prevStored.price) > 0) {
+    const r = Number(q.price) / Number(prevStored.price), tol = Number(job.suspectTolerance || 0.03);
+    if ((job.suspectRatios || []).some((x) => Math.abs(r - Number(x)) <= tol)) status = 'suspect';
+  }
+  return { status };
+}
+
+// ---------------------------------------------------------------- daily bars (006) from the calls already made
+// Completed bars only: Marketstack's end-of-day bars and Coinbase's daily candles as given; a stock's day (Finnhub, EODHD)
+// once its session has closed. A bar the database would refuse (outside its own range, not positive) is skipped.
+function barsOf(q, row, cal, now) {
+  if (q.bars) return q.bars;
+  if (!q.day) return [];
+  const s = F.marketState(cal, row.market, now);
+  return s.state === 'CLOSED' && s.why === 'after the close' ? [{ d: s.session, ...q.day }] : [];
+}
+function goodBar(b) {
+  const v = [b.open, b.high, b.low, b.close].map(Number);
+  return v.every((x) => isFinite(x) && x > 0) && v[2] <= Math.min(v[0], v[3]) && v[1] >= Math.max(v[0], v[3]) && (b.volume == null || Number(b.volume) >= 0) && /^\d{4}-\d\d-\d\d$/.test(b.bar_date);
+}
+
+// ---------------------------------------------------------------- the database (pg or PGlite: query(text, params) -> { rows })
+const SQL = {
+  owner: 'select user_id from public.inv_owner limit 1',
+  holdings: `select user_id, market, symbol, quote_code, shares::text as shares, unit, avg_cost::text as avg_cost, currency, account
+             from public.inv_holdings order by market, symbol, account`,
+  prices: `select market, symbol, price::text as price, prev_close::text as prev_close, currency, unit, as_of, source, delayed_by, status from public.inv_prices`,
+  status: `select source, last_ok_at, last_error_at, last_error, fail_count, backoff_until, calls_day::text as calls_day, calls_count,
+            month_start::text as month_start, month_count from public.inv_sync_status`,
+  upsertPrices: `insert into public.inv_prices (market, symbol, price, prev_close, currency, unit, as_of, fetched_at, source, delayed_by, status)
+    select x.market, x.symbol, x.price, x.prev_close, x.currency, x.unit, x.as_of, x.fetched_at, x.source, x.delayed_by, x.status
+    from jsonb_to_recordset($1::jsonb) as x(market text, symbol text, price numeric, prev_close numeric, currency text, unit text,
+      as_of timestamptz, fetched_at timestamptz, source text, delayed_by integer, status text)
+    on conflict (market, symbol) do update set price = excluded.price, prev_close = excluded.prev_close, currency = excluded.currency,
+      unit = excluded.unit, as_of = excluded.as_of, fetched_at = excluded.fetched_at, source = excluded.source,
+      delayed_by = excluded.delayed_by, status = excluded.status
+    where public.inv_prices.as_of <= excluded.as_of`,
+  upsertStatus: `insert into public.inv_sync_status (source, last_ok_at, last_error_at, last_error, fail_count, backoff_until, calls_day, calls_count, month_start, month_count, updated_at)
+    select x.source, x.last_ok_at, x.last_error_at, x.last_error, x.fail_count, x.backoff_until, x.calls_day, x.calls_count, x.month_start, x.month_count, x.updated_at
+    from jsonb_to_recordset($1::jsonb) as x(source text, last_ok_at timestamptz, last_error_at timestamptz, last_error text, fail_count integer,
+      backoff_until timestamptz, calls_day date, calls_count integer, month_start date, month_count integer, updated_at timestamptz)
+    on conflict (source) do update set last_ok_at = excluded.last_ok_at, last_error_at = excluded.last_error_at, last_error = excluded.last_error,
+      fail_count = excluded.fail_count, backoff_until = excluded.backoff_until, calls_day = excluded.calls_day, calls_count = excluded.calls_count,
+      month_start = excluded.month_start, month_count = excluded.month_count, updated_at = excluded.updated_at`,
+  upsertBars: `insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, volume, currency, unit, source, fetched_at)
+    select x.market, x.symbol, x.bar_date, x.open, x.high, x.low, x.close, x.volume, x.currency, x.unit, x.source, x.fetched_at
+    from jsonb_to_recordset($1::jsonb) as x(market text, symbol text, bar_date date, open numeric, high numeric, low numeric, close numeric, volume numeric,
+      currency text, unit text, source text, fetched_at timestamptz)
+    on conflict (market, symbol, bar_date) do update set open = excluded.open, high = excluded.high, low = excluded.low, close = excluded.close,
+      volume = excluded.volume, currency = excluded.currency, unit = excluded.unit, source = excluded.source, fetched_at = excluded.fetched_at`,
+  snapshotsDone: 'select snap_date::text as snap_date, market, currency from public.inv_snapshots where snap_date >= $1::date',
+  insertSnapshots: `insert into public.inv_snapshots (user_id, snap_date, market, currency, value_minor, cost_minor, pnl_minor, prev_value_minor,
+      day_change_minor, day_return, minor_digits, holdings_count, left_out_count, stale_count, lines, figures_version)
+    select x.user_id, x.snap_date, x.market, x.currency, x.value_minor, x.cost_minor, x.pnl_minor, x.prev_value_minor, x.day_change_minor,
+      x.day_return, 2, x.holdings_count, x.left_out_count, x.stale_count, x.lines, x.figures_version
+    from jsonb_to_recordset($1::jsonb) as x(user_id uuid, snap_date date, market text, currency text, value_minor bigint, cost_minor bigint,
+      pnl_minor bigint, prev_value_minor bigint, day_change_minor bigint, day_return numeric, holdings_count integer, left_out_count integer,
+      stale_count integer, lines jsonb, figures_version text)
+    on conflict (user_id, snap_date, market, currency) do nothing`,
+};
+async function tx(db, fn) {
+  await db.query('begin');
+  try { const r = await fn(); await db.query('commit'); return r; } catch (e) { try { await db.query('rollback'); } catch { /* gone */ } throw e; }
+}
+
+// ---------------------------------------------------------------- snapshots: one row per block, after each close
+function snapshotsDue(cal, holdings, now) {
+  const out = [];
+  for (const market of new Set(holdings.filter((h) => Number(h.shares) > 0).map((h) => h.market))) {
+    const m = cal.markets[market]; if (!m) continue;
+    if (m.kind === 'exchange') {
+      const s = F.marketState(cal, market, now);
+      if (s.state === 'CLOSED' && (s.why === 'after the close' || s.why === 'before the open')) out.push({ market, date: s.session });
+    } else if (m.kind === 'always') {
+      const t = new Date(now); if (t.getUTCHours() === 23 && t.getUTCMinutes() >= 40) out.push({ market, date: iso(now).slice(0, 10) });
+    } else {
+      const s = F.marketState(cal, market, now), p = {}; new Intl.DateTimeFormat('en-US', { timeZone: m.tz, hourCycle: 'h23', weekday: 'short', hour: '2-digit', minute: '2-digit', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(now)).forEach((x) => { p[x.type] = x.value; });
+      const min = (Number(p.hour) % 24) * 60 + Number(p.minute);
+      if (s.state === 'OPEN' && !['Sat', 'Sun'].includes(p.weekday) && min >= hm('16:30') && min < hm(m.dayRoll || '17:00')) out.push({ market, date: `${p.year}-${p.month}-${p.day}` });
+    }
+  }
+  return out;
+}
+function buildSnapshots(cal, ownerId, holdings, prices, wanted, done, now) {
+  const rows = [];
+  const priceOf = new Map(prices.map((p) => [`${p.market}/${p.symbol}`, p]));
+  for (const { market, date } of wanted) {
+    const mine = holdings.filter((h) => h.market === market && Number(h.shares) > 0);
+    const lines = mine.map((h) => {
+      const p = priceOf.get(`${h.market}/${h.symbol}`) || null;
+      const price = p ? { ...p, as_of: iso(Date.parse(p.as_of)), price_date: F.priceDate(cal, market, p.as_of) } : null;
+      return { h, p: price, l: F.line(h, price, { state: 'CLOSED' }) };
+    });
+    // Only once the session's own prices are in (SG's end-of-day prices come after the close).
+    if (!lines.some((x) => x.p && x.p.price_date === date)) continue;
+    const groups = new Map();
+    for (const x of lines) { const k = `${x.h.market}/${x.h.currency}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
+    for (const [k, xs] of groups) {
+      const currency = k.split('/')[1];
+      if (done.has(`${date}/${market}/${currency}`)) continue;
+      const b = F.block(xs.map((x) => x.l));
+      rows.push({ user_id: ownerId, snap_date: date, market, currency, value_minor: b.value, cost_minor: b.cost, pnl_minor: b.pnl,
+        prev_value_minor: b.prevValue, day_change_minor: b.dayChange, day_return: F.ratioText(b.dayReturn, 12),
+        holdings_count: b.count + b.leftOut.count, left_out_count: b.leftOut.count,
+        stale_count: xs.filter((x) => x.l.status === 'OK' && x.p && x.p.price_date !== date).length,
+        lines: xs.map((x) => ({ symbol: x.h.symbol, account: x.h.account || '', shares: x.h.shares, avg_cost: x.h.avg_cost, unit: x.h.unit,
+          price: x.p ? x.p.price : null, prev_close: x.p ? x.p.prev_close : null, status: x.l.status, reason: x.l.reason, value: x.l.value, cost: x.l.cost })),
+        figures_version: F.VERSION });
+    }
+  }
+  return rows;
+}
+
+// ---------------------------------------------------------------- one run
+// opt: { db, fetch, env, now (ms), cal, log }. Returns counts. Throws only for a missing DB secret (the caller exits 1).
+async function run(opt) {
+  const { db, cal, env } = opt;
+  const now = opt.now || Date.now(), log = opt.log || (() => {}), job = cal.job || {};
+  const fetchFn = opt.fetch || fetch;
+  const counts = { written: 0, keptNewer: 0, rejected: 0, snapshots: 0, bars: 0, barsRejected: 0, sources: {} };
+
+  const owner = (await db.query(SQL.owner)).rows[0];
+  if (!owner) { log('No owner set yet (004 not run): nothing to do.'); await heartbeat(db, now, 'no owner'); return counts; }
+  const holdings = (await db.query(SQL.holdings)).rows;
+  const stored = new Map((await db.query(SQL.prices)).rows.map((p) => [`${p.market}/${p.symbol}`, p]));
+  const status = new Map((await db.query(SQL.status)).rows.map((s) => [s.source, s]));
+  const approxCurrency = cal.defaults && cal.defaults.approxCurrency;
+
+  const priceRows = [], statusRows = new Map(), barRows = [];
+  const touch = (id, patch) => {
+    const base = statusRows.get(id) || { ...(status.get(id) || {}), source: id, fail_count: (status.get(id) || {}).fail_count || 0 };
+    const merged = { ...base, ...patch, updated_at: iso(now) };
+    // jsonb_to_recordset wants plain values
+    for (const k of ['last_ok_at', 'last_error_at', 'backoff_until', 'updated_at']) if (merged[k] instanceof Date) merged[k] = merged[k].toISOString();
+    for (const k of ['calls_day', 'month_start']) if (merged[k] instanceof Date) merged[k] = merged[k].toISOString().slice(0, 10);
+    statusRows.set(id, merged);
+  };
+
+  for (const [id, src] of Object.entries(cal.sources)) {
+    if (id.startsWith('_')) continue;
+    const reqs = requestsFor(id, src, cal, holdings, approxCurrency);
+    if (!reqs.length) { counts.sources[id] = 'nothing held'; continue; }
+    const why = due(id, src, cal, status, now);
+    if (why) { counts.sources[id] = why; continue; }
+    const key = src.key ? env[src.key] : '';
+    if (src.key && !key) { counts.sources[id] = 'no key'; touch(id, { last_error_at: iso(now), last_error: 'no key' }); continue; }
+    const budgetId = src.budget || id;
+    const b = budgetLeft(budgetId, src, statusRows.has(budgetId) ? statusRows : status, now, Number(job.budgetShare) || 0.9);
+    const needed = reqs.length * (src.kind === 'coinbase' ? 2 : 1);
+    if (b.left < needed) { counts.sources[id] = 'budget'; continue; }
+    const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
+    const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0 };
+    try {
+      const quotes = await SOURCES[src.kind](reqs, key, ctx, src, market);
+      let good = 0;
+      for (const q of quotes) {
+        const req = reqs.find((r) => r.code === q.code || r.code.toUpperCase() === String(q.code).toUpperCase());
+        if (!req) { counts.rejected++; continue; }
+        for (const row of req.rows) {
+          const c = check(q, row, stored.get(`${row.market}/${row.symbol}`), now, job);
+          if (c.bad) { counts.rejected++; continue; }
+          for (const b of barsOf(q, row, cal, now)) barRows.push({ market: row.market, symbol: row.symbol, bar_date: b.d, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v == null ? null : b.v,
+            currency: q.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', source: id, fetched_at: iso(now) });
+          priceRows.push({ market: row.market, symbol: row.symbol, price: q.price, prev_close: q.prev_close, currency: q.currency,
+            unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', as_of: iso(q.as_of), fetched_at: iso(now), source: id,
+            delayed_by: src.delayMin || 0, status: c.status });
+          good++;
+        }
+      }
+      counts.sources[id] = `ok ${good}` + (ctx.noData ? `, no data ${ctx.noData}` : '');
+      touch(id, { last_ok_at: iso(now), last_error: null, fail_count: 0, backoff_until: null });
+    } catch (e) {
+      const cat = category(e);
+      const fails = ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1;
+      const wait = Math.min((job.backoffBaseMin || 5) * 2 ** (fails - 1), job.backoffMaxMin || 120) * MIN;
+      const backoff = /429|5xx|timeout|network/.test(cat) ? iso(now + wait) : null;
+      counts.sources[id] = cat;
+      touch(id, { last_error_at: iso(now), last_error: cat, fail_count: fails, backoff_until: backoff });
+    }
+    // calls are counted whether the source answered or not
+    const used = ctx.calls || 0;
+    const bs = budgetLeft(budgetId, src, statusRows.has(budgetId) ? statusRows : status, now, 1);
+    touch(budgetId, { calls_day: bs.day, calls_count: bs.usedDay + used, month_start: bs.month, month_count: bs.usedMonth + used });
+  }
+
+  await tx(db, async () => {
+    if (priceRows.length) {
+      const r = await db.query(SQL.upsertPrices, [JSON.stringify(priceRows)]);
+      const n = r.affectedRows ?? r.rowCount ?? priceRows.length;
+      counts.written = n; counts.keptNewer = priceRows.length - n;
+    }
+    const okBars = barRows.filter(goodBar);
+    counts.barsRejected = barRows.length - okBars.length;
+    if (okBars.length) { const r = await db.query(SQL.upsertBars, [JSON.stringify(okBars)]); counts.bars = r.affectedRows ?? r.rowCount ?? okBars.length; }
+    touch('_job', { last_ok_at: iso(now), last_error: null, fail_count: 0 });
+    await db.query(SQL.upsertStatus, [JSON.stringify([...statusRows.values()].map(statusOut))]);
+  });
+
+  // Daily snapshots with the page's own figures.
+  const wanted = snapshotsDue(cal, holdings, now);
+  if (wanted.length) {
+    const prices = (await db.query(SQL.prices)).rows.map((p) => ({ ...p, as_of: p.as_of instanceof Date ? p.as_of.toISOString() : p.as_of }));
+    const done = new Set((await db.query(SQL.snapshotsDone, [iso(now - 8 * DAY).slice(0, 10)])).rows.map((r) => `${String(r.snap_date).slice(0, 10)}/${r.market}/${r.currency}`));
+    const rows = buildSnapshots(cal, owner.user_id, holdings, prices, wanted, done, now);
+    if (rows.length) { const r = await db.query(SQL.insertSnapshots, [JSON.stringify(rows)]); counts.snapshots = r.affectedRows ?? r.rowCount ?? rows.length; }
+  }
+
+  log(summary(counts));
+  return counts;
+}
+const STATUS_COLS = ['source', 'last_ok_at', 'last_error_at', 'last_error', 'fail_count', 'backoff_until', 'calls_day', 'calls_count', 'month_start', 'month_count', 'updated_at'];
+function statusOut(s) {
+  const o = {};
+  for (const k of STATUS_COLS) { let v = s[k]; if (v instanceof Date) v = v.toISOString(); o[k] = v === undefined ? null : v; }
+  o.fail_count = o.fail_count || 0; o.calls_count = o.calls_count || 0; o.month_count = o.month_count || 0;
+  if (o.last_error) o.last_error = String(o.last_error).slice(0, 40);
+  return o;
+}
+async function heartbeat(db, now, note) {
+  await db.query(SQL.upsertStatus, [JSON.stringify([statusOut({ source: '_job', last_ok_at: iso(now), last_error: note || null, updated_at: iso(now) })])]);
+}
+// Counts only: source ids (SRC_US ...) are not symbols.
+function summary(c) {
+  const parts = Object.entries(c.sources).map(([k, v]) => `${k} ${v}`);
+  return `prices written ${c.written}, older kept ${c.keptNewer}, rejected ${c.rejected}, daily bars ${c.bars || 0}${c.barsRejected ? ' (' + c.barsRejected + ' refused)' : ''}, snapshots ${c.snapshots}; ${parts.join('; ')}`;
+}
+
+module.exports = { run, due, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, barsOf, goodBar, getJson, SQL, SOURCES };

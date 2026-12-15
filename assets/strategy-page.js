@@ -16,6 +16,7 @@
     return e;
   }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+  var DD = function (v) { return String(+(+v).toFixed(1)); };   // a drawdown in R, stored unrounded: one decimal, no trailing zero
   var R = function (v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2) + "R"; };
   var pct = function (v, d) { return (Math.round(v * Math.pow(10, d || 0)) / Math.pow(10, d || 0)) + "%"; };
   var ym = function (s) { var p = String(s).split("-"); return EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1] + " " + p[0] : p[0] + " 年 " + +p[1] + " 月"; };
@@ -31,18 +32,27 @@
   Promise.all([get("data/xau-backtest.json"), get("data/xau-signals.json"), get("data/btc-backtest.json"), get("research/forex/result.json"), get("research/forex/edges/result.json"), get("research/xau-replay/speed-result.json"), get("research/xau-replay/speed-result-btc.json"), get("research/forex/speed-result.json"), get("research/futures/result.json")]).then(function (res) {
     var bt = res[0], rec = res[1], btc = res[2], fx = res[3], fe = res[4], sp = res[5], spB = res[6], spF = res[7], fu = res[8];
     if (!bt || !bt.rules || !bt.rules.go3r) { $("pf-main").textContent = tr("回放结果读取失败，刷新一下再试。", "The replay results failed to load; refresh to try again."); return; }
-    var g = bt.rules.go3r, t = bt.rules.gotrail, pr = bt.proof || {};
+    // swc (2026-12-14, owner approved): the replay now charges overnight interest on BOTH sides, as a leveraged account
+    // pays it (research/xau-replay/report.js); the rule itself is unchanged. swc keeps the figures as first published
+    // (interest on buys only), still used where the faster versions (speed-result.json, old costs) are compared.
+    var g = bt.rules.go3r, swc = bt.swapCorrection, t = bt.rules.gotrail, pr = bt.proof || {};
     // ---- the evidence ----
-    $("pf-main").textContent = EN ? "Replay " + bt.from + " to " + bt.to + " (" + bt.years + " years of real spot gold 1-minute data, spread and overnight costs included): " + g.n + " trades, " + pct(g.win) + " won, " + R(g.avgR) + " a trade on average" +
-      " (95% range " + R(g.lo) + " to " + R(g.hi) + "), about " + Math.round(g.perYear) + " trades and " + R(g.rPerYear).replace("R", "R a year") + "; worst drawdown " + g.maxDD + "R, longest losing run " + g.streak + " trades."
-      : "回放 " + bt.from + " 到 " + bt.to + "（" + bt.years + " 年，真实现货金 1 分钟数据，含点差和隔夜利息）：" + g.n + " 笔，赢 " + pct(g.win) + "，平均每笔 " + R(g.avgR) +
-      "（95% 范围 " + R(g.lo) + " 到 " + R(g.hi) + "），一年约 " + Math.round(g.perYear) + " 笔、" + R(g.rPerYear).replace("R", "R/年") + "；最深回撤 " + g.maxDD + "R，最长连亏 " + g.streak + " 笔。";
+    $("pf-main").textContent = EN ? "Replay " + bt.from + " to " + bt.to + " (" + bt.years + " years of real spot gold 1-minute data, spread included" + (swc ? ", overnight interest on both buys and sells at " + swc.rate + "% a year" : " and overnight costs included") + "): " + g.n + " trades, " + pct(g.win) + " won, " + R(g.avgR) + " a trade on average" +
+      " (95% range " + R(g.lo) + " to " + R(g.hi) + "), about " + Math.round(g.perYear) + " trades and " + R(g.rPerYear).replace("R", "R a year") + "; worst drawdown " + DD(g.maxDD) + "R, longest losing run " + g.streak + " trades."
+      : "回放 " + bt.from + " 到 " + bt.to + "（" + bt.years + " 年，真实现货金 1 分钟数据，含点差" + (swc ? "，隔夜利息买卖两边都算、年息 " + swc.rate + "%" : "和隔夜利息") + "）：" + g.n + " 笔，赢 " + pct(g.win) + "，平均每笔 " + R(g.avgR) +
+      "（95% 范围 " + R(g.lo) + " 到 " + R(g.hi) + "），一年约 " + Math.round(g.perYear) + " 笔、" + R(g.rPerYear).replace("R", "R/年") + "；最深回撤 " + DD(g.maxDD) + "R，最长连亏 " + g.streak + " 笔。";
     table($("pf-seg"), EN ? ["Period", "Trades", "Won", "A trade"] : ["阶段", "笔数", "胜率", "平均每笔"], g.segments.map(function (s) {
       return h("tr", null, [h("td", { text: seg(s.label) }), h("td", { class: "n", text: String(s.n) }), h("td", { class: "n", text: pct(s.win) }), cellR(s.avgR)]);
     }).concat(t ? [h("tr", { class: "main" }, [h("td", { text: tr("跟踪止损出场（全部年份）", "Trailing-stop exit (all years)") }), h("td", { class: "n", text: String(t.n) }), h("td", { class: "n", text: pct(t.win) }), cellR(t.avgR)])] : []));
     var notes = clear($("pf-notes")), add = function (s) { notes.appendChild(h("li", { text: s })); };
+    // the correction, in plain words (the Accountant's re-grade; data/xau-backtest.json swapCorrection)
+    if (swc) { var a5 = swc.at5, s0 = g.segments[0], s2 = g.segments[g.segments.length - 1], edge = g.lo > 0;
+      add(EN ? "Correction (14 Dec 2026): this page used to show " + R(swc.published.avgR) + " a trade (95% range " + R(swc.published.lo) + " to " + R(swc.published.hi) + "), with overnight interest charged on buys only. Charged on both sides at " + swc.rate + "% a year it is " + R(g.avgR) + " (" + R(g.lo) + " to " + R(g.hi) + ")" + (edge ? "." : ": the range crosses zero, so no edge is proven.") +
+          " At 5% a year it is " + R(a5.avgR) + " (" + R(a5.lo) + " to " + R(a5.hi) + "), and only the buys show an edge on their own (" + R(a5.long.avgR) + "); the sells have none (" + R(a5.short.avgR) + ", range " + R(a5.short.lo) + " to " + R(a5.short.hi) + "). Most of the profit came in 2024–2026 (" + R(s2.avgR) + " a trade); 2011–2018 was about zero (" + R(s0.avgR) + ")."
+        : "更正（2026-12-14）：这里以前写平均每笔 " + R(swc.published.avgR) + "（95% 范围 " + R(swc.published.lo) + " 到 " + R(swc.published.hi) + "），那时隔夜利息只算了买单。买卖两边都算、年息 " + swc.rate + "% 时是 " + R(g.avgR) + "（" + R(g.lo) + " 到 " + R(g.hi) + "）" + (edge ? "。" : "，范围跨过 0，不能证明这条规则有优势。") +
+          "年息 5% 时是 " + R(a5.avgR) + "（" + R(a5.lo) + " 到 " + R(a5.hi) + "），也只有买单单独看有优势（" + R(a5.long.avgR) + "），卖单没有（" + R(a5.short.avgR) + "，范围 " + R(a5.short.lo) + " 到 " + R(a5.short.hi) + "）。大部分利润来自 2024–2026 年（平均每笔 " + R(s2.avgR) + "），2011–2018 年几乎是 0（" + R(s0.avgR) + "）。"); }
     add(EN ? "Only about three in ten win: a few trades reach 3R and most are small losses (winners average " + R(g.avgWin) + ", losers " + R(g.avgLoss) + ")." : "胜率只有三成左右：靠少数几笔赚到 3R，大多数是小亏（赚的那些平均 " + R(g.avgWin) + "，亏的那些平均 " + R(g.avgLoss) + "）。");
-    if (pr.pValue) add(EN ? "Tests: of 400 random entries, " + (pr.randomBeat ? Math.round(pr.randomBeat * 100) + "% beat it" : "none beat it") + "; random direction only, " + Math.round(pr.sideBeat * 100) + "% beat it; random timing only, " + Math.round(pr.timingBeat * 100) + "% beat it. p = " + pr.pValue + ". Allowing for the roughly 50 variants looked at, confidence is about " + Math.round(pr.deflatedSharpe * 100) + "%: a small edge, not fully proven." : "检验：随机进场 400 次，" + (pr.randomBeat ? Math.round(pr.randomBeat * 100) + "% 比它好" : "没有一次比它好") + "；只随机选方向，" + Math.round(pr.sideBeat * 100) + "% 比它好；只随机选时机，" + Math.round(pr.timingBeat * 100) + "% 比它好。p = " + pr.pValue + "。考虑到一共看过约 50 个变体，可信度约 " + Math.round(pr.deflatedSharpe * 100) + "%：小优势，没有完全证明。");
+    if (pr.pValue) add(EN ? "Tests: of 400 random entries, " + (pr.randomBeat ? Math.round(pr.randomBeat * 100) + "% beat it" : "none beat it") + "; random direction only, " + Math.round(pr.sideBeat * 100) + "% beat it; random timing only, " + Math.round(pr.timingBeat * 100) + "% beat it. p = " + (+pr.pValue.toFixed(3)) + ". Allowing for the roughly 50 variants looked at, confidence is about " + Math.round(pr.deflatedSharpe * 100) + "%: a small edge, not fully proven." : "检验：随机进场 400 次，" + (pr.randomBeat ? Math.round(pr.randomBeat * 100) + "% 比它好" : "没有一次比它好") + "；只随机选方向，" + Math.round(pr.sideBeat * 100) + "% 比它好；只随机选时机，" + Math.round(pr.timingBeat * 100) + "% 比它好。p = " + (+pr.pValue.toFixed(3)) + "。考虑到一共看过约 50 个变体，可信度约 " + Math.round(pr.deflatedSharpe * 100) + "%：小优势，没有完全证明。");
     add(EN ? "The edge comes mostly from strong-trend years: " + g.segments[0].label.split("（")[0] + ", not seen before the rule was fixed, made only " + R(g.segments[0].avgR) + ", not significant; in 2024–2026 gold rose strongly and the rule made the most." : "优势主要来自强趋势的年份：定规则前没看过的 " + g.segments[0].label.split("（")[0] + " 只有 " + R(g.segments[0].avgR) + "，不显著；2024–2026 年金价大涨，这条规则赚得最多。");
     // the rule away from gold (research/futures, research/forex): if it were a general trend effect it would repeat
     if (fu && fu.series && fx && fx.n) {
@@ -58,12 +68,12 @@
     if (rec && rec.summary) { var z = rec.summary; add(EN ? "Live paper record (since " + String(rec.since).slice(0, 10) + ", without a replay's hindsight): " + z.signals + " signals, " + z.taken + " opened, " + z.closed + " finished" + (z.closed ? ", " + R(z.totalR) + " total" : "") + (z.open ? ", " + z.open + " open" : "") + "." : "实盘纸面记录（" + String(rec.since).slice(0, 10) + " 起，没有回放的事后之明）：" + z.signals + " 个信号，" + z.taken + " 笔开仓，" + z.closed + " 笔已结束" + (z.closed ? "，合计 " + R(z.totalR) : "") + (z.open ? "，" + z.open + " 笔持有中" : "") + "。" ); }
     if (rec && rec.shadow && rec.shadow.books) { var sb = rec.shadow.books; add(EN ? "Candidate methods are in the paper record too (since " + String(rec.shadow.since).slice(0, 10) + "; logged only, not signals): " + Object.keys(sb).map(function (id) { var y = sb[id].summary || {}; return (BOOK[id] || sb[id].name) + " " + (y.closed ? y.closed + " trades " + R(y.totalR) : "0 trades"); }).join("; ") + ". The rule is reconsidered only once one has 100 trades and is clearly better than the rule's own record." : "候选做法也在纸面记录（" + String(rec.shadow.since).slice(0, 10) + " 起，只记录，不是信号）：" + Object.keys(sb).map(function (id) { var y = sb[id].summary || {}; return sb[id].name + " " + (y.closed ? y.closed + " 笔 " + R(y.totalR) : "0 笔"); }).join("；") + "。每个攒满 100 笔、并且明显好过规则自己的记录，才会重新考虑规则。"); }
     // ---- risk per trade ----
-    $("rk-main").textContent = EN ? "The replay's worst drawdown was " + g.maxDD + "R and its longest losing run " + g.streak + " trades. For each risk a trade, the drawdown your account would go through:" : "回放里最深回撤 " + g.maxDD + "R、最长连亏 " + g.streak + " 笔。按每笔冒的风险，换算成账户会经历的回撤：";
+    $("rk-main").textContent = EN ? "The replay's worst drawdown was " + DD(g.maxDD) + "R and its longest losing run " + g.streak + " trades. For each risk a trade, the drawdown your account would go through:" : "回放里最深回撤 " + DD(g.maxDD) + "R、最长连亏 " + g.streak + " 笔。按每笔冒的风险，换算成账户会经历的回撤：";
     table($("rk-tab"), EN ? ["Risk a trade", g.streak + " losses in a row", "Worst drawdown", ""] : ["每笔风险", "连亏 " + g.streak + " 笔", "最深回撤", ""], [0.25, 0.5, 1, 2].map(function (r) {
       var dd = g.maxDD * r, note = r === 0.5 ? tr("黄金页默认", "the gold page's default") : dd > 33 ? tr("账户回撤超过三分之一", "over a third of the account") : "";
       return h("tr", { class: r === 0.5 ? "main" : null }, [h("td", { text: r + "%" }), h("td", { class: "n", text: "−" + pct(g.streak * r, 1) }), h("td", { class: "n" + (dd > 33 ? " dn" : ""), text: "−" + pct(dd, 1) }), h("td", { text: note })]);
     }));
-    $("disc-stop").lastChild.textContent = EN ? ": when the paper record falls more than " + (pr.maxDD || g.maxDD) + "R from its peak (the replay's worst drawdown), stop trading it with real money and find out why. The gold page's «Record» has the health check." : "：纸面记录从高点回落超过 " + (pr.maxDD || g.maxDD) + "R（回放里最深的回撤），就先停止用真钱做，查清楚原因。黄金页的「成绩记录」里有健康检查。";
+    $("disc-stop").lastChild.textContent = EN ? ": when the paper record falls more than " + DD(pr.maxDD || g.maxDD) + "R from its peak (the replay's worst drawdown), stop trading it with real money and find out why. The gold page's «Record» has the health check." : "：纸面记录从高点回落超过 " + DD(pr.maxDD || g.maxDD) + "R（回放里最深的回撤），就先停止用真钱做，查清楚原因。黄金页的「成绩记录」里有健康检查。";
     // ---- what did not work ----
     var Q = bt.rules, st = bt.shortTerm && bt.shortTerm.rules || {}, own = bt.patterns && bt.patterns.own && bt.patterns.own["1H"], rows = [];
     var row = function (name, v, n, extra) { if (typeof v !== "number") return; rows.push(h("tr", null, [h("td", null, [name, extra ? h("small", { text: extra }) : null]), cellR(v, n ? n + tr(" 笔", " trades") : null, true)])); };
@@ -74,7 +84,7 @@
     // the faster versions (research/xau-replay/SPEED-PLAN.md): 13 tried, none passed; each compared with the rule itself
     var V = sp && sp.versions, near = sp && sp.exploratory && sp.exploratory.nearest;
     if (V && near) {
-      var vs = EN ? " The rule: " + R(g.avgR) + "." : " 这条规则 " + R(g.avgR) + "。";
+      var vs = swc ? (EN ? " The rule, costed the same way: " + R(swc.published.avgR) + "." : " 同样算法下这条规则 " + R(swc.published.avgR) + "。") : EN ? " The rule: " + R(g.avgR) + "." : " 这条规则 " + R(g.avgR) + "。";
       if (EN) {
         row("Entering as price crosses the level, without waiting for the 15-minute close", V.A1.r3.avgR, V.A1.r3.n, "about " + Math.round(near.A1.medianMin) + " minutes earlier; false breaks lose more than is saved, and the more timeframes taken early the worse (1-hour " + R(V.A2.r3.avgR) + ", 4-hour " + R(V.A3.r3.avgR) + ")." + vs);
         row("A stop order resting at the level, no watching", V.A5.r3.avgR, V.A5.r3.n, "about " + Math.round(near.A5.medianMin) + " minutes earlier, the closest to the rule, but it failed the test, and the level changes about " + Math.round(sp.exploratory.orderMoves.perDay) + " times a day." + vs);
@@ -97,12 +107,13 @@
       : "胜率 " + pct(w33.win) + "，照样亏；入场时能看到的条件，没有一个能让「先赚 1R 再亏 1R」超过 " + Math.round(wr.range1R.hi) + "%（全部信号 " + Math.round(wr.base1R.hit) + "%）");
     // three confirmations written down before the run (research/xau-replay/SIGNAL-PLAN.md, owner 2026-12-01: "more strong
     // and valid signal"): none passed; the closest is said as such, never as a filter to use
-    var cf = bt.confirm;
+    // the confirmations are compared with the rule as scored in the same run (cf.rule), so both sit on the same costs
+    var cf = bt.confirm, cfRule = cf && cf.rule && cf.rule["target 3R"];
     if (cf && cf.tests) cf.tests.forEach(function (t) {
       var e = t.exits["target 3R"], k = t.name.slice(0, 2), sp2 = e && e.split; if (!e || !sp2) return;
       var nm = { C1: tr("只做和金价一年趋势同向的信号", "Only signals with gold's 12-month trend"), C2: tr("只做和美元趋势反向的信号", "Only signals against the dollar's trend"), C3: tr("避开美联储声明前 24 小时的信号", "Skipping signals in the 24 hours before a Fed statement") }[k];
-      var why = k === "C1" ? (EN ? "the closest: " + R(e.vsRule) + " a trade and a shallower worst drawdown (" + e.maxDD + "R against " + g.maxDD + "R), but worse in 2019–2023 and within chance (p " + sp2.p + "): it failed the marks set beforehand"
-          : "最接近的一个：每笔多 " + R(e.vsRule) + "，最深回撤小一些（" + e.maxDD + "R 对 " + g.maxDD + "R），但 2019–2023 反而差，差异也在运气范围内（p " + sp2.p + "），没通过事先定好的标准")
+      var why = k === "C1" ? (EN ? "the closest: " + R(e.vsRule) + " a trade and a shallower worst drawdown (" + DD(e.maxDD) + "R against " + DD(cfRule ? cfRule.maxDD : g.maxDD) + "R), but worse in 2019–2023 and within chance (p " + (+sp2.p.toFixed(3)) + "): it failed the marks set beforehand"
+          : "最接近的一个：每笔多 " + R(e.vsRule) + "，最深回撤小一些（" + DD(e.maxDD) + "R 对 " + DD(cfRule ? cfRule.maxDD : g.maxDD) + "R），但 2019–2023 反而差，差异也在运气范围内（p " + (+sp2.p.toFixed(3)) + "），没通过事先定好的标准")
         : k === "C2" ? (EN ? "signals that agreed with the dollar did worse (" + R(sp2.diff) + " against the rest): no use" : "和美元走势「配合」的信号反而更差（比其余的 " + R(sp2.diff) + "），没有用")
         : (EN ? "only " + sp2.dropped + " trades fewer; about no difference" : "只少了 " + sp2.dropped + " 笔，几乎没有区别");
       if (nm) row(nm, e.avgR, e.n, why);

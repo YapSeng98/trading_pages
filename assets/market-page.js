@@ -1540,6 +1540,10 @@
   // The owner asked on 2026-10-14 for this tab to show real records only: their own trades and the rule's paper
   // record since it went live. The 2011-2026 replay behind the rule is not shown; it stays in data/xau-backtest.json
   // and research/xau-replay/.
+  // gold's 3R rule as graded since 2026-12-14: overnight interest on both sides (research/xau-replay/report.js); the rule is
+  // unchanged. swapCorrection marks the re-grade: the alert text then says plainly when the 95% range crosses zero.
+  function go3r() { return S.bt && S.bt.rules && S.bt.rules.go3r; }
+  function noEdgeYet(m) { return !!(S.bt && S.bt.swapCorrection) && m.lo <= 0; }
   function sgn(v, d) { d = d === undefined ? 2 : d; var t = Math.abs(v).toFixed(d); return (+t === 0 ? "" : v > 0 ? "+" : "−") + t; }
   function loadProof() {
     fetch(M.signals, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
@@ -1681,11 +1685,11 @@
   function strongBox() {
     var cb = h("input", { type: "checkbox", id: "nopt-strong" }); cb.checked = !!S.nopt.strong;
     cb.addEventListener("change", function () { S.nopt.strong = cb.checked; LS.set("notifyOpts", S.nopt); renderAlert(); paintAlBtn(); });
-    var m = S.bt && S.bt.rules && S.bt.rules.go3r, w = S.bt && S.bt.winrate, x = w ? w.exits.filter(function (e) { return e.key === "fix0.33"; })[0] : null, box = h("div", { class: "al-strong" });
+    var m = go3r(), w = S.bt && S.bt.winrate, x = w ? w.exits.filter(function (e) { return e.key === "fix0.33"; })[0] : null, box = h("div", { class: "al-strong" });
     box.appendChild(h("label", { class: "al-o", for: "nopt-strong" }, [cb, h("span", { text: tx("⭐ 只提醒强信号（推荐）", "⭐ Strong signals only (recommended)") })]));
     box.appendChild(h("p", { text: !STRONG ? tx("比特币的信号在回放里没有被证实（仅观察），不算强信号：开着这一项时，比特币页只提醒你自己设的价位。", "Bitcoin's signals were not proven in its replay (watch only), so they do not count as strong: with this on, the Bitcoin page alerts only your own price levels.")
-      : m ? (EN ? "Only when the rule's buy or sell signal appears (all five timeframes agree), and at your own price levels. In the replay " + m.n + " such trades won " + Math.round(m.win) + "% and made " + sgn(m.avgR, 2) + "R each: winners " + sgn(m.avgWin, 1) + "R on average, losers " + sgn(m.avgLoss, 1) + "R. That is how it makes money with fewer than half winning."
-        : "只在规则真正的买入 / 卖出信号出现时提醒（五个周期同向），加上你自己设的价位。回放里这种信号 " + m.n + " 笔，" + Math.round(m.win) + "% 赚，平均每笔 " + sgn(m.avgR, 2) + "R：赢的单平均 " + sgn(m.avgWin, 1) + "R，输的单平均 " + sgn(m.avgLoss, 1) + "R，所以赢不到一半也赚钱。")
+      : m ? (EN ? "Only when the rule's buy or sell signal appears (all five timeframes agree), and at your own price levels. In the replay " + m.n + " such trades won " + Math.round(m.win) + "% and made " + sgn(m.avgR, 2) + "R each: winners " + sgn(m.avgWin, 1) + "R on average, losers " + sgn(m.avgLoss, 1) + "R." + (noEdgeYet(m) ? " With overnight interest on both sides the 95% range crosses zero (" + sgn(m.lo, 2) + " to " + sgn(m.hi, 2) + "R): no edge is proven yet." : " That is how it makes money with fewer than half winning.")
+        : "只在规则真正的买入 / 卖出信号出现时提醒（五个周期同向），加上你自己设的价位。回放里这种信号 " + m.n + " 笔，" + Math.round(m.win) + "% 赚，平均每笔 " + sgn(m.avgR, 2) + "R：赢的单平均 " + sgn(m.avgWin, 1) + "R，输的单平均 " + sgn(m.avgLoss, 1) + "R" + (noEdgeYet(m) ? "。隔夜利息买卖两边都算，95% 范围跨过 0（" + sgn(m.lo, 2) + " 到 " + sgn(m.hi, 2) + "R），还不能证明有优势。" : "，所以赢不到一半也赚钱。"))
       : tx("只在规则真正的买入 / 卖出信号出现时提醒（五个周期同向），加上你自己设的价位。", "Only when the rule's buy or sell signal appears (all five timeframes agree), and at your own price levels.") }));
     if (STRONG) {                                                                // the signal's own heads-up, kept to the closes where it was right most often
       var u = S.bt && S.bt.headsUp && S.bt.headsUp.big, sc = h("input", { type: "checkbox", id: "nopt-soonStrong" }); sc.checked = !!S.nopt.soonStrong; sc.disabled = !S.nopt.strong;
@@ -2198,7 +2202,7 @@
   }
   // what a strong signal has done before: the replay's win rate and its winners against its losers
   function strongLine() {
-    var m = STRONG && S.bt && S.bt.rules && S.bt.rules.go3r; if (!m) return "";
+    var m = STRONG && go3r(); if (!m) return "";
     return EN ? "Strong signal: in the replay such signals won " + Math.round(m.win) + "%, " + sgn(m.avgR, 2) + "R a trade on average (winners " + sgn(m.avgWin, 1) + "R, losers " + sgn(m.avgLoss, 1) + "R)."
       : "强信号：回放里这种信号 " + Math.round(m.win) + "% 赚，平均每笔 " + sgn(m.avgR, 2) + "R（赢的单 " + sgn(m.avgWin, 1) + "R，输的单 " + sgn(m.avgLoss, 1) + "R）。";
   }

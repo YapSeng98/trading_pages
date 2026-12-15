@@ -1,0 +1,10 @@
+{
+  "name": "invest-price-job",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Investment Office price job (scripts/invest/sync.js). Installed only on the Actions runner: npm ci --ignore-scripts.",
+  "type": "commonjs",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

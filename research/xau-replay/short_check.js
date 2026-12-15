@@ -11,7 +11,7 @@ const st = S.loadStates(BTC ? "btc" : "full"), X = L.source(BTC ? "btc" : "duk",
 let ready = -1; for (let i = 0; i < st.n; i++) if (!Number.isNaN(st.a[i * S.C + 1])) { ready = st.a[i * S.C]; break; }
 const from = Math.max(ready, X.t[0]), to = Math.min(st.a[(st.n - 1) * S.C], X.t[X.n - 1]), yrs = (to - from) / 86400 / 365.25;
 const SPREAD = process.env.SPREAD ? +process.env.SPREAD : null;
-const base = BTC ? { delay: 1, cooldown: 0, spreadBp: SPREAD === null ? 3 : SPREAD, swapRate: SPREAD === null ? 0.15 : 0, swapRateShort: SPREAD === null ? 0.15 : 0, swapDaily: true } : { delay: 1, cooldown: 0, spreadBp: SPREAD === null ? 1.5 : SPREAD, swapRate: 0.075 };
+const base = BTC ? { delay: 1, cooldown: 0, spreadBp: SPREAD === null ? 3 : SPREAD, swapRate: SPREAD === null ? 0.15 : 0, swapRateShort: SPREAD === null ? 0.15 : 0, swapDaily: true } : { delay: 1, cooldown: 0, spreadBp: SPREAD === null ? 1.5 : SPREAD, swapRate: 0.075, swapRateShort: 0.075 };   // gold: both sides (2026-12-15)
 const row = i => st.a.subarray(i * S.C, i * S.C + S.C);
 const rowAt = t => { let a = 0, b = st.n; while (a < b) { const m = (a + b) >> 1; if (st.a[m * S.C] <= t) a = m + 1; else b = m; } return a ? row(a - 1) : null; };   // last 15-minute close at or before t
 // the trading day: gold's starts at 17:00 New York (broker midnight), Bitcoin's at 00:00 UTC
@@ -97,11 +97,11 @@ console.log((BTC ? "BTC" : "GOLD") + " " + new Date(from * 1000).toISOString().s
 const R = {};
 for (const [id, [name, fn]] of Object.entries(RULES)) {
   const tr = fn(), s = S.stats(tr);
-  const seg = SEG.map(([g, a, b]) => { const q = S.stats(tr.filter(x => x.t >= a && x.t < b)); return { label: g, n: q.n || 0, avgR: q.n ? +q.avgR.toFixed(3) : null, win: q.n ? +q.win.toFixed(1) : null }; });
+  const seg = SEG.map(([g, a, b]) => { const q = S.stats(tr.filter(x => x.t >= a && x.t < b)); return { label: g, n: q.n || 0, avgR: q.n ? q.avgR : null, win: q.n ? q.win : null }; });
   const pY = s.n ? yearBoot(tr) : 0, holdMin = s.n ? L.quant(tr.map(x => x.holdMin), 0.5) : 0;
-  R[id] = { name, n: s.n, perYear: +(s.n / yrs).toFixed(1), win: s.n ? +s.win.toFixed(1) : null, avgR: s.n ? +s.avgR.toFixed(3) : null, lo: s.n ? +s.lo.toFixed(3) : null, hi: s.n ? +s.hi.toFixed(3) : null, rPerYear: s.n ? +(s.totalR / yrs).toFixed(1) : null, maxDD: s.n ? +s.maxDD.toFixed(1) : null, streak: s.maxLoseStreak, holdMin: Math.round(holdMin), pYears: Math.round(pY), segments: seg, long: s.n ? +S.stats(tr.filter(x => x.dir > 0)).avgR.toFixed(3) : null, short: s.n ? +S.stats(tr.filter(x => x.dir < 0)).avgR.toFixed(3) : null };
+  R[id] = { name, n: s.n, perYear: (s.n / yrs), win: s.n ? s.win : null, avgR: s.n ? s.avgR : null, lo: s.n ? s.lo : null, hi: s.n ? s.hi : null, rPerYear: s.n ? (s.totalR / yrs) : null, maxDD: s.n ? s.maxDD : null, streak: s.maxLoseStreak, holdMin: Math.round(holdMin), pYears: Math.round(pY), segments: seg, long: s.n ? S.stats(tr.filter(x => x.dir > 0)).avgR : null, short: s.n ? S.stats(tr.filter(x => x.dir < 0)).avgR : null };
   const q = R[id];
-  console.log(id.padEnd(5) + name.padEnd(26) + (s.n ? "n " + String(q.n).padStart(5) + " (" + q.perYear + "/yr)  win " + q.win + "%  avg " + f(q.avgR) + "R [" + f(q.lo) + "," + f(q.hi) + "]  " + q.rPerYear + "R/yr  DD " + q.maxDD + "R  hold " + q.holdMin + "m  P(yrs>0) " + q.pYears + "%  long " + f(q.long) + " short " + f(q.short) : "n 0"));
+  console.log(id.padEnd(5) + name.padEnd(26) + (s.n ? "n " + String(q.n).padStart(5) + " (" + q.perYear.toFixed(1) + "/yr)  win " + q.win.toFixed(1) + "%  avg " + f(q.avgR) + "R [" + f(q.lo) + "," + f(q.hi) + "]  " + q.rPerYear.toFixed(1) + "R/yr  DD " + q.maxDD.toFixed(1) + "R  hold " + q.holdMin + "m  P(yrs>0) " + q.pYears + "%  long " + f(q.long) + " short " + f(q.short) : "n 0"));
   console.log("      " + seg.map(g => g.label + " " + (g.n ? f(g.avgR) + "R (" + g.n + ")" : "—")).join("   "));
 }
 module.exports = R;

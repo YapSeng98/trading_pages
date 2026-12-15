@@ -12,7 +12,7 @@ const BTC = process.env.MARKET === "btc", [y0, y1] = process.argv.slice(2).map(N
 const st = S.loadStates(BTC ? "btc" : "full"), X = L.source(BTC ? "btc" : "duk", y0, y1);
 let ready = -1; for (let i = 0; i < st.n; i++) if (!Number.isNaN(st.a[i * S.C + 1])) { ready = st.a[i * S.C]; break; }
 const from = Math.max(ready, X.t[0]), to = Math.min(st.a[(st.n - 1) * S.C], X.t[X.n - 1]), yrs = (to - from) / 86400 / 365.25;
-const base = BTC ? { delay: 1, cooldown: 0, maxHold: 60000, spreadBp: 3, swapRate: 0.15, swapRateShort: 0.15, swapDaily: true } : { delay: 1, cooldown: 0, maxHold: 60000, spreadBp: 1.5, swapRate: 0.075 };
+const base = BTC ? { delay: 1, cooldown: 0, maxHold: 60000, spreadBp: 3, swapRate: 0.15, swapRateShort: 0.15, swapDaily: true } : { delay: 1, cooldown: 0, maxHold: 60000, spreadBp: 1.5, swapRate: 0.075, swapRateShort: 0.075 };   // gold: both sides (2026-12-14)
 const W3 = r => (r[1] === r[2] && r[2] === r[3] && r[2] !== 0 ? r[2] : 0), C5 = r => (W3(r) && r[4] === r[2] && r[5] === r[2] ? r[2] : 0);
 const T3 = { stopAtr: 3, mgmt: "fix", fixR: 3 }, TRL = { stopAtr: 3, mgmt: "trail", trail: 2, trailEvery: 86400, regimeExit: true };
 const row = i => st.a.subarray(i * S.C, i * S.C + S.C);
@@ -116,10 +116,11 @@ if (process.argv.includes("--write")) {
   const fs = require("fs"), file = L.REPO + "/data/" + (BTC ? "btc" : "xau") + "-backtest.json", bt = JSON.parse(fs.readFileSync(file, "utf8"));
   const R3 = main.map(x => x.R), m3 = moments(R3);
   bt.proof = {
-    tested: new Date().toISOString().slice(0, 10), n: m3.n, avgR: +m3.m.toFixed(3), sd: +m3.s.toFixed(3), maxDD: +S.stats(main).maxDD.toFixed(1),
-    pValue: +(2 * (1 - Phi(Math.abs(m3.m / (m3.s / Math.sqrt(m3.n)))))).toFixed(3),
-    randomBeat: +(beat / RUNS).toFixed(3), sideBeat: +(beat3 / RUNS).toFixed(3), timingBeat: +(beat4 / RUNS).toFixed(3), randomTimingAvgR: +L.mean(tm).toFixed(3),
-    deflatedSharpe: +DSR.toFixed(3), pbo: +(below / combos.length).toFixed(3), variantsPositive: famTr.filter(v => L.mean(v.tr.map(x => x.R)) > 0).length, variants: famTr.length,
+    // stored unrounded; the pages round when they show them (Accountant, 2026-12-15)
+    tested: new Date().toISOString().slice(0, 10), n: m3.n, avgR: m3.m, sd: m3.s, maxDD: S.stats(main).maxDD,
+    pValue: 2 * (1 - Phi(Math.abs(m3.m / (m3.s / Math.sqrt(m3.n))))),
+    randomBeat: beat / RUNS, sideBeat: beat3 / RUNS, timingBeat: beat4 / RUNS, randomTimingAvgR: L.mean(tm),
+    deflatedSharpe: DSR, pbo: below / combos.length, variantsPositive: famTr.filter(v => L.mean(v.tr.map(x => x.R)) > 0).length, variants: famTr.length,
     note: "research/xau-replay/proof_check.js：随机进场按一次一笔算；deflated Sharpe 按约 50 个看过的变体算；pbo 用 CSCV、整年为块。",
   };
   fs.writeFileSync(file, JSON.stringify(bt, null, 1) + "\n"); console.log("\nwrote proof into " + file);

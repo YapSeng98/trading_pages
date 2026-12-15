@@ -14,24 +14,25 @@ var XauPlan = (function () {
   // What the replay found, in the words the verdict uses. Gold's by default; btc.html (and scripts/update_btc.js)
   // pass Bitcoin's own replay through setMarket(), so a signal there is described by what it did on Bitcoin.
   var MK = { goText: "这是回放里唯一显出优势的情形。", streak: 15, shortWarn: "", longWarn: "",
-    lateText: "回放里，信号走出 1R 以后才进的单平均每笔 +0.17R，和刚出现时进（+0.18R）差不多。",                 // data/xau-backtest.json rules.late1r / go3r
+    lateText: "回放里，信号走出 1R 以后才进的单平均每笔 +0.14R，和刚出现时进（+0.15R）差不多。",                 // data/xau-backtest.json rules.late1r / go3r (swap on both sides, 2026-12-14)
     // data/xau-backtest.json patterns (research/xau-replay/pattern_check.js)
     patNote: "回放里（黄金 2011–2026）形态单独拿来做没有优势：1 小时形态完成后进场 2,637 次，平均每笔 +0.01R；按形态自己的止损和目标，胜率 59%，平均 −0.02R。和信号同向也没让信号更好（+0.20R，没有形态时 +0.21R）。它们的用处是标出关键位、目标和失效位。",
     patAgainst: "回放里这种情况很少（16 笔），平均每笔 −0.28R，比平常差；笔数太少，规则不因此改变。想更稳，这一笔可以减半手数或不做。",
-    // the health check's yardstick: data/xau-backtest.json proof (target 3R: average, spread, worst drawdown)
-    health: { avgR: 0.182, sd: 1.823, maxDD: 38 }, observe: false,
+    // the health check's yardstick: data/xau-backtest.json proof (target 3R: average, spread, worst drawdown),
+    // overnight interest on both sides since 2026-12-14 (was 0.182 / 1.823 / 38 with interest on buys only)
+    health: { avgR: 0.147, sd: 1.808, maxDD: 46 }, observe: false,
     // data/xau-backtest.json rules.gotrail / go3r, by period
-    exitNote: "大趋势里用跟踪止损更能拿住利润：回放里它在三段历史都比 3R 好（平均每笔 +0.25R 对 +0.18R）。",
-    // data/xau-backtest.json shortTerm (research/xau-replay/short_check.js, costs included)
-    shortText: "回放（黄金 2011–2026，含点差）：这条规则 1,164 笔，平均每笔 +0.04R，2019–2023 年是亏的（−0.07R），算不上可靠的优势；另外两条常见短线规则更差：15 分钟顺势 −0.10R，亚洲盘区间突破 +0.01R。所以这里只给参考价位，不发提醒。真要做，手数用主信号的一半或更少。",
+    exitNote: "大趋势里用跟踪止损更能拿住利润：回放里它在三段历史都比 3R 好（平均每笔 +0.21R 对 +0.15R）。",
+    // data/xau-backtest.json shortTerm (research/xau-replay/short_check.js, costs included; interest on both sides since 2026-12-15)
+    shortText: "回放（黄金 2011–2026，含点差）：这条规则 1,164 笔，平均每笔 +0.04R，2019–2023 年是亏的（−0.07R），算不上可靠的优势；另外两条常见短线规则更差：15 分钟顺势 −0.11R，亚洲盘区间突破 +0.00R。所以这里只给参考价位，不发提醒。真要做，手数用主信号的一半或更少。",
     noneText: "回放里只有三个大周期同向时才有优势，其余时间进场和抛硬币差不多，逆着它们做则是长期亏损。" };
   function setMarket(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) MK[k] = o[k]; }
   if (typeof window !== "undefined" && window.LANG === "en") setMarket({ goText: "This is the one situation where the replay showed an edge. ",
-    lateText: "In the replay, entering after the signal had already run 1R averaged +0.17R a trade, about the same as entering at once (+0.18R). ",
+    lateText: "In the replay, entering after the signal had already run 1R averaged +0.14R a trade, about the same as entering at once (+0.15R). ",
     patNote: "In the replay (gold 2011–2026) patterns had no edge on their own: entering after a finished 1-hour pattern, 2,637 times, averaged +0.01R a trade; with the pattern's own stop and target, 59% won and the average was −0.02R. Agreeing with a signal did not make the signal better either (+0.20R, against +0.21R without a pattern). What they are good for is marking key levels, targets and where a move fails.",
     patAgainst: "This is rare in the replay (16 trades) and averaged −0.28R a trade, worse than usual; too few trades to change the rule. To play safer, halve the size on this one or skip it.",
-    exitNote: "In a big trend the trailing stop holds on to more profit: in the replay it beat 3R in all three periods (+0.25R a trade against +0.18R).",
-    shortText: "Replay (gold 2011–2026, spread included): this rule made 1,164 trades at +0.04R on average, and lost in 2019–2023 (−0.07R): not a reliable edge. Two other common short-term rules did worse: 15-minute with the trend −0.10R, the Asian-range breakout +0.01R. So this gives reference prices only and no alerts. If you trade it anyway, use half the main signal's size or less.",
+    exitNote: "In a big trend the trailing stop holds on to more profit: in the replay it beat 3R in all three periods (+0.21R a trade against +0.15R).",
+    shortText: "Replay (gold 2011–2026, spread included): this rule made 1,164 trades at +0.04R on average, and lost in 2019–2023 (−0.07R): not a reliable edge. Two other common short-term rules did worse: 15-minute with the trend −0.11R, the Asian-range breakout +0.00R. So this gives reference prices only and no alerts. If you trade it anyway, use half the main signal's size or less.",
     noneText: "In the replay there was an edge only when the three big trends agreed; at other times entering was about a coin toss, and trading against them lost steadily." });
   var TF_ORDER = ["W", "D", "4H", "1H", "15M"];
   var TF_WEIGHT = { W: 3, D: 3, "4H": 2, "1H": 1, "15M": 1 };

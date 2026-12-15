@@ -1,0 +1,287 @@
+// invest.html end to end, in headless Chrome over the DevTools protocol, at 390 px (phone) and 1366 px (laptop).
+// Fake-data mode with a fixed clock (Thu 10 Dec 2026, 15:30 SGT: MY and SG open, US closed): made-up holdings, no
+// network, no Supabase. Every expected figure is worked by hand below. Chrome is closed at the end.
+//   node --test --test-concurrency=1 scripts/invest/test/page.e2e.mjs
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import http from 'node:http';
+import net from 'node:net';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const NOW = '2026-12-10T15:30:00+08:00';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let server, port, chrome, profile, ws, nextId = 1;
+const pending = new Map(), events = [];
+
+async function freePort(from) {
+  for (let p = from; p < from + 200; p++) {
+    const ok = await new Promise((res) => { const s = net.createServer().once('error', () => res(false)).listen(p, '127.0.0.1', () => s.close(() => res(true))); });
+    if (ok) return p;
+  }
+  throw new Error('no free port');
+}
+function send(method, params = {}, sessionId) {
+  const id = nextId++;
+  ws.send(JSON.stringify({ id, method, params, sessionId }));
+  return new Promise((res, rej) => pending.set(id, { res, rej, method }));
+}
+let session;
+async function js(expr) {
+  const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }, session);
+  if (r.exceptionDetails) throw new Error('page: ' + (r.exceptionDetails.exception && r.exceptionDetails.exception.description || r.exceptionDetails.text));
+  return r.result.value;
+}
+async function until(expr, ms = 8000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await js(expr)) return true; await sleep(50); } return false; }
+async function open(width, query) {
+  await send('Emulation.setDeviceMetricsOverride', { width, height: width < 500 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 500 }, session);
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html${query}` }, session);
+  assert.ok(await until(`document.readyState === 'complete' && document.getElementById('app').getAttribute('aria-busy') === 'false'`), 'the page loaded');
+}
+
+before(async () => {
+  // a static server for the site (GET only, no listing, nothing outside the folder)
+  port = await freePort(4797);
+  server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '');
+    const file = path.resolve(ROOT, rel);
+    if (req.method !== 'GET' || !file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+    fs.createReadStream(file).pipe(res);
+  }).listen(port, '127.0.0.1');
+  profile = fs.mkdtempSync(path.join(os.tmpdir(), 'invest-e2e-'));
+  chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+  let wsUrl = '';
+  for (let i = 0; i < 200 && !wsUrl; i++) {
+    try { const [p, pathPart] = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').trim().split('\n'); wsUrl = `ws://127.0.0.1:${p}${pathPart}`; } catch { await sleep(50); }
+  }
+  assert.ok(wsUrl, 'Chrome started');
+  ws = new WebSocket(wsUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id && pending.has(d.id)) { const p = pending.get(d.id); pending.delete(d.id); d.error ? p.rej(new Error(p.method + ': ' + d.error.message)) : p.res(d.result); }
+    else if (d.method) events.push(d);
+  };
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  session = (await send('Target.attachToTarget', { targetId, flatten: true })).sessionId;
+  for (const m of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await send(m, {}, session);
+});
+after(async () => {
+  try { ws && ws.close(); } catch { /* closed */ }
+  if (chrome && chrome.exitCode == null) { const gone = new Promise((r) => chrome.once('exit', r)); chrome.kill('SIGTERM'); await Promise.race([gone, sleep(3000)]); if (chrome.exitCode == null) chrome.kill('SIGKILL'); }
+  server && server.close();
+  try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* left */ }
+});
+
+const BLOCK_TEXT = `(() => { const o = {}; document.querySelectorAll('.blk').forEach((b) => { const t = (c) => { const e = b.querySelector(c); return e ? e.textContent : null; };
+  o[b.dataset.key] = { state: t('.badge'), value: t('.v-value .v'), cost: t('.v-cost .v'), pnl: t('.v-pnl .v'), pnlLabel: t('.v-pnl .k'), day: t('.v-day .v'), dayLabel: t('.v-day .k'),
+    notes: t('.notes'), delayed: b.querySelectorAll('.badge.delayed').length, rows: [...b.querySelectorAll('.ln')].map((r) => r.dataset.symbol + ':' + r.dataset.status) }; });
+  return o; })()`;
+
+for (const width of [390, 1366]) {
+  test(`P-${width}: every block's figures, badges and the approximate S$ total, by hand (${width} px)`, async () => {
+    const from = events.length;
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(width, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    const b = await js(BLOCK_TEXT);
+    assert.deepEqual(Object.keys(b), ['US/USD', 'SG/SGD', 'SG/USD', 'MY/MYR', 'CRYPTO/USD', 'GOLD/USD'], 'market order, one block per market + currency');
+    // MY (the book's B-MY + TENAGA without a price): 16,310.00 / 15,400.00 / +910.00 (+5.91%) / day +10.00 (+0.06%)
+    assert.deepEqual([b['MY/MYR'].value, b['MY/MYR'].cost, b['MY/MYR'].pnl, b['MY/MYR'].day], ['RM 16,310.00', 'RM 15,400.00', '+RM 910.00 (+5.91%)', '+RM 10.00 (+0.06%)']);
+    assert.equal(b['MY/MYR'].state, 'OPEN');
+    assert.equal(b['MY/MYR'].delayed, 2, 'Bursa open 15:30, prices from 12:30: 180 min > 20 + 20');
+    assert.equal(b['MY/MYR'].notes, '1 holding left out (cost RM 1,350.00): no price. Includes 2 delayed prices.');
+    assert.equal(b['MY/MYR'].pnlLabel, 'price PnL (excl. dividends)');
+    // SG SGD: 11,500.00 / 11,200.00 / +300.00 (+2.68%) / day -40.00 of 11,540.00 (-0.35%); end-of-day prices while open: DELAYED
+    assert.deepEqual([b['SG/SGD'].value, b['SG/SGD'].pnl, b['SG/SGD'].day, b['SG/SGD'].delayed], ['S$11,500.00', '+S$300.00 (+2.68%)', '-S$40.00 (-0.35%)', 2]);
+    // SG USD (a USD-quoted REIT): 1,550.00 / -450.00 (-22.50%) / day -50.00 (-3.13%)
+    assert.deepEqual([b['SG/USD'].value, b['SG/USD'].pnl, b['SG/USD'].day], ['US$1,550.00', '-US$450.00 (-22.50%)', '-US$50.00 (-3.13%)']);
+    // Gold: 50 g at US$4,000/oz = 6,430.15 + 2 oz = 8,000.00 -> 14,430.15 / +3,430.15 (+31.18%) / day +72.12 (+0.50%)
+    assert.deepEqual([b['GOLD/USD'].value, b['GOLD/USD'].pnl, b['GOLD/USD'].day], ['US$14,430.15', '+US$3,430.15 (+31.18%)', '+US$72.12 (+0.50%)']);
+    // Crypto, 8 dp: 11,990.55 / +4,583.14 (+61.87%) / day +76.97 (+0.65%) since 08:00 SGT
+    assert.deepEqual([b['CRYPTO/USD'].value, b['CRYPTO/USD'].pnl, b['CRYPTO/USD'].day, b['CRYPTO/USD'].dayLabel], ['US$11,990.55', '+US$4,583.14 (+61.87%)', '+US$76.97 (+0.65%)', 'Day change since 08:00 SGT']);
+    // US closed (02:30 New York): the day change is dated by the prices themselves (their close, Thu 10 Dec), not by
+    // the calendar's last session (Wed 9 Dec), and the block says the two differ. The watch row is outside the totals.
+    assert.deepEqual([b['US/USD'].state, b['US/USD'].value, b['US/USD'].pnl, b['US/USD'].day, b['US/USD'].dayLabel], ['CLOSED', 'US$25.00', '+US$2.50 (+11.11%)', '+US$0.04 (+0.16%)', 'Day change (Thu 10 Dec)']);
+    assert.equal(b['US/USD'].notes, "The prices are from Thu 10 Dec; the market's last session was Wed 9 Dec.");
+    assert.match(await js(`document.querySelector('.ln[data-symbol="FRAC"] .meta:nth-child(3)').textContent`), /close Thu 10 Dec/, 'the row and the label agree');
+    assert.deepEqual(b['US/USD'].rows, ['FRAC:OK', 'WATCH:WATCH']);
+    assert.equal(b['US/USD'].delayed, 0, 'no badge outside the session');
+    // ≈ S$: 11,500.00 + 16,310.00 x 0.3 (4,893.00) + 1,550.00 x 1.3 (2,015.00) + 25.00 x 1.3 (32.50) + 11,990.55 x 1.3 (15,587.72)
+    //       + 14,430.15 x 1.3 (18,759.20) = S$52,787.42
+    assert.equal(await js(`document.querySelector('#cross h2').textContent`), 'All markets ≈ S$52,787.42');
+    // each rate once (USDSGD serves four blocks), with its source and its own time (made-up FX rows: 14:30 SGT)
+    const hint = await js(`document.querySelector('#cross .hint').textContent`);
+    assert.match(hint, /^Approximate, converted only for this view at reference rates \(/);
+    assert.equal(hint.split('USDSGD').length - 1, 1, 'USDSGD once: ' + hint);
+    assert.equal(hint.split('MYRSGD').length - 1, 1, 'MYRSGD once: ' + hint);
+    assert.match(hint, /USDSGD 1\.3000 \(sample price, [^)]*14:30 SGT\); MYRSGD 0\.3000 \(sample price, [^)]*14:30 SGT\)\)\. Each market below stays in its own currency\.$/, hint);
+    // practice mode is unmistakable: the bold banner on top, in view, nothing hidden under it; prices say "sample"
+    const pb = await js(`(() => { const b = document.getElementById('practice-banner'), r = b.getBoundingClientRect(), top = document.querySelector('header.top').getBoundingClientRect();
+      return { text: b.textContent, weight: getComputedStyle(b).fontWeight, fixed: getComputedStyle(b).position, top: r.top, w: Math.round(r.width), iw: document.documentElement.clientWidth, clear: top.top >= r.bottom - 1, badge: document.querySelector('#who .badge').textContent }; })()`);
+    assert.deepEqual([pb.text, pb.weight >= 700, pb.fixed, pb.top, pb.w, pb.clear, pb.badge], ['PRACTICE MODE: made-up prices; your entries are saved only in this browser', true, 'fixed', 0, pb.iw, true, 'PRACTICE']);
+    assert.ok((await js(`document.getElementById('blocks').textContent`)).includes('sample price'), 'prices labelled sample');
+    // layout
+    const lay = await js(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, cols: getComputedStyle(document.getElementById('blocks')).gridTemplateColumns.split(' ').length,
+      small: [...document.querySelectorAll('button')].filter((x) => x.getClientRects().length && !x.classList.contains('link')).map((x) => x.getBoundingClientRect()).filter((r) => r.height < 44 || r.width < 44).length })`);
+    assert.ok(lay.sw <= lay.iw, `no sideways scrolling: ${lay.sw} > ${lay.iw}`);
+    assert.equal(lay.cols, width < 900 ? 1 : 3, 'one column on a phone, three on a laptop');
+    assert.equal(lay.small, 0, 'every button is at least 44 x 44 px');
+    const bad = events.slice(from).filter((e) => (e.method === 'Runtime.exceptionThrown') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error') || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error'));
+    assert.deepEqual(bad.map((e) => JSON.stringify(e.params).slice(0, 200)), [], 'no errors and no CSP violations');
+    assert.deepEqual(events.slice(from).filter((e) => e.method === 'Network.requestWillBeSent' && !e.params.request.url.startsWith(`http://127.0.0.1:${port}/`)).map((e) => e.params.request.url), [], 'fake mode sends nothing anywhere');
+  });
+}
+
+test('P-form: type once, the units question, edit in place and delete with a confirmation (390 px)', async () => {
+  await js(`localStorage.clear()`).catch(() => {});
+  await open(390, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+  const fill = (o) => js(`(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; }; ${Object.entries(o).map(([k, v]) => `set(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join(' ')} document.getElementById('f-save').click(); })()`);
+  await fill({ 'f-symbol': 'bad sym', 'f-shares': '10', 'f-cost': '4.50' });
+  assert.match(await js(`document.getElementById('form-err').textContent`), /^Symbol: capital letters/);
+  await fill({ 'f-symbol': 'genting', 'f-shares': '10', 'f-cost': '4.50' });
+  assert.equal(await js(`document.getElementById('units-hint').textContent`), '10 units: did you mean 10 lots? Bursa holdings are typed in units (shares). Press Save again to keep it.');
+  await js(`document.getElementById('f-save').click()`);
+  assert.ok(await until(`!!document.querySelector('.blk[data-key="MY/MYR"] .ln[data-symbol="GENTING"]')`), 'saved, upper-cased, in the MY block');
+  assert.equal(await js(`document.querySelector('.ln[data-symbol="GENTING"]').dataset.status`), 'LEFT_OUT', 'no price yet: left out, not valued at cost');
+  assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /^2 holdings left out \(cost RM 1,395\.00\)/, 'TENAGA 1,350.00 + GENTING 10 x 4.50 = 45.00');
+  assert.equal(await js(`document.querySelector('.blk[data-key="MY/MYR"] .v-value .v').textContent`), 'RM 16,310.00', 'the totals did not move');
+  await js(`document.querySelector('.ln[data-symbol="GENTING"] button[aria-label="Edit GENTING"]').click()`);
+  assert.equal(await js(`document.querySelector('#holding-form h2').textContent`), 'Edit GENTING');
+  assert.equal(await js(`document.getElementById('f-symbol').value + '|' + document.getElementById('f-shares').value`), 'GENTING|10', 'the form holds the row');
+  await fill({ 'f-shares': '1000' });
+  assert.ok(await until(`(document.querySelector('.ln[data-symbol="GENTING"] .meta') || {}).textContent === '1,000 units at 4.50 avg'`), 'edited in place');
+  assert.equal(await js(`document.querySelectorAll('.ln[data-symbol="GENTING"]').length`), 1, 'one row, not two');
+  await js(`document.querySelector('.ln[data-symbol="GENTING"] button[aria-label="Delete GENTING"]').click()`);
+  assert.equal(await js(`document.querySelector('.ln[data-symbol="GENTING"] .acts span').textContent`), 'Delete GENTING?', 'asks first');
+  await js(`[...document.querySelectorAll('.ln[data-symbol="GENTING"] button')].find((x) => x.textContent === 'Yes, delete').click()`);
+  assert.ok(await until(`!document.querySelector('.ln[data-symbol="GENTING"]')`), 'deleted');
+  // gold in grams: the unit list appears and the cost reads "per gram"
+  await js(`(() => { const m = document.getElementById('f-market'); m.value = 'GOLD'; m.dispatchEvent(new Event('change')); })()`);
+  await js(`(() => { const u = document.getElementById('f-unit'); u.value = 'g'; })()`);
+  assert.equal(await js(`[...document.getElementById('f-unit').options].map((o) => o.value).join(',')`), 'oz,g');
+  assert.equal(await js(`document.getElementById('f-currency').value`), 'USD');
+});
+
+test('P-brief: the Strategist popup in fake mode: the oldest new item first; Mark seen, Later; nothing after a reload; the panel and "analysis missed"', async () => {
+  await js(`localStorage.clear()`).catch(() => {});
+  await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+  assert.ok(await until(`!document.getElementById('brief-pop').hidden`), 'a popup for the new items');
+  const n = await js(`window.INVEST_SAMPLE_BRIEFS.length`);
+  assert.match(await js(`document.querySelector('#brief-pop .pop-head').textContent`), new RegExp(`1 of ${n} new`));
+  assert.match(await js(`document.getElementById('brief-pop').textContent`), /For your own decisions; not financial advice\. Markets can move against any signal\./);
+  assert.ok(await js(`!!document.getElementById('pop-notify')`), 'notifications are asked from a button, never on load');
+  assert.equal(await js(`document.getElementById('pop-chime').textContent`), 'Chime: off', 'the chime starts off');
+  const t1 = await js(`document.getElementById('pop-title').textContent`);
+  await js(`document.getElementById('pop-later').click()`);
+  assert.notEqual(await js(`document.getElementById('pop-title').textContent`), t1, 'Later shows the next one');
+  for (let i = 0; i < n + 2 && !(await js(`document.getElementById('brief-pop').hidden`)); i++) { await js(`document.getElementById('pop-seen').click()`); await sleep(60); }
+  assert.equal(await js(`document.getElementById('brief-pop').hidden`), true, 'all seen (Later\'s one too, once marked)');
+  await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+  await sleep(300);
+  // the item put off with Later is still new after a reload; mark it seen too
+  for (let i = 0; i < 3 && !(await js(`document.getElementById('brief-pop').hidden`)); i++) { await js(`document.getElementById('pop-seen').click()`); await sleep(60); }
+  await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`); await sleep(300);
+  assert.equal(await js(`document.getElementById('brief-pop').hidden`), true, 'nothing new after a reload');
+  const panel = await js(`document.getElementById('brief-panel').textContent`);
+  for (const want of ["Today's brief", 'LONG ETH (S2)', 'Risk 1%', 'XAUUSD: trend facts only; no signal rule passed testing for how you trade gold.', 'breakdown below the 20-day low; long signals only', 'Pattern of the day', 'MAYBANK: ', 'Rule-based brief made by code (no AI).']) assert.ok(panel.includes(want), `panel shows "${want}"`);
+  assert.ok(!/SHORT|LONG XAU(USD)? \(S2\):/.test(panel), 'long signals only, and no gold signal');
+  assert.ok(!/XAU\/USD|\bXAU\b|\bGold\b|黄金/.test(panel) && panel.includes('XAUUSD'), 'gold reads XAUUSD in the brief (T1)');
+  assert.ok(!/XAU\/USD|\bGold\b|黄金/.test(await js(`document.body.textContent`)), 'and nowhere else on the page');
+  assert.ok(!/buy now|sell now|must buy|must sell|guaranteed|sure win|risk-free/i.test(panel), 'no forbidden words');
+  // after the US open + 90 minutes with no US brief: "analysis missed"
+  await open(1366, `?fake=1&show=2d&now=${encodeURIComponent('2026-12-11T00:30:00+08:00')}`);
+  assert.match(await js(`document.getElementById('brief-panel').textContent`), /US 22:30 analysis missed\./);
+});
+
+test('P-cloud: signed out, the page asks for the publishable key, refuses a secret one, offers sign-in only, and calls no one', async () => {
+  const from = events.length;
+  await js(`localStorage.clear()`).catch(() => {});
+  await open(390, '');
+  assert.ok(await js(`!!document.getElementById('key-form')`), 'asks for the key first');
+  await js(`(() => { document.getElementById('k-key').value = 'sb_secret_abc123'; [...document.querySelectorAll('#key-form button')][0].click(); })()`);
+  assert.match(await js(`document.querySelector('#key-form .err').textContent`), /^That is a SECRET key/);
+  await js(`(() => { document.getElementById('k-key').value = 'sb_publishable_test_only'; [...document.querySelectorAll('#key-form button')][0].click(); })()`);
+  assert.ok(await until(`!!document.getElementById('signin')`), 'then sign-in');
+  const s = await js(`({ buttons: [...document.querySelectorAll('#signin button')].map((x) => x.textContent), reset: document.querySelector('#signin a').getAttribute('href') })`);
+  assert.deepEqual(s, { buttons: ['Sign in'], reset: 'journal.html#cloud' }, 'no sign-up; the password reset is the journal\'s');
+  assert.deepEqual(events.slice(from).filter((e) => e.method === 'Network.requestWillBeSent' && !e.params.request.url.startsWith(`http://127.0.0.1:${port}/`)).map((e) => e.params.request.url), [], 'nothing sent to Supabase before sign-in');
+});
+
+test('P-build: no inline script, a strict CSP, noindex, and no secret or service_role key in any office file', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'invest.html'), 'utf8');
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), 'every script is a file');
+  assert.ok(!/\sstyle=|<style/i.test(html), 'no inline style');
+  assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self';/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  // the owner's tab name and icon (2026-12-12): "MY Investment"; a local SVG plus 32 px and 180 px PNGs
+  assert.match(html, /<title>MY Investment<\/title>/);
+  assert.match(html, /<link rel="icon" href="assets\/invest-icon\.svg[^"]*" type="image\/svg\+xml">/);
+  assert.match(html, /<link rel="icon" href="assets\/invest-icon-32\.png[^"]*" sizes="32x32" type="image\/png">/);
+  assert.match(html, /<link rel="apple-touch-icon" href="assets\/invest-icon-180\.png[^"]*">/);
+  for (const f of ['assets/invest-icon.svg', 'assets/invest-icon-32.png', 'assets/invest-icon-180.png']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  assert.ok(!/h\('details'|createElement\('details'\)/.test(fs.readFileSync(path.join(ROOT, 'assets', 'invest-app.js'), 'utf8')), 'no <details>: WebKit refuses its built-in style under this CSP');
+  const files = ['invest.html', 'assets/invest-app.js', 'assets/invest-config.js', 'assets/invest-figures.js', 'data/invest-markets.json', 'scripts/invest/sync.js', 'scripts/invest/sync-core.js', '.github/workflows/invest-prices.yml'];
+  for (const f of files) {
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(!/sb_secret_[A-Za-z0-9]/.test(t.replace(/\/\^sb_secret_\//g, '')), f + ': a secret key');
+    for (const m of t.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.([A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]+/g)) {
+      const payload = Buffer.from(m[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString();
+      assert.ok(!/service_role/.test(payload), f + ': a service_role token');
+    }
+    assert.ok(!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(t), f + ': an account id');
+  }
+  assert.match(fs.readFileSync(path.join(ROOT, 'assets', 'invest-config.js'), 'utf8'), /key: ""/, 'the key is typed once in the browser, not committed');
+});
+
+test('P-copy: after a real sign-in, practice holdings are offered once, with a review; nothing is copied until Copy', async () => {
+  // a stand-in for Supabase inside the page (no network): the owner has MAYBANK already; POSTs are recorded
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__sent = [];
+    const J = (b, s) => new Response(b === null ? '' : JSON.stringify(b), { status: s || 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); o = o || {}; if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      const m = o.method || 'GET'; window.__sent.push({ m, u: u.replace(/^https:\\/\\/[^/]+/, ''), body: o.body ? JSON.parse(o.body) : null });
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings') && m === 'GET') return Promise.resolve(J([{ id: 'h1', market: 'MY', symbol: 'MAYBANK', quote_code: '1155', shares: '1000', unit: 'unit', avg_cost: '9.80', currency: 'MYR', account: '', note: null }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(null, 201));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);       // practice: the seed, plus what the owner typed
+    await js(`(() => { const L = JSON.parse(localStorage.getItem('inv.fake.v1'));
+      L.push({ id: 'p1', market: 'US', symbol: 'AAPL', quote_code: null, shares: '10', unit: 'unit', avg_cost: '150', currency: 'USD', account: '', note: '' });
+      L.push({ id: 'p2', market: 'MY', symbol: 'MAYBANK', quote_code: '1155', shares: '2000', unit: 'unit', avg_cost: '9.50', currency: 'MYR', account: '', note: '' });
+      L.push({ id: 'p3', market: 'SG', symbol: 'bad symbol!', quote_code: null, shares: '1', unit: 'unit', avg_cost: '1', currency: 'SGD', account: '', note: '' });
+      L.push({ id: 'p4', market: 'US', symbol: 'aapl', quote_code: null, shares: '99', unit: 'unit', avg_cost: '1', currency: 'USD', account: '', note: '' });
+      localStorage.setItem('inv.fake.v1', JSON.stringify(L));
+      localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } })); })()`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.getElementById('practice-copy')`), 'the offer shows after the real sign-in');
+    assert.equal(await js(`!!document.getElementById('practice-banner')`), false, 'no practice banner on the real account');
+    const card = await js(`[...document.querySelectorAll('#practice-copy li')].map((li) => [li.dataset.symbol, li.querySelector('input').checked, li.querySelector('input').disabled, (li.querySelector('.why') || {}).textContent || ''])`);
+    assert.deepEqual(card.map((c) => c[0]), ['AAPL', 'MAYBANK', 'BAD SYMBOL!', 'AAPL'], 'only what the owner typed, not the made-up seed');
+    assert.deepEqual(card[3].slice(1), [false, true, 'Duplicate of the row above (same market, symbol and account): not copied.'], 'a second AAPL would overwrite the first');
+    assert.deepEqual(card[0].slice(1), [true, false, '']);
+    assert.deepEqual(card[1].slice(1), [false, true, 'Already in your real account: not copied.']);
+    assert.deepEqual(card[2].slice(1, 3), [false, true]); assert.match(card[2][3], /^Can't copy: Symbol/);
+    assert.deepEqual(await js(`window.__sent.filter((x) => x.m !== 'GET')`), [], 'nothing copied before Copy');
+    await js(`document.getElementById('pc-copy').click()`);
+    assert.ok(await until(`!document.getElementById('practice-copy') && localStorage.getItem('inv.practice.copy.v1') === 'done'`), 'done after Copy');
+    const posts = await js(`window.__sent.filter((x) => x.m !== 'GET')`);
+    assert.deepEqual(posts.map((x) => [x.m, x.u]), [['POST', '/rest/v1/inv_holdings?on_conflict=user_id,market,symbol,account']]);
+    assert.deepEqual(posts[0].body, { market: 'US', symbol: 'AAPL', quote_code: null, shares: '10', unit: 'unit', avg_cost: '150', currency: 'USD', account: '', note: null, user_id: 'u-test' });
+    await send('Page.reload', {}, session);
+    assert.ok(await until(`document.readyState === 'complete' && !!document.getElementById('blocks')`), 'reloaded');
+    assert.equal(await js(`!!document.getElementById('practice-copy')`), false, 'offered once');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

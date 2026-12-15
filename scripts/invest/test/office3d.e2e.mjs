@@ -1,0 +1,238 @@
+// The 3D office (invest.html in 3D mode, the Designer's v4: the AI Office's building, camera and robots) end to end, in
+// headless Chrome, at 390 px (phone) and 1366 px.
+// Fake-data mode with a fixed clock (Thu 10 Dec 2026, 15:30 SGT), so every figure is the Accountant's book. Spec:
+// .claude/team/review/invest-office-3d-design.md (§6 camera, §9 speed, §15 acceptance). Chrome is closed at the end.
+//   node --test --test-concurrency=1 scripts/invest/test/office3d.e2e.mjs
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import http from 'node:http';
+import net from 'node:net';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const NOW = '2026-12-10T15:30:00+08:00';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let server, port, chrome, profile, ws, session, nextId = 1;
+const pending = new Map(), events = [];
+
+async function freePort(from) {
+  for (let p = from; p < from + 200; p++) {
+    const ok = await new Promise((res) => { const s = net.createServer().once('error', () => res(false)).listen(p, '127.0.0.1', () => s.close(() => res(true))); });
+    if (ok) return p;
+  }
+  throw new Error('no free port');
+}
+function send(method, params = {}, sid = session) {
+  const id = nextId++;
+  ws.send(JSON.stringify({ id, method, params, sessionId: sid }));
+  return new Promise((res, rej) => pending.set(id, { res, rej, method }));
+}
+async function js(expr) {
+  const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('page: ' + (r.exceptionDetails.exception && r.exceptionDetails.exception.description || r.exceptionDetails.text));
+  return r.result.value;
+}
+async function until(expr, ms = 10000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await js(expr).catch(() => false)) return true; await sleep(60); } return false; }
+const mouse = async (type, x, y) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, pointerType: 'mouse' });
+async function pressAt(x, y) { await mouse('mousePressed', x, y); await mouse('mouseReleased', x, y); }
+async function key(k) {
+  const code = /^\d$/.test(k) ? 'Digit' + k : /^[a-z]$/i.test(k) ? 'Key' + k.toUpperCase() : k;
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, text: k.length === 1 ? k : undefined, windowsVirtualKeyCode: k === 'Escape' ? 27 : k.charCodeAt(0) });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: k === 'Escape' ? 27 : k.charCodeAt(0) });
+}
+async function settled() {   // the camera has stopped moving (a view flies for 900 ms)
+  await sleep(1000);
+  let last = '';
+  for (let i = 0; i < 60; i++) { const c = await js(`JSON.stringify([window.__io.camera.position.toArray().map((x) => x.toFixed(2)), window.__io.camera.zoom.toFixed(3)])`); if (c === last) return c; last = c; await sleep(150); }
+  return last;
+}
+async function open(width, extra = '') {   // extra: e.g. '&still=1'
+  await send('Emulation.setDeviceMetricsOverride', { width, height: width < 500 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 500 });
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}${extra}` });
+  assert.ok(await until(`!!(window.__io && window.__io.renderer && window.__io.frames > 0)`, 30000), '3D started');
+  await settled();
+}
+const outside = (from) => events.slice(from).filter((e) => e.method === 'Network.requestWillBeSent' && !e.params.request.url.startsWith(`http://127.0.0.1:${port}/`) && !/^(data|blob):/.test(e.params.request.url)).map((e) => e.params.request.url);
+const errors = (from) => events.slice(from).filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error') || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error')).map((e) => JSON.stringify(e.params).slice(0, 240));
+const canvasPoint = (width) => [Math.round(width / 2), width < 500 ? 330 : 450];
+
+before(async () => {
+  port = await freePort(4797);
+  server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '');
+    const file = path.resolve(ROOT, rel);
+    if (req.method !== 'GET' || !file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+    fs.createReadStream(file).pipe(res);
+  }).listen(port, '127.0.0.1');
+  profile = fs.mkdtempSync(path.join(os.tmpdir(), 'invest-3d-e2e-'));
+  chrome = spawn(CHROME, ['--headless=new', '--enable-unsafe-swiftshader', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+  let wsUrl = '';
+  for (let i = 0; i < 200 && !wsUrl; i++) { try { const [p, pp] = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').trim().split('\n'); wsUrl = `ws://127.0.0.1:${p}${pp}`; } catch { await sleep(50); } }
+  assert.ok(wsUrl, 'Chrome started');
+  ws = new WebSocket(wsUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id && pending.has(d.id)) { const p = pending.get(d.id); pending.delete(d.id); d.error ? p.rej(new Error(p.method + ': ' + d.error.message)) : p.res(d.result); }
+    else if (d.method) events.push(d);
+  };
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' }, undefined);
+  session = (await send('Target.attachToTarget', { targetId, flatten: true }, undefined)).sessionId;
+  for (const m of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await send(m);
+});
+after(async () => {
+  try { ws && ws.close(); } catch { /* closed */ }
+  if (chrome && chrome.exitCode == null) { const gone = new Promise((r) => chrome.once('exit', r)); chrome.kill('SIGTERM'); await Promise.race([gone, sleep(3000)]); if (chrome.exitCode == null) chrome.kill('SIGKILL'); }
+  server && server.close();
+  try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* left */ }
+});
+
+for (const width of [390, 1366]) {
+  test(`O-${width}: v4 loads clean; the floor views by key and the views bar, within the draw-call and triangle budgets; keys only after a press on the 3D; walk mode; R8 idle (${width} px)`, async () => {
+    const from = events.length;
+    await js('localStorage.clear()').catch(() => {});
+    await open(width);
+    for (let i = 0; i < 12 && !(await js(`document.getElementById('brief-pop').hidden`)); i++) { await js(`document.getElementById('pop-seen').click()`); await sleep(60); }   // the popup out of the way
+    assert.equal(await js(`document.body.classList.contains('o3d') && !!document.querySelector('#office3d #stage canvas')`), true, '3D on, its canvas there');
+    assert.equal(await js(`getComputedStyle(document.getElementById('app')).display`), 'none', 'the 2D view steps aside');
+    // practice mode stays unmistakable in 3D: the banner on top of the scene, the top bar below it
+    const pb = await js(`(() => { const b = document.getElementById('practice-banner'), r = b.getBoundingClientRect(), t = document.querySelector('#office3d .topbar'), tr = t && t.getBoundingClientRect(), hit = document.elementFromPoint(innerWidth / 2, r.top + r.height / 2);
+      return { text: b.textContent, shown: getComputedStyle(b).display !== 'none' && r.height > 0 && r.top === 0, onTop: b.contains(hit), below: !t || tr.top >= r.bottom - 1 }; })()`);
+    assert.deepEqual(pb, { text: 'PRACTICE MODE: made-up prices; your entries are saved only in this browser', shown: true, onTop: true, below: true });
+    const cap = width < 500 ? 150 : 300;                                     // spec §9: phone 150, laptop 300
+    const floors = ['overview', 'g', 'f1', 'f2'];                              // keys 1-4, as the AI Office
+    assert.deepEqual((await js(`[...document.querySelectorAll('#nav button[data-view]')].map((b) => b.dataset.view).filter((v) => ${JSON.stringify(floors)}.includes(v))`)).sort(), [...floors].sort(), 'the views bar has the four floor views (listed top-down)');
+    const [cx, cy] = canvasPoint(width);
+    await pressAt(cx, cy);                                                     // arms the keys
+    const cams = new Set();
+    for (let i = 0; i < floors.length; i++) {
+      await js('window.__io.stats.draws = [1e9, 0]; window.__io.stats.tris = [1e9, 0]');
+      await key(String(i + 1));
+      assert.equal(await js('window.__io.view'), floors[i], `key ${i + 1}: ${floors[i]}`);
+      cams.add(await settled());
+      const st = await js('window.__io.stats');
+      assert.ok(st.draws[1] > 0 && st.draws[1] <= cap, `${floors[i]}: up to ${st.draws[1]} draw calls (cap ${cap})`);
+      assert.ok(st.tris[1] > 0 && st.tris[1] <= 500000, `${floors[i]}: ${st.tris[1]} triangles in the heaviest frame (budget 500k, shadows included)`);
+    }
+    assert.equal(cams.size, floors.length, 'each floor view has its own camera');
+    await js(`document.querySelector('#nav button[data-view="f1"]').click()`);
+    assert.equal(await js('window.__io.view'), 'f1', 'the views bar');
+    await settled();
+    // keys only after a press on the 3D view, and never while typing
+    const t = await js(`(() => { const e = [...document.querySelectorAll('.topbar .logo, .topbar .brand, .topbar')].find((x) => x.getBoundingClientRect().width > 0); const r = e.getBoundingClientRect(); return [Math.round(r.left + 4), Math.round(r.top + r.height / 2)]; })()`);
+    await pressAt(t[0], t[1]);
+    await key('2');
+    assert.equal(await js('window.__io.view'), 'f1', 'no camera key after a press outside the 3D view');
+    await pressAt(cx, cy);
+    await js(`(() => { const i = document.createElement('input'); i.id = 'tmp-field'; document.body.appendChild(i); i.focus(); })()`);
+    await key('2');
+    assert.equal(await js('window.__io.view'), 'f1', 'no camera key while typing');
+    await js(`document.getElementById('tmp-field').remove()`);
+    // walk mode: V, then W moves forward (QA's open item); Esc leaves
+    await js(`(() => { const c = document.getElementById('card'); if (!c.hidden) document.getElementById('cardX').click(); })()`);
+    await pressAt(cx, cy);
+    await key('v');
+    assert.ok(await until(`document.body.classList.contains('walking')`, 3000), 'V walks');
+    const before = await js(`JSON.stringify(window.__io.fpPos ? window.__io.fpPos() : null)`);
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'w', code: 'KeyW', windowsVirtualKeyCode: 87 });
+    await sleep(700);
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'w', code: 'KeyW', windowsVirtualKeyCode: 87 });
+    const after = await js(`JSON.stringify(window.__io.fpPos ? window.__io.fpPos() : null)`);
+    assert.notEqual(after, before, 'W moves the walker: ' + before + ' -> ' + after);
+    await key('Escape');
+    assert.ok(await until(`!document.body.classList.contains('walking')`, 3000), 'Esc leaves walk mode');
+    // Esc: closes a panel, then flies back to the overview
+    for (let i = 0; i < 3 && (await js('window.__io.view')) !== 'overview'; i++) await key('Escape');
+    assert.equal(await js('window.__io.view'), 'overview', 'Esc flies back to the overview');
+    // the phone's card sheet sits on the views bar: no gap, no overlap, inside the screen
+    if (width < 500) {
+      await js(`window.__io.openCard('block', 'MY')`);
+      const g = await js(`(() => { const c = document.getElementById('card').getBoundingClientRect(), n = document.getElementById('nav').getBoundingClientRect(); return { cardBottom: Math.round(c.bottom), navTop: Math.round(n.top), h: innerHeight }; })()`);
+      assert.ok(Math.abs(g.cardBottom - g.navTop) <= 2 && g.cardBottom <= g.h, 'the sheet meets the views bar: ' + JSON.stringify(g));
+      await js(`document.getElementById('cardX').click()`);
+      assert.equal(await js(`document.documentElement.scrollWidth <= innerWidth`), true, 'no sideways scroll');
+    }
+    // R8 idle: a laptop's life at up to ~30 pictures a second; a phone stays still
+    await sleep(3000);                                                         // past the camera's damping (that counts as in use)
+    const f0 = await js('window.__io.frames');
+    await sleep(3000);
+    const n = (await js('window.__io.frames')) - f0;
+    if (width < 500) assert.equal(n, 0, 'a phone draws nothing while idle');
+    else assert.ok(n > 0 && n <= 100, `a laptop's idle life: ${n} frames in 3 s (at most ~30 a second)`);
+    assert.equal(await js(`document.getElementById('bSnd').getAttribute('aria-pressed')`), 'false', 'sound off until turned on');
+    assert.deepEqual(errors(from), [], 'no console errors');
+    assert.deepEqual(outside(from), [], 'nothing leaves the site');
+  });
+}
+
+test('O-figures: the 1F rows and detail cards show the Accountant\'s book, from the shared module (1366 px)', async () => {
+  await js('localStorage.clear()').catch(() => {});
+  await open(1366);
+  const z = await js(`(() => { const o = {}; const Z = window.__io.OFFICE.zones; Object.keys(Z).forEach((k) => { const b = Z[k].home; o[k] = { status: Z[k].status, cur: b && b.currency, value: b && b.value, cost: b && b.cost, pnl: b && b.pnl, day: b && b.dayChange, rows: Z[k].rows.map((r) => [r.sym, r.st, r.valC, r.pnlC, r.cur]) }; }); return o; })()`);
+  // MY = B-MY: 16,310.00 / 15,400.00 / +910.00 / day +10.00; DELAYED (Bursa open 15:30, prices from 12:30); TENAGA left out
+  assert.deepEqual([z.MY.value, z.MY.cost, z.MY.pnl, z.MY.day, z.MY.status], [1631000, 1540000, 91000, 1000, 'DELAYED']);
+  assert.deepEqual(z.MY.rows.map((r) => r.slice(0, 4)), [['MAYBANK', 'OK', 1036000, 56000], ['YTLREIT', 'OK', 595000, 35000], ['TENAGA', 'LEFT_OUT', null, null]]);
+  assert.deepEqual([z.SG.cur, z.SG.value, z.SG.pnl], ['SGD', 1150000, 30000], 'SG: the SGD block');
+  assert.ok(z.SG.rows.some((r) => r[0] === 'OXMU' && r[4] === 'USD' && r[2] === 155000), 'the USD REIT keeps its own currency');
+  assert.deepEqual([z.GOLD.value, z.CRYPTO.value, z.US.value, z.US.status], [1443015, 1199055, 2500, 'CLOSED']);
+  // the MY block card, as the owner reads it
+  await js(`window.__io.openCard('block', 'MY')`);
+  assert.ok(await until(`!document.getElementById('card').hidden`));
+  const card = await js(`document.getElementById('cardB').textContent`);
+  for (const want of ['RM 16,310.00', '+RM 10.00', '+0.06%', '+RM 910.00', '+5.91%', 'DELAYED', 'MAYBANK', 'TENAGA']) assert.ok(card.includes(want), `MY card shows "${want}": ${card.slice(0, 400)}`);
+  await js(`document.getElementById('cardX').click()`);
+  // a holding's detail card: MAYBANK's position and PnL, the real figures
+  await js(`window.__io.openCard('holding', 'MY:0')`);
+  const h = await js(`document.getElementById('cardB').textContent`);
+  for (const want of ['MAYBANK', '1,000', 'RM 10,360.00', '+RM 560.00']) assert.ok(h.includes(want), `MAYBANK card shows "${want}": ${h.slice(0, 400)}`);
+  await js(`document.getElementById('cardX').click()`);
+  // new briefs: the Strategist robot and the Strategy desk glow until every item is seen
+  assert.equal(await js(`document.body.classList.contains('strat-alert') && document.querySelectorAll('.tag.alert').length === 1`), true, 'the robot glows while items are new');
+  for (let i = 0; i < 12 && !(await js(`document.getElementById('brief-pop').hidden`)); i++) { await js(`document.getElementById('pop-seen').click()`); await sleep(60); }
+  assert.equal(await js(`document.body.classList.contains('strat-alert') || document.querySelectorAll('.tag.alert').length > 0`), false, 'the glow ends when all are seen');
+  await js(`window.__io.openCard('strat', 'strat')`);
+  const desk = await js(`document.getElementById('cardB').textContent`);
+  assert.ok(desk.includes('ETH') && desk.includes('1%') && !desk.includes('SHORT'), 'the desk card shows the briefs\' signal (long only): ' + desk.slice(0, 300));
+  assert.ok(!/XAU\/USD|\bGold\b|黄金/.test(await js(`document.body.textContent`)), 'gold reads XAUUSD in the office (T1)');
+  await js(`document.getElementById('cardX').click()`);
+});
+
+test('O-data: a holding added in the 2D form appears on 1F from the data alone; 2D view and back', async () => {
+  await js('localStorage.clear()').catch(() => {});
+  await open(1366);
+  await js(`document.getElementById('bFlat').click()`);
+  assert.ok(await until(`!document.body.classList.contains('o3d') && !!document.getElementById('holding-form')`), 'the 2D view with its form');
+  await js(`(() => { const set = (id, v) => { document.getElementById(id).value = v; }; set('f-symbol', 'NEWCO'); set('f-shares', '1000'); set('f-cost', '2.00'); document.getElementById('f-save').click(); })()`);
+  assert.ok(await until(`!!document.querySelector('.ln[data-symbol="NEWCO"]')`), 'saved in 2D');
+  assert.equal(await js(`getComputedStyle(document.getElementById('office3d')).display`), 'none', '3D hidden in 2D');
+  const f0 = await js('window.__io.frames'); await sleep(800);
+  assert.equal(await js('window.__io.frames'), f0, 'the 3D draws nothing while the 2D view is on');
+  await js(`document.getElementById('to3d').click()`);
+  assert.ok(await until(`document.body.classList.contains('o3d') && window.__io.OFFICE.zones.MY.rows.some((r) => r.sym === 'NEWCO')`), 'NEWCO is on 1F, with no code change');
+  assert.equal(await js(`window.__io.OFFICE.zones.MY.rows.find((r) => r.sym === 'NEWCO').st`), 'LEFT_OUT', 'no price yet: left out, as in 2D');
+  assert.equal(await js(`localStorage.getItem('inv.view')`), '3d', 'the choice is remembered');
+});
+
+test('O-cloud: signed out, no 3D and no figures anywhere (spec §15 check 1)', async () => {
+  await js('localStorage.clear()').catch(() => {});
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+  assert.ok(await until(`document.readyState === 'complete' && document.getElementById('app').getAttribute('aria-busy') === 'false'`));
+  assert.equal(await js(`document.body.classList.contains('o3d') || !!document.getElementById('office3d')`), false, 'no 3D without data');
+  assert.equal(await js(`!!document.getElementById('key-form') || !!document.getElementById('signin')`), true, 'sign-in only');
+});
+
+test('O-still: ?still=1 stops the idle life on a laptop too (R8)', async () => {
+  await js('localStorage.clear()').catch(() => {});
+  await open(1366, '&still=1');
+  await sleep(2500);
+  const f0 = await js('window.__io.frames');
+  await sleep(1500);
+  assert.equal(await js('window.__io.frames'), f0, 'no frames while idle with ?still=1');
+});
