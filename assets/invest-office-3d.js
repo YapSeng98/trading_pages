@@ -36,7 +36,23 @@ function buildDom(root) {
 
 // opt: { root, fake, data: () => ({ cal, data, now }), on2D(why) }. Returns { update, pause, resume }.
 export function start(opt) {
+  // A late failure (after the scene's window listeners, timers and the WebGL renderer exist) releases them all, then
+  // reports it: the page's 2D fallback is never left with a render loop, key handlers or a GPU context behind it.
+  const LIFE = { dead: false, undo: [], renderer: null };
+  try { return startScene(opt, LIFE); } catch (e) {
+    LIFE.dead = true;
+    for (const f of LIFE.undo.splice(0).reverse()) { try { f(); } catch (x) { /* already gone */ } }
+    try { if (LIFE.renderer) { LIFE.renderer.dispose(); LIFE.renderer.forceContextLoss(); } } catch (x) { /* no context */ }
+    try { delete window.__io; } catch (x) { /* not set */ }
+    throw e;
+  }
+}
+function startScene(opt, LIFE) {
 'use strict';
+// the window-level things this scene starts, tracked for start()'s clean-up; a frame never runs after a failed start
+const addEventListener = (t, f, o) => { window.addEventListener(t, f, o); LIFE.undo.push(() => window.removeEventListener(t, f, o)); };
+const setInterval = (f, ms) => { const id = window.setInterval(f, ms); LIFE.undo.push(() => window.clearInterval(id)); return id; };
+const requestAnimationFrame = (f) => (LIFE.dead ? 0 : window.requestAnimationFrame((t) => { if (!LIFE.dead) f(t); }));
 buildDom(opt.root);
 // the phone's card sheet rests on the views bar: its real height, measured (QA, 2026-12-12: the sheet ended 23 px short)
 { const nav = document.getElementById('nav'), put = () => document.documentElement.style.setProperty('--navh-real', Math.round(nav.getBoundingClientRect().height) + 'px'); new ResizeObserver(put).observe(nav); put(); }
@@ -161,7 +177,7 @@ const WAITING = () => tr('waiting for the first price', '等待第一个价格')
 
 /* ================================================================ renderer, camera, light (AI Office app.js:108-190) */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); LIFE.renderer = renderer;
 // the pixel ratio is capped by total pixels as well, so a 2440-px DPR-2 screen draws about what a 1366 x 768 laptop does
 const MAXPIX = 1366 * 768 * 1.5 * 1.5, prFor = (q) => Math.max(0.5, Math.min(devicePixelRatio, q, Math.sqrt(MAXPIX / Math.max(1, innerWidth * innerHeight))));
 renderer.setPixelRatio(prFor(PHONE ? 1 : 1.5));
@@ -1063,7 +1079,7 @@ function frame(now) {
   fpsN++; if (now - fpsT >= 1000) { fpsNow = Math.round(fpsN * 1000 / (now - fpsT)); fpsN = 0; fpsT = now; if (busy && fpsNow < 20 && quality === QUALITY.length - 1 && !offer2D) offerFlat(); if (fpsEl) fpsEl.textContent = fpsNow + ' fps · ' + stats.draws[0] + '-' + stats.draws[1] + ' draws · ' + Math.round(stats.tris[1] / 1000) + 'k tris · q' + (quality + 1); }
   again();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+{ const vis = () => { if (!document.hidden) kick(); }; document.addEventListener('visibilitychange', vis); LIFE.undo.push(() => document.removeEventListener('visibilitychange', vis)); }
 addEventListener('resize', () => {
   const a = aspect(); fpCam.aspect = a; fpCam.updateProjectionMatrix(); Object.assign(camera, { left: -VIEW * a / 2, right: VIEW * a / 2, top: VIEW / 2, bottom: -VIEW / 2 });
   const pr = prFor(QUALITY[quality]); renderer.setPixelRatio(pr); composer.setPixelRatio(pr);

@@ -288,3 +288,49 @@ test('P-copy: after a real sign-in, practice holdings are offered once, with a r
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-price: a new holding gets its price at once from inv-price-now (Supabase stand-in): price, PnL and its time; the free-limit note', async () => {
+  // a stand-in for Supabase inside the page that remembers what is saved; the function answers YTL with a price, MAXIS with "next update"
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__fn = []; const H = [], P = [];
+    const J = (b, s) => new Response(b === null ? '' : JSON.stringify(b), { status: s || 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); o = o || {}; if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      const m = o.method || 'GET', b = o.body ? JSON.parse(o.body) : null;
+      if (u.includes('/functions/v1/inv-price-now')) { window.__fn.push({ auth: o.headers.Authorization, body: b });
+        if (b.symbol === 'YTL') { const p = { market: 'MY', symbol: 'YTL', price: '2.35', prev_close: '2.30', currency: 'MYR', unit: 'unit', as_of: new Date(Date.now() - 300000).toISOString(), source: 'SRC_MY', delayed_by: 20, status: 'ok' }; P.push(p); return Promise.resolve(J({ ok: true, price: p })); }
+        return Promise.resolve(J({ ok: false, reason: 'budget', next: '12:35', nextDay: 'Fri', message: 'The free price calls are used up for now: next update Fri 12:35 SGT.' })); }
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings') && m === 'POST') { H.push(Object.assign({ id: 'h' + (H.length + 1) }, b, { shares: String(b.shares), avg_cost: b.avg_cost == null ? null : String(b.avg_cost) })); return Promise.resolve(J(null, 201)); }
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d&now=${encodeURIComponent(NOW)}` }, session);
+    assert.ok(await until(`!!document.getElementById('holding-form')`), 'signed in, the form is there');
+    const fill = (o) => js(`(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); }; ${Object.entries(o).map(([k, v]) => `set(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join(' ')} document.getElementById('f-save').click(); })()`);
+    await fill({ 'f-market': 'MY', 'f-symbol': 'YTL', 'f-shares': '1000', 'f-cost': '2.10' });
+    const ok1 = await until(`/^Saved YTL\\. Price /.test((document.getElementById('banner') || {}).textContent || '')`);
+    assert.ok(ok1, 'the note: saved, with its price | ' + JSON.stringify(await js(`({ banner: (document.getElementById('banner') || {}).textContent, err: (document.getElementById('form-err') || {}).textContent, hint: (document.getElementById('units-hint') || {}).textContent, fn: window.__fn, app: document.getElementById('app').textContent.slice(0, 300) })`)));
+    assert.match(await js(`document.getElementById('banner').textContent`), /^Saved YTL\. Price 2\.35 MYR, (as of \d\d:\d\d SGT|last close \w{3} \d{1,2} \w{3})\.$/, 'with the price\'s time');
+    assert.deepEqual(await js(`window.__fn`), [{ auth: 'Bearer t', body: { market: 'MY', symbol: 'YTL' } }], 'one call, with the sign-in token: no key in the page');
+    assert.ok(await until(`!!document.querySelector('.ln[data-symbol="YTL"]') && document.querySelector('.ln[data-symbol="YTL"]').dataset.status === 'OK'`), 'priced at once');
+    const row = await js(`document.querySelector('.ln[data-symbol="YTL"]').textContent`);
+    assert.ok(row.includes('RM 2,350.00') && row.includes('+RM 250.00') && /as of \d\d:\d\d SGT|last close/.test(row), 'value, PnL and the price\'s time: ' + row);
+    await fill({ 'f-market': 'MY', 'f-symbol': 'MAXIS', 'f-shares': '100', 'f-cost': '3.50' });
+    assert.ok(await until(`((document.getElementById('banner') || {}).textContent || '').startsWith('Saved MAXIS.')`), 'the note for MAXIS');
+    assert.equal(await js(`document.getElementById('banner').textContent`), 'Saved MAXIS. The free price calls are used up for now: next update Fri 12:35 SGT.');
+    assert.equal(await js(`document.querySelector('.ln[data-symbol="MAXIS"]').dataset.status`), 'LEFT_OUT', 'no price yet: left out, as before');
+    await js(`document.querySelector('.ln[data-symbol="YTL"] button[aria-label="Edit YTL"]').click()`);
+    await fill({ 'f-shares': '2000' });
+    assert.ok(await until(`(document.getElementById('banner') || {}).textContent === 'Saved YTL.'`), 'an edit of a priced holding');
+    assert.equal(await js(`window.__fn.length`), 2, 'no call for a holding that already has a price');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

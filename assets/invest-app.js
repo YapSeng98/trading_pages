@@ -143,7 +143,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=5'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=6'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -315,7 +315,7 @@
     var l = x.l, hd = x.h, p = x.p, cur = hd.currency;
     var unit = hd.unit === 'g' ? ' g' : hd.unit === 'oz' ? ' oz' : hd.market === 'CRYPTO' ? '' : ' units';
     var priceTxt = p ? F.fmtPrice(p.price, hd.market) + ' ' + p.currency + (p.unit === 'oz' ? '/oz' : '') + (p.source === 'FAKE' ? ' (sample price)' : '') : '';
-    var when = p && p.as_of ? (l.flags.closed ? 'close ' + dayLabel(p.price_date) : 'as at ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
+    var when = p && p.as_of ? (l.flags.closed ? 'last close ' + dayLabel(p.price_date) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));
@@ -402,7 +402,17 @@
     var hint = F.unitsHint(r.market, r.shares);
     if (hint && st.confirmUnits !== hint) { st.confirmUnits = hint; st.editing = r; render(); return; }
     var btn = $('f-save'); if (btn) btn.disabled = true;
-    api.save(r).then(function () { st.editing = null; st.confirmUnits = ''; st.formErr = ''; st.note = 'Saved ' + r.symbol + '.'; return refresh(); },
+    var isNew = !FAKE && !havePrice(r.market, r.symbol);       // a symbol with no price yet: ask for one at once
+    api.save(r).then(function () {
+      st.editing = null; st.confirmUnits = ''; st.formErr = ''; st.note = 'Saved ' + r.symbol + '.';
+      if (!isNew) return refresh();
+      st.note = 'Saved ' + r.symbol + '. Getting its price…'; render();
+      return priceNow(r.market, r.symbol).then(function (res) {
+        if (res && res.ok && res.price) { mergePrice(res.price); st.note = 'Saved ' + r.symbol + '. Price ' + F.fmtPrice(res.price.price, r.market) + ' ' + res.price.currency + ', ' + priceTime(res.price, r.market) + '.'; }
+        else st.note = 'Saved ' + r.symbol + '. ' + (res && res.message ? res.message : 'Its price comes with the next price run.');
+        return refresh();                                  // one render with the note, the price already in place
+      });
+    },
       function (e) { st.formErr = words(e); st.editing = r; render(); });
   }
   // ---------------------------------------------------------------- practice holdings -> the real account (offered once)
@@ -448,6 +458,24 @@
       h('h2', { text: 'Copy my practice holdings to my real account?' }),
       h('p', { text: 'This browser has ' + rows.length + ' holding' + (rows.length > 1 ? 's' : '') + ' you typed in practice mode, where prices are made up. Nothing is copied unless you choose: tick the ones to copy, check the figures, then press Copy. Prices in your real account come from the price job.' }),
       list, err, h('div', { class: 'row-btns' }, [copyBtn, h('button', { id: 'pc-no', text: 'No thanks', onclick: function () { ls(PRACTICE_DONE, 'done'); render(); } })])]);
+  }
+  // ---------------------------------------------------------------- a price right after adding (Edge Function inv-price-now)
+  // One quote, fetched in Supabase with the keys held there (never here), from the same free limits as the price job.
+  // Not set up, slow or refused: the page says so in one line and the price job prices it as before.
+  function havePrice(market, symbol) { return ((st.data && st.data.prices) || []).some(function (p) { return p.market === market && p.symbol === symbol; }); }
+  function mergePrice(p) { st.data.prices = (st.data.prices || []).filter(function (x) { return !(x.market === p.market && x.symbol === p.symbol); }).concat([p]); }
+  function priceTime(p, market) {
+    var c = F.marketState(st.cal, market, now()), closed = c.state !== 'OPEN' && market !== 'CRYPTO';
+    return closed ? 'last close ' + dayLabel(F.priceDate(st.cal, market, p.as_of)) : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT';
+  }
+  function priceNow(market, symbol) {
+    return token().then(function (t) {
+      var ac = typeof AbortController === 'function' ? new AbortController() : null, timer = ac ? setTimeout(function () { ac.abort(); }, 12000) : 0;
+      return fetch(String(CFG.url).replace(/\/+$/, '') + '/functions/v1/inv-price-now', { method: 'POST', cache: 'no-store', signal: ac ? ac.signal : undefined,
+        headers: { apikey: key(), Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ market: market, symbol: symbol }) })
+        .then(function (r) { clearTimeout(timer); return r.json().catch(function () { return null; }).then(function (j) { return j && typeof j.ok === 'boolean' ? j : null; }); },
+          function () { clearTimeout(timer); return null; });
+    }).catch(function () { return null; });
   }
   function edit(hd) { st.editing = Object.assign({}, hd); st.formErr = ''; st.confirmUnits = ''; render(); var f = $('holding-form'); if (f) f.scrollIntoView({ block: 'start' }); var s = $('f-symbol'); if (s) s.focus({ preventScroll: true }); }
   function remove(id) {

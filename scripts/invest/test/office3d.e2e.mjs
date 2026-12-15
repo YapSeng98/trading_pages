@@ -241,8 +241,10 @@ test('O-fallback: a 3D start error falls back to the 2D view with a short note, 
   // a stand-in fault: every canvas text call throws, which the 3D start uses at once (the 2D page draws no canvas)
   const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.break3d') === '1') CanvasRenderingContext2D.prototype.fillText = function () { throw new Error('test: 3D start error'); };` });
   try {
-    await js(`localStorage.clear(); localStorage.setItem('test.break3d', '1')`).catch(() => {});
     await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d&now=${encodeURIComponent(NOW)}` });   // on the site first, for its storage
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('test.break3d', '1')`);
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}` });
     assert.ok(await until(`!document.body.classList.contains('o3d') && !document.getElementById('office3d') && !!document.getElementById('blocks')`, 30000), 'the 2D view, not a blank page');
     assert.equal(await js(`document.getElementById('banner').textContent`), 'The 3D office could not start: showing the 2D view. Your figures are all here.');
@@ -262,4 +264,35 @@ test('O-pixels: a 2440-px DPR-2 screen draws about what a 1366 laptop does (the 
   assert.ok(px[0] * px[1] <= 1366 * 768 * 2.25 * 1.02, 'about a 1366 x 768 laptop at 1.5: ' + px.join(' x '));
   assert.ok(px[0] >= 2000, 'still sharp enough: ' + px.join(' x '));
   await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+});
+
+test('O-late: a 3D start that fails at its very end releases its window listeners, timers, render loop and WebGL context', async () => {
+  // stand-ins: the last step of the start (window.__io) throws; window listeners, WebGL contexts and frames are counted
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.late3d') === '1') {
+    Object.defineProperty(window, '__io', { configurable: true, get() { return undefined; }, set() { throw new Error('test: late 3D start error'); } });
+    const add = window.addEventListener.bind(window), rem = window.removeEventListener.bind(window), live = new Map(), T = ['keydown', 'keyup', 'pointerdown', 'pointerup', 'blur', 'resize'];
+    window.addEventListener = function (t, f, o) { if (T.includes(t)) live.set(f, t); return add(t, f, o); };
+    window.removeEventListener = function (t, f, o) { live.delete(f); return rem(t, f, o); };
+    window.__live = () => { const c = {}; for (const t of live.values()) c[t] = (c[t] || 0) + 1; return JSON.stringify(c); };
+    const gc = HTMLCanvasElement.prototype.getContext; window.__gl = [];
+    HTMLCanvasElement.prototype.getContext = function (k, o) { const c = gc.call(this, k, o); if (c && /webgl/.test(k)) window.__gl.push(c); return c; };
+    const raf = window.requestAnimationFrame.bind(window); window.__raf = 0; window.requestAnimationFrame = (f) => { window.__raf++; return raf(f); }; }` });
+  try {
+    await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d&now=${encodeURIComponent(NOW)}` });   // on the site first, for its storage
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('test.late3d', '1')`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d&now=${encodeURIComponent(NOW)}` });
+    assert.ok(await until(`!!document.getElementById('to3d')`), '2D first');
+    const base = await js(`window.__live()`);
+    await js(`document.getElementById('to3d').click()`);
+    assert.ok(await until(`!document.body.classList.contains('o3d') && /could not start/.test(document.getElementById('banner').textContent)`, 30000), 'back in 2D with the note');
+    assert.ok(await js(`window.__gl.length >= 1`), 'the 3D did make its WebGL context');
+    // the last WebGL context is the scene's (the page's own WebGL probe comes first)
+    assert.deepEqual(await js(`[window.__live(), window.__gl[window.__gl.length - 1].isContextLost()]`), [base, true], 'its window listeners are gone and its context released');
+    assert.equal(await js(`(async () => { const a = window.__raf; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return window.__raf - a; })()`), 2, 'no frames but our own two: no render loop');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
 });

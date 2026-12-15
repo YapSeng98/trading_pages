@@ -258,8 +258,15 @@ const SQL = {
     from jsonb_to_recordset($1::jsonb) as x(source text, last_ok_at timestamptz, last_error_at timestamptz, last_error text, fail_count integer,
       backoff_until timestamptz, calls_day date, calls_count integer, month_start date, month_count integer, updated_at timestamptz)
     on conflict (source) do update set last_ok_at = excluded.last_ok_at, last_error_at = excluded.last_error_at, last_error = excluded.last_error,
-      fail_count = excluded.fail_count, backoff_until = excluded.backoff_until, calls_day = excluded.calls_day, calls_count = excluded.calls_count,
-      month_start = excluded.month_start, month_count = excluded.month_count, updated_at = excluded.updated_at`,
+      fail_count = excluded.fail_count, backoff_until = excluded.backoff_until, updated_at = excluded.updated_at,
+      -- the call counters are ADDED to, never overwritten: inv-price-now (009) takes calls from the same rows at any time.
+      -- calls_count / month_count carry this run's calls; a new UTC day or month starts again from them.
+      calls_count = case when excluded.calls_count = 0 then public.inv_sync_status.calls_count
+        when public.inv_sync_status.calls_day = excluded.calls_day then public.inv_sync_status.calls_count + excluded.calls_count else excluded.calls_count end,
+      calls_day = case when excluded.calls_count = 0 then public.inv_sync_status.calls_day else excluded.calls_day end,
+      month_count = case when excluded.month_count = 0 then public.inv_sync_status.month_count
+        when public.inv_sync_status.month_start = excluded.month_start then public.inv_sync_status.month_count + excluded.month_count else excluded.month_count end,
+      month_start = case when excluded.month_count = 0 then public.inv_sync_status.month_start else excluded.month_start end`,
   upsertBars: `insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, volume, currency, unit, source, fetched_at)
     select x.market, x.symbol, x.bar_date, x.open, x.high, x.low, x.close, x.volume, x.currency, x.unit, x.source, x.fetched_at
     from jsonb_to_recordset($1::jsonb) as x(market text, symbol text, bar_date date, open numeric, high numeric, low numeric, close numeric, volume numeric,
@@ -331,6 +338,17 @@ function buildSnapshots(cal, ownerId, holdings, prices, wanted, done, now) {
 
 // ---------------------------------------------------------------- one run
 // opt: { db, fetch, env, now (ms), cal, log }. Returns counts. Throws only for a missing DB secret (the caller exits 1).
+// 'reserved' (counted now), 'refused' (a cap would be passed), or 'old' (009 not run yet: the job counts at the end)
+async function reserve(db, budgetId, n, src, share, now) {
+  const cap = (lim) => (lim ? Math.floor(lim * share) : null);
+  try {
+    const r = await db.query('select public.inv_take_calls($1, $2, $3, $4, $5) as v', [budgetId, n, cap(src.perDay), cap(src.perMonth), iso(now)]);
+    return Number(r.rows[0].v) < 0 ? 'refused' : 'reserved';
+  } catch (e) {
+    if (e && (e.code === '42883' || /inv_take_calls.*does not exist/.test(String(e.message)))) return 'old';
+    throw e;
+  }
+}
 async function run(opt) {
   const { db, cal, env } = opt;
   const now = opt.now || Date.now(), log = opt.log || (() => {}), job = cal.job || {};
@@ -344,7 +362,7 @@ async function run(opt) {
   const status = new Map((await db.query(SQL.status)).rows.map((s) => [s.source, s]));
   const approxCurrency = cal.defaults && cal.defaults.approxCurrency;
 
-  const priceRows = [], statusRows = new Map(), barRows = [];
+  const priceRows = [], statusRows = new Map(), barRows = [], taken = new Map();   // taken: calls made this run, per budget
   const touch = (id, patch) => {
     const base = statusRows.get(id) || { ...(status.get(id) || {}), source: id, fail_count: (status.get(id) || {}).fail_count || 0 };
     const merged = { ...base, ...patch, updated_at: iso(now) };
@@ -366,6 +384,10 @@ async function run(opt) {
     const b = budgetLeft(budgetId, src, statusRows.has(budgetId) ? statusRows : status, now, Number(job.budgetShare) || 0.9);
     const needed = reqs.length * (src.kind === 'coinbase' ? 2 : 1);
     if (b.left < needed) { counts.sources[id] = 'budget'; continue; }
+    // Reserve the calls in the database before making them (009: inv_take_calls, against the same 90% caps), so this
+    // run and inv-price-now together never pass a free limit. Before 009 is run: the old count at the end, as before.
+    const share = Number(job.budgetShare) || 0.9, rsv = await reserve(db, budgetId, needed, src, share, now);
+    if (rsv === 'refused') { counts.sources[id] = 'budget'; continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
     const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0 };
     try {
@@ -399,6 +421,7 @@ async function run(opt) {
     const used = ctx.calls || 0;
     const bs = budgetLeft(budgetId, src, statusRows.has(budgetId) ? statusRows : status, now, 1);
     touch(budgetId, { calls_day: bs.day, calls_count: bs.usedDay + used, month_start: bs.month, month_count: bs.usedMonth + used });
+    if (rsv !== 'reserved') taken.set(budgetId, (taken.get(budgetId) || 0) + used);   // reserved calls are counted already
   }
 
   await tx(db, async () => {
@@ -411,7 +434,12 @@ async function run(opt) {
     counts.barsRejected = barRows.length - okBars.length;
     if (okBars.length) { const r = await db.query(SQL.upsertBars, [JSON.stringify(okBars)]); counts.bars = r.affectedRows ?? r.rowCount ?? okBars.length; }
     touch('_job', { last_ok_at: iso(now), last_error: null, fail_count: 0 });
-    await db.query(SQL.upsertStatus, [JSON.stringify([...statusRows.values()].map(statusOut))]);
+    // the totals above steer this run; the database is sent only this run's calls, to add (SQL.upsertStatus)
+    const day = iso(now).slice(0, 10), month = day.slice(0, 7) + '-01';
+    await db.query(SQL.upsertStatus, [JSON.stringify([...statusRows.values()].map((s) => {
+      const o = statusOut(s), n = taken.get(s.source) || 0;
+      return Object.assign(o, { calls_count: n, month_count: n, calls_day: n ? day : o.calls_day, month_start: n ? month : o.month_start });
+    }))]);
   });
 
   // Daily snapshots with the page's own figures.
