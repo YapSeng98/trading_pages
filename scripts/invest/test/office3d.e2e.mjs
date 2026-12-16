@@ -13,6 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const LIVE_HOSTS = ['*binance.vision*', '*gold-api.com*', '*tradingview.com*'];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const NOW = '2026-12-10T15:30:00+08:00';
@@ -86,6 +87,8 @@ before(async () => {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' }, undefined);
   session = (await send('Target.attachToTarget', { targetId, flatten: true }, undefined)).sessionId;
   for (const m of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await send(m);
+  // the page's live sources (Binance, gold-api.com) and TradingView: never reached from a test (a test stubs them in the page)
+  await send('Network.setBlockedURLs', { urls: LIVE_HOSTS });
 });
 after(async () => {
   try { ws && ws.close(); } catch { /* closed */ }
@@ -381,16 +384,24 @@ test('O-live: signed in, nothing is SAMPLE: real index levels (SPY, ES3) or "wai
     const us = await card('trend', 'US');
     assert.ok(us.includes('600.12') && us.includes('via SPY ETF') && /15-min delayed · as at|Last close · /.test(us), 'SPY, its level and its freshness (open: the 15-min delay; shut: the last close): ' + us.slice(0, 300));
     assert.ok(await until(`!!document.querySelector('#cardB canvas.chart')`), 'a real chart');
+    // TradingView's chart: an iframe of its free embed page in the card (blocked here: nothing goes out), labelled honestly
+    const tv = await js(`(() => { const f = document.querySelector('#cardB .tvchart iframe'); return f && { src: f.src, sandbox: f.getAttribute('sandbox'), ref: f.getAttribute('referrerpolicy'), label: document.querySelector('#cardB .tvlabel').textContent }; })()`);
+    assert.ok(tv && /^https:\/\/s\.tradingview\.com\/embed-widget\/mini-symbol-overview\//.test(tv.src) && /AMEX%3ASPY/.test(tv.src) && tv.ref === 'no-referrer' && /allow-scripts/.test(tv.sandbox), JSON.stringify(tv));
+    assert.match(tv.label, /^Chart: TradingView · delayed ~15 min · Level uses 600\.12/, 'how live the chart is, and which price the figures use');
+    assert.equal(await js(`[...document.scripts].some((x) => /tradingview/.test(x.src))`), false, 'never their script on our page');
     const chips = await js(`[...document.querySelectorAll('#cardB .chips button')].map((b) => b.dataset.p + ':' + (b.getAttribute('aria-disabled') ? 'off' : 'on'))`);
     assert.deepEqual(chips, ['1D:on', '5D:on', '1M:on', 'YTD:' + (new Date().getUTCMonth() === 0 && new Date().getUTCDate() < 15 ? 'off' : 'on'), '1Y:on'], '1D from the job\'s samples, 1M/1Y from the daily bars');
     await js(`document.querySelector('#cardB .chips button[data-p="1Y"]').click()`);
     assert.match(await js(`document.getElementById('cardB').textContent`), /Building: 40 of 250 days/);
     const my = await card('trend', 'MY');
     assert.ok(my.includes('waiting for the first price') && !/1,600/.test(my), 'KLCI not priced yet: waiting, not a sample level');
+    assert.ok(/TradingView does not allow Bursa Malaysia charts in free widgets/.test(my) && !(await js(`!!document.querySelector('#cardB .tvchart')`)), 'KLCI: no TradingView chart (refused in free widgets), and the card says why');
     assert.deepEqual(await js(`(() => { const x = window.__io.seriesOf({ id: 'NEW', mk: 'US', real: false, last: 100, prev: 99 }); return [x.sample, x.bars.length]; })()`), [false, 0], 'signed in, a trend with no real level gets no sample bars: it waits');
     assert.ok(my.includes('the close, once a day about 20:45 SGT') && !my.includes('17:10'), 'KLCI\'s source line: the evening close (20:45), not 17:10');
+    const hold = await card('holding', 'MY:0');                              // a real holding's card: no made-up wording under its chart
+    assert.ok(/MAXIS/.test(hold) && !/made up|made-up|虚构/i.test(hold), 'holding card: ' + hold.slice(0, 200));
     const st = await card('strat', 'strat');
-    for (const [k, t] of [['US', us], ['MY', my], ['strat', st], ['body', await js(`document.body.textContent`)]]) assert.ok(!/SAMPLE|示例|made-up|Made-up/.test(t), `no sample text signed in (${k})`);
+    for (const [k, t] of [['US', us], ['MY', my], ['hold', hold], ['strat', st], ['body', await js(`document.body.textContent`)]]) assert.ok(!/SAMPLE|示例|虚构|made[- ]up/i.test(t), `no sample text signed in (${k})`);
     const coins = await card('trend', 'COINS');
     assert.ok(coins.includes('BTC') && !/\b(ETH|SOL|BNB|XRP)\b/.test(coins), 'only coins with a real price (here BTC alone): ' + coins.slice(0, 200));
     const btc = await card('trend', 'BTC');
@@ -473,12 +484,12 @@ test('O-nodecor: a décor that fails to load, or throws, still gives the full 3D
   const url = `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}`;
   const full = `!!(window.__io && window.__io.frames > 0) && document.body.classList.contains('o3d') && getComputedStyle(document.getElementById('app')).display === 'none'`;
   // 1. the file can't load
-  await send('Network.setBlockedURLs', { urls: ['*invest-decor.js*'] });
+  await send('Network.setBlockedURLs', { urls: ['*invest-decor.js*'].concat(LIVE_HOSTS) });
   try {
     await send('Page.navigate', { url });
     assert.ok(await until(full, 30000), 'the 3D office without the décor file');
     assert.equal(await js('window.__io.decor'), null, 'no décor');
-  } finally { await send('Network.setBlockedURLs', { urls: [] }); }
+  } finally { await send('Network.setBlockedURLs', { urls: LIVE_HOSTS }); }
   // 2. the décor throws while it builds
   const from = events.length;
   const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(window, 'IO_DECOR', { configurable: true, get() { return { addInvestDecor() { throw new Error('test throw'); } }; }, set() {} });` });
@@ -497,4 +508,40 @@ test('O-nodecor: a décor that fails to load, or throws, still gives the full 3D
     assert.deepEqual(await js(`[window.__io.decor.error || null, window.__io.decor.summary && !!window.__io.decor.summary.plaza]`), [null, true]);
     assert.deepEqual(errors(from3), [], 'no error without roundRect');
   } finally { await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: old.identifier }); }
+});
+
+test('O-mixed: a block with a live price and a stored one says "Live + stored (oldest …)", never "as at <the newest>"; its card names the day change\'s base', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const now = Date.now(), iso = (t) => new Date(t).toISOString();
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.WebSocket = class { constructor(u) { this.readyState = 0; setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); this.onmessage && this.onmessage({ data: JSON.stringify({ data: { s: 'BTCUSDT', c: '97123.45' } }) }); }, 30); } close() {} send() {} };
+    const H = [{ id: 'h1', market: 'CRYPTO', symbol: 'BTC', quote_code: null, shares: '0.12345678', unit: 'unit', avg_cost: '60000', currency: 'USD', account: '', note: null },
+      { id: 'h2', market: 'CRYPTO', symbol: 'ETH', quote_code: null, shares: '1', unit: 'unit', avg_cost: '3000', currency: 'USD', account: '', note: null }];
+    const P = [{ market: 'CRYPTO', symbol: 'BTC', price: '90000.00', prev_close: '89000.00', currency: 'USD', unit: 'unit', as_of: '${iso(now - 20 * 6e4)}', source: 'SRC_CRYPTO', delayed_by: 0, status: 'ok' },
+      { market: 'CRYPTO', symbol: 'ETH', price: '3500.00', prev_close: '3450.00', currency: 'USD', unit: 'unit', as_of: '${iso(now - 20 * 6e4)}', source: 'SRC_CRYPTO', delayed_by: 0, status: 'ok' }];
+    window.fetch = (u, o) => { u = String(u);
+      if (u.includes('/klines')) { const d0 = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z'); return Promise.resolve(J([[d0, '89500.00', '0', '0', '0', '0', d0 + 86399999]])); }
+      if (/binance|gold-api/.test(u)) return Promise.resolve(J({}));
+      if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d` });
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.CRYPTO && /^Live/.test(window.__io.OFFICE.zones.CRYPTO.note[0]))`, 30000), '3D with the live BTC');
+    const note = await js('window.__io.OFFICE.zones.CRYPTO.note[0]');
+    assert.match(note, /^Live \+ stored \(oldest \w{3}, \d{1,2} \w{3}, \d\d:\d\d SGT\)$|^Live \+ stored \(oldest \w{3} \d{1,2} \w{3}, \d\d:\d\d SGT\)$/, note);
+    await js(`window.__io.openCard('block', 'CRYPTO')`); await until(`document.getElementById('cardB').textContent.length > 20`);
+    assert.match(await js(`document.getElementById('cardB').textContent`), /Day PnL since 08:00 SGT \((Binance|Coinbase) daily open\)|Day PnL vs each one's previous close/, 'the base, in words');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
 });

@@ -44,6 +44,7 @@ async function fakeFetch(url) {
     const rows = codes.map((c) => ({ code: c, timestamp: Math.floor(T('2026-12-10T17:00:00+08:00') / 1000), close: Number(q[c][0]), previousClose: Number(q[c][1]) }));
     return j(200, rows.length === 1 ? rows[0] : rows);
   }
+  if (u.host === 'api.gold-api.com') return j(200, { name: 'Gold', price: 4000.0, symbol: 'XAU', updatedAt: new Date(T('2026-12-10T17:00:00+08:00')).toISOString() });   // keyless, US$ per oz
   if (u.host === 'api.marketstack.com') {
     const s = u.searchParams.get('symbols'), q = { 'D05.XSES': [42.5, 42.8, 'SGD'], 'C38U.XSES': [1.5, 1.49, 'SGD'], 'OXMU.XSES': [0.155, 0.16, 'USD'], 'ES3.XSES': [4.10, 4.08, 'SGD'] }[s];
     return j(200, { data: [{ symbol: s, open: q[1], high: Math.max(q[0], q[1]) * 1.01, low: Math.min(q[0], q[1]) * 0.99, close: q[0], volume: 1000, date: '2026-12-10T00:00:00+0000', price_currency: q[2] }, { symbol: s, open: q[1], high: q[1] * 1.01, low: q[1] * 0.99, close: q[1], volume: 900, date: '2026-12-09T00:00:00+0000', price_currency: q[2] }] });
@@ -96,7 +97,7 @@ before(async () => {
 });
 
 test('J-1: after the Asian closes: MY, SG, crypto, gold and FX fetched once each, checked and written; US waits for its open', async () => {
-  const c = await runAt('2026-12-10T20:50:00+08:00');                            // MY's end-of-day slot (20:45 SGT), SG's 17:40, gold's 20:30
+  const c = await runAt('2026-12-10T20:50:00+08:00');                            // MY's end-of-day slot (20:45 SGT), SG's 17:40; gold every run, its bar after 08:30
   assert.equal(c.sources.SRC_US, 'market closed');
   assert.ok(calls.some((u) => /\/api\/eod\/1155\.KLSE/.test(u)) && !calls.some((u) => /\/real-time\/[^?]*KLSE/.test(u)), 'MY from end of day only: no live call (it is empty on the free plan)');
   for (const s of ['SRC_MY', 'SRC_SG', 'SRC_CRYPTO', 'SRC_GOLD', 'SRC_FX']) assert.match(c.sources[s], /^ok \d+$/, s + ': ' + c.sources[s]);
@@ -105,16 +106,18 @@ test('J-1: after the Asian closes: MY, SG, crypto, gold and FX fetched once each
   assert.equal((await sql(`select count(*)::int as n from public.inv_price_daily where market = 'MY'`))[0].n, 4, 'and EODHD\'s for MY: 2 each for MAYBANK and YTLREIT');
   const fxBars = await sql(`select symbol, open::text as o, high::text as h, low::text as l, close::text as c from public.inv_price_daily where market = 'FX'`);
   assert.ok(fxBars.length >= 2 && fxBars.every((x) => x.o === x.c && x.h === x.c && x.l === x.c), 'FX: the daily reference rates it already fetched, kept as close-only bars (the FX card\'s 1M/1Y)');
-  assert.equal(c.bars, 8 + 4 + fxBars.length);
+  assert.deepEqual((await sql(`select bar_date::text as d, close::text as c from public.inv_price_daily where market = 'GOLD'`)), [{ d: '2026-12-09', c: '3980.01000000' }], 'gold\'s one daily bar from EODHD (gold-api.com has none): the completed day before today\'s trade date');
+  assert.equal(c.bars, 8 + 4 + fxBars.length + 1);
   assert.equal((await sql(`select count(*)::int as n from public.inv_price_daily where symbol = 'ES3'`))[0].n, 2);
   const p = Object.fromEntries((await sql(`select market || '/' || symbol as k, price::text as price, prev_close::text as prev, currency, unit, source, delayed_by from public.inv_prices`)).map((r) => [r.k, r]));
   assert.deepEqual([p['MY/MAYBANK'].price, p['MY/MAYBANK'].prev, p['MY/MAYBANK'].currency, p['MY/MAYBANK'].delayed_by], ['10.36000000', '10.30000000', 'MYR', 0], 'the day\'s close');
   assert.equal(p['SG/OXMU'].currency, 'USD', 'the source\'s own currency is kept (the page compares it with the holding\'s)');
-  assert.deepEqual([p['GOLD/XAU-G'].unit, p['GOLD/XAU-G'].currency, p['GOLD/XAU-G'].source], ['oz', 'USD', 'SRC_GOLD'], 'gold from EODHD, per ounce');
+  assert.deepEqual([p['GOLD/XAU-G'].price, p['GOLD/XAU-G'].prev, p['GOLD/XAU-G'].unit, p['GOLD/XAU-G'].currency, p['GOLD/XAU-G'].source], ['4000.00000000', '3980.01000000', 'oz', 'USD', 'SRC_GOLD'], 'gold from gold-api.com, per ounce; the previous close from its daily bar');
+  assert.ok(calls.some((u) => u === 'https://api.gold-api.com/price/XAU') && !calls.some((u) => /real-time\/XAUUSD/.test(u)), 'gold\'s price: gold-api.com, never EODHD\'s live quote');
   assert.equal(p['CRYPTO/BTC'].prev, '96500.04000000', 'since 00:00 UTC: the day candle\'s open');
   assert.equal(p['FX/USDSGD'].price, '1.30000000');
   assert.equal(p['FX/MYRSGD'].currency, 'SGD', 'rates for the approximate S$ total');
-  assert.equal((await statusOf('EODHD')).calls_count, 3, 'EODHD\'s one daily budget: MY 2 + gold 1');
+  assert.equal((await statusOf('EODHD')).calls_count, 3, 'EODHD\'s one daily budget: MY 2 + gold\'s daily bar 1');
   assert.ok((await statusOf('_job')).last_ok_at, 'heartbeat');
 });
 
@@ -133,7 +136,7 @@ test('J-2: the daily snapshots after each close use the page\'s figures, block b
 
 test('J-3: the next run fetches only what is due; nothing is counted twice; an older quote never replaces a newer one', async () => {
   const c = await runAt('2026-12-10T21:50:00+08:00');                            // past the 21:45 retry slot: done for the day already
-  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_SG, c.sources.SRC_GOLD, c.sources.SRC_FX], ['not due', 'not due', 'not due', 'not due']);
+  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_SG, c.sources.SRC_GOLD, c.sources.SRC_FX], ['not due', 'not due', 'ok 2', 'not due'], 'gold every run while it trades (keyless); its bar not again');
   assert.equal((await statusOf('EODHD')).calls_count, 3);
   assert.equal(c.snapshots, 0, 'each snapshot once');
   mode.coinbaseTime = new Date(T('2026-12-10T15:00:00+08:00')).toISOString();      // older than the stored 17:44 quote
@@ -168,8 +171,9 @@ test('J-4: HTTP 429 backs off (5 min, doubling); an error is stored and logged a
 test('J-5: budgets: at most 90% of a free limit; a source over it waits, the others go on', async () => {
   await sql(`update public.inv_sync_status set calls_day = '2026-12-11', calls_count = 17 where source = 'EODHD'`);
   const c = await runAt('2026-12-11T20:50:00+08:00');                            // MY's 20:45 slot; 2 tickers, 1 left of 18, kept for gold
-  assert.equal(c.sources.SRC_MY, 'budget', 'the rotation keeps gold\'s call: no MY call fits');
-  assert.equal(c.sources.SRC_GOLD, 'ok 2', 'gold needs 1 call (XAU-G and the XAU benchmark share it): it goes');
+  assert.equal(c.sources.SRC_MY, 'budget', 'gold\'s daily bar takes the last call: no MY call fits');
+  assert.equal(c.goldBar, 'ok 2', 'the bar call first (its answer holds the 9th and 10th, both before the 11th)');
+  assert.equal(c.sources.SRC_GOLD, 'ok 2', 'gold\'s price needs no EODHD call (gold-api.com): XAU-G and the XAU benchmark');
   assert.equal((await statusOf('EODHD')).calls_count, 18);
   assert.equal(core.budgetLeft('X', { perMonth: 100 }, new Map([['X', { month_start: '2026-12-01', month_count: 85 }]]), T('2026-12-20T00:00:00Z'), 0.9).left, 5, 'SG: 90 of 100 a month');
   assert.equal(core.budgetLeft('X', { perMonth: 100 }, new Map([['X', { month_start: '2026-11-01', month_count: 99 }]]), T('2026-12-20T00:00:00Z'), 0.9).left, 90, 'a new month starts again');

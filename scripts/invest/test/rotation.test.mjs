@@ -21,7 +21,8 @@ async function world(rows) {
   const w = { pg, db, my: [] };
   w.fetch = async (u) => { const J = (b) => new Response(JSON.stringify(b), { status: 200 });
     if (u.includes('/api/eod/') && u.includes('KLSE')) { w.my.push(decodeURIComponent(u.split('/api/eod/')[1].split('?')[0])); return J([bar(w.yday, 1), bar(w.day, 1.1)]); }
-    if (u.includes('/real-time/')) return J({ code: 'XAUUSD.FOREX', close: 4000, previousClose: 3990, timestamp: Math.floor(w.now / 1000) - 60 });
+    if (u.includes('/api/eod/XAUUSD.FOREX')) { w.goldBars = (w.goldBars || 0) + 1; return J([bar(w.yday, 3990), bar(w.day, 4000)]); }   // gold's one daily bar
+    if (u.includes('api.gold-api.com')) return J({ price: 4001, updatedAt: new Date(w.now - 60000).toISOString() });                      // gold's price: keyless
     if (u.includes('marketstack.com')) { const s = new URL(u).searchParams.get('symbols'); (w.sg = w.sg || []).push(s); return J({ data: [{ date: w.day + 'T00:00:00+0000', close: 2, open: 2, high: 2, low: 2, volume: 1, price_currency: 'SGD' }] }); }
     return J([]); };
   w.run = (iso, yday, day) => { w.now = Date.parse(iso); w.yday = yday; w.day = day; return core.run({ db, cal: CAL, env: ENV, now: w.now, fetch: w.fetch }); };
@@ -34,12 +35,13 @@ test('RT-1: 20 MY stocks: each evening prices what fits after gold (held first, 
   const w = await world(myRows(20));
   const c1 = await w.run('2026-12-15T20:50:00+08:00', '2026-12-14', '2026-12-15');
   const first = [...w.my];
-  assert.equal(c1.rotation.SRC_MY, '16 of 20', '18 - gold\'s 2 (its 08:30 and 20:30 calls not made yet)');
+  assert.equal(c1.rotation.SRC_MY, '17 of 20', '18 - gold\'s one daily bar (its price comes from gold-api.com, keyless): one more MY stock than before');
+  assert.equal(w.goldBars, 1, 'the bar: one EODHD call a day');
   assert.ok(first.slice(0, 10).every((c) => parseInt(c, 10) < 7010), 'the 10 held first: ' + first.slice(0, 10).join(' '));
   assert.ok(await w.count() <= 18, 'never over the cap: ' + await w.count());
   w.my.length = 0;
   await w.run('2026-12-16T20:50:00+08:00', '2026-12-15', '2026-12-16');
-  assert.ok(['7016.KLSE', '7017.KLSE', '7018.KLSE', '7019.KLSE'].every((c) => w.my.includes(c)), 'the 4 left out yesterday are the oldest now: priced first among the unheld');
+  assert.ok(['7017.KLSE', '7018.KLSE', '7019.KLSE'].every((c) => w.my.includes(c)), 'the 3 left out yesterday are the oldest now: priced first among the unheld');
 });
 
 test('RT-2: SG takes an even share of what is left of the month per weekday, oldest first (ES3 among them)', async () => {

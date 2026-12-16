@@ -16,6 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const LIVE_HOSTS = ['*binance.vision*', '*gold-api.com*', '*tradingview.com*'];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const NOW = '2026-12-10T15:30:00+08:00';
@@ -89,6 +90,8 @@ before(async () => {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' }, undefined);
   session = (await send('Target.attachToTarget', { targetId, flatten: true }, undefined)).sessionId;
   for (const m of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await send(m);
+  // the page's live sources (Binance, gold-api.com) and TradingView: never reached from a test (a test stubs them in the page)
+  await send('Network.setBlockedURLs', { urls: LIVE_HOSTS });
 });
 after(async () => {
   try { ws && ws.close(); } catch { /* closed */ }

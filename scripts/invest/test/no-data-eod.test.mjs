@@ -28,6 +28,7 @@ const fetchWith = (w, eod) => async (u) => {
   const J = (b) => new Response(JSON.stringify(b), { status: 200 });
   if (u.includes('/real-time/')) { const first = decodeURIComponent(u.split('/real-time/')[1].split('?')[0]), rest = (new URL(u).searchParams.get('s') || '').split(',').filter(Boolean); const all = [first, ...rest].map(NA); return J(all.length > 1 ? all : all[0]); }
   if (u.includes('/api/eod/')) return J(eod ? EOD : []);
+  if (u.includes('api.gold-api.com')) return J(eod ? { name: 'Gold', price: 4010.2, symbol: 'XAU', updatedAt: '2026-12-15T12:40:00Z' } : { error: 'no price' });   // keyless
   if (u.includes('finnhub.io')) return J({ c: 0, d: null, dp: null, h: 0, l: 0, o: 0, pc: 0, t: 0 });   // Finnhub's "no data"
   if (u.includes('marketstack.com')) return J({ data: [] });
   return J([]);
@@ -35,16 +36,16 @@ const fetchWith = (w, eod) => async (u) => {
 const status = async (w, src) => (await w.pg.query(`select last_ok_at, last_error from public.inv_sync_status where source = $1`, [src])).rows[0] || {};
 const calls = async (w) => ((await w.pg.query(`select calls_count from public.inv_sync_status where source = 'EODHD'`)).rows[0] || {}).calls_count;
 
-test('ND-1: MY at the evening slot: one end-of-day call per code (no live call: it is empty), the day\'s close; gold\'s live "NA" falls back too', async () => {
+test('ND-1: MY at the evening slot: one end-of-day call per code (no live call: it is empty), the day\'s close; gold from gold-api.com, its daily bar from EODHD', async () => {
   const w = await world(`('${A}', 'MY', 'MAXIS', '6012', 1000, 'unit', 4, 'MYR'), ('${A}', 'MY', 'MAYBANK', '1155', 1000, 'unit', 9.8, 'MYR'), ('${A}', 'MY', 'SCICOM', '0099', 1000, 'unit', 0.9, 'MYR')`);
   const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T20:50:00+08:00'), fetch: fetchWith(w, true) });
-  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD, c.eod], ['ok 3', 'ok 1', 1], 'MY 3 from end of day directly; gold (the XAU benchmark) falls back from its live "NA"');
+  assert.deepEqual([c.sources.SRC_MY, c.sources.SRC_GOLD, c.goldBar, c.eod], ['ok 3', 'ok 1', 'ok 1', undefined], 'MY 3 from end of day directly; gold (the XAU benchmark) from gold-api.com; its one daily bar');
   assert.ok(!w.urls.some((u) => /real-time\/[^?]*KLSE/.test(u)), 'no live call for MY');
   assert.deepEqual(w.urls.filter((u) => u.includes('/api/eod/')).map((u) => u.split('/api/eod/')[1].split('?')[0]).sort(), ['0099.KLSE', '1155.KLSE', '6012.KLSE', 'XAUUSD.FOREX']);
   const p = (await w.pg.query(`select symbol, price::text as price, prev_close::text as prev, as_of from public.inv_prices where market = 'MY' order by symbol`)).rows;
   assert.deepEqual(p.map((r) => [r.symbol, r.price, r.prev, r.as_of.toISOString()]), [['MAXIS', '10.20000000', '10.00000000', '2026-12-15T09:00:00.000Z'],
     ['MAYBANK', '10.20000000', '10.00000000', '2026-12-15T09:00:00.000Z'], ['SCICOM', '10.20000000', '10.00000000', '2026-12-15T09:00:00.000Z']], 'today\'s close, at 17:00 MYT');
-  assert.equal(await calls(w), 1 + 1 + 3 + 1 + 1, 'EODHD: the Bursa list and the index list (008, first run) + 3 MY end of day + gold live + end of day: one budget');
+  assert.equal(await calls(w), 1 + 1 + 3 + 1, 'EODHD: the Bursa list and the index list (008, first run) + 3 MY end of day + gold\'s daily bar: one budget (gold\'s price is keyless)');
   assert.deepEqual([(await status(w, 'SRC_MY')).last_error], [null], 'priced: no error');
 });
 
@@ -53,7 +54,7 @@ test('ND-2: no live and no end-of-day data: "no data N" in the run and as last_e
   const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T20:50:00+08:00'), fetch: fetchWith(w, false) });
   assert.match(c.sources.SRC_MY, /^ok 0, no data 1$/);
   assert.match(c.sources.SRC_SG, /^ok 0, no data 2$/, 'D05 and the ES3 benchmark');
-  assert.match(c.sources.SRC_GOLD, /^ok 0, no data 1$/, 'gold\'s live "NA" -> end of day -> nothing either');
+  assert.match(c.sources.SRC_GOLD, /^ok 0, no data 1$/, 'gold-api.com with no price: no data, never ok');
   for (const src of ['SRC_MY', 'SRC_SG', 'SRC_GOLD']) { const s = await status(w, src); assert.ok(/^no data \d+$/.test(s.last_error) && !s.last_ok_at, `${src}: ${JSON.stringify(s)}`); }
   const u = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T23:00:00+08:00'), fetch: fetchWith(w, false) });
   assert.match(u.sources.SRC_US, /^ok 0, no data 2$/, 'AAPL and SPY: Finnhub\'s zero quote is no data');
@@ -107,4 +108,18 @@ test('ND-4: the evening close: not out at 20:45 -> kept as the last close, retri
   assert.equal(c3.sources.SRC_MY, 'not due');
   assert.ok(!w.urls.slice(before).some((u) => u.includes('/api/eod/') && u.includes('KLSE')), 'no more MY calls that day');
   assert.ok(!w.urls.slice(before).some((u) => u.includes('exchange-symbol-list')), 'and the Bursa list is not asked again that day (it came back short)');
+});
+
+test('ND-5: gold\'s day-change base is the bar of the trading day before the price\'s own trade date, never an older one: none yet -> no previous close', async () => {
+  // Wed 16 Dec 07:00 SGT = Tue 18:00 New York: gold's trade date is Wed 16th, its base is Tue 15th's bar. The bar slot (08:30)
+  // has not come: only Mon 14th's bar is stored, two days old, so no base yet (the page says it waits for today's base)
+  const w = await world(`('${A}', 'GOLD', 'XAU-G', null, 50, 'g', 100, 'USD')`);
+  await w.pg.exec(`insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, currency, unit, source, fetched_at) values ('GOLD', 'XAU', '2026-12-14', 3990, 4000, 3980, 3995, 'USD', 'oz', 'SRC_GOLD', '2026-12-15T00:30:00Z')`);
+  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-16T07:00:00+08:00'), fetch: fetchWith(w, true) });
+  const row = async () => (await w.pg.query(`select price::text as p, prev_close::text as prev from public.inv_prices where market = 'GOLD' and symbol = 'XAU-G'`)).rows[0];
+  assert.deepEqual([c.sources.SRC_GOLD, c.goldBar, (await row()).prev], ['ok 2', undefined, null], 'priced, but no base two days old');
+  // 08:40: the bar call brings Mon 14th and Tue 15th (made-up answer): Tue's close is the base
+  const c2 = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-16T08:40:00+08:00'), fetch: fetchWith(w, true) });
+  assert.deepEqual([c2.goldBar, (await row()).prev], ['ok 2', '10.20000000'], 'the trading day before: Tue 15th\'s bar close (10.20 in the made-up answer)');
+  assert.deepEqual([core.prevWeekday('2026-12-16'), core.prevWeekday('2026-12-14'), core.prevWeekday('2026-12-19')], ['2026-12-15', '2026-12-11', '2026-12-18'], 'Monday\'s is Friday');
 });

@@ -122,9 +122,20 @@ const SOURCES = {
       if (!last) { ctx.noData++; continue; }
       const at = Date.parse(last.date + (market === 'MY' ? 'T09:00:00Z' : 'T22:00:00Z'));
       out.push({ code: r.code, price: num(last.close), prev_close: prev ? num(prev.close) : null, as_of: Math.min(at, ctx.now), currency: market === 'MY' ? 'MYR' : 'USD', eod: true,
-        bars: market === 'MY' ? bars.slice(-3).map((b) => ({ d: b.date, o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume })) : null });
+        bars: market === 'MY' || market === 'GOLD' ? bars.slice(-3).map((b) => ({ d: b.date, o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume })) : null });
     }
     return out;
+  },
+  // gold-api.com (keyless, free, commercial use permitted): spot gold in US$ per troy oz, one call for every gold row. It has
+  // no bars: the previous close is the daily bar of the trading day before the current trade date (ctx.goldPrev, from EODHD
+  // once a day); none yet -> no previous close (no day change), never an older base.
+  async goldapi(reqs, key, ctx) {
+    if (!reqs.length) return [];
+    const j = await getJson(ctx.fetch, 'https://api.gold-api.com/price/XAU', ctx.job);
+    ctx.calls++;
+    const at = j ? Date.parse(j.updatedAt) : NaN;
+    if (!j || !num(j.price) || !isFinite(at)) { ctx.noData += reqs.length; return []; }
+    return reqs.map((r) => ({ code: r.code, price: num(j.price), prev_close: ctx.goldPrev || null, as_of: Math.min(at, ctx.now), currency: 'USD' }));
   },
   async marketstack(reqs, key, ctx) {
     const out = [];
@@ -425,6 +436,10 @@ function matchMy(symbol, aliases, found, seeded) {
 // once" on add. The midday run spends only what the 17:10 close won't need (the biggest holdings first); the close prices as
 // many as remain, held stocks first, then the oldest prices. SG (Marketstack, 90 a month after the cap): an even share of
 // what is left this month per remaining weekday, oldest price first (ES3, the STI card, is one of them).
+// the weekday before a date ('YYYY-MM-DD'): Monday's is Friday
+function prevWeekday(date) { let t = Date.parse(date + 'T12:00:00Z') - DAY; while ([0, 6].includes(new Date(t).getUTCDay())) t -= DAY; return new Date(t).toISOString().slice(0, 10); }
+// gold's daily bar from EODHD: SGT Tuesday to Saturday (a bar for each New York trading day, Monday to Friday)
+function goldBarDay(now) { const wd = new Date(now + 8 * HOUR).getUTCDay(); return wd >= 2 && wd <= 6; }
 function rotateRequests(id, src, reqs, ctx) {
   if (!src.rotate) return { reqs, note: null };
   const { cal, now, stored, value, b } = ctx, wall = sgtWall(now);
@@ -433,9 +448,9 @@ function rotateRequests(id, src, reqs, ctx) {
   const val = (r) => Math.max(...r.rows.map((x) => value.get(`${x.market}/${x.symbol}`) || 0));
   let take;
   if (src.rotate === 'day') {
-    // gold's calls still to come today: its slots not yet served (passed with no success since, or later today)
-    const gs = cal.sources.SRC_GOLD, gOk = ctx.status && ctx.status.get('SRC_GOLD') && ctx.status.get('SRC_GOLD').last_ok_at ? Date.parse(ctx.status.get('SRC_GOLD').last_ok_at) : 0;
-    const gold = gs && gs.budget === src.budget ? (gs.slots || []).filter((x) => sgtSlotMs(wall.date, x) > gOk).length : 0;
+    // gold's EODHD calls still to come today: its one daily bar (gold-api.com prices it, keyless), if not fetched yet
+    const gs = cal.sources.SRC_GOLD, gb = gs && gs.bar, gst = ctx.status && ctx.status.get('_bar_gold'), t = (v) => (v ? Date.parse(v instanceof Date ? v.toISOString() : v) : 0), gOk = gst ? Math.max(t(gst.last_ok_at), t(gst.last_error_at)) : 0;
+    const gold = gb && gb.budget === src.budget ? (gb.slots || []).filter((x) => sgtSlotMs(wall.date, x) > gOk && goldBarDay(now)).length : 0;
     const reserve = wall.min < hm('17:00') ? (src.addReserve || 0) : 0, avail = b.left - gold - bench.length - reserve;
     const close = wall.min >= hm('17:00');
     take = Math.max(0, close ? avail : avail - stocks.length);
@@ -554,6 +569,40 @@ async function run(opt) {
     }
   }
 
+  // gold: priced by gold-api.com each run; EODHD gives its one daily bar a day (Tue-Sat after the slot, status row
+  // '_bar_gold'), for the previous close and the charts. The previous close: the last bar before the current trade date.
+  const gsrc = cal.sources.SRC_GOLD, gbar = gsrc && gsrc.bar, goldDay = F.priceDate(cal, 'GOLD', iso(now));
+  // the base is the bar of the trading day before the price's own trade date, never an older one: until that bar is in
+  // (it closes 00:00 UTC; fetched after 08:30 SGT) gold has no previous close, and the page says it waits for today's base
+  const goldBase = prevWeekday(goldDay);
+  let goldPrev = null;
+  if (gbar && gsrc.kind === 'goldapi') {
+    const bkey = gbar.key ? env[gbar.key] || '' : '', bst = statusRows.get('_bar_gold') || status.get('_bar_gold') || {}, w = sgtWall(now);
+    const ms = (v) => (v ? Date.parse(v instanceof Date ? v.toISOString() : v) : 0), slot = sgtSlotMs(w.date, gbar.slots[0]), lastTry = Math.max(ms(bst.last_ok_at), ms(bst.last_error_at));
+    if (bkey && goldBarDay(now) && now >= slot && lastTry < slot) {                 // once a day: a failed try waits for tomorrow's slot
+      const share = Number(job.budgetShare) || 0.9, bb = budgetLeft(gbar.budget, gbar, statusRows.has(gbar.budget) ? statusRows : status, now, share);
+      const r = bb.left >= 1 ? await reserve(db, gbar.budget, 1, gbar, share, now) : 'refused';
+      if (r === 'refused') counts.goldBar = 'budget';
+      else {
+        const gctx = { fetch: fetchFn, job, now, calls: 0, noData: 0 };
+        let q = [];
+        try { q = await SOURCES.eodhdEod([{ code: gbar.format, rows: [] }], bkey, gctx, gbar, 'GOLD'); } catch (e) { counts.goldBar = category(e); }
+        const used = gctx.calls || 0, bs = budgetLeft(gbar.budget, gbar, statusRows.has(gbar.budget) ? statusRows : status, now, 1);
+        touch(gbar.budget, { calls_day: bs.day, calls_count: bs.usedDay + used, month_start: bs.month, month_count: bs.usedMonth + used });
+        if (r !== 'reserved') taken.set(gbar.budget, (taken.get(gbar.budget) || 0) + used);
+        const bars = ((q[0] && q[0].bars) || []).filter((x) => num(x.c) && x.d < goldDay);
+        for (const x of bars) barRows.push({ market: 'GOLD', symbol: 'XAU', bar_date: x.d, open: x.o, high: x.h, low: x.l, close: x.c, volume: x.v == null ? null : x.v,
+          currency: 'USD', unit: 'oz', source: 'SRC_GOLD', fetched_at: iso(now) });
+        if (bars.length) { const b = bars.filter((x) => x.d === goldBase)[0]; goldPrev = b ? num(b.c) : null; counts.goldBar = `ok ${bars.length}`; touch('_bar_gold', { last_ok_at: iso(now), last_error: null }); }
+        else { if (!counts.goldBar) counts.goldBar = 'no data'; touch('_bar_gold', { last_error: counts.goldBar === 'no data' ? 'no data 1' : counts.goldBar, last_error_at: iso(now) }); }
+      }
+    }
+    if (!goldPrev) {
+      try { const g = (await db.query(`select close::text as c from public.inv_price_daily where market = 'GOLD' and symbol = 'XAU' and bar_date = $1::date`, [goldBase])).rows[0]; goldPrev = g ? num(g.c) : null; }
+      catch (e) { goldPrev = null; }
+    }
+  }
+
   for (const [id, src] of Object.entries(cal.sources)) {
     if (id.startsWith('_')) continue;
     let reqs = requestsFor(id, src, calRun, priced, approxCurrency, now);
@@ -577,7 +626,7 @@ async function run(opt) {
     const share = Number(job.budgetShare) || 0.9, rsv = await reserve(db, budgetId, needed, src, share, now);
     if (rsv === 'refused') { counts.sources[id] = 'budget'; continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
-    const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0 };
+    const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0, goldPrev };
     try {
       let quotes = src.mode === 'eod' && src.kind === 'eodhd' ? await SOURCES.eodhdEod(reqs, key, ctx, src, market) : await SOURCES[src.kind](reqs, key, ctx, src, market);
       const same = (r, q) => r.code === q.code || r.code.toUpperCase() === String(q.code).toUpperCase();
@@ -692,4 +741,4 @@ function summary(c) {
   return `prices written ${c.written}, older kept ${c.keptNewer}, rejected ${c.rejected}, daily bars ${c.bars || 0}${c.barsRejected ? ' (' + c.barsRejected + ' refused)' : ''}, snapshots ${c.snapshots}; ${parts.join('; ')}`;
 }
 
-module.exports = { run, due, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, barsOf, goodBar, getJson, reserve, SQL, SOURCES };
+module.exports = { prevWeekday, run, due, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, barsOf, goodBar, getJson, reserve, SQL, SOURCES };

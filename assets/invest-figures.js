@@ -192,6 +192,93 @@
     return hit;
   }
 
+  // ---------------------------------------------------------------- trades (Release 2: T4/T5; the Accountant's rulings
+  // T1-T5, 2026-12-16; book: .claude/team/qa/acct-kit/invest-trades-book.mjs). A trade's money is in its own quote
+  // currency (owner, 16 Dec), in integer cents, rounded once, half away from zero. Inputs as text (numeric(24,8)).
+  //   T1 money = size x contract x (price - entry) x (+1 long, -1 short); contract: lot -> contract_size, unit -> 1.
+  //   T2 1R = size x contract x |entry - SL| (cents); open R = move / |entry - SL| (no fees yet). No SL: no R, no risk.
+  //   T3 distances = SL - last and TP - last (signed text); SL->TP bar = (price - SL) / (TP - SL), clamped to 0..1.
+  //   T4 close: net = gross - fees + swap; R = net / 1R (costs count); the journal row 'ro-<id>' (SGT day, net amount
+  //      only when the quote currency is USD: any other asks the owner for the amount, never converted).
+  //   T5 totals: one box per quote currency, the sum of the rounded rows; never across currencies. No partial closes.
+  var has = function (v) { return v != null && String(v).trim() !== ''; };
+  function tradeUnits(t) { return t.size_unit === 'lot' ? mul(D(t.size), D(t.contract_size)) : D(t.size); }
+  function tradeMove(t, price) { var m = sub(D(price), D(t.entry)); return t.direction === 'long' ? m : { n: -m.n, d: m.d }; }
+  function absR(r) { return { n: abs(r.n), d: r.d }; }
+  function ratioOf(r) { return r == null ? null : { num: r.n, den: r.d }; }
+  function dpOf(v) { return has(v) ? (String(v).trim().split('.')[1] || '').length : 0; }
+  // r as fixed text with dp decimals, ASCII minus, no grouping ("-50.00"); never "-0.00"
+  function fixed(r, dp) {
+    var q = roundHalfAway(r, dp), a = abs(q), p = 10n ** BigInt(dp);
+    return (q < 0n ? '-' : '') + (a / p).toString() + (dp ? '.' + (a % p).toString().padStart(dp, '0') : '');
+  }
+  function sgtDay(ms) { return new Date(ms + 8 * 3600000).toISOString().slice(0, 10); }
+  // opt.dp: the decimals for the distances (default: the most any of entry, last, SL, TP is written with)
+  function tradeOpen(t, last, opt) {
+    opt = opt || {};
+    var q = tradeUnits(t), mv = tradeMove(t, last), hasSl = has(t.sl), hasTp = has(t.tp);
+    var slGap = hasSl ? absR(sub(D(t.entry), D(t.sl))) : null, tpGap = hasTp ? absR(sub(D(t.tp), D(t.entry))) : null;
+    if (slGap && slGap.n === 0n) { slGap = null; hasSl = false; }
+    var dp = opt.dp != null ? opt.dp : Math.max(dpOf(t.entry), dpOf(last), dpOf(t.sl), dpOf(t.tp));
+    var bar = function (p) {
+      if (!hasSl || !hasTp) return null;
+      var v = div(sub(D(p), D(t.sl)), sub(D(t.tp), D(t.sl)));
+      return v.n < 0n ? { num: 0n, den: 1n } : v.n > v.d ? { num: 1n, den: 1n } : ratioOf(v);
+    };
+    return {
+      pnl: toCents(mul(q, mv)), r: hasSl ? ratioOf(div(mv, slGap)) : null,
+      risk: hasSl ? toCents(mul(q, slGap)) : null, reward: hasSl && hasTp ? toCents(mul(q, tpGap)) : null,
+      rTp: hasSl && hasTp ? ratioOf(div(tpGap, slGap)) : null,
+      slDist: hasSl ? fixed(sub(D(t.sl), D(last)), dp) : null, tpDist: hasTp ? fixed(sub(D(t.tp), D(last)), dp) : null,
+      barEntry: bar(t.entry), barLast: bar(last),
+    };
+  }
+  // c: { close_price, closed_at (ISO), fees (>= 0, paid), swap (+ received, - paid) }
+  function tradeClose(t, c) {
+    var q = tradeUnits(t), gross = toCents(mul(q, tradeMove(t, c.close_price)));
+    var net = gross - toCents(D(has(c.fees) ? c.fees : '0')) + toCents(D(has(c.swap) ? c.swap : '0'));
+    var risk = has(t.sl) && D(t.sl).n !== 0n ? toCents(mul(q, absR(sub(D(t.entry), D(t.sl))))) : null;
+    if (risk === 0) risk = null;
+    var usd = t.quote_currency === 'USD', ms = Date.parse(c.closed_at);
+    return {
+      gross: gross, net: net, r: risk ? fixed(div({ n: BigInt(net), d: 1n }, { n: BigInt(risk), d: 1n }), 4) : null,   // stored to 4 dp
+      needsJournalAmount: !usd,
+      journal: { id: 'ro-' + t.id, d: sgtDay(ms), amt: usd ? net : null, sym: t.symbol, side: t.direction, lots: t.size_unit === 'lot' ? t.size : null,
+        risk: risk, plat: t.platform || '', note: 'Office trade', t: ms },
+    };
+  }
+  // rows: [{ trade, last }] (open trades with a price) -> { <quote currency>: { pnl (cents), count } }
+  function tradeTotals(rows) {
+    var o = {};
+    (rows || []).forEach(function (x) {
+      if (!x || !x.trade || !has(x.last)) return;
+      var cur = x.trade.quote_currency, b = o[cur] || (o[cur] = { pnl: 0, count: 0 });
+      b.pnl += tradeOpen(x.trade, x.last).pnl; b.count++;
+    });
+    return o;
+  }
+  // A trade before it is saved: wrong sides and missing numbers in plain words (the database refuses the same).
+  function tradeCheck(t) {
+    var errs = [], num = function (v) { try { return has(v) && D(v).n > 0n; } catch (e) { return false; } };
+    if (!num(t.entry)) errs.push('Entry: a price above 0');
+    if (!num(t.size)) errs.push('Size: a number above 0');
+    if (t.size_unit === 'lot' && !num(t.contract_size)) errs.push('Contract size: needed for lots');
+    if (has(t.sl) && !num(t.sl)) errs.push('Stop: a price above 0, or empty');
+    if (has(t.tp) && !num(t.tp)) errs.push('Target: a price above 0, or empty');
+    if (errs.length) return errs;
+    var e = D(t.entry), cmp = function (a, b) { var x = sub(a, b).n; return x < 0n ? -1 : x > 0n ? 1 : 0; }, long = t.direction === 'long';
+    if (has(t.sl) && cmp(D(t.sl), e) !== (long ? -1 : 1)) errs.push(long ? 'For a long, the stop must be below the entry' : 'For a short, the stop must be above the entry');
+    if (has(t.tp) && cmp(D(t.tp), e) !== (long ? 1 : -1)) errs.push(long ? 'For a long, the target must be above the entry' : 'For a short, the target must be below the entry');
+    return errs;
+  }
+  // R as text, 2 dp, half away from zero, sign shown, never "-0.00R": "+0.25R", "-0.39R"
+  function fmtR(r) {
+    if (r == null) return null;
+    var x = typeof r === 'object' && 'num' in r ? { n: BigInt(r.num), d: BigInt(r.den) } : D(r);
+    var q = roundHalfAway(x, 2), a = abs(q);
+    return (q > 0n ? '+' : q < 0n ? '-' : '') + (a / 100n).toString() + '.' + (a % 100n).toString().padStart(2, '0') + 'R';
+  }
+
   // ---------------------------------------------------------------- display (plain text)
   // R8: a ratio { num, den } (or a number) as "+5.91%"; null stays null.
   function fmtPct(r) {
@@ -320,6 +407,7 @@
     line: line, block: block, blocks: blocks, allocate: allocate, approx: approx, isDelayed: isDelayed,
     fmtPct: fmtPct, fmtMoney: fmtMoney, fmtQty: fmtQty, fmtPrice: fmtPrice, parseNum: parseNum, unitsHint: unitsHint,
     marketState: marketState, lineCtx: lineCtx, priceDate: priceDate, ratioText: ratioText,
-    _exact: { D: D, mul: mul, div: div, roundHalfAway: roundHalfAway },
+    tradeOpen: tradeOpen, tradeClose: tradeClose, tradeTotals: tradeTotals, tradeCheck: tradeCheck, fmtR: fmtR,
+    _exact: { D: D, mul: mul, div: div, sub: sub, roundHalfAway: roundHalfAway },
   };
 });

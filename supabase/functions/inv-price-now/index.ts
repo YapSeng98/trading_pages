@@ -31,7 +31,7 @@ export const CAL = {
     SRC_MY: { kind: 'eodhd', key: 'INV_SRC_EODHD_KEY', format: '{code}.KLSE', delayMin: 0, perDay: 20, budget: 'EODHD', slots: ['20:45', '21:45'], mode: 'eod' },   // Bursa: end of day (live is empty on the free plan)
     SRC_SG: { kind: 'marketstack', key: 'INV_SRC_MARKETSTACK_KEY', format: '{code}.XSES', delayMin: 0, perMonth: 100, slots: ['17:40'], tradingDaysOnly: true },
     SRC_CRYPTO: { kind: 'coinbase', format: '{symbol}-{currency}', delayMin: 0, every: 'run' },
-    SRC_GOLD: { kind: 'eodhd', key: 'INV_SRC_EODHD_KEY', format: 'XAUUSD.FOREX', delayMin: 0, perDay: 20, budget: 'EODHD', slots: ['08:30', '20:30'], priceUnit: 'oz' },
+    SRC_GOLD: { kind: 'goldapi', key: null, format: 'XAU', delayMin: 0, priceUnit: 'oz' },   // gold-api.com: keyless, no shared budget
     SRC_FX: { kind: 'frankfurter', format: '{symbol}', delayMin: 0, everyHours: 6 },
   },
 };
@@ -75,8 +75,8 @@ async function getJson(fetchFn, url) {
   }
   throw new Error(last);
 }
-export const CALLS = { finnhub: 1, eodhd: 1, marketstack: 1, coinbase: 2, frankfurter: 1 };
-export async function quote(kind, code, key, market, now, fetchFn) {
+export const CALLS = { finnhub: 1, eodhd: 1, marketstack: 1, coinbase: 2, frankfurter: 1, goldapi: 1 };
+export async function quote(kind, code, key, market, now, fetchFn, prev) {
   if (kind === 'finnhub') {
     const j = await getJson(fetchFn, `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(code)}&token=${encodeURIComponent(key)}`);
     return j && Number(j.c) && Number(j.t) ? { price: num(j.c), prev_close: num(j.pc), as_of: Number(j.t) * 1000, currency: 'USD' } : null;
@@ -85,6 +85,10 @@ export async function quote(kind, code, key, market, now, fetchFn) {
     const j = await getJson(fetchFn, `https://eodhd.com/api/real-time/${encodeURIComponent(code)}?api_token=${encodeURIComponent(key)}&fmt=json`);
     const x = Array.isArray(j) ? j[0] : j;
     return x && num(x.close) && Number(x.timestamp) ? { price: num(x.close), prev_close: num(x.previousClose), as_of: Number(x.timestamp) * 1000, currency: market === 'MY' ? 'MYR' : 'USD' } : null;
+  }
+  if (kind === 'goldapi') {          // gold-api.com: spot gold in US$ per oz; no previous close here (the stored row's is kept)
+    const j = await getJson(fetchFn, 'https://api.gold-api.com/price/XAU'), at = j ? Date.parse(j.updatedAt) : NaN;
+    return j && num(j.price) && isFinite(at) ? { price: num(j.price), prev_close: prev || null, as_of: Math.min(at, now), currency: 'USD' } : null;
   }
   if (kind === 'marketstack') {
     const j = await getJson(fetchFn, `https://api.marketstack.com/v1/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(code)}&limit=2`);
@@ -201,7 +205,7 @@ export async function handle(req, deps) {
     }
     // one quote, checked and stored
     let qt = null;
-    try { qt = src.mode === 'eod' ? await eodQuote(codeFor(src, row), key, market, now, deps.fetch) : await quote(src.kind, row.quote_code && src.kind === 'frankfurter' ? row.quote_code : codeFor(src, row), key, market, now, deps.fetch); }
+    try { qt = src.mode === 'eod' ? await eodQuote(codeFor(src, row), key, market, now, deps.fetch) : await quote(src.kind, row.quote_code && src.kind === 'frankfurter' ? row.quote_code : codeFor(src, row), key, market, now, deps.fetch, stored ? stored.prev_close : null); }
     catch (e) { outcome = 'source ' + (e && e.message ? e.message : 'error'); say(200, { ok: false, reason: 'source', message: 'The price source did not answer: the next price run will try again.' }); }
     let c = check(qt, row, stored, now);
     if (c.bad && src.kind === 'eodhd' && src.mode !== 'eod') {

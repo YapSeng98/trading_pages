@@ -83,7 +83,9 @@
     "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["20:45", "21:45"], "mode": "eod", "rotate": "day", "addReserve": 2, "_mode": "EODHD's live quote for Bursa is empty on the free plan, so MY is priced from end-of-day data: EODHD updates each exchange 2-3 hours after its close (eodhd.com, historical data API page, checked 2026-12-15); Bursa closes 17:00, so 20:45 SGT, with one retry at 21:45 if the day's bar is not out yet" },
     "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "rotate": "month", "tradingDaysOnly": true },
     "SRC_CRYPTO": { "name": "Coinbase", "kind": "coinbase", "format": "{symbol}-{currency}", "delayMin": 0, "every": "run" },
-    "SRC_GOLD":   { "name": "EODHD (spot gold)", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["08:30", "20:30"], "priceUnit": "oz" },
+    "SRC_GOLD":   { "name": "gold-api.com (spot gold)", "kind": "goldapi", "key": null, "format": "XAU", "delayMin": 0, "every": "run", "whileOpen": true, "priceUnit": "oz",
+                    "bar": { "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "perDay": 20, "budget": "EODHD", "slots": ["08:30"] },
+                    "_source": "gold-api.com: free, keyless, commercial use permitted (its terms §9; checked 2026-12-16, review/invest-live-layer.md §3). It has no bars, so EODHD gives one daily bar a day (Tue-Sat 08:30 SGT, after the 17:00 New York roll): the previous close and the charts. That frees one EODHD call a day for MY stocks." },
     "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 }
   },
   "job": {

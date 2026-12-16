@@ -48,10 +48,13 @@ async function run(opt) {
   const have = new Map((await db.query('select market, symbol, count(*)::int as n from public.inv_price_daily group by market, symbol')).rows.map((r) => [r.market + '/' + r.symbol, r.n]));
   const used = new Map(), taken = new Map(), share = Number(job.budgetShare) || 0.9;
   for (const [id, src] of Object.entries(cal.sources)) {
-    if (id.startsWith('_') || !['eodhd', 'marketstack', 'coinbase', 'finnhub', 'frankfurter'].includes(src.kind)) continue;
-    // US: Finnhub's daily candles are premium, so its history comes from EODHD end-of-day (SPY -> SPY.US), on EODHD's budget
-    const eod = cal.sources.SRC_MY || {}, via = src.kind === 'finnhub' ? { kind: 'eodhd', key: eod.key, budget: eod.budget || 'SRC_MY', perDay: eod.perDay, perMonth: eod.perMonth } : src;
-    const reqs = core.requestsFor(id, src, cal, holdings, cal.defaults && cal.defaults.approxCurrency).map((r) => (src.kind === 'finnhub' ? { ...r, code: r.code + '.US' } : r));
+    if (id.startsWith('_') || !['eodhd', 'marketstack', 'coinbase', 'finnhub', 'frankfurter', 'goldapi'].includes(src.kind)) continue;
+    // US: Finnhub's daily candles are premium, so its history comes from EODHD end-of-day (SPY -> SPY.US), on EODHD's budget.
+    // Gold: gold-api.com has no bars, so its history comes from its daily-bar source (EODHD XAUUSD.FOREX).
+    const eod = cal.sources.SRC_MY || {}, via = src.kind === 'finnhub' ? { kind: 'eodhd', key: eod.key, budget: eod.budget || 'SRC_MY', perDay: eod.perDay, perMonth: eod.perMonth }
+      : src.kind === 'goldapi' ? src.bar || {} : src;
+    if (!via.kind) continue;
+    const reqs = core.requestsFor(id, src, cal, holdings, cal.defaults && cal.defaults.approxCurrency).map((r) => (src.kind === 'finnhub' ? { ...r, code: r.code + '.US' } : src.kind === 'goldapi' ? { ...r, code: via.format } : r));
     const key = via.key ? env[via.key] : '';
     if (via.key && !key) { counts.errors++; continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);

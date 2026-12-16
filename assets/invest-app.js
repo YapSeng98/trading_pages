@@ -138,7 +138,7 @@
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   st.view = Q.get('show') === '2d' || Q.get('show') === '3d' ? Q.get('show') : ls(VIEWKEY) === '2d' ? '2d' : '3d';
   function setView(v, why) { st.view = v; ls(VIEWKEY, v); if (why) st.note = why; render(); if (v === '2d') window.scrollTo(0, 0); }
-  function officeData() { return { cal: st.cal, data: st.data, now: now(), briefs: (st.data && st.data.briefs) || [], series: FAKE ? null : series, whyNoPrice: FAKE ? null : noPriceWhy }; }
+  function officeData() { return { cal: st.cal, data: withLive(st.data), now: now(), briefs: (st.data && st.data.briefs) || [], series: FAKE ? null : series, whyNoPrice: FAKE ? null : noPriceWhy }; }
   // A card's history: the last 260 daily bars (006) and the last 36 hours of the job's samples (011, when run). Owner-only,
   // read with the sign-in token; a table not there yet gives an empty list, never an error.
   var seriesCache = {};
@@ -167,7 +167,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=9'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=10'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -205,12 +205,33 @@
     return (st.cal ? Promise.resolve(st.cal) : loadCal()).then(function (cal) {
       st.cal = cal;
       if (!need) { st.data = null; return; }
-      return api.load().then(function (d) { st.data = d; st.err = ''; }, function (e) { st.err = words(e); if (e && (e.status === 401 || e.status === 403)) { setSess(null); st.data = null; } });
+      return api.load().then(function (d) { st.data = d; st.err = ''; startLive(); }, function (e) { st.err = words(e); if (e && (e.status === 401 || e.status === 403)) { setSess(null); st.data = null; stopLive(); } });
     }, function () { st.err = 'The market hours file (data/invest-markets.json) did not load: reload the page.'; }).then(render);
   }
 
   // ---------------------------------------------------------------- the figures: assets/invest-data.js, with the shared module only
-  function compute() { return window.InvestData.compute(st.cal, st.data, now()); }
+  function compute() { return window.InvestData.compute(st.cal, withLive(st.data), now()); }
+
+  // ---------------------------------------------------------------- live display prices (assets/invest-live.js): coins and gold
+  // Real page only. Binance (coins) and gold-api.com (gold) give a live price in this browser; a fresh one replaces the stored
+  // price for display and the figures, a stale or failed one gives the stored price with its age, as before. Nothing is
+  // ever stored: the price job's rows stay the record and the snapshots' source. Practice mode stays as it is.
+  var live = null, livePaintAt = 0, livePaintT = null, liveOfficeAt = 0;
+  function followList() { return ((st.data && st.data.holdings) || []).map(function (hd) { return { market: hd.market, symbol: hd.symbol }; }); }
+  function withLive(d) { if (!d || !live) return d; try { return Object.assign({}, d, { prices: live.overlay(d.prices || [], followList()) }); } catch (e) { return d; } }
+  function startLive() {                     // a live-layer fault never stops the page: the stored prices stay
+    if (FAKE || !window.InvestLive || !st.cal || !st.data || !st.data.owner) return;
+    try { if (!live) live = window.InvestLive.create({ cal: st.cal, onChange: liveRepaint }); live.follow(followList()); }
+    catch (e) { stopLive(); }
+  }
+  function stopLive() { if (live) { live.stop(); live = null; } if (livePaintT) { clearTimeout(livePaintT); livePaintT = null; } }
+  function liveRepaint() {                   // at most every 3 s on the 2D page, every 5 s in 3D; never while typing or deciding
+    if (st.view === '3d' && office) { if (Date.now() - liveOfficeAt >= 5000) { liveOfficeAt = Date.now(); office.update(); } return; }
+    var a = document.activeElement, busy = st.editing || st.confirmDelete || (a && a.closest && a.closest('#holding-form, #key-form, #sign-in'));
+    var wait = Math.max(0, livePaintAt + 3000 - Date.now());
+    if (busy || wait) { if (!livePaintT) livePaintT = setTimeout(function () { livePaintT = null; liveRepaint(); }, busy ? 3000 : wait); return; }
+    livePaintAt = Date.now(); var y = window.scrollY; render(); if (window.scrollY !== y) window.scrollTo(0, y);
+  }
 
   // ---------------------------------------------------------------- drawing
   function render() {
@@ -298,8 +319,9 @@
   }
   // the free plan's pace for a market with many stocks: one line, e.g. "Free plan: 30 MY stocks -> each updates every 2 trading days"
   function planLine(market, count) {
-    // MY: EODHD's 18 a day less gold 2, KLCI 1 and 2 kept for adds = 13 closes an evening; SG: Marketstack's 90 a month = about 4 a day
-    var per = market === 'MY' ? 13 : market === 'SG' ? 4 : 0; if (!per || !count) return '';
+    // MY: EODHD's 18 a day less gold's daily bar 1 (its price comes from gold-api.com), KLCI 1 and 2 kept for adds = 14 closes an
+    // evening; SG: Marketstack's 90 a month = about 4 a day
+    var per = market === 'MY' ? 14 : market === 'SG' ? 4 : 0; if (!per || !count) return '';
     var every = Math.ceil(count / per);
     return 'Free plan: ' + count + ' ' + market + ' stock' + (count > 1 ? 's' : '') + ' → ' + (every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days') + (market === 'SG' ? ' (end of day).' : ' (the close, about 20:45 SGT).');
   }
@@ -308,9 +330,16 @@
     // The day change is one day's (assets/invest-figures.js, oneDay): the block's latest price date, shown in its label.
     // Rows priced on another day are listed, never mixed in; outside the session, say when that date is not the
     // market's last session.
-    var closedDay = '', dateNote = '';
+    var closedDay = '', dateNote = '', waitNote = '';
+    // the base the day change is measured from, in words (assets/invest-live.js baseWords): "vs Wed 9 Dec close", "Binance
+    // daily open"; one for the block when its counted rows share it. Practice prices have none.
+    var counted = b.items.filter(function (x) { return x.l.status === 'OK' && x.l.dayChg != null && x.p && (!b.dayDate || x.p.price_date === b.dayDate); });
+    var bases = {}; counted.forEach(function (x) { if (x.p.source === 'FAKE' || !window.InvestLive) return; var w = market === 'CRYPTO' ? (x.p.live ? 'Binance daily open' : 'Coinbase daily open') : window.InvestLive.baseWords(x.p, st.cal, F); if (w) bases[w] = 1; });
+    var baseW = Object.keys(bases).length === 1 ? Object.keys(bases)[0] : Object.keys(bases).length > 1 ? 'vs each one\'s previous close' : '';
+    var waiting = b.items.filter(function (x) { return x.l.status === 'OK' && x.p && x.p.base_wait; }).map(function (x) { return x.h.symbol; });
+    if (waiting.length) waitNote = waiting.join(', ') + ': no day change yet, waiting for today\'s base (' + (market === 'CRYPTO' ? 'Binance\'s open at 08:00 SGT' : 'the day before\'s close') + ').';
     if (b.dayDate) {
-      closedDay = ' (' + dayLabel(b.dayDate) + ')';
+      closedDay = ' (' + dayLabel(b.dayDate) + (baseW ? ', ' + baseW : '') + ')';
       if (b.dayOthers.length) {
         var byDate = {}; b.dayOthers.forEach(function (o) { var k = o.date || ''; (byDate[k] = byDate[k] || []).push(o.symbol + (o.account ? ' · ' + o.account : '')); });
         dateNote = Object.keys(byDate).sort().map(function (k) { var n = byDate[k].length;
@@ -329,6 +358,7 @@
         h('div', { class: 'track' }, [h('div', { class: 'fill', style: { width: a.pct + '%' } })]), h('span', { class: 'pct', text: a.pct + '%' })]));
     });
     var notes = [];
+    if (waitNote) notes.push(waitNote);
     if (b.leftOut.count) notes.push(b.leftOut.count + ' holding' + (b.leftOut.count > 1 ? 's' : '') + ' left out (cost ' + F.fmtMoney(b.leftOut.cost, cur) + '): ' + Object.keys(b.leftOut.reasons).map(reasonWords).join('; ') + '.');
     if (b.delayedCount) notes.push('Includes ' + b.delayedCount + ' delayed price' + (b.delayedCount > 1 ? 's' : '') + '.');
     if (dateNote) notes.push(dateNote);
@@ -402,7 +432,7 @@
     // close more than a session behind says how old it is (MY and SG rotate on the free plan)
     var earlier = p && p.price_date && (F.marketState(st.cal, hd.market, now()) || {}).session > p.price_date;
     var behind = earlier ? sessionsBehind(hd.market, p.price_date) : 0;
-    var when = p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + (behind > 1 ? ' · ' + behind + ' trading days old' : '') : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
+    var when = p && p.live && window.InvestLive ? window.InvestLive.label(p) : p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + (behind > 1 ? ' · ' + behind + ' trading days old' : '') : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));
@@ -767,6 +797,7 @@
       h('p', { class: 'hint' }, ['Forgot the password? ', h('a', { href: 'journal.html#cloud', text: 'Reset it on the journal page' }), '.'])]);
   }
   function signOut() {
+    stopLive();
     var s = sess(); if (s) call('/auth/v1/logout', { method: 'POST', token: s.access_token }).catch(function () {});
     setSess(null); st.data = null; st.note = ''; render();
   }

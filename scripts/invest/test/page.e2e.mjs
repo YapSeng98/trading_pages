@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const LIVE_HOSTS = ['*binance.vision*', '*gold-api.com*', '*tradingview.com*'];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const NOW = '2026-12-10T15:30:00+08:00';
@@ -72,6 +73,8 @@ before(async () => {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   session = (await send('Target.attachToTarget', { targetId, flatten: true })).sessionId;
   for (const m of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await send(m, {}, session);
+  // the page's live sources (Binance, gold-api.com) and TradingView: never reached from a test (a test stubs them in the page)
+  await send('Network.setBlockedURLs', { urls: LIVE_HOSTS }, session);
 });
 after(async () => {
   try { ws && ws.close(); } catch { /* closed */ }
@@ -494,7 +497,8 @@ test('P-days: a block\'s day change is one price date\'s: dated, the row priced 
     assert.ok(await until(`!!document.querySelector('.blk[data-key="MY/MYR"] .ln[data-symbol="TENAGA"]')`), 'the MY block');
     const my = (await js(BLOCK_TEXT))['MY/MYR'];
     // MAXIS only: 1000 x (4.10 - 4.05) = +50.00 of 4,050.00 = +1.23%; TENAGA (+50.00, priced 3 days earlier) is left out of it
-    assert.deepEqual([my.day, my.dayLabel, my.value], ['+RM 50.00 (+1.23%)', 'Day change (' + lab(d0) + ')', 'RM 5,450.00']);
+    assert.deepEqual([my.day, my.value], ['+RM 50.00 (+1.23%)', 'RM 5,450.00']);
+    assert.match(my.dayLabel, new RegExp('^Day change \\(' + lab(d0) + ', vs \\w{3} \\d{1,2} \\w{3} close\\)$'), 'dated, and its base');
     assert.ok(my.notes.includes('1 holding priced ' + lab(d1) + ' (TENAGA), not in this day\'s change.'), my.notes);
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
@@ -538,6 +542,54 @@ test('P-why: a holding with no price says the real reason, its time and the next
     assert.ok(!/waiting for the price job/.test(await js(`document.body.textContent`)), 'never the old guess');
     assert.equal(await js(`typeof window.INVEST_SAMPLE_BRIEFS`), 'undefined', 'the real page never loads the sample briefs');
     assert.equal(await js(`performance.getEntriesByType('resource').some((e) => /invest-sample-briefs/.test(e.name)) || [...document.scripts].some((s) => /invest-sample-briefs/.test(s.src))`), false, 'not even requested');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-live: coins (Binance socket) and gold (gold-api.com) get a live display price: "Live · hh:mm:ss", value and PnL from it; nothing is written', async () => {
+  const now = Date.now(), iso = (t) => new Date(t).toISOString();
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__req = [];
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    // Binance's socket, made up: it opens and sends one 1-second ticker for BTCUSDT
+    window.WebSocket = class { constructor(u) { this.url = u; this.readyState = 0; (window.__ws = window.__ws || []).push(u);
+      setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); this.onmessage && this.onmessage({ data: JSON.stringify({ stream: 'btcusdt@miniTicker', data: { e: '24hrMiniTicker', s: 'BTCUSDT', c: '97123.45000000' } }) }); }, 30); }
+      close() { this.readyState = 3; this.onclose && this.onclose(); } send() {} };
+    const H = [{ id: 'h1', market: 'CRYPTO', symbol: 'BTC', quote_code: null, shares: '0.12345678', unit: 'unit', avg_cost: '60000', currency: 'USD', account: '', note: null },
+      { id: 'h2', market: 'GOLD', symbol: 'XAU-OZ', quote_code: null, shares: '2', unit: 'oz', avg_cost: '3000', currency: 'USD', account: '', note: null }];
+    const P = [{ market: 'CRYPTO', symbol: 'BTC', price: '90000.00', prev_close: '89000.00', currency: 'USD', unit: 'unit', as_of: '${iso(now - 10 * 6e4)}', source: 'SRC_CRYPTO', delayed_by: 0, status: 'ok' },
+      { market: 'GOLD', symbol: 'XAU-OZ', price: '3990.00', prev_close: '3980.00', currency: 'USD', unit: 'oz', as_of: '${iso(now - 60 * 6e4)}', source: 'SRC_GOLD', delayed_by: 0, status: 'ok' }];
+    window.fetch = (u, o) => { u = String(u); o = o || {}; window.__req.push([(o.method || 'GET'), u]);
+      if (u === 'https://api.gold-api.com/price/XAU') return Promise.resolve(J({ name: 'Gold', price: 4012.5, symbol: 'XAU', updatedAt: new Date().toISOString() }));
+      if (u.startsWith('https://data-api.binance.vision/api/v3/klines')) { const d0 = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z'); return Promise.resolve(J([[d0, '89500.00', '0', '0', '0', '0', d0 + 86399999]])); }   // today's daily open
+      if (u.startsWith('https://data-api.binance.vision/')) return Promise.resolve(J({ symbol: 'BTCUSDT', price: '97000.00' }));
+      if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    assert.equal(await js(`!!window.InvestLive && !window.__ws`), true, 'practice mode: no live layer');
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`/Live · \\d\\d:\\d\\d:\\d\\d SGT · Binance \\(USDT ≈ US\\$\\)/.test((document.querySelector('.ln[data-symbol="BTC"]') || {}).textContent || '')`, 10000), 'BTC reads Live with its source');
+    const btc = await js(`document.querySelector('.ln[data-symbol="BTC"] .right').textContent`);
+    assert.ok(btc.startsWith('US$11,990.55') && btc.includes('+US$4,583.14'), '0.12345678 x 97,123.45 = 11,990.55; PnL +4,583.14: ' + btc);
+    assert.deepEqual(await js(`window.__ws`), ['wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker'], 'one socket, the coins held');
+    const goldOpen = await js(`InvestFigures.marketState(${JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'invest-markets.json'), 'utf8')))}, 'GOLD', Date.now()).state === 'OPEN'`);
+    if (goldOpen) assert.ok(await until(`/Live · .* gold-api\\.com/.test((document.querySelector('.ln[data-symbol="XAU-OZ"]') || {}).textContent || '')`, 8000), 'gold live while it trades');
+    else assert.ok(!/Live/.test(await js(`document.querySelector('.ln[data-symbol="XAU-OZ"]').textContent`)), 'gold shut: the stored price, not live');
+    // the day change's base is Binance's own daily open (never Coinbase's stored one), and the label says so
+    assert.ok(await until(`/Binance daily open/.test((document.querySelector('.blk[data-key="CRYPTO/USD"] .v-day .k') || {}).textContent || '')`), 'the base in the label');
+    assert.equal(await js(`document.querySelector('.blk[data-key="CRYPTO/USD"] .v-day .v').textContent`), '+US$941.17 (+8.52%)', '0.12345678 x (97,123.45 - 89,500.00): 11,990.55 - 11,049.38 = 941.17');
+    const writes = await js(`window.__req.filter(([m, u]) => m !== 'GET' && /supabase/.test(u))`);
+    assert.deepEqual(writes, [], 'the live layer never writes');
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
     await js(`localStorage.clear()`).catch(() => {});
