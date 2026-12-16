@@ -55,7 +55,7 @@ test('ND-2: no live and no end-of-day data: "no data N" in the run and as last_e
   assert.match(c.sources.SRC_MY, /^ok 0, no data 1$/);
   assert.match(c.sources.SRC_SG, /^ok 0, no data 2$/, 'D05 and the ES3 benchmark');
   assert.match(c.sources.SRC_GOLD, /^ok 0, no data 1$/, 'gold-api.com with no price: no data, never ok');
-  for (const src of ['SRC_MY', 'SRC_SG', 'SRC_GOLD']) { const s = await status(w, src); assert.ok(/^no data \d+$/.test(s.last_error) && !s.last_ok_at, `${src}: ${JSON.stringify(s)}`); }
+  for (const src of ['SRC_MY', 'SRC_SG', 'SRC_GOLD']) { const s = await status(w, src); assert.ok(/^no data \d+(: Marketstack not covered)?$/.test(s.last_error) && !s.last_ok_at, `${src}: ${JSON.stringify(s)}`); }
   const u = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T23:00:00+08:00'), fetch: fetchWith(w, false) });
   assert.match(u.sources.SRC_US, /^ok 0, no data 2$/, 'AAPL and SPY: Finnhub\'s zero quote is no data');
   assert.equal((await status(w, 'SRC_US')).last_error, 'no data 2');

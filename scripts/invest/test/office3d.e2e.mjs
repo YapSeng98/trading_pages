@@ -545,3 +545,14 @@ test('O-mixed: a block with a live price and a stored one says "Live + stored (o
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('O-signals: the 2F Signals wall (Release 2): its own view, the board\'s rows from the same module as the 2D board', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}` });
+  assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.VIEWS && window.__io.VIEWS.signals)`, 30000), 'a Signals view on 2F');
+  assert.equal(await js(`window.__io.VIEWS.signals.parent`), 'f2');
+  await js(`window.__io.goView('signals')`);
+  assert.equal(await js('window.__io.view'), 'signals');
+  const n = await js(`window.InvestSignals.board({ holdings: [], watch: [], prices: [], briefs: [] }, Date.now()).length`);
+  assert.equal(n, 0, 'nothing watched, nothing on the wall: no made-up row');
+});

@@ -623,3 +623,68 @@ test('P-sgx: an SG name in the form finds its SGX code from the built-in list (D
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-tabs: Release 2 on the real page: Signals (only a spot coin long is SIGNAL), Trades (the close is one inv_close_trade call), Watchlist (add = one POST); an auto-matched code is confirmed by the owner', async () => {
+  const now = Date.now(), iso = (t) => new Date(t).toISOString();
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__w = [];
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); o = o || {}; if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if ((o.method || 'GET') !== 'GET') window.__w.push([o.method, u.replace('https://tbbvzidayjbcbqsxsvog.supabase.co', ''), o.body ? JSON.parse(o.body) : null]);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings') && (o.method || 'GET') === 'GET') return Promise.resolve(J([{ id: 'h1', market: 'MY', symbol: 'MAYBANK', quote_code: null, shares: '1000', unit: 'unit', avg_cost: '9.8', currency: 'MYR', account: '', note: null }]));
+      if (u.includes('/inv_prices')) return Promise.resolve(J([{ market: 'GOLD', symbol: 'XAU', price: '4000.00', prev_close: '3990.00', currency: 'USD', unit: 'oz', as_of: '${iso(now - 6e5)}', source: 'SRC_GOLD', delayed_by: 0, status: 'ok' },
+        { market: 'CRYPTO', symbol: 'ETH', price: '176.50', prev_close: '175.00', currency: 'USD', unit: 'unit', as_of: '${iso(now - 6e5)}', source: 'SRC_CRYPTO', delayed_by: 0, status: 'ok' }]));
+      if (u.includes('/inv_symbol_status')) return Promise.resolve(J([{ market: 'MY', symbol: 'MAYBANK', state: 'auto', code: '1155', reason: 'matched MAYBANK to 1155 (Malayan Banking): confirm' }]));
+      if (u.includes('/inv_briefs')) return Promise.resolve(J([{ id: 'b1', kind: 'signal', market: 'CRYPTO', created_at: '${iso(now - 36e5)}', payload: { market: 'CRYPTO', symbol: 'ETH', direction: 'LONG', entry: 176.03, stop: 172.7, targets: [182.68, 186.01], reason: 'close above the 20-day high', tested: { n: 486, hit2: 35, avg2: 0.19 } } }]));
+      if (u.includes('/inv_watchlist') && (o.method || 'GET') === 'GET') return Promise.resolve(J([{ id: 'w1', market: 'CRYPTO', symbol: 'ETH', quote_code: null, added_at: '2026-12-01T00:00:00Z' }]));
+      if (u.includes('/inv_trades') && (o.method || 'GET') === 'GET') return Promise.resolve(J([{ id: 't1', market: 'GOLD', symbol: 'XAUUSD', direction: 'long', entry: '3990.00000000', sl: '3950.00000000', tp: '4070.00000000', size: '0.10000000', size_unit: 'lot', contract_size: '100.00000000', quote_currency: 'USD', platform: 'B', opened_at: '2026-12-15T02:00:00Z' }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J(u.includes('/rpc/') ? 'ro-t1' : [])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('nav.tabs button[data-tab="signals"]')`), 'the tabs');
+    assert.equal(await js(`document.querySelector('nav.tabs button[data-tab="signals"]').textContent`), 'Signals (1)');
+    // the auto match: shown to confirm, then kept on the holding
+    assert.match(await js(`document.querySelector('.ln[data-symbol="MAYBANK"] .auto-code').textContent`), /^Bursa number 1155 was found by name \(matched MAYBANK to 1155 \(Malayan Banking\)\)\. Confirm 1155 or Edit to pick another\.$/);
+    await js(`document.querySelector('.ln[data-symbol="MAYBANK"] .auto-code button').click()`);
+    assert.ok(await until(`window.__w.some((w) => w[0] === 'PATCH' && /inv_holdings\\?id=eq\\.h1/.test(w[1]))`), 'confirmed');
+    assert.deepEqual(await js(`window.__w.find((w) => w[0] === 'PATCH' && /inv_holdings/.test(w[1]))[2]`), { quote_code: '1155' }, 'only the code is sent, never the whole holding');
+    await js(`document.querySelector('nav.tabs button[data-tab="signals"]').click()`);
+    assert.ok(await until(`/SIGNAL/.test((document.querySelector('#tab-signals .tr-row') || {}).textContent || '')`));
+    assert.match(await js(`document.querySelector('#tab-signals .tr-row').textContent`), /^● SIGNALETH▲ LongCrypto/);
+    await js(`document.querySelector('#tab-signals .tr-open').click()`);
+    const pan = await js(`document.querySelector('.tr-sheet').textContent`);
+    assert.ok(!/undefined|NaN/.test(pan) && /3R: win —, avg —/.test(pan), 'no 3R figures in the brief: "—": ' + pan.slice(0, 300));
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Close').click()`);
+    await js(`document.querySelector('nav.tabs button[data-tab="trades"]').click()`);
+    assert.ok(await until(`/Open PnL · USD\\+US\\$100\\.00/.test((document.querySelector('#tab-trades .tr-box') || {}).textContent || '')`), 'XAUUSD at the stored 4,000: +US$100.00');
+    await js(`document.querySelector('#tab-trades .tr-open').click()`);
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Close trade').click()`);
+    await js(`(() => { const p = document.getElementById('tc-price'); p.value = '4070'; p.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Close trade').click()`);
+    assert.equal(await js(`document.querySelector('.tr-sheet .tr-ask').textContent`), 'Close this trade? This writes the result to your journal.');
+    // the new-signal alert is up (a brief not seen yet) and the sheet is still on top: its buttons take the tap
+    const top = await js(`(() => { const pop = document.getElementById('brief-pop'), b = [...document.querySelectorAll('.tr-sheet button')].find((x) => x.textContent === 'Yes, close it'), r = b.getBoundingClientRect(), c = [...document.querySelectorAll('.tr-sheet button')].find((x) => x.textContent === 'Cancel'), rc = c.getBoundingClientRect();
+      return { pop: !!pop && !pop.hidden, yes: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b, cancel: document.elementFromPoint(rc.left + rc.width / 2, rc.top + rc.height / 2) === c, popText: pop ? pop.textContent : '' }; })()`);
+    assert.deepEqual([top.pop, top.yes, top.cancel], [true, true, true], 'the alert shows, and "Yes, close it" and Cancel are on top');
+    assert.ok(!/undefined|NaN/.test(top.popText) && /Risk — · reward to risk 2 · confidence —/.test(top.popText), 'a brief with no risk_pct or confidence reads "—": ' + top.popText.slice(0, 300));
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Yes, close it').click()`);
+    assert.ok(await until(`window.__w.some((w) => w[1] === '/rest/v1/rpc/inv_close_trade')`));
+    const c = await js(`window.__w.find((w) => w[1] === '/rest/v1/rpc/inv_close_trade')[2]`);
+    assert.deepEqual([c.p_trade, c.p_result_money, c.p_result_r, c.p_journal_amount, c.p_risk_money], ['t1', '800.00', '2.0000', '800.00', '400.00'], 'one call: the trade and its one journal row');
+    await js(`document.querySelector('nav.tabs button[data-tab="watchlist"]').click()`);
+    assert.ok(await until(`!!document.querySelector('#tab-watchlist .tr-search')`));
+    await js(`(() => { const s = document.querySelector('#tab-watchlist .tr-search'); s.value = 'sol'; s.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#tab-watchlist .tr-pick').click(); })()`);
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Add SOL').click()`);
+    assert.ok(await until(`window.__w.some((w) => w[0] === 'POST' && w[1] === '/rest/v1/inv_watchlist' && w[2].symbol === 'SOL' && w[2].market === 'CRYPTO')`), 'one POST');
+    assert.ok(!/SAMPLE|PRACTICE|made[- ]up/i.test(await js(`document.body.textContent`)), 'nothing made up on the real page');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.setItem('inv.tab', 'holdings')`).catch(() => {}); await js(`localStorage.clear()`).catch(() => {});
+  }
+});

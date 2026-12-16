@@ -104,7 +104,7 @@
           get('inv_prices?select=market,symbol,price::text,prev_close::text,currency,unit,as_of,source,delayed_by,status'),
           get('inv_sync_status?select=source,last_ok_at,last_error,last_error_at,backoff_until'),
           get('inv_briefs?select=id,market,kind,session_date,run,title,payload,created_at,seen_at&order=created_at.desc&limit=40').catch(function () { return []; }),
-          get('inv_symbol_status?select=market,symbol,state,checked_at').catch(function () { return []; })]).then(function (r) {   // 008: MY names without a Bursa number
+          get('inv_symbol_status?select=market,symbol,state,code,reason,checked_at').catch(function () { return []; })]).then(function (r) {   // 008: MY names without a Bursa number
           return { owner: r[0].length > 0, userId: sess().user.id, holdings: r[1], prices: r[2], sync: r[3], briefs: r[4] || [], symbols: r[5] || [] };
         });
       });
@@ -132,7 +132,7 @@
   function loadScripts(list) {
     return list.reduce(function (p, src) {
       // the décor is optional: if it can't load, the office opens without it (never the 2D fallback)
-      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=6'; sc.onload = res; sc.onerror = function () { if (src === 'invest-decor.js') res(); else rej(new Error('script')); }; document.head.appendChild(sc); }); });
+      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=7'; sc.onload = res; sc.onerror = function () { if (src === 'invest-decor.js') res(); else rej(new Error('script')); }; document.head.appendChild(sc); }); });
     }, Promise.resolve());
   }
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
@@ -167,7 +167,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=10'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=11'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -205,7 +205,7 @@
     return (st.cal ? Promise.resolve(st.cal) : loadCal()).then(function (cal) {
       st.cal = cal;
       if (!need) { st.data = null; return; }
-      return api.load().then(function (d) { st.data = d; st.err = ''; startLive(); }, function (e) { st.err = words(e); if (e && (e.status === 401 || e.status === 403)) { setSess(null); st.data = null; stopLive(); } });
+      return api.load().then(function (d) { st.data = d; st.err = ''; return loadTrading().then(startLive); }, function (e) { st.err = words(e); if (e && (e.status === 401 || e.status === 403)) { setSess(null); st.data = null; stopLive(); } });
     }, function () { st.err = 'The market hours file (data/invest-markets.json) did not load: reload the page.'; }).then(render);
   }
 
@@ -227,7 +227,7 @@
   function stopLive() { if (live) { live.stop(); live = null; } if (livePaintT) { clearTimeout(livePaintT); livePaintT = null; } }
   function liveRepaint() {                   // at most every 3 s on the 2D page, every 5 s in 3D; never while typing or deciding
     if (st.view === '3d' && office) { if (Date.now() - liveOfficeAt >= 5000) { liveOfficeAt = Date.now(); office.update(); } return; }
-    var a = document.activeElement, busy = st.editing || st.confirmDelete || (a && a.closest && a.closest('#holding-form, #key-form, #sign-in'));
+    var a = document.activeElement, busy = st.editing || st.confirmDelete || (a && a.closest && a.closest('#holding-form, #key-form, #sign-in, .tr-search, .tr-sheet')) || (window.InvestUI && window.InvestUI.sheetOpen());
     var wait = Math.max(0, livePaintAt + 3000 - Date.now());
     if (busy || wait) { if (!livePaintT) livePaintT = setTimeout(function () { livePaintT = null; liveRepaint(); }, busy ? 3000 : wait); return; }
     livePaintAt = Date.now(); var y = window.scrollY; render(); if (window.scrollY !== y) window.scrollTo(0, y);
@@ -252,6 +252,8 @@
       return;
     }
     var pc = practiceCopyCard(); if (pc) app.appendChild(pc);
+    app.appendChild(tabBar());
+    if (st.tab !== 'holdings' && drawTab(app)) return;
     var fig = compute();
     app.appendChild(briefPanel());
     if (fig.cross) app.appendChild(crossCard(fig.cross));
@@ -388,6 +390,8 @@
   var ERRW = { 'HTTP 401': 'refused the key', 'HTTP 403': 'refused the key', 'HTTP 402': 'refused: the plan limit is reached', 'HTTP 429': 'refused: too many requests',
     'HTTP 5xx': 'was down', timeout: 'was too slow to answer', network: 'could not be reached', 'bad data': 'sent data that could not be read', 'no key': 'has no key set yet' };
   function errWords(e) {
+    if (/^no data \d+: Marketstack not covered/.test(e)) return 'had no data for it (not covered on the free plan, or a wrong SGX code)';
+    if (/^Marketstack: /.test(e)) return 'answered: ' + e.replace(/^Marketstack: /, '');
     if (/^no data/.test(e)) return 'had no price for it';
     if (/^end of day not out yet/.test(e)) return 'had no close for the day yet';
     return ERRW[e] || (/^HTTP 4/.test(e) ? 'refused (' + e + ')' : 'failed (' + String(e).slice(0, 24) + ')');
@@ -425,6 +429,52 @@
     if (okAt) return 'no price yet: last price run ' + atWords(okAt) + next;
     return 'no price yet: waiting for the first price run' + next;
   }
+  // ---------------------------------------------------------------- Release 2: Signals, Trades, Watchlist (assets/invest-signals.js,
+  // invest-trades.js, invest-watchlist.js; stores in invest-trading-store.js). Holdings stay the first tab. Real page: real rows
+  // only; practice mode: an in-memory store, labelled PRACTICE by the screens.
+  var TABS = [['holdings', 'Holdings'], ['signals', 'Signals'], ['trades', 'Trades'], ['watchlist', 'Watchlist']];
+  st.tab = (function () { var t = ls('inv.tab'); return TABS.some(function (x) { return x[0] === t; }) ? t : 'holdings'; })();
+  var tstore = null;
+  function tradingStore() {
+    if (tstore || !window.InvestTradingStore) return tstore;
+    tstore = FAKE ? window.InvestTradingStore.practice({ watch: [{ id: 'p-w1', market: 'CRYPTO', symbol: 'ETH', added_at: '2026-12-01T00:00:00Z' }, { id: 'p-w2', market: 'FX', symbol: 'EURUSD', added_at: '2026-12-01T00:00:00Z' }],
+      trades: [{ id: 'p-t1', market: 'GOLD', symbol: 'XAUUSD', direction: 'long', entry: '3990.00', sl: '3950.00', tp: '4070.00', size: '0.10', size_unit: 'lot', contract_size: '100', quote_currency: 'USD', platform: 'Practice', opened_at: '2026-12-08T02:00:00Z' }] })
+      : window.InvestTradingStore.cloud({ call: call, token: token });
+    return tstore;
+  }
+  function loadTrading() {
+    var s = tradingStore(); if (!s || !st.data) return Promise.resolve();
+    return Promise.all([s.loadWatch(), s.loadTrades()]).then(function (r) { if (st.data) { st.data.watch = r[0] || []; st.data.trades = r[1] || []; } }, function () { /* the tabs say nothing yet */ });
+  }
+  function setTab(t) { st.tab = t; ls('inv.tab', t); render(); window.scrollTo(0, 0); }
+  function tabBar() {
+    var n = 0; try { n = window.InvestSignals ? window.InvestSignals.counts(window.InvestSignals.board(withLive(st.data), now())).SIGNAL : 0; } catch (e) { n = 0; }
+    var bar = h('nav', { class: 'tabs', 'aria-label': 'Office pages' });
+    TABS.forEach(function (x) { bar.appendChild(h('button', { type: 'button', 'data-tab': x[0], 'aria-current': st.tab === x[0] ? 'page' : 'false', text: x[1] + (x[0] === 'signals' && n ? ' (' + n + ')' : ''), onclick: function () { setTab(x[0]); } })); });
+    return bar;
+  }
+  function drawTab(app) {                    // true when a Release 2 screen was drawn
+    var mod = { signals: window.InvestSignals, trades: window.InvestTrades, watchlist: window.InvestWatchlist }[st.tab];
+    if (!mod || !window.InvestUI) return false;
+    var sec = h('section', { class: 'card panel', id: 'tab-' + st.tab }), d = withLive(st.data);
+    var ctx = { lang: 'en', cal: st.cal, F: F, now: now, fake: FAKE, store: tradingStore(), refresh: function () { loadTrading().then(render); },
+      data: { holdings: d.holdings || [], prices: d.prices || [], briefs: d.briefs || [], watch: d.watch || [], trades: d.trades || [], symbols: d.symbols || [], sync: d.sync || [] } };
+    if (st.tab === 'signals') { ctx.series = FAKE ? null : series; ctx.onAddTrade = function (p) { st.prefill = p; setTab('trades'); }; }
+    if (st.tab === 'trades') { ctx.prefill = st.prefill || null; st.prefill = null; }
+    app.appendChild(sec); mod.render(sec, ctx);
+    return true;
+  }
+  // only the code is sent (never the whole holding: an edit made in another tab stays)
+  function confirmCode(hd, code) { return token().then(function (t) { return call('/rest/v1/inv_holdings?id=eq.' + encodeURIComponent(hd.id), { method: 'PATCH', token: t, body: { quote_code: code }, prefer: 'return=minimal' }); }); }
+  // a Bursa number or SGX code the job found by name ("auto"): the owner confirms it once, and it is kept on the holding
+  function autoNote(hd) {
+    if (FAKE || hd.quote_code || (hd.market !== 'MY' && hd.market !== 'SG')) return null;
+    var a = ((st.data && st.data.symbols) || []).filter(function (x) { return x.market === hd.market && x.symbol === String(hd.symbol).toUpperCase() && x.state === 'auto' && x.code; })[0];
+    if (!a) return null;
+    return h('div', { class: 'notes auto-code' }, [(hd.market === 'MY' ? 'Bursa number ' : 'SGX code ') + a.code + ' was found by name' + (a.reason ? ' (' + String(a.reason).replace(/: confirm$/, '') + ')' : '') + '. ',
+      h('button', { class: 'link', text: 'Confirm ' + a.code, onclick: function () { confirmCode(hd, a.code).then(function () { st.note = hd.symbol + ': ' + a.code + ' confirmed.'; refresh(); }, function (e) { st.note = 'Could not confirm: ' + words(e); render(); }); } }),
+      ' or Edit to pick another.']);
+  }
   function lineRow(x) {
     var l = x.l, hd = x.h, p = x.p, cur = hd.currency;
     var unit = hd.unit === 'g' ? ' g' : hd.unit === 'oz' ? ' oz' : hd.market === 'CRYPTO' ? '' : ' units';
@@ -454,7 +504,8 @@
       h('div', {}, [h('div', { class: 'sym', text: hd.symbol + (hd.account ? ' · ' + hd.account : '') }),
         h('div', { class: 'meta', text: F.fmtQty(hd.shares) + unit + (hd.avg_cost != null && hd.avg_cost !== '' ? ' at ' + F.fmtPrice(hd.avg_cost, hd.market) + ' avg' : '') }),
         h('div', { class: 'meta' }, [priceTxt ? priceTxt + (when ? ' · ' + when : '') + ' ' : (l.reason === 'no price' ? (FAKE ? reasonWords('no price') : noPriceWhy(hd)) : '')].concat(badges)),
-        l.status === 'LEFT_OUT' && l.reason !== 'no price' ? h('div', { class: 'notes', text: reasonWords(l.reason) }) : null]),
+        l.status === 'LEFT_OUT' && l.reason !== 'no price' ? h('div', { class: 'notes', text: reasonWords(l.reason) }) : null,
+        autoNote(hd)]),
       h('div', { class: 'right' }, right), acts]);
   }
 
@@ -719,7 +770,7 @@
     var p = r.payload || {};
     if (r.kind === 'signal') return [(p.direction || '') + ' ' + (p.symbol || '') + ' (S2)' + (p.short_note ? ' · ' + p.short_note : ''),
       'Entry ' + nfmt(p.entry) + (p.entry_zone ? ' (' + nfmt(p.entry_zone[0]) + '–' + nfmt(p.entry_zone[1]) + ')' : '') + ' · stop ' + nfmt(p.stop) + ' · target ' + nfmt(p.target) + (p.targets && p.targets[1] ? ' (T2 ' + nfmt(p.targets[1]) + ')' : ''),
-      'Risk ' + p.risk_pct + '% · reward to risk ' + (p.rr || 2) + ' · confidence ' + p.confidence + (p.confidence_why ? ' (' + p.confidence_why + ')' : ''),
+      'Risk ' + (p.risk_pct != null ? p.risk_pct + '%' : '—') + ' · reward to risk ' + (p.rr || 2) + ' · confidence ' + (p.confidence || '—') + (p.confidence_why ? ' (' + p.confidence_why + ')' : ''),   // a missing figure reads "—", never "undefined"
       'Wrong if ' + (p.invalidation || '—') + (p.time_stop_date ? '; time stop ' + p.time_stop_date : '') + '.'];
     if (r.market === 'ALL') return [p.pattern || r.title, p.reliability || ''];
     var first = (p.instruments || [])[0];

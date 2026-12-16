@@ -35,7 +35,7 @@
     ['ES3', 'SPDR Straits Times Index ETF', ['STI ETF', 'SPDR STI', 'SPDR STI ETF']],
     ['G3B', 'Nikko AM Singapore STI ETF', ['NIKKO STI', 'NIKKO STI ETF', 'NIKKO AM STI ETF']],
   ];
-  var norm = function (s) { return String(s || '').toUpperCase().replace(/[.,&'()]/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var norm = function (s) { return String(s || '').toUpperCase().replace(/[.,&'()_-]/g, ' ').replace(/\s+/g, ' ').trim(); };
   var byCode = {}, byName = {};
   LIST.forEach(function (x) { byCode[x[0]] = x; byName[norm(x[1])] = x; x[2].forEach(function (a) { byName[norm(a)] = x; }); });
   var CODE = /^[A-Z0-9]{2,5}$/;

@@ -14,6 +14,7 @@ test('SGX-1: names to codes: DBS -> D05 (auto, to confirm); a code stays itself;
   assert.deepEqual([c('DBS'), c('dbs group'), c('OCBC'), c('UOB'), c('SingTel'), c('STI ETF'), c('CICT')], [['D05', 'auto'], ['D05', 'auto'], ['O39', 'auto'], ['U11', 'auto'], ['Z74', 'auto'], ['ES3', 'auto'], ['C38U', 'auto']]);
   assert.deepEqual([c('D05'), c('ES3'), c('C38U'), c('9CI'), c('D05.SI'), c('Z74.XSES')], [['D05', 'ok'], ['ES3', 'ok'], ['C38U', 'ok'], ['9CI', 'ok'], ['D05', 'ok'], ['Z74', 'ok']]);
   assert.deepEqual(c('DBS', 'D05'), ['D05', 'ok'], 'the typed Exchange code is used as it is');
+  assert.deepEqual([c('DBS-GROUP'), c('STI_ETF'), c('SINGAPORE-AIRLINES')], [['D05', 'auto'], ['ES3', 'auto'], ['C6L', 'auto']], 'names typed with - or _');
   assert.deepEqual([c('AWX', 'AWX'), c('OXMU')], [['AWX', 'ok'], ['OXMU', 'ok']], 'a code with no digit: typed, or tried as itself');
   const u = S.sgCode('FOOBAR');
   assert.deepEqual([u.code, u.state, u.reason], [null, 'unknown', 'type its SGX code (e.g. D05 for DBS)'], 'never sent as FOOBAR.XSES');

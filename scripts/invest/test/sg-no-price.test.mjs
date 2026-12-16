@@ -21,12 +21,12 @@ const J = (b, s = 200) => new Response(b === undefined ? '' : JSON.stringify(b),
 // Marketstack as it is: a bar for a real SGX code, no data for anything else
 const marketstack = (urls) => async (u) => {
   urls.push(u.replace(/access_key=[^&]+/, 'access_key=KEY'));
-  if (u.includes('api.marketstack.com/v1/eod')) {
+  if (u.includes('api.marketstack.com/v2/eod')) {                // v2 only: v1 is deprecated after 30 June 2025
     const s = new URL(u).searchParams.get('symbols'), hit = s === 'D05.XSES';
     return J({ pagination: { limit: 2, offset: 0, count: hit ? 2 : 0, total: hit ? 2 : 0 },
       data: hit ? [{ symbol: 'D05.XSES', exchange: 'XSES', date: '2026-12-15T00:00:00+0000', close: 39.1 }, { symbol: 'D05.XSES', exchange: 'XSES', date: '2026-12-14T00:00:00+0000', close: 38.8 }] : [] });
   }
-  if (u.includes('api.marketstack.com/v1/tickers') || u.includes('api.marketstack.com/v1/exchanges/XSES/tickers'))
+  if (u.includes('api.marketstack.com/v2/tickers') || u.includes('api.marketstack.com/v2/exchanges/XSES/tickers'))
     return J({ data: [{ name: 'DBS GROUP HOLDINGS LTD', symbol: 'D05.XSES', stock_exchange: { mic: 'XSES' } }] });
   return J([]);
 };
@@ -86,8 +86,24 @@ test('SG-3: an unknown SG name is never sent (no Marketstack call: 100 a month):
   assert.deepEqual(st, { FOOBAR: ['unknown', null, 'type its SGX code (e.g. D05 for DBS)'], OCBC: ['auto', 'O39', 'matched OCBC to O39 (Oversea-Chinese Banking Corporation): confirm'] });
   assert.equal(c.sgNeedsCode, 1);
   // the function: no call, a plain answer
-  const want = {}; const n = (x) => String(x).toUpperCase().replace(/[.,&'()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const want = {}; const n = (x) => String(x).toUpperCase().replace(/[.,&'()_-]/g, ' ').replace(/\s+/g, ' ').trim();
   S.LIST.forEach((x) => { want[n(x[1])] = x[0]; x[2].forEach((a) => { want[n(a)] = x[0]; }); });
   assert.deepEqual([PN.SGX_NAMES, PN.SGX_CODES], [want, S.LIST.map((x) => x[0])], 'inv-price-now\'s copy equals assets/invest-sgx.js');
-  assert.deepEqual(['DBS', 'D05', 'C38U', 'FOOBAR', 'OXMU'].map(PN.sgxCode), ['D05', 'D05', 'C38U', null, 'OXMU'], 'a code-shaped word is tried as a code; a longer word is a name');
+  assert.deepEqual(['DBS', 'D05', 'C38U', 'FOOBAR', 'OXMU', 'DBS-GROUP', 'STI_ETF'].map(PN.sgxCode), ['D05', 'D05', 'C38U', null, 'OXMU', 'D05', 'ES3'], 'a code-shaped word is tried as a code; a longer word is a name');
+});
+
+test('SG-4: Marketstack v2: /v2/eod with the SGX code and limit=2, never v1; a refusal or no data says the cause plainly (key, plan, limit, not covered)', async () => {
+  const run = async (answer) => {
+    const { pg, db } = await makeDb(); const urls = [];
+    await pg.exec(`insert into public.inv_holdings (user_id, market, symbol, quote_code, shares, unit, avg_cost, currency) values ('${A}', 'SG', 'D05', null, 100, 'unit', 38, 'SGD');`);
+    const c = await core.run({ db, cal: CAL, env: ENV, now: Date.parse('2026-12-15T17:45:00+08:00'), fetch: async (u) => { urls.push(u); return answer(u); } });
+    return { c, urls, err: ((await pg.query(`select last_error from public.inv_sync_status where source = 'SRC_SG'`)).rows[0] || {}).last_error };
+  };
+  const ok = await run(marketstack([]));
+  assert.ok(ok.urls.filter((u) => u.includes('marketstack')).every((u) => /^https:\/\/api\.marketstack\.com\/v2\/eod\?access_key=[^&]+&symbols=(D05|ES3)\.XSES&limit=2$/.test(u)), ok.urls.join(' '));
+  assert.match(ok.err || '', /^no data 1: Marketstack not covered$/, 'ES3 has no bar in this stand-in: said plainly');
+  const refused = (code, type, status) => async () => J({ success: false, error: { code, type } }, status);
+  assert.equal((await run(refused(105, 'function_access_restricted', 403))).err, 'Marketstack: not on the free plan');
+  assert.equal((await run(refused(101, 'invalid_access_key', 401))).err, 'Marketstack: key refused');
+  assert.equal((await run(refused(104, 'usage_limit_reached', 429))).err, 'Marketstack: free limit reached');
 });

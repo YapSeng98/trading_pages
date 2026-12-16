@@ -218,7 +218,7 @@
       g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
     let atlasG = null;
     // the market screen: with the real stored series, its candles and two moving averages (to scale, no numbers); without one, light only
-    function paintScreen(g, bars) {
+    function paintScreen(g, bars, name) {      // name: the instrument, in the screen's corner (a real series only)
       const W = 1024, H = 512; g.save(); g.translate(0, 1024); g.beginPath(); g.rect(3, 3, W - 6, H - 6); g.clip(); g.clearRect(0, 0, W, H); g.globalAlpha = 1; g.setLineDash([]);
       const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0a2f86'); bg.addColorStop(0.55, '#071d5a'); bg.addColorStop(1, '#0a2a78'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
       g.strokeStyle = 'rgba(140,180,255,0.16)'; g.lineWidth = 1.5; for (let y = 32; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
@@ -234,6 +234,7 @@
         for (let i = 0; i < 60; i++) { const x = 22 + i * 16.5, h = 46 + 120 * Math.abs(Math.sin(i * 0.31)) * (0.55 + 0.45 * Math.sin(i * 0.13 + 1)); g.fillStyle = 'rgba(150,205,255,' + (0.28 + 0.22 * Math.abs(Math.sin(i * 0.7))).toFixed(2) + ')'; g.fillRect(x, H - 40 - h, 9, h); }
         [['#f0abfc', 250, 70, 0.012, 0.6, 3], ['#fbbf24', 290, 54, 0.016, 2.1, 2.5], ['#67e8f9', 190, 46, 0.009, 4.0, 2.5]].forEach((r) => { const pts = []; for (let x = 0; x <= W; x += 8) pts.push([x, r[1] + r[2] * Math.sin(x * r[3] + r[4]) + r[2] * 0.3 * Math.sin(x * r[3] * 3.1 + r[4])]); line(pts, r[0], r[5]); });
       }
+      if (name) { g.globalAlpha = 1; g.fillStyle = 'rgba(207,224,255,0.95)'; g.font = '700 34px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(String(name).slice(0, 24) + ' · daily', 22, 16); }
       g.restore();
     }
     function paintAtlas() {
@@ -526,7 +527,7 @@
     // so practice mode keeps the light-only art. Returns true when the screen was redrawn.
     out.setSeries = function (bars, o) {
       if (!atlasTex || !atlasG || (o && o.sample) || !bars || bars.length < 20 || !bars.every(function (k) { return k && isFinite(k.o) && isFinite(k.h) && isFinite(k.l) && isFinite(k.c) && k.c > 0; })) return false;
-      paintScreen(atlasG, bars); atlasTex.needsUpdate = true; report.summary.screenArt = 'real stored series, last ' + Math.min(72, bars.length) + ' bars'; return true; };
+      paintScreen(atlasG, bars, o && o.name); atlasTex.needsUpdate = true; report.summary.screenArt = 'real stored series' + (o && o.name ? ' of ' + o.name : '') + ', last ' + Math.min(72, bars.length) + ' bars'; return true; };
     // until the app calls setSeries itself: ask the page's own series cache a few times after the start (real bars only; never sample)
     const trendT = boards.map(function (b) { return b.t; }).filter(Boolean);
     const poll = function () { try { const f = window.__io && window.__io.seriesOf; if (typeof f !== 'function') return; let best = null;

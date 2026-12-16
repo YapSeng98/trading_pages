@@ -22,7 +22,7 @@ const ADD_CALLS = `insert into public.inv_sync_status (source, calls_day, calls_
 async function fetchBars(src, code, key, now, ctx) {
   const from = iso(now - 380 * DAY).slice(0, 10);
   if (src.kind === 'eodhd') { ctx.calls++; const j = await core.getJson(ctx.fetch, `https://eodhd.com/api/eod/${encodeURIComponent(code)}?api_token=${encodeURIComponent(key)}&fmt=json&from=${from}`, ctx.job); return (Array.isArray(j) ? j : []).map((b) => ({ d: b.date, o: n(b.open), h: n(b.high), l: n(b.low), c: n(b.close), v: n(b.volume) })); }
-  if (src.kind === 'marketstack') { ctx.calls++; const j = await core.getJson(ctx.fetch, `https://api.marketstack.com/v1/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(code)}&limit=320`, ctx.job); return ((j && j.data) || []).map((b) => ({ d: String(b.date).slice(0, 10), o: n(b.open), h: n(b.high), l: n(b.low), c: n(b.close), v: n(b.volume) })); }
+  if (src.kind === 'marketstack') { ctx.calls++; const j = await core.getJson(ctx.fetch, `https://api.marketstack.com/v2/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(code)}&limit=320`, ctx.job); return ((j && j.data) || []).map((b) => ({ d: String(b.date).slice(0, 10), o: n(b.open), h: n(b.high), l: n(b.low), c: n(b.close), v: n(b.volume) })); }
   if (src.kind === 'coinbase') {
     const out = []; const today = Math.floor(Date.parse(iso(now).slice(0, 10) + 'T00:00:00Z') / 1000);
     for (const [a, b] of [[today - 300 * 86400, today - 1], [today - 380 * 86400, today - 300 * 86400 - 1]]) {

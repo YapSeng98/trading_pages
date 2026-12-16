@@ -25,6 +25,15 @@ const hm = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; 
 const sgtSlotMs = (date, slot) => Date.parse(`${date}T${slot}:00+08:00`);
 const iso = (ms) => new Date(ms).toISOString();
 // The short category stored as last_error and logged: never the error's own text (it can hold a URL or a code).
+// Marketstack's refusal in plain words (apilayer's error envelope { success: false, error: { code, type } }), short enough
+// for last_error (40 characters)
+function msError(e) {
+  if (!(e instanceof SourceError) || !e.http || e.http >= 500) return e;
+  const t = String(e.detail || '');
+  const w = /access_key|inactive_user|account_on_hold/.test(t) || e.http === 401 ? 'key refused' : /function_access_restricted|https_access_restricted/.test(t) || e.http === 403 ? 'not on the free plan'
+    : /usage_limit|rate_limit|fair_use|api_access_blocked/.test(t) || e.http === 429 ? 'free limit reached' : e.http === 422 ? 'symbol not valid' : e.http === 404 ? 'not found' : 'HTTP ' + e.http;
+  const x = new SourceError('Marketstack: ' + w); x.http = 0; return x;
+}
 function category(e) {
   if (!e) return 'error';
   if (e.http) return e.http >= 500 ? 'HTTP 5xx' : `HTTP ${e.http}`;
@@ -44,6 +53,7 @@ async function getJson(fetchFn, url, job) {
       const r = await fetchFn(url, { signal: ac.signal, headers: { accept: 'application/json' } });
       if (!r.ok) {
         const err = new SourceError(r.status >= 500 ? 'HTTP 5xx' : `HTTP ${r.status}`, r.status);
+        try { const b = await r.json(); err.detail = b && b.error ? String(b.error.type || b.error.code || '').slice(0, 40) : ''; } catch { err.detail = ''; }
         if (r.status >= 500 && attempt < (job.retries ?? 1)) { last = err; continue; }
         throw err;
       }
@@ -138,10 +148,15 @@ const SOURCES = {
     if (!j || !num(j.price) || !isFinite(at)) { ctx.noData += reqs.length; return []; }
     return reqs.map((r) => ({ code: r.code, price: num(j.price), prev_close: ctx.goldPrev || null, as_of: Math.min(at, ctx.now), currency: 'USD' }));
   },
+  // Marketstack v2 (v1 is deprecated after 30 June 2025): GET /v2/eod?symbols=<code>&limit=2, newest first (its sort default);
+  // { pagination, data: [{ date, open, high, low, close, volume, price_currency, symbol, exchange, ... }] }. The SGX code form is
+  // the config's one constant (SRC_SG.format, '{code}.XSES'): change it there if the first real call wants another form.
   async marketstack(reqs, key, ctx) {
     const out = [];
     for (const r of reqs) {
-      const j = await getJson(ctx.fetch, `https://api.marketstack.com/v1/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(r.code)}&limit=2`, ctx.job);
+      let j;
+      try { j = await getJson(ctx.fetch, `https://api.marketstack.com/v2/eod?access_key=${encodeURIComponent(key)}&symbols=${encodeURIComponent(r.code)}&limit=2`, ctx.job); }
+      catch (e) { ctx.calls++; throw msError(e); }
       ctx.calls++;
       const bars = (j && Array.isArray(j.data) ? j.data : []).filter((b) => num(b.close) && b.date).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
       if (!bars.length) { ctx.noData++; continue; }
@@ -692,10 +707,12 @@ async function run(opt) {
       const day = src.mode === 'eod' && market ? (F.marketState(cal, market, now) || {}).session : null;
       const notOut = day ? quotes.filter((q) => q.as_of && new Date(q.as_of + 8 * HOUR).toISOString().slice(0, 10) < day).length : 0;
       counts.sources[id] = `ok ${good}` + (missing ? `, no data ${missing}` : '') + (notOut ? `, not out yet ${notOut}` : '');
+      // Marketstack with no bar for a code: the symbol is not covered (on the free plan) or the code is wrong; said plainly
+      const noData = src.kind === 'marketstack' ? `no data ${missing}: Marketstack not covered` : `no data ${missing}`;
       if (notOut && !missing) touch(id, { last_error: `end of day not out yet ${notOut}`, last_error_at: iso(now), fail_count: 0, backoff_until: null });
       else if (!missing) touch(id, { last_ok_at: iso(now), last_error: null, fail_count: 0, backoff_until: null });
-      else if (good) touch(id, { last_ok_at: iso(now), last_error: `no data ${missing}`, last_error_at: iso(now), fail_count: 0, backoff_until: null });
-      else touch(id, { last_error: `no data ${missing}`, last_error_at: iso(now), fail_count: ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1, backoff_until: null });
+      else if (good) touch(id, { last_ok_at: iso(now), last_error: noData, last_error_at: iso(now), fail_count: 0, backoff_until: null });
+      else touch(id, { last_error: noData, last_error_at: iso(now), fail_count: ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1, backoff_until: null });
     } catch (e) {
       const cat = category(e);
       const fails = ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1;

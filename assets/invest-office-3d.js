@@ -512,6 +512,15 @@ function briefFrom(rows) {      // the newest brief per market, today's signals,
     pattern: pat ? [[SG(pat.payload.pattern), SG(pat.payload.pattern)], [pat.payload.reliability, pat.payload.reliability]] : [['No pattern yet', '还没有形态'], ['', '']],
   };
 }
+// the Signals wall: the same rows and order as the 2D board (assets/invest-signals.js), with the live overlay's prices;
+// only a spot coin long is SIGNAL; no sample rows on the real page (practice mode shows its practice briefs, labelled)
+function drawSignals(b) {
+  const S = window.InvestSignals; if (!S) return;
+  const d = opt.data().data || {}, rows = S.board({ holdings: d.holdings || [], watch: d.watch || [], prices: d.prices || [], briefs: opt.data().briefs || [] }, NOW);
+  S.drawWall(b.tex.g, 2048, b.tex.h, rows, { lang, empty: opt.fake ? tr('PRACTICE: no practice signal today', '练习：今日无练习信号') : null });
+  if (opt.fake) { const c = b.tex.g; c.save(); c.fillStyle = AMBER; Fnt(c, 30, 800); c.textAlign = 'right'; c.fillText(tr('PRACTICE', '练习'), 2008, 60); c.restore(); }
+  b.tex.tex.needsUpdate = true;
+}
 function drawStrategy(b) {
   BRIEF = briefFrom(opt.data().briefs) || BRIEF;
   const c = b.tex.g, W = 2048, H = b.tex.h; c.save(); holoBg(c, W, H, ZC.STRAT.css); c.textBaseline = 'middle';
@@ -746,6 +755,11 @@ function buildOffice() {
   VIEWS.clock = { pts: boxPts(clk, 1.4), az: 0, polar: 1.25, label: ['Market clock', '市场时钟'], parent: 'f2' };
   // the Strategy desk: the last slot, a holo panel at the back and the Market Strategist's station in front of it
   const sb = board({ w: 8.4, h: 4.73, x: slotX(7) + 2.2, y: TOP, z: wallZ, bottom: 1.4, hex: ZC.STRAT.hex, kind: 'strat', id: 'strat' });
+  // the Signals wall (Release 2, spec §5): the board's top 10 rows, at the deck's right end, facing in (the back wall is full)
+  if (window.InvestSignals) {
+    const sg = board({ w: 11, h: 6.19, x: dx1 - 1.2, y: TOP, z: deck.cz - 0.6, ry: -Math.PI / 2, bottom: 1.2, hex: 0x22d3ee, kind: 'signals', id: 'signals' });
+    VIEWS.signals = { pts: boxPts(sg, 1.4), az: -Math.PI / 2, polar: 1.25, label: ['Signals', '信号'], parent: 'f2' };
+  }
   station({ id: 'strategist', zone: 'STRAT', x: slotX(7) - 3.8, y: TOP, z: fz, name: ['Market Strategist', '市场策略师'], role: 'Daily analysis, signals, chart patterns', node: top.add(slotX(7) - 3.8 + 3.0) });
   VIEWS.strat = { pts: [...boxPts(sb, 1), new THREE.Vector3(slotX(7) - 6.5, TOP, fz + 1)], az: 0, polar: 1.2, label: ['Strategy desk', '策略台'], parent: 'f2' };
   [['watch-asia', 'SG', slotX(1)], ['watch-west', 'US', slotX(5)]].forEach(([id, tid, x], i) => station({ id, zone: 'F2', trend: tid, x, y: TOP, z: fz, name: i ? ['Trend watcher · West', '趋势观察 · 欧美'] : ['Trend watcher · Asia', '趋势观察 · 亚洲'], role: i ? 'Watches US, XAUUSD and crypto' : 'Watches SG and MY', node: top.add(x + 3.0) }));
@@ -862,7 +876,7 @@ function drawTicker() {
   while (x < W - 200) for (const it of items) { Fnt(c, 34, 800); c.fillStyle = INK; c.fillText(it[0], x, 33); x += c.measureText(it[0]).width + 14; Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(it[1], x, 33); x += c.measureText(it[1]).width + 14; c.fillStyle = it[2] < 0 ? DNC : UPC; const d = arw(it[2]) + pctN(it[2]); c.fillText(d, x, 33); x += c.measureText(d).width + 60; if (x > W - 200) break; }
   ticker.tex.needsUpdate = true;
 }
-function redrawAll() { boards.forEach((b) => ({ block: drawBlock, trend: drawTrend, hub: drawHub, clock: drawClock, strat: drawStrategy })[b.kind](b)); monitors.forEach(drawMonitor); signs.forEach(drawSign); if (ticker) drawTicker(); }
+function redrawAll() { boards.forEach((b) => ({ block: drawBlock, trend: drawTrend, hub: drawHub, clock: drawClock, strat: drawStrategy, signals: drawSignals })[b.kind](b)); monitors.forEach(drawMonitor); signs.forEach(drawSign); if (ticker) drawTicker(); }
 
 /* ================================================================ camera moves (AI Office app.js:1328-1390, plus a turn for wall close-ups) */
 const bounds = { x0: -80, x1: 80, z0: -60, z1: 60, y0: -1, y1: 30 };
@@ -1088,6 +1102,7 @@ function loadSeries(t) {
     const bars = ((r && r.bars) || []).map((b) => ({ t: Date.parse(b.bar_date + 'T12:00:00+08:00'), o: +b.open, h: +b.high, l: +b.low, c: +b.close })).filter((b) => b.c > 0).sort((a, b) => a.t - b.t);
     const ticks = ((r && r.ticks) || []).map((x) => ({ t: Date.parse(x.ts), c: +x.price })).filter((x) => x.c > 0).sort((a, b) => a.t - b.t);
     SERIES.set(k, { bars, ticks, sample: false, at: NOW, noTicksTable: !!(r && r.noTicksTable) });
+    if (k === 'CRYPTO/BTC' && DECOR && DECOR.setSeries) try { DECOR.setSeries(bars.slice(-72), { name: 'BTC/USD' }); } catch (e) { /* décor only */ }   // the plaza's market screen: one named, real stored series
     OFFICE.trends.filter((x) => x.key && x.key.join('/') === k).forEach((x) => { realWall(x); const b = boards.find((q) => q.kind === 'trend' && q.id === x.id); if (b) drawTrend(b); });
     if (card && card.kind === 'trend') { const x = OFFICE.trends.find((q) => q.id === card.id); if (x && x.key && x.key.join('/') === k) openCard('trend', card.id); }
     else if (card && card.kind === 'holding' && card.id.split(':')[0] === t.key[0]) openCard('holding', card.id);
@@ -1265,7 +1280,7 @@ function buildNav() {
 function markNav() { const on = VIEWS[activeView] && VIEWS[activeView].parent || activeView; document.querySelectorAll('#nav button[data-view]').forEach((b) => { const x = b.dataset.view === activeView || b.dataset.view === on; b.classList.toggle('active', x); b.setAttribute('aria-pressed', String(x)); if (x) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
 function renderChrome() {
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-  $('sub').textContent = opt.fake ? tr('Portfolio and markets · PRACTICE MODE: sample prices', '投资组合与市场 · 练习模式：示例价格') : tr('Portfolio and markets', '投资组合与市场'); $('liveText').textContent = opt.fake ? tr('Test data', '测试数据') : tr('Delayed prices', '延迟价格'); $('sndT').textContent = tr('Sound', '声音');
+  $('sub').textContent = opt.fake ? tr('Portfolio and markets · PRACTICE MODE: sample prices', '投资组合与市场 · 练习模式：示例价格') : tr('Portfolio and markets', '投资组合与市场'); $('liveText').textContent = opt.fake ? tr('Test data', '测试数据') : tr('Live and delayed prices', '实时与延迟价格'); $('sndT').textContent = tr('Sound', '声音');
   $('bLang').textContent = lang === 'zh' ? 'EN' : '中文'; $('bLang').lang = lang === 'zh' ? 'en' : 'zh'; $('bFlat').textContent = flat ? tr('3D view', '3D 视图') : tr('2D view', '2D 视图');
   $('hint').textContent = tr('Drag to turn · Right-drag or two fingers to move · Scroll or pinch to zoom · Click a wall or a robot · V to walk', '拖动旋转 · 右键或双指平移 · 滚轮或捏合缩放 · 点击墙面或机器人 · V 步行');
   $('credit').textContent = tr('three.js (MIT) · building, robots and lift ported from the AI Office · everything else made in code · no logos · assets/office/LICENSES.md', 'three.js（MIT）· 建筑、机器人和电梯移植自 AI 办公室 · 其余由代码生成 · 无商标 · assets/office/LICENSES.md');
