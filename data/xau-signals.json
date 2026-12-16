@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1797425100000,
- "a3": 0,
- "a5": 0,
- "open": null,
- "nextId": 24,
+ "lastChecked": 1797436800000,
+ "a3": -1,
+ "a5": -1,
+ "open": 24,
+ "nextId": 25,
  "signals": [
   {
    "id": 1,
@@ -365,6 +365,19 @@
    "spread": 0.57,
    "status": "skipped",
    "why": "已有纸面持仓"
+  },
+  {
+   "id": 24,
+   "time": "2026-12-16 22:00 SGT",
+   "ms": 1797429600000,
+   "side": "做空",
+   "entry": 3641.64,
+   "stop": 3692.01,
+   "target": 3490.53,
+   "risk": 50.37,
+   "atr": 16.79,
+   "spread": 0.55,
+   "status": "open"
   }
  ],
  "events": [
@@ -583,16 +596,22 @@
    "time": "2026-12-10 06:00 SGT",
    "type": "ended",
    "text": "三个大周期不再同向"
+  },
+  {
+   "ms": 1797429600000,
+   "time": "2026-12-16 22:00 SGT",
+   "type": "go",
+   "text": "信号 #24：做空 3,641.6"
   }
  ],
  "summary": {
-  "signals": 23,
-  "taken": 9,
+  "signals": 24,
+  "taken": 10,
   "closed": 9,
   "wins": 5,
   "totalR": 11,
   "avgR": 1.22,
-  "open": 0
+  "open": 1
  },
  "changes": [
   {
@@ -1936,12 +1955,23 @@
    "level": 3670.22,
    "a3": 0,
    "a5": 0
+  },
+  {
+   "ms": 1797429600000,
+   "time": "2026-12-16 22:00 SGT",
+   "tf": "4H",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 3641.64,
+   "level": 3652.42,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
   "W": "bearish",
   "D": "bearish",
-  "4H": "bullish",
+  "4H": "bearish",
   "1H": "bearish",
   "15M": "bearish"
  },
@@ -1951,10 +1981,10 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": null,
-    "nextId": 4,
+    "open": 4,
+    "nextId": 5,
     "skipped": 11,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2015,23 +2045,38 @@
       "exitPrice": 3795.72,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 4,
+      "time": "2026-12-16 22:00 SGT",
+      "ms": 1797429600000,
+      "side": "做空",
+      "entry": 3641.64,
+      "stop": 3692.01,
+      "initStop": 3692.01,
+      "target": null,
+      "risk": 50.37,
+      "spread": 0.55,
+      "best": 3617.8,
+      "day": 20803,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 3,
+     "taken": 4,
      "closed": 3,
      "wins": 2,
      "totalR": 7.18,
      "avgR": 2.39,
-     "open": 0
+     "open": 1
     }
    },
    "noW": {
     "name": "不看周线，目标 3R",
-    "open": null,
-    "nextId": 7,
+    "open": 7,
+    "nextId": 8,
     "skipped": 8,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2152,23 +2197,38 @@
       "exitPrice": 3795.72,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 7,
+      "time": "2026-12-16 22:00 SGT",
+      "ms": 1797429600000,
+      "side": "做空",
+      "entry": 3641.64,
+      "stop": 3692.01,
+      "initStop": 3692.01,
+      "target": 3490.53,
+      "risk": 50.37,
+      "spread": 0.55,
+      "best": 3641.64,
+      "day": 20803,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 6,
+     "taken": 7,
      "closed": 6,
      "wins": 4,
      "totalR": 10,
      "avgR": 1.67,
-     "open": 0
+     "open": 1
     }
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": null,
-    "nextId": 4,
+    "open": 4,
+    "nextId": 5,
     "skipped": 11,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2229,15 +2289,30 @@
       "exitPrice": 3795.72,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 4,
+      "time": "2026-12-16 22:00 SGT",
+      "ms": 1797429600000,
+      "side": "做空",
+      "entry": 3641.64,
+      "stop": 3692.01,
+      "initStop": 3692.01,
+      "target": null,
+      "risk": 50.37,
+      "spread": 0.55,
+      "best": 3617.8,
+      "day": 20803,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 3,
+     "taken": 4,
      "closed": 3,
      "wins": 2,
      "totalR": 7.18,
      "avgR": 2.39,
-     "open": 0
+     "open": 1
     }
    }
   }

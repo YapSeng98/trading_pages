@@ -1,11 +1,95 @@
 {
- "updated": "2026-12-16 20:51 SGT",
+ "updated": "2026-12-17 00:04 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold and Silver Fall as US Fed Risks 2027 'Policy Mistake' Raising Rates",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeElabGhvUldaaHR0TDhLOVlPel92dnhRX1JkSFowQ0JwdzJDRVNXbWN2ZnJURWNfTVM1aHlnbk1Fb3hqZWNwXzNnWW1nYmZ2Nm5QeTNWMF9JZGNPQ3ZnYXZhaE1udnZDUUZDN0haRTNKNEF6WDVyTEVFcWV0N0hxbUY1VXlpeFh0Wkg0clZDejNuVzBRbTNmMHNvdm4?oc=5",
+   "ms": 1797434584000,
+   "time": "12/16 23:23"
+  },
+  {
+   "t": "Gold reclaims $3,700, silver gains nearly 2% as falling oil prices offset persistent inflation concerns – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMEw4ejhYMVNGaTJsQzNUTWR3Sm9TRjN3YnIwVzVtcjVUeDhfUE9IMjBvV2N1MmwxTGFYNW92Z3l2bXMwcV8tOW95cEppdG1JLUpXNXh2QW5MS3hIRjdFS3U4Uks5ZWtibDMwZmlpMlc5ekJub1NFNlpyZVI1bkFPXzZ0VDBmajZicE8wbDNTRTdGbzdPYVZUckttTjV1Y3VmamF5TE9aaW1pcE1kMHJqaG9B?oc=5",
+   "ms": 1797432924000,
+   "time": "12/16 22:55"
+  },
+  {
+   "t": "Gold could hit a record in 2027, but investors 'may not like' what gets it there – Peter Schiff",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbkVFZkU5RnN0dWFmSE9Zcm1La1kwNFhtNkJ3bVlKVzdEUXJLX1dtNTVzQ1V2aGdPV21LQ1lJM3pBUDE4RW5neEVqY1BYbDh1ajRtc2RWUkJnVTN3QjhSNHA0M2VDNklLby05UUtMdXNGY2p4NGhOWGJZVm4zbWVvOVpNblpRZ3ZZUTdONk5VbkJQTXdybzVvbnh3Zjh3RUtWdGxWQ2VhYmo2TTRuZ0dmR1g3R0xwQQ?oc=5",
+   "ms": 1797432792000,
+   "time": "12/16 22:53"
+  },
+  {
+   "t": "Gold dips to two-week low as dollar, yields rise; Fed hike concerns loom",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5",
+   "ms": 1797431777000,
+   "time": "12/16 22:36"
+  },
+  {
+   "t": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYm9FZEpFMjl0NnJmdFFfME5RTkZjeWJnWUVjaUtVcUtwbi1zTm9RaXhwb0N2V1o0QVl3dHlMYkRtZFl1RFNldm1UTjBZUjl2cEFoNVE4clk5alJ6Xzc0cFpJcG11N0hWa3ZqY29JS0hjRURfaFNCS2RhYmZWTGUyUGNTakdmdVlfN1djY0s2ZS1Gc3pwNjVUX1ZGMHlNTi1jSTJhb0NpVm8tODZlNUUwNDBRaEN0ZWJJeWp4SA?oc=5",
+   "ms": 1797430460000,
+   "time": "12/16 22:14"
+  },
+  {
+   "t": "Current price of gold as of December 16, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JNG5SYk9SYjBPbG9zNkZNNm1CU3ctVTJOcmsya09McmtIZHcyYlMtTVkxaV9HVGJlc2w4T1k1ZjUwY1VBUW43dklzOURyNkFfQVd1VTNxVU9aNXpjZC1EWi1mMV9SNFBub0lwS2ZB?oc=5",
+   "ms": 1797429840000,
+   "time": "12/16 22:04"
+  },
+  {
+   "t": "Rolex and Gold Gifts for Trump Draw Swiss Lawmakers’ Rebuke",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjhyNU9KcGZ4Nmt0RXhxdnNKZUlQR2xKZHdOdFgwcEVQU2x5bVVjMlVYSDAzNTU5TjVfSGQycEpERUdieksxNEMxWHBaYTR4YzlYc05zUEhSOWRMMWRRV3lwTENDbGY0T0RNUUhPUjRtUUtkZTFDSHFpclRBcTBPdWtMcUNLQkdNTk15WEowVnJnVHVpN2dUa3hETkQ0ZHJhVlRzUnduN250eGlKVTFKRk9vZ0w?oc=5",
+   "ms": 1797429055000,
+   "time": "12/16 21:50"
+  },
+  {
+   "t": "Gold drops 2% as US Dollar extends rally following Retail Sales data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQ2JBWDBkSVd3eW5BY3dCQkE5VEM0Q1RuLTJFdEg2MlpielJkODNyU0t1dnYzcWtXemN0OUNRazNkdXpsbnJKRHJ5UTVqWnFzT3ZhZ3lndmdpVEtrckt3Z0ZNN0dpVzM5ZE8zajh4MUI1ekhSSENWeXRWZnRyT1o0bm5wSXNPQ2hSOFFXQmF0dVVjSDVtakhWNC1Sd0REdE0?oc=5",
+   "ms": 1797428473000,
+   "time": "12/16 21:41"
+  },
+  {
+   "t": "Gold price sees solid selling pressure follow flat retail sales numbers",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd3lJcTR5c19ObGZXOEY5eTltSklXa0o5ZWh5OEYwMUhQbmx5dDhsN0RRMUNqNU5HZ0FIZTNZd090UnJTS2lPSVY1ckpFWllCZkdQR2lXdWFuT09DYVE4RXdMSnlQMXJwM3hrRmgwY1NzZ3VsTzJtUXZmUzROa25aYTBpbnRuYUViSFVLQXZmV0VPNVp2MWRkNm1LeThTbTdydUNaaHFFaF9RaHRhYmJtTTV5QXF6d0tw?oc=5",
+   "ms": 1797428017000,
+   "time": "12/16 21:33"
+  },
+  {
+   "t": "Gold slips back below $3,700 as the US Dollar returns to a 21-month record high",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOXdvTTkzRGM0RmVvX3A1d1A4VnY4WnlSeHMwSnZwU2dNYXJ4MzAySlZNay0yM1RKRWV2U2RnWFJXMmlVa2kzS1RqMUVrWHpmSWpYekVMMGl3UGgtZlgxQjdDQUZza29iN1hpSFF6enhBZEozRHJQUURWVWFQYkNvVEJrMDM5RzIwc2FPN1dJbm44dmQ5dkk0M1JqaFFNRkgwLU5qQzJhNzQzdURnMFJGci1mTFJzNnV1NXg1LWJwNmEzNlE?oc=5",
+   "ms": 1797427176000,
+   "time": "12/16 21:19"
+  },
+  {
+   "t": "Gold’s Decline May Accelerate as PPI Data Increases Expectations for Fed Rate Hike",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-decline-may-accelerate-as-ppi-data-increases-expectations-for-fed-rate-hike-200693685",
+   "ms": 1797424860000,
+   "time": "12/16 20:41"
+  },
+  {
+   "t": "TSX futures inch lower amid gold price drop",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNV3hXM0tfN0RWNE1UaWhWX1dtZV9YMElicjJpdGlGTnp5NHQ1NkRvd1BLWG5KVVZWU2JQazU0bVVVLWJwb2lweVpVeDNDUVUxcHB3Y2stYURUd0VjSk05WmxyamlMaFE2X01DOGM4ZVVPaHJkU2N1R3ZvVWtRRV9fODF4bjE4eGdsTWJEWnpLLWxHYjkwelJoYzBGSTVLWlFxRXc?oc=5",
+   "ms": 1797423879000,
+   "time": "12/16 20:24"
+  },
   {
    "t": "Gold price today, Wednesday, December 16, 2026: Will gold prices have their worst year since 2013?",
    "src": "Yahoo Finance",
@@ -14,18 +98,11 @@
    "time": "12/16 20:22"
   },
   {
-   "t": "TSX futures inch lower amid gold price drop By Investing.com",
-   "src": "Investing.com UK",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYXRlNDlYXzBEZXg2LWlncEhla2k3Y0dEaVBOWG5fb1NrSmktM0NXNUZhRmVYLWhoeUZleFoweXY1TWxxbEkyLXNTTDcxVXljM3M4ems2U0w0ZVUyMmYzVmo5dDF3V1J3SWdNb0J2QlFObkV0WVFyR3F0SGNDMEhVWmQyQXplUF9iS3hrTVRFdFNUQ0VwdGJ6dGlKbHppQjBy?oc=5",
-   "ms": 1797423720000,
-   "time": "12/16 20:22"
-  },
-  {
-   "t": "Gold slips over 1% as US Dollar hits fresh 21-month high",
+   "t": "Gold: Analyst says China \"may be within five years of owning the world’s largest gold hoard\"",
    "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQ2JBWDBkSVd3eW5BY3dCQkE5VEM0Q1RuLTJFdEg2MlpielJkODNyU0t1dnYzcWtXemN0OUNRazNkdXpsbnJKRHJ5UTVqWnFzT3ZhZ3lndmdpVEtrckt3Z0ZNN0dpVzM5ZE8zajh4MUI1ekhSSENWeXRWZnRyT1o0bm5wSXNPQ2hSOFFXQmF0dVVjSDVtakhWNC1Sd0REdE0?oc=5",
-   "ms": 1797418848000,
-   "time": "12/16 19:00"
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPV29EdGRLeWYwMlFmSk5TbjVJeFhTamhKOW1Jdk1FWU9NdGMxNTRUS3hrWFhCd1BxY3BPV1k4a3I1RG4xQlJadk10SFV2NWtwYXZjY2pnR2tyUjIwVnpNckVDQ2N3eHhEaEZxZ052eTRmd0paOVExM05xS2hIRmFHNVZQaFJjU3FaaWFEYmt0VG9TRUtwNTA5bVBYRnJnUGNjRjFhbjZTcm4zSmJuWElXU3Axd3RscVc1NzUtTjJIeWtMelI4dUZPY3B1SFRJa09B?oc=5",
+   "ms": 1797417969000,
+   "time": "12/16 18:46"
   },
   {
    "t": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
@@ -33,83 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
    "ms": 1797417024000,
    "time": "12/16 18:30"
-  },
-  {
-   "t": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5",
-   "ms": 1797416593000,
-   "time": "12/16 18:23"
-  },
-  {
-   "t": "Gold Prices Decline as Stronger Dollar and Expectations of Further Fed Rate Hikes Weigh on Demand",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZFJwLVVMWEM0QVBjYXZFOWpMN0xhcWNqdDFuUXRSV1NtT21kQmVQNkcwenoyS0FCUEZpQTlWQnRUeHppVE10U2x3c2FHS3p0NEpFV1AwejNLdWhQNDJ1Sjl6V1JyN1VJRER5d1pyUTYtbWFEV253YkRZWThOR0E5RFNpWHhLaG1lTWpPR2xPeEduZ0tYYUlMSGhuLVNOeFhFZWtyMVVIOXQ?oc=5",
-   "ms": 1797415547000,
-   "time": "12/16 18:05"
-  },
-  {
-   "t": "Gold Tests 100% Arc, Awaiting Directional Confirmation",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-tests-100-arc-awaiting-directional-confirmation-200693673",
-   "ms": 1797413760000,
-   "time": "12/16 17:36"
-  },
-  {
-   "t": "XAU/USD price outlook: Gold Spot/US Dollar tests 100% Arc, awaiting directional confirmation",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNWdFRVM1MnlSY0x1Nl80WmktWkc0bDVOQ2E0YXpLeHB0WkhFLVg3bnZUbTkxekdhX1RKM2EwSENiU2pWeHZXa3hKWGFCZHlIdk9NYVRGTWJwclpFRVJpS3FUQlplbk8tbTdRQ3hMM3YtdG81SmhfS3NUU2drazVPejVXaFVVODJIVUt5dWxLbTNObHpkdjFpd3JDZFVSZW5ZQlRzS1c0U004MFpZSTRSZ1hEZlh0RmQtR1RMNkNUUGdvZXg4dGxoY21aNkdMVkdKcnc?oc=5",
-   "ms": 1797412479000,
-   "time": "12/16 17:14"
-  },
-  {
-   "t": "Gold seems vulnerable as USD rally remains uninterrupted amid Fed bets, Iran risks",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbGIxaWZZLUZwYWtmVk5ocDZyT05lNFduYmx2LXZqSUczeV9nbmJoWmo2UUFGamdfTmFfb19lSWphcmxTWU51RU5jbmtLRHYyZmQzTVkxeEJFWjJta2xrZktCZlBJaU5KNFktci1GQVVDZGRnNU1rSi0yUDJiQ1NMYnpRYWs5Y2pMbmx1OFY0dHNRVnFuWVB0VWdMWVZFaDBCSncxUWFTMC02U3hydUlLREVUVmo1c2Radnc?oc=5",
-   "ms": 1797410889000,
-   "time": "12/16 16:48"
-  },
-  {
-   "t": "Gold at $$3,650: Price Rebound or the Start of a New Downtrend?",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTTVuZDA4LXNBdUJyUFNPY2txc2o4T09xSXhqY0o1R1VvaUlaSHFyenJ6b1RCY0haLVMxellfWEpJSTFWamxlNWR5Rm96eExHS2dGOXlPeDlSSkNBR3U4QWVwSVlPTzROS3FseG1RRnhHeHd4em4xdnNmdGVSNEVrTVk3YmVqQ1dKWndZMnV6WmpiM3dHaVdZTlkwMWY2XzNHUER6c19n?oc=5",
-   "ms": 1797409945000,
-   "time": "12/16 16:32"
-  },
-  {
-   "t": "Cora Gold Advances Senegal Assets Demerger as Ministerial Approval Remains Pending",
-   "src": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVVBrQktLR2lpTVZoS0piR25nY2N4OEtrX1NPb09pSXdtYTJWdGE0Y2ppQks1clFleUhyN2hXOGl4cXFiQm50bXZlQXF1V3NSeTlkcEVfeWFUZXZhdjV2TGVZV2hrdWdFcG9GdDVEOGVvMDVQdjA5ZC1YT2FyT2FHbVJpOVZZTmo4clE?oc=5",
-   "ms": 1797407012000,
-   "time": "12/16 15:43"
-  },
-  {
-   "t": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVFZWLUhVSFp5TWpsUEEwUEFpUjlkWnR3eW1yaWhhZ0RORXROMUtaNE9XbFdSZlItX1V5ZUFsUFFiZmluYnNiYUx3Y3k1XzlCOW95eFRjUXQ1VzJXWWhQOWxfUmFvZlhCZXlHRlAzM0FUQjg0OTdVaEE3Q1VId3hSNk14VlVZVzA4UnBDRHh6MndGRDhtS1ZPYW5PRFRKWEJlTm5oU0FTT3ZRTTJMRnd2Wk55RVV1Tmg1WXRBVGxNa21sTngzLWtIRS1BUi0xeDlu?oc=5",
-   "ms": 1797404493000,
-   "time": "12/16 15:01"
-  },
-  {
-   "t": "Gold Prices Rise As Bargain Hunting And A Weaker Dollar Support Bullion Recovery By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNLTg1ekgwQ2t2VEotQm03SExRUjFFUXdWX0p3RE9haHZ2Y1UyRWZwX3ItUkhpc3FseTh2NzZyWlo4UWJ2c3ByUDRfWGdWaEN0QlRrZWttUmlDYTZrQXdicUtVaXZPVEVhWUNWbXlpdlVZbEJCS01kYTZWTVlvRHdWQTFPWHY2OURYREthQmlxaVFvcXI0YmY4VkFzUUU3dFAyWFJsMzhqc0JsMHkwYlVsNmNMZm5aaWItME43Z19IMTh4NW1lbWlqaTRMeGE4U1RQ?oc=5",
-   "ms": 1797402126000,
-   "time": "12/16 14:22"
-  },
-  {
-   "t": "World’s Largest Gold Mine Set to Grow Even Bigger",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
-   "ms": 1797397200000,
-   "time": "12/16 13:00"
-  },
-  {
-   "t": "Gold VC PMI Outlook — Why $3,720 Is the First Test for a Rebound",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-vc-pmi-outlook--why-3720-is-the-first-test-for-a-rebound-200693638",
-   "ms": 1797397020000,
-   "time": "12/16 12:57"
   }
  ]
 }
