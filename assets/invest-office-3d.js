@@ -58,6 +58,10 @@ buildDom(opt.root);
 { const nav = document.getElementById('nav'), put = () => document.documentElement.style.setProperty('--navh-real', Math.round(nav.getBoundingClientRect().height) + 'px'); new ResizeObserver(put).observe(nav); put(); }
 let paused = false;
 const THREE = window.THREE, A = window.THREE_ADDONS, K = window.AIO_KIT, CH = window.IO_CHARTS, F = window.InvestFigures, DATA = window.InvestData;
+// iOS before 16 has no canvas roundRect, which the walls, labels and charts use: the same path with arcTo there
+for (const P of [window.CanvasRenderingContext2D, window.OffscreenCanvasRenderingContext2D]) if (P && !P.prototype.roundRect) P.prototype.roundRect = function (x, y, w, h, r) {
+  const k = Math.max(0, Math.min(Array.isArray(r) ? r[0] || 0 : r || 0, Math.abs(w) / 2, Math.abs(h) / 2));
+  this.moveTo(x + k, y); this.arcTo(x + w, y, x + w, y + h, k); this.arcTo(x + w, y + h, x, y + h, k); this.arcTo(x, y + h, x, y, k); this.arcTo(x, y, x + w, y, k); this.closePath(); };
 let CAL = opt.data().cal;
 const { RoundedBoxGeometry, OrbitControls, CSS2DRenderer, CSS2DObject, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment } = A;
 const qs = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
@@ -124,7 +128,8 @@ function build() {
           dayPct: l.prevV > 0 ? F.fmtPct({ num: l.dayChg, den: l.prevV }) : null, dayC: l.dayChg, pnlC: l.pnl, pnlPct: l.pnlPct ? F.fmtPct(l.pnlPct) : null,
           valC: l.value, costC: l.cost, weight: w[h.symbol + '|' + (h.account || '')] || null, delayed: l.flags.delayed,
           asOf: p && p.as_of ? Date.parse(p.as_of) : null, source: p ? p.source : null, delayMin: p ? p.delayed_by : null,
-          pdate: l.flags.date, inDay: l.dayChg != null && (!b.dayDate || l.flags.date === b.dayDate), dayDate: b.dayDate || null });
+          pdate: l.flags.date, inDay: l.dayChg != null && (!b.dayDate || l.flags.date === b.dayDate), dayDate: b.dayDate || null,
+          why: l.reason === 'no price' && src.whyNoPrice ? src.whyNoPrice(h) : null });   // the real reason, its time and the next try (the page's)
       });
     });
     rows.sort((a, b) => (b.valC == null ? -1 : b.valC) - (a.valC == null ? -1 : a.valC));
@@ -791,7 +796,14 @@ function buildOffice() {
   VIEWS.f2 = { pts: box(x0, dx1, TOP, TOP + 7.6, backZ, zL3 + 0.5), az: 0, polar: 1.2, label: ['2F · Market trends', '2F · 市场走势'] };
   Object.assign(bounds, { x0: minX - 3, x1: maxX + 3, z0: minZ - 3, z1: maxZ + 3, y0: -1, y1: WALL_H + 2 });
   OFFICE.geo = { minX, maxX, minZ, maxZ, TOP, deck, x0, dx1, zL3, mid: mid.filter((z) => z !== hz).concat([hz]) };
+  // the décor (assets/office/invest-decor.js, spec review/invest-3d-statues.md): the Bull & Bear plaza and the fill; static,
+  // merged by bakeStatic (one new batch, its atlas); no figure in it. Its report: window.__io.decor (?debug: the console).
+  // frameG: the G view takes in both statues on a phone too (the owner, 16 Dec).
+  // a décor that throws is left out: the office opens without it, with one quiet console note (never the 2D fallback)
+  if (window.IO_DECOR) { try { const d = window.IO_DECOR.addInvestDecor(scene, THREE, { phone: PHONE, walk: { nodes, links, spots }, views: VIEWS, frameG: true }); DECOR = d; WALKG = { nodes, links, spots }; LIFE.undo.push(() => d.dispose()); if (DEBUG) console.log(d.report); }
+    catch (e) { DECOR = null; console.info('Investment Office: the décor was left out (' + String((e && e.message) || e).slice(0, 80) + ').'); } }
 }
+let DECOR = null, WALKG = null;   // the décor's report and the robots' walk graph, for the tests (window.__io)
 function boxPts(b, pad = 1) { const hw = b.w / 2 + pad, y0 = b.y + b.bottom - pad * 0.6, y1 = b.y + b.bottom + b.h + pad * 0.6; return [-hw, hw].flatMap((dx) => [y0, y1].map((y) => new THREE.Vector3(b.x + dx, y, b.z))); }
 function buildGames(Z) {
   const root = new THREE.Group(); root.position.set(Z.cx, Z.y, Z.cz); scene.add(root);
@@ -1004,7 +1016,7 @@ function blockNode(id, hx) {
 }
 function holdingNode(id, row) {
   const z = OFFICE.zones[id], r = z.rows[row], d = el('div'), t = el('h2', null, r.sym); t.id = 'cardT';
-  ap(d, ap(el('div', 'zh'), t, badgeNode(r.delayed ? 'DELAYED' : z.ms.state)), el('p', 'meta', tr(MKT[id].name[0], MKT[id].name[1]) + ' · ' + r.cur + (r.st !== 'OK' ? ' · ' + (r.st === 'WATCH' ? tr('watch only, not counted', '仅关注，不计入') : tr('left out: ', '未计入：') + r.reason) : '')));
+  ap(d, ap(el('div', 'zh'), t, badgeNode(r.delayed ? 'DELAYED' : z.ms.state)), el('p', 'meta', tr(MKT[id].name[0], MKT[id].name[1]) + ' · ' + r.cur + (r.st !== 'OK' ? ' · ' + (r.st === 'WATCH' ? tr('watch only, not counted', '仅关注，不计入') : tr('left out: ', '未计入：') + (r.why || r.reason)) : '')));
   ap(d, el('h3', 'sec', tr('Position', '持仓')), ap(el('dl', 'tot'), kv(tr('Shares', '数量'), r.qty), kv(tr('Average cost', '平均成本'), r.avg), kv(tr('Cost', '成本'), money(r.costC, r.cur)), kv(tr('Weight in block', '板块占比'), r.weight ? r.weight + '%' : '—')));
   ap(d, el('h3', 'sec', tr('Price and PnL', '价格与盈亏')), ap(el('dl', 'tot'), kv(tr('Last price', '最新价'), r.last), kv(tr('Value', '市值'), money(r.valC, r.cur)), kv(tr('Day', '当日') + (r.dayC != null && !r.inDay && r.pdate ? ' · ' + dayL(r.pdate) : ''), r.dayC == null ? '—' : arrowC(r.dayC) + money(r.dayC, r.cur, true) + (r.dayPct ? ' (' + r.dayPct + ')' : ''), ud(r.dayC)), kv(tr('Total PnL', '总盈亏'), r.pnlC == null ? '—' : arrowC(r.pnlC) + money(r.pnlC, r.cur, true) + (r.pnlPct ? ' (' + r.pnlPct + ')' : ''), ud(r.pnlC))));
   if (r.dayC != null && !r.inDay) d.appendChild(el('p', 'meta dayout', tr('Priced ' + (r.pdate ? dayL(r.pdate) : 'with no date') + ', not in this day\'s change (' + dayL(r.dayDate) + ').', '价格日期 ' + (r.pdate ? dayL(r.pdate) : '未知') + '，不计入当日盈亏（' + dayL(r.dayDate) + '）。')));
@@ -1311,7 +1323,7 @@ const c0 = qs.get('card'); if (c0) { const i = c0.indexOf(':'), k = c0.slice(0, 
 if (qs.get('walk') === '1') setWalk(true);
 kick();
 OFFICE.trends.forEach((t) => loadSeries(t));      // the cards' and walls' real history, signed in (practice mode: SAMPLE)
-window.__io = { slicePeriod, seriesOf, get frames() { return frameN; }, get view() { return activeView; }, fpPos() { return fpCam.position.toArray().map((x) => +x.toFixed(2)); }, renderer, scene, camera, controls, VIEWS, goView, life, lift, bots, OFFICE, stats, baked, openCard, setWalk, get fps() { return fpsNow; }, get quality() { return quality; }, get raf() { return raf; },
+window.__io = { slicePeriod, seriesOf, get decor() { return DECOR && DECOR.report; }, get walk() { return WALKG; }, get frames() { return frameN; }, get view() { return activeView; }, fpPos() { return fpCam.position.toArray().map((x) => +x.toFixed(2)); }, renderer, scene, camera, controls, VIEWS, goView, life, lift, bots, OFFICE, stats, baked, openCard, setWalk, get fps() { return fpsNow; }, get quality() { return quality; }, get raf() { return raf; },
   advance(sec) { for (let i = 0; i < sec * 30; i++) { life.update(1 / 30, i / 30); terrace.update(1 / 30, i / 30); } kick(); } };
 function update() { build(); OFFICE.trends.forEach((t) => { realWall(t); loadSeries(t); }); redrawAll(); renderChrome(); if (card) openCard(card.kind, card.id); kick(); }
 return {

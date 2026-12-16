@@ -106,6 +106,19 @@ for (const width of [390, 1366]) {
     const pb = await js(`(() => { const b = document.getElementById('practice-banner'), r = b.getBoundingClientRect(), t = document.querySelector('#office3d .topbar'), tr = t && t.getBoundingClientRect(), hit = document.elementFromPoint(innerWidth / 2, r.top + r.height / 2);
       return { text: b.textContent, shown: getComputedStyle(b).display !== 'none' && r.height > 0 && r.top === 0, onTop: b.contains(hit), below: !t || tr.top >= r.bottom - 1 }; })()`);
     assert.deepEqual(pb, { text: 'PRACTICE MODE: made-up prices; your entries are saved only in this browser', shown: true, onTop: true, below: true });
+    // the décor (assets/office/invest-decor.js): built, the Bull & Bear plaza placed, nothing in the way; static
+    const dec = await js(`(() => { const r = window.__io.decor; return r && { error: r.error || null, plaza: !!(r.summary && r.summary.plaza), placed: r.placed.length, phone: r.phone }; })()`);
+    assert.ok(dec && !dec.error && dec.plaza && dec.placed > 0 && dec.phone === (width < 500), 'the décor is in: ' + JSON.stringify(dec));
+    // the robots still walk free: no walkway, no seat or room spot (and its way in) runs through a décor piece on its floor
+    const blocked = await js(`(() => { const w = window.__io.walk, items = window.__io.decor.items, hits = [];
+      const inside = (x, y, z) => items.find((it) => { const [x0, y0, z0, x1, y1, z1] = it.box; return Math.abs(y - y0) < 0.3 && x > x0 + 0.05 && x < x1 - 0.05 && z > z0 + 0.05 && z < z1 - 0.05; });
+      const seg = (A, B, tag) => { const n = Math.max(1, Math.ceil(Math.hypot(B.x - A.x, B.z - A.z) / 0.25)); for (let i = 0; i <= n; i++) { const t = i / n, it = inside(A.x + (B.x - A.x) * t, (A.y || 0) + ((B.y || 0) - (A.y || 0)) * t, A.z + (B.z - A.z) * t); if (it) { hits.push(tag + ' × ' + it.name); return; } } };
+      const count = new Map(); w.nodes.forEach((n) => count.set(n.key, (count.get(n.key) || 0) + 1)); const at = new Map(w.nodes.map((n) => [n.key, n]));
+      w.links.forEach(([a, b]) => { if (count.get(a) === 1 && count.get(b) === 1) seg(at.get(a), at.get(b), a + '–' + b); });
+      w.spots.forEach((s) => { const pts = (s.via || []).map((v) => ({ x: v.x, y: s.y, z: v.z })).concat([{ x: s.x, y: s.y, z: s.z }]); pts.forEach((p, i) => (i ? seg(pts[i - 1], p, s.kind + ' ' + s.i) : seg(p, p, s.kind + ' ' + s.i))); });
+      return { links: w.links.length, spots: w.spots.length, items: items.length, hits: hits.slice(0, 8) }; })()`);
+    assert.ok(blocked.links > 10 && blocked.spots > 5 && blocked.items > 5, 'a walk graph and placed décor to check: ' + JSON.stringify(blocked));
+    assert.deepEqual(blocked.hits, [], 'no robot path runs through the décor');
     const cap = width < 500 ? 150 : 300;                                     // spec §9: phone 150, laptop 300
     const floors = ['overview', 'g', 'f1', 'f2'];                              // keys 1-4, as the AI Office
     assert.deepEqual((await js(`[...document.querySelectorAll('#nav button[data-view]')].map((b) => b.dataset.view).filter((v) => ${JSON.stringify(floors)}.includes(v))`)).sort(), [...floors].sort(), 'the views bar has the four floor views (listed top-down)');
@@ -453,4 +466,35 @@ test('O-days: the zone\'s Day PnL is one price date\'s: dated; the row priced an
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     await js(`localStorage.clear()`).catch(() => {});
   }
+});
+
+test('O-nodecor: a décor that fails to load, or throws, still gives the full 3D office (no 2D fallback), with one quiet note', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const url = `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}`;
+  const full = `!!(window.__io && window.__io.frames > 0) && document.body.classList.contains('o3d') && getComputedStyle(document.getElementById('app')).display === 'none'`;
+  // 1. the file can't load
+  await send('Network.setBlockedURLs', { urls: ['*invest-decor.js*'] });
+  try {
+    await send('Page.navigate', { url });
+    assert.ok(await until(full, 30000), 'the 3D office without the décor file');
+    assert.equal(await js('window.__io.decor'), null, 'no décor');
+  } finally { await send('Network.setBlockedURLs', { urls: [] }); }
+  // 2. the décor throws while it builds
+  const from = events.length;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(window, 'IO_DECOR', { configurable: true, get() { return { addInvestDecor() { throw new Error('test throw'); } }; }, set() {} });` });
+  try {
+    await send('Page.navigate', { url });
+    assert.ok(await until(full, 30000), 'the 3D office when the décor throws');
+    assert.equal(await js('window.__io.decor'), null, 'no décor');
+    assert.ok(events.slice(from).some((e) => e.method === 'Runtime.consoleAPICalled' && e.params.type === 'info' && /décor was left out \(test throw\)/.test(JSON.stringify(e.params.args))), 'one quiet console note');
+    assert.deepEqual(errors(from), [], 'no error');
+  } finally { await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }); }
+  // 3. no canvas roundRect (iOS before 16): the walls, labels, charts and décor draw it another way; the office and its décor are built
+  const from3 = events.length, old = await send('Page.addScriptToEvaluateOnNewDocument', { source: `delete CanvasRenderingContext2D.prototype.roundRect; if (window.OffscreenCanvasRenderingContext2D) delete OffscreenCanvasRenderingContext2D.prototype.roundRect;` });
+  try {
+    await send('Page.navigate', { url });
+    assert.ok(await until(full + ' && !!window.__io.decor', 30000), 'the 3D office with the décor, without roundRect');
+    assert.deepEqual(await js(`[window.__io.decor.error || null, window.__io.decor.summary && !!window.__io.decor.summary.plaza]`), [null, true]);
+    assert.deepEqual(errors(from3), [], 'no error without roundRect');
+  } finally { await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: old.identifier }); }
 });

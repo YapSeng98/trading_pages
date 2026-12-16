@@ -45,9 +45,18 @@
   function signCls(n) { return n > 0 ? 'up' : n < 0 ? 'down' : ''; }
 
   // ---------------------------------------------------------------- the fake back-end (assets/invest-data.js, shared with the 3D page)
+  // The made-up briefs (assets/invest-sample-briefs.js) load only in practice mode (?fake=1), never on the real page.
+  var samplesP = null;
+  function sampleBriefs() {
+    if (!samplesP) samplesP = new Promise(function (res) {
+      if (window.INVEST_SAMPLE_BRIEFS) return res();
+      var sc = document.createElement('script'); sc.src = 'assets/invest-sample-briefs.js?v=1'; sc.onload = sc.onerror = function () { res(); }; document.head.appendChild(sc);
+    });
+    return samplesP;
+  }
   var fakeApi = {
     name: 'fake',
-    load: function () { var d = window.InvestData.fake.load(now()); d.briefs = window.InvestData.fake.briefs(now()); return Promise.resolve(d); },
+    load: function () { return sampleBriefs().then(function () { var d = window.InvestData.fake.load(now()); d.briefs = window.InvestData.fake.briefs(now()); return d; }); },
     markSeen: function (id) { window.InvestData.fake.markSeen(id); return Promise.resolve(); },
     save: function (row) { window.InvestData.fake.save(row); return Promise.resolve(); },
     remove: function (id) { window.InvestData.fake.remove(id); return Promise.resolve(); },
@@ -93,9 +102,10 @@
           get('inv_owner?select=user_id'),
           get('inv_holdings?select=id,market,symbol,quote_code,shares::text,unit,avg_cost::text,currency,account,note&order=market,symbol,account'),
           get('inv_prices?select=market,symbol,price::text,prev_close::text,currency,unit,as_of,source,delayed_by,status'),
-          get('inv_sync_status?select=source,last_ok_at,last_error,last_error_at'),
-          get('inv_briefs?select=id,market,kind,session_date,run,title,payload,created_at,seen_at&order=created_at.desc&limit=40').catch(function () { return []; })]).then(function (r) {
-          return { owner: r[0].length > 0, userId: sess().user.id, holdings: r[1], prices: r[2], sync: r[3], briefs: r[4] || [] };
+          get('inv_sync_status?select=source,last_ok_at,last_error,last_error_at,backoff_until'),
+          get('inv_briefs?select=id,market,kind,session_date,run,title,payload,created_at,seen_at&order=created_at.desc&limit=40').catch(function () { return []; }),
+          get('inv_symbol_status?select=market,symbol,state,checked_at').catch(function () { return []; })]).then(function (r) {   // 008: MY names without a Bursa number
+          return { owner: r[0].length > 0, userId: sess().user.id, holdings: r[1], prices: r[2], sync: r[3], briefs: r[4] || [], symbols: r[5] || [] };
         });
       });
     },
@@ -118,16 +128,17 @@
   // the same data as this 2D view; signed out there is no 3D. ?show=2d|3d forces one; the last choice is remembered.
   var VIEWKEY = 'inv.view', office = null, officeLoading = null;
   // The 3D scene's classic scripts, in order (they share one THREE); the engine module comes after them.
-  var SCENE_SCRIPTS = ['three.r180.js', 'three-addons-v4.r180.js', 'kit.js', 'charts.js'];      // v4
+  var SCENE_SCRIPTS = ['three.r180.js', 'three-addons-v4.r180.js', 'kit.js', 'charts.js', 'invest-decor.js'];      // v4, and the décor (statues and fill)
   function loadScripts(list) {
     return list.reduce(function (p, src) {
-      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=5'; sc.onload = res; sc.onerror = function () { rej(new Error('script')); }; document.head.appendChild(sc); }); });
+      // the décor is optional: if it can't load, the office opens without it (never the 2D fallback)
+      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=6'; sc.onload = res; sc.onerror = function () { if (src === 'invest-decor.js') res(); else rej(new Error('script')); }; document.head.appendChild(sc); }); });
     }, Promise.resolve());
   }
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   st.view = Q.get('show') === '2d' || Q.get('show') === '3d' ? Q.get('show') : ls(VIEWKEY) === '2d' ? '2d' : '3d';
   function setView(v, why) { st.view = v; ls(VIEWKEY, v); if (why) st.note = why; render(); if (v === '2d') window.scrollTo(0, 0); }
-  function officeData() { return { cal: st.cal, data: st.data, now: now(), briefs: (st.data && st.data.briefs) || [], series: FAKE ? null : series }; }
+  function officeData() { return { cal: st.cal, data: st.data, now: now(), briefs: (st.data && st.data.briefs) || [], series: FAKE ? null : series, whyNoPrice: FAKE ? null : noPriceWhy }; }
   // A card's history: the last 260 daily bars (006) and the last 36 hours of the job's samples (011, when run). Owner-only,
   // read with the sign-in token; a table not there yet gives an empty list, never an error.
   var seriesCache = {};
@@ -156,7 +167,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=8'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=9'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -339,8 +350,49 @@
   }
   function fig(k, v, cls, color, wide) { return h('div', { class: 'fig ' + cls + (wide ? ' wide' : '') }, [h('div', { class: 'k', text: k }), h('div', { class: 'v ' + (color || ''), text: v })]); }
   function reasonWords(r) {
-    return r === 'no price' ? (FAKE ? 'no price' : 'no price yet (waiting for the price job)') : r === 'currency mismatch' ? "the price is in another currency than the holding's" :
+    return r === 'no price' ? 'no price' : r === 'currency mismatch' ? "the price is in another currency than the holding's" :
       r === 'check holding' ? 'the price moved over 20% since the last close (a split or bonus issue?): check the holding' : r === 'unit' ? 'the price is in another unit' : r;
+  }
+  // A holding with no price on the real page: the real reason from the job's own status rows (inv_sync_status, and for MY
+  // the Bursa number's state in inv_symbol_status), with its time (SGT) and when the job tries again. No row: no guess.
+  var ERRW = { 'HTTP 401': 'refused the key', 'HTTP 403': 'refused the key', 'HTTP 402': 'refused: the plan limit is reached', 'HTTP 429': 'refused: too many requests',
+    'HTTP 5xx': 'was down', timeout: 'was too slow to answer', network: 'could not be reached', 'bad data': 'sent data that could not be read', 'no key': 'has no key set yet' };
+  function errWords(e) {
+    if (/^no data/.test(e)) return 'had no price for it';
+    if (/^end of day not out yet/.test(e)) return 'had no close for the day yet';
+    return ERRW[e] || (/^HTTP 4/.test(e) ? 'refused (' + e + ')' : 'failed (' + String(e).slice(0, 24) + ')');
+  }
+  function sgtDay(ms) { return new Date(ms + 8 * 3600000).toISOString().slice(0, 10); }
+  function atWords(ms) { return sgt(ms, sgtDay(ms) !== sgtDay(now())); }               // 14:20, or Thu 17 Dec, 20:45
+  function nextTry(market, src, s) {
+    var t = now(), m = (st.cal.markets || {})[market] || {}, back = s && s.backoff_until ? Date.parse(s.backoff_until) : 0;
+    if (back > t) return atWords(back);
+    if (src.slots && src.slots.length) {                                                 // the job's own slots (SGT), trading days only
+      var ok = s && s.last_ok_at ? Date.parse(s.last_ok_at) : 0;
+      for (var k = 0; k < 10; k++) {
+        var d = sgtDay(t + k * 864e5), wd = new Date(d + 'T12:00:00Z').getUTCDay();
+        if (m.kind === 'exchange' && (wd === 0 || wd === 6 || (m.closed && m.closed[d]))) continue;
+        var first = Date.parse(d + 'T' + src.slots[0] + ':00+08:00');
+        if (src.mode === 'eod' && ok >= first) continue;                                   // the day's close is in: tomorrow
+        for (var i = 0; i < src.slots.length; i++) { var at = Date.parse(d + 'T' + src.slots[i] + ':00+08:00'); if (at > t) return atWords(at); }
+      }
+      return null;
+    }
+    var ms = F.marketState(st.cal, market, t);
+    if (m.kind === 'exchange' && ms.state !== 'OPEN') return 'when the market opens';
+    return atWords(Math.ceil((t + 60000) / 1800000) * 1800000);                            // the job runs every 30 minutes
+  }
+  function noPriceWhy(hd) {
+    var cal = st.cal || {}, srcId = ((cal.markets || {})[hd.market] || {}).source, src = (cal.sources || {})[srcId] || {}, name = src.name ? String(src.name).replace(/ \(.*\)$/, '') : 'The price source';
+    var s = ((st.data && st.data.sync) || []).filter(function (x) { return x.source === srcId; })[0] || null, nx = nextTry(hd.market, src, s), next = nx ? ' · next try ' + nx : '';
+    var code = hd.market === 'MY' && !hd.quote_code && ((st.data && st.data.symbols) || []).filter(function (x) { return x.market === 'MY' && x.symbol === String(hd.symbol).toUpperCase(); })[0];
+    if (code && code.state === 'needs_code') return 'no price: several Bursa numbers match this name; edit it and pick one';
+    if (code && code.state === 'unknown') return 'no price: no Bursa number found for this name; edit it and type the number';
+    if (code && code.state === 'over_limit') return 'no price: over the free plan\'s limit' + next;
+    var errAt = s && s.last_error && s.last_error_at ? Date.parse(s.last_error_at) : 0, okAt = s && s.last_ok_at ? Date.parse(s.last_ok_at) : 0;
+    if (errAt && errAt >= okAt) return 'no price: ' + name + ' ' + errWords(s.last_error) + ' at ' + atWords(errAt) + next;
+    if (okAt) return 'no price yet: last price run ' + atWords(okAt) + next;
+    return 'no price yet: waiting for the first price run' + next;
   }
   function lineRow(x) {
     var l = x.l, hd = x.h, p = x.p, cur = hd.currency;
@@ -370,7 +422,7 @@
     return h('div', { class: 'ln' + (l.status === 'WATCH' ? ' watch' : '') + (l.status === 'LEFT_OUT' ? ' out' : ''), 'data-symbol': hd.symbol, 'data-status': l.status }, [
       h('div', {}, [h('div', { class: 'sym', text: hd.symbol + (hd.account ? ' · ' + hd.account : '') }),
         h('div', { class: 'meta', text: F.fmtQty(hd.shares) + unit + (hd.avg_cost != null && hd.avg_cost !== '' ? ' at ' + F.fmtPrice(hd.avg_cost, hd.market) + ' avg' : '') }),
-        h('div', { class: 'meta' }, [priceTxt ? priceTxt + (when ? ' · ' + when : '') + ' ' : (l.reason === 'no price' ? reasonWords('no price') : '')].concat(badges)),
+        h('div', { class: 'meta' }, [priceTxt ? priceTxt + (when ? ' · ' + when : '') + ' ' : (l.reason === 'no price' ? (FAKE ? reasonWords('no price') : noPriceWhy(hd)) : '')].concat(badges)),
         l.status === 'LEFT_OUT' && l.reason !== 'no price' ? h('div', { class: 'notes', text: reasonWords(l.reason) }) : null]),
       h('div', { class: 'right' }, right), acts]);
   }

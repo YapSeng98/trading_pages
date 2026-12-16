@@ -501,3 +501,45 @@ test('P-days: a block\'s day change is one price date\'s: dated, the row priced 
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-why: a holding with no price says the real reason, its time and the next try (never "waiting for the price job"); the sample briefs load only in practice mode', async () => {
+  const now = Date.now(), iso = (t) => new Date(t).toISOString();
+  const hm = (t) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(t));
+  const day = (t) => new Date(t + 8 * 36e5).toISOString().slice(0, 10), at = (t) => (day(t) === day(now) ? hm(t) : new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(t)));
+  const myErr = now - 2 * 36e5, usErr = now - 10 * 6e4, usBack = now + 40 * 6e4, sgOk = now - 5 * 36e5;
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    const row = (id, market, symbol, code, cur) => ({ id, market, symbol, quote_code: code, shares: '100', unit: 'unit', avg_cost: '1', currency: cur, account: '', note: null });
+    const H = [row('h1', 'MY', 'MAXIS', '6012', 'MYR'), row('h2', 'MY', 'TENAGA', null, 'MYR'), row('h3', 'US', 'AAPL', null, 'USD'), row('h4', 'SG', 'D05', null, 'SGD')];
+    const SYNC = [{ source: 'SRC_MY', last_ok_at: '${iso(myErr - 864e5)}', last_error: 'HTTP 429', last_error_at: '${iso(myErr)}', backoff_until: null },
+      { source: 'SRC_US', last_ok_at: '${iso(usErr - 36e5)}', last_error: 'HTTP 5xx', last_error_at: '${iso(usErr)}', backoff_until: '${iso(usBack)}' },
+      { source: 'SRC_SG', last_ok_at: '${iso(sgOk)}', last_error: null, last_error_at: null, backoff_until: null }, { source: '_job', last_ok_at: '${iso(now)}' }];
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J([]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J(SYNC));
+      if (u.includes('/inv_symbol_status')) return Promise.resolve(J([{ market: 'MY', symbol: 'TENAGA', state: 'needs_code', checked_at: '${iso(now)}' }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    assert.equal(await js(`Array.isArray(window.INVEST_SAMPLE_BRIEFS)`), true, 'practice mode: the sample briefs are loaded');
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.ln[data-symbol="D05"]')`), 'the rows');
+    const meta = await js(`Object.fromEntries([...document.querySelectorAll('.ln')].map((r) => [r.dataset.symbol, r.querySelectorAll('.meta')[1].textContent.trim()]))`);
+    assert.match(meta.MAXIS, new RegExp('^no price: EODHD refused: too many requests at ' + at(myErr) + ' · next try (\\w{3} \\d{1,2} \\w{3}, )?(20:45|21:45)$'), meta.MAXIS);
+    assert.equal(meta.AAPL, 'no price: Finnhub was down at ' + at(usErr) + ' · next try ' + at(usBack), 'the back-off time is the next try');
+    assert.equal(meta.TENAGA, 'no price: several Bursa numbers match this name; edit it and pick one');
+    assert.match(meta.D05, new RegExp('^no price yet: last price run ' + at(sgOk) + ' · next try (\\w{3} \\d{1,2} \\w{3}, )?17:40$'), meta.D05);
+    assert.ok(!/waiting for the price job/.test(await js(`document.body.textContent`)), 'never the old guess');
+    assert.equal(await js(`typeof window.INVEST_SAMPLE_BRIEFS`), 'undefined', 'the real page never loads the sample briefs');
+    assert.equal(await js(`performance.getEntriesByType('resource').some((e) => /invest-sample-briefs/.test(e.name)) || [...document.scripts].some((s) => /invest-sample-briefs/.test(s.src))`), false, 'not even requested');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
