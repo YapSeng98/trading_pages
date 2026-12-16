@@ -595,3 +595,31 @@ test('P-live: coins (Binance socket) and gold (gold-api.com) get a live display 
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-sgx: an SG name in the form finds its SGX code from the built-in list (DBS -> D05, to confirm); an unknown name asks for the code; no call is made', async () => {
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__req = [];
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); window.__req.push(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.getElementById('holding-form')`));
+    const n0 = await js(`window.__req.length`);
+    await js(`(() => { const m = document.getElementById('f-market'); m.value = 'SG'; m.dispatchEvent(new Event('change', { bubbles: true })); const s = document.getElementById('f-symbol'); s.value = 'DBS'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    assert.ok(await until(`(document.getElementById('f-quote') || {}).value === 'D05'`), 'DBS fills D05');
+    assert.match(await js(`document.getElementById('code-found').textContent`), /^SGX code D05 · DBS Group Holdings Not this one$/);
+    await js(`(() => { const q = document.getElementById('f-quote'); q.value = ''; const s = document.getElementById('f-symbol'); s.value = 'FOOBAR'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    assert.ok(await until(`/No listing in our SGX list matches FOOBAR: type its SGX code in "Exchange code" \\(e\\.g\\. D05 for DBS\\)\\./.test((document.getElementById('code-pick') || {}).textContent || '')`));
+    assert.equal(await js(`window.__req.length`), n0, 'the SGX list is in the page: no call');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

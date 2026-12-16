@@ -60,6 +60,15 @@ export function nextUpdate(src, market, from, ref = from) {   // ref: "today" fo
   return null;
 }
 // the code a source is asked for, as the job does (sync-core.js codeFor), with the owner's confirmed MY alias if any
+// SGX names -> codes: a copy of assets/invest-sgx.js (this file is pasted alone: no imports); a test checks they agree
+export const SGX_NAMES = {"DBS GROUP HOLDINGS":"D05","DBS":"D05","DBS GROUP":"D05","DBS BANK":"D05","OVERSEA-CHINESE BANKING CORPORATION":"O39","OCBC":"O39","OCBC BANK":"O39","UNITED OVERSEAS BANK":"U11","UOB":"U11","UOB BANK":"U11","SINGAPORE TELECOMMUNICATIONS":"Z74","SINGTEL":"Z74","SINGAPORE AIRLINES":"C6L","SIA":"C6L","SINGAPORE EXCHANGE":"S68","SGX":"S68","ST ENGINEERING":"S63","STE":"S63","ST ENGG":"S63","WILMAR INTERNATIONAL":"F34","WILMAR":"F34","GENTING SINGAPORE":"G13","GENTING SG":"G13","KEPPEL":"BN4","KEPPEL CORP":"BN4","SEMBCORP INDUSTRIES":"U96","SEMBCORP":"U96","CAPITALAND INVESTMENT":"9CI","CLI":"9CI","CAPITALAND INTEGRATED COMMERCIAL TRUST":"C38U","CICT":"C38U","CAPITALAND INTEGRATED":"C38U","CAPITALAND ASCENDAS REIT":"A17U","CLAR":"A17U","ASCENDAS REIT":"A17U","MAPLETREE LOGISTICS TRUST":"M44U","MLT":"M44U","MAPLETREE LOGISTICS":"M44U","YANGZIJIANG SHIPBUILDING":"BS6","YANGZIJIANG":"BS6","YZJ":"BS6","THAI BEVERAGE":"Y92","THAIBEV":"Y92","VENTURE CORPORATION":"V03","VENTURE":"V03","VENTURE CORP":"V03","CITY DEVELOPMENTS":"C09","CDL":"C09","CITY DEV":"C09","UOL GROUP":"U14","UOL":"U14","SPDR STRAITS TIMES INDEX ETF":"ES3","STI ETF":"ES3","SPDR STI":"ES3","SPDR STI ETF":"ES3","NIKKO AM SINGAPORE STI ETF":"G3B","NIKKO STI":"G3B","NIKKO STI ETF":"G3B","NIKKO AM STI ETF":"G3B"};
+export const SGX_CODES = ["D05","O39","U11","Z74","C6L","S68","S63","F34","G13","BN4","U96","9CI","C38U","A17U","M44U","BS6","Y92","V03","C09","U14","ES3","G3B"];
+export function sgxCode(symbol) {
+  const s = String(symbol || '').trim().toUpperCase().replace(/\.XSES$|\.SI$/, ''), n = s.replace(/[.,&'()]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (SGX_CODES.includes(s)) return s;
+  if (SGX_NAMES[n]) return SGX_NAMES[n];
+  return /^[A-Z0-9]{2,5}$/.test(s) ? s : null;   // a code-shaped word may be a code (OXMU); a longer word is a name
+}
 const codeFor = (src, h) => src.format.replace('{symbol}', h.symbol).replace('{code}', h.quote_code || h.symbol).replace('{currency}', h.currency);
 
 // ---------------------------------------------------------------- one quote from a source (as sync-core.js SOURCES)
@@ -179,6 +188,11 @@ export async function handle(req, deps) {
       const a = await rest(`/rest/v1/inv_symbol_alias?select=code&user_id=eq.${q(user.id)}&market=eq.MY&alias=eq.${q(symbol)}&limit=1`);
       if (a.ok && Array.isArray(a.json) && a.json.length) row.quote_code = a.json[0].code;
     }
+    if (market === 'SG' && !row.quote_code) {                                      // a name: its SGX code from the list, or no call at all
+      const code = sgxCode(row.symbol);
+      if (!code) { outcome = 'needs SGX code'; say(200, { ok: false, reason: 'no price', message: 'No price for this name: type its SGX code in "Exchange code" (e.g. D05 for DBS).' }); }
+      row.quote_code = code;
+    }
     // at most HOURLY_CAP an hour
     const allow = await rest('/rest/v1/rpc/inv_price_now_allow', { method: 'POST', body: JSON.stringify({ p_user: user.id, p_cap: HOURLY_CAP }) });
     if (!allow.ok) say(503, { ok: false, reason: 'setup', message: 'The price service is not set up yet: the next price run will update it.' });
@@ -217,7 +231,7 @@ export async function handle(req, deps) {
         if (c.bad) { outcome = 'no data (live and end of day)'; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : 'EODHD has no live or end-of-day price for this code yet: the next price run will try again.' }); }
       } else { outcome = 'free limit (end of day)'; say(200, { ok: false, reason: 'budget', message: 'The live price was not available and the free calls are used up for now: the next price run will try again.' }); }
     }
-    if (c.bad) { outcome = c.bad; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : src.mode === 'eod' ? 'EODHD has no end-of-day price for this code yet: the next price run will try again.' : 'No price for this symbol from the source yet.' }); }
+    if (c.bad) { outcome = c.bad; say(200, { ok: false, reason: 'no price', message: market === 'MY' && !row.quote_code ? 'No price for this name: type its Bursa number in "Exchange code" (e.g. 1155 for MAYBANK).' : src.mode === 'eod' ? 'EODHD has no end-of-day price for this code yet: the next price run will try again.' : market === 'SG' ? 'No price for this code from the source yet: check its SGX code in "Exchange code" (e.g. D05 for DBS).' : 'No price for this symbol from the source yet.' }); }
     const price = { market, symbol, price: qt.price, prev_close: qt.prev_close, currency: qt.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit',
       as_of: new Date(qt.as_of).toISOString(), fetched_at: new Date(now).toISOString(), source: mk.source, delayed_by: src.delayMin || 0, status: c.status };
     // stored in one statement, never over a newer price (009: inv_store_price); it returns what is stored now

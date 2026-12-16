@@ -1,26 +1,31 @@
-/* Investment Office décor v2 (UI/UX Designer, 2026-12-15; spec .claude/team/review/invest-3d-statues.md).
-   The Bull & Bear plaza (a gold BULL 牛市 and a bronze BEAR 熊市, faceted metal on lit plinths, each under a light
-   shaft and in front of a holo panel) and a high-tech fill for every bare floor: lounges in front of each screen, tech
-   gardens, light pylons, holo globes, bollards, path lights. Built only from three.js geometry: no model files.
+/* Investment Office décor v3 (UI/UX Designer, 2026-12-16; spec .claude/team/review/invest-3d-statues.md).
+   1) The Bull & Bear plaza, after the owner's reference: a gold BEAR 熊市 on the left (on all fours, roaring, facing right) and a gold
+      BULL 牛市 on the right (head down, horns forward, tail curled, facing left), nose to nose on one polished podium, with a big market
+      screen behind them and an LED strip of market names along its top.
+   2) A trading floor: rows of desks with two or three monitors in front of every market screen, glass meeting rooms, holo kiosks, light
+      pylons, planters, bollards, path lights. Built only from three.js geometry: no model files.
 
-   Classic script, like kit.js. Wiring (2 lines, see the spec):
-     invest-app.js       SCENE_SCRIPTS: add 'invest-decor.js' after 'charts.js'
+   Classic script, like kit.js. Wiring (unchanged from v2):
+     invest-app.js       SCENE_SCRIPTS: 'invest-decor.js' after 'charts.js'
      invest-office-3d.js end of buildOffice():
-       if (window.IO_DECOR) window.IO_DECOR.addInvestDecor(scene, THREE, { phone: PHONE, walk: { nodes, links, spots }, views: VIEWS });
+       DECOR = window.IO_DECOR.addInvestDecor(scene, THREE, { phone: PHONE, walk: { nodes, links, spots }, views: VIEWS });
+     optional, in loadSeries() once real bars arrive:   if (DECOR && DECOR.setSeries) DECOR.setSeries(bars);
 
-   No layout numbers are passed in. The module reads the scene itself: the floor slab and every platform (the big flat
-   floor finishes), each screen (userData.board), each robot seat (userData.bot), and every other mesh as an obstacle.
-   With the walk graph it lays a 0.5 m grid of free cells and places each piece only where it is free, clear of the
-   walkways, and never between a screen and a default camera. Whatever does not fit is skipped and listed in
-   report.skipped, so a change in buildOffice() cannot push décor into a desk, a walkway or a screen.
+   No made-up data: the market screen shows light only (even bars and sine waves, no numbers, axes or labels) until it is given REAL stored
+   bars, by setSeries() or by its own look at the page's series cache; sample bars are refused. The LED strip and plaques are words only.
 
-   Draw calls: every part borrows the look of a mesh the scene already draws (same material values and shadow flags),
-   so bakeStatic() folds it into a batch that exists. The one new draw is the décor atlas (plaques, holo glyphs, floor
-   light). Nothing here animates and nothing is a number: décor only. */
+   No layout numbers are passed in. The module reads the scene itself: the floor slab and every platform (the big flat floor finishes),
+   each screen (userData.board), each robot seat (userData.bot), and every other mesh as an obstacle. With the walk graph it lays a 0.5 m
+   grid of free cells and places each piece only where it is free, clear of the walkways, and never between a screen, a desk or a statue
+   and a default camera. Whatever does not fit is skipped and listed in report.skipped.
+
+   Draw calls: every part borrows the look of a mesh the scene already draws (same material values and shadow flags), so bakeStatic()
+   folds it into a batch that exists. The one new draw is the décor atlas (plaques, market art, monitor faces, glyphs, floor light).
+   Nothing here animates. */
 (function () {
   'use strict';
-  var VERSION = 2;
-  var GOLD = 0xe2a829, BRONZE = 0x9d5a2e, UP = 0x34d399, DOWN = 0xf87171, ICE = 0x7dd3fc, SLAB = 0x9aa8ff, DARK = 0x24272e, NAVY = 0x101425;
+  var VERSION = 3;
+  var GOLD = 0xe2a829, BEARGOLD = 0xc9882c, BRONZE = 0x9d5a2e, UP = 0x34d399, DOWN = 0xf87171, ICE = 0x7dd3fc, SLAB = 0x9aa8ff, DARK = 0x24272e, NAVY = 0x101425;
   var FONT = 'Inter, -apple-system, "SF Pro Display", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
 
   function addInvestDecor(scene, THREE, opts) {
@@ -94,7 +99,7 @@
     // screens, and the points of each that must stay visible from the default cameras
     const boards = [];
     meshes.forEach((e) => { const u = e.o.userData.board; if (!u) return; const b = e.b, n = new V3(0, 0, 1).transformDirection(e.o.matrixWorld);
-      boards.push({ x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2, y0: b.min.y, y1: b.max.y, w: e.sx, hex: typeof u.hex === 'number' ? u.hex : ICE, kind: u.kind || '', n: n, b: b }); });
+      boards.push({ x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2, y0: b.min.y, y1: b.max.y, w: e.sx, hex: typeof u.hex === 'number' ? u.hex : ICE, kind: u.kind || '', n: n, b: b, t: u.t || null }); });
     // the default cameras (the views bar): the 45° overview and the front views at three tilts. Fixed here, so a mock and the app agree.
     const camDirs = [], AZ = opts.az != null ? opts.az : Math.PI / 4;
     const addCam = (az, polar) => { const d = new V3(Math.sin(polar) * Math.sin(az), Math.cos(polar), Math.sin(polar) * Math.cos(az)); d.desks = polar <= 1.21; if (!camDirs.some((c) => c.distanceTo(d) < 0.02)) camDirs.push(d); };
@@ -199,19 +204,40 @@
       add('scan', col, g, X(G, x, y, z, w, h, 1, ry), op || 0.4); if (both) add('scan', col, g, X(G, x, y, z, w, h, 1, (ry || 0) + Math.PI), op || 0.4); }
 
     /* ---- the décor atlas: the one new texture and draw call (plaques, glyphs, floor light). Words and shapes only. */
-    const TILE = { bull: [0, 0, 1024, 176], bear: [0, 176, 1024, 176], label: [0, 352, 1024, 128], pool: [0, 480, 256, 256], gBull: [256, 480, 256, 256], gBear: [512, 480, 256, 256], reticle: [768, 480, 256, 256], hex: [0, 736, 256, 256], chevUp: [256, 736, 256, 256], chevDown: [512, 736, 256, 256], frame: [768, 736, 256, 256] };
+    const TILE = { bull: [0, 0, 1024, 176], bear: [0, 176, 1024, 176], label: [0, 352, 1024, 128], pool: [0, 480, 256, 256], gBull: [256, 480, 256, 256], gBear: [512, 480, 256, 256], reticle: [768, 480, 256, 256], hex: [0, 736, 256, 256], chevUp: [256, 736, 256, 256], chevDown: [512, 736, 256, 256], frame: [768, 736, 256, 256],
+      screen: [0, 1024, 1024, 512], ticker: [0, 1536, 1024, 64], mon1: [0, 1600, 256, 160], mon2: [256, 1600, 256, 160], mon3: [512, 1600, 256, 160], mon4: [768, 1600, 256, 160] }, AW = 1024, AH = 2048;
     const atlasList = [];
     function decal(tile, col, G, x, y, z, w, h, ry, rx, k) {       // a quad showing one atlas tile, additive; col × k may go above 1 to bloom
-      const t = TILE[tile], g = new THREE.PlaneGeometry(1, 1).toNonIndexed(), uv = g.attributes.uv, n = g.attributes.position.count, c = (col && col.isColor ? col.clone() : new Col(col)).multiplyScalar(k == null ? 1 : k), ca = new Float32Array(n * 3), pad = 3 / 1024;
-      for (let i = 0; i < n; i++) { uv.setXY(i, t[0] / 1024 + pad + uv.getX(i) * (t[2] / 1024 - 2 * pad), 1 - (t[1] + t[3]) / 1024 + pad + uv.getY(i) * (t[3] / 1024 - 2 * pad)); ca[i * 3] = c.r; ca[i * 3 + 1] = c.g; ca[i * 3 + 2] = c.b; }
+      const t = TILE[tile], g = new THREE.PlaneGeometry(1, 1).toNonIndexed(), uv = g.attributes.uv, n = g.attributes.position.count, c = (col && col.isColor ? col.clone() : new Col(col)).multiplyScalar(k == null ? 1 : k), ca = new Float32Array(n * 3), pad = 3;
+      for (let i = 0; i < n; i++) { uv.setXY(i, (t[0] + pad + uv.getX(i) * (t[2] - 2 * pad)) / AW, 1 - (t[1] + t[3] - pad - uv.getY(i) * (t[3] - 2 * pad)) / AH); ca[i * 3] = c.r; ca[i * 3 + 1] = c.g; ca[i * 3 + 2] = c.b; }
       g.setAttribute('color', new THREE.BufferAttribute(ca, 3)); g.applyMatrix4(X(G, x, y, z, w, h, 1, ry, rx)); atlasList.push(g);
     }
     const floorDecal = (tile, col, G, x, z, w, d, ry, k, y) => decal(tile, col, G, x, y == null ? 0.022 : y, z, w, d, ry, -Math.PI / 2, k);
     // roundRect is missing on iOS before 16 (and older Chrome): the same path drawn with arcTo there
     const rrect = (g, x, y, w, h, r) => { if (typeof g.roundRect === 'function') return g.roundRect(x, y, w, h, r);
       g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    let atlasG = null;
+    // the market screen: with the real stored series, its candles and two moving averages (to scale, no numbers); without one, light only
+    function paintScreen(g, bars) {
+      const W = 1024, H = 512; g.save(); g.translate(0, 1024); g.beginPath(); g.rect(3, 3, W - 6, H - 6); g.clip(); g.clearRect(0, 0, W, H); g.globalAlpha = 1; g.setLineDash([]);
+      const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0a2f86'); bg.addColorStop(0.55, '#071d5a'); bg.addColorStop(1, '#0a2a78'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(140,180,255,0.16)'; g.lineWidth = 1.5; for (let y = 32; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+      g.strokeStyle = 'rgba(140,180,255,0.08)'; for (let x = 32; x < W; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+      const line = (pts, col, lw) => { g.save(); g.shadowColor = col; g.shadowBlur = 14; g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.beginPath(); pts.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.stroke(); g.restore(); };
+      if (bars && bars.length >= 20) {
+        const b = bars.slice(-72), n = b.length, hi = Math.max.apply(null, b.map((k) => k.h)), lo = Math.min.apply(null, b.map((k) => k.l)), sy = (v) => 40 + (1 - (v - lo) / Math.max(1e-9, hi - lo)) * (H - 90), step = (W - 60) / n, bw = Math.max(3, step * 0.62);
+        b.forEach((k, i) => { const x = 30 + (i + 0.5) * step, up = k.c >= k.o, col = up ? '#34d399' : '#f87171', y0 = sy(Math.max(k.o, k.c)), y1 = sy(Math.min(k.o, k.c)); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(x, sy(k.h)); g.lineTo(x, sy(k.l)); g.stroke();
+          g.fillStyle = up ? '#eafff5' : col; g.fillRect(x - bw / 2, y0, bw, Math.max(2, y1 - y0)); if (up) { g.lineWidth = 1.5; g.strokeRect(x - bw / 2, y0, bw, Math.max(2, y1 - y0)); } });
+        const all = bars.map((k) => k.c), off = bars.length - n, ma = (per) => b.map((k, i) => { const j = off + i; if (j + 1 < per) return null; let sum = 0; for (let q = j - per + 1; q <= j; q++) sum += all[q]; return [30 + (i + 0.5) * step, sy(sum / per)]; }).filter(Boolean);
+        const m20 = ma(20), m5 = ma(5); if (m20.length > 1) line(m20, '#f0abfc', 3); if (m5.length > 1) line(m5, '#fbbf24', 2.5);
+      } else {              // even bars and waves from plain sines: décor, not a price
+        for (let i = 0; i < 60; i++) { const x = 22 + i * 16.5, h = 46 + 120 * Math.abs(Math.sin(i * 0.31)) * (0.55 + 0.45 * Math.sin(i * 0.13 + 1)); g.fillStyle = 'rgba(150,205,255,' + (0.28 + 0.22 * Math.abs(Math.sin(i * 0.7))).toFixed(2) + ')'; g.fillRect(x, H - 40 - h, 9, h); }
+        [['#f0abfc', 250, 70, 0.012, 0.6, 3], ['#fbbf24', 290, 54, 0.016, 2.1, 2.5], ['#67e8f9', 190, 46, 0.009, 4.0, 2.5]].forEach((r) => { const pts = []; for (let x = 0; x <= W; x += 8) pts.push([x, r[1] + r[2] * Math.sin(x * r[3] + r[4]) + r[2] * 0.3 * Math.sin(x * r[3] * 3.1 + r[4])]); line(pts, r[0], r[5]); });
+      }
+      g.restore();
+    }
     function paintAtlas() {
-      const S = phone ? 512 : 1024, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.setTransform(S / 1024, 0, 0, S / 1024, 0, 0);
+      const S = phone ? 512 : 1024, c = document.createElement('canvas'); c.width = S; c.height = 2 * S; const g = c.getContext('2d'); g.setTransform(S / 1024, 0, 0, S / 1024, 0, 0); atlasG = g;
       g.lineJoin = 'round'; g.lineCap = 'round'; g.textBaseline = 'middle';
       [[0, true], [176, false]].forEach((r) => { const y = r[0], up = r[1], col = up ? '#34d399' : '#f87171';
         g.fillStyle = 'rgba(40,60,140,0.30)'; g.beginPath(); rrect(g, 8, y + 8, 1008, 160, 24); g.fill(); g.strokeStyle = col; g.lineWidth = 7; g.stroke();
@@ -235,6 +261,17 @@
         g.globalCompositeOperation = 'destination-in'; const gr = g.createRadialGradient(128, 128, 20, 128, 128, 124); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
       [['chevUp', 1], ['chevDown', -1]].forEach((r) => at(r[0], () => { g.lineWidth = 16; for (let i = 0; i < 3; i++) { g.globalAlpha = 1 - i * 0.3; const y = 128 + r[1] * (58 - i * 62); g.beginPath(); g.moveTo(58, y + r[1] * 30); g.lineTo(128, y - r[1] * 26); g.lineTo(198, y + r[1] * 30); g.stroke(); } }));
       at('frame', () => { g.globalAlpha = 0.16; g.fillRect(14, 14, 228, 228); g.globalAlpha = 0.55; g.lineWidth = 2; g.strokeRect(14, 14, 228, 228); g.globalAlpha = 1; g.lineWidth = 6; [[14, 14, 1, 1], [242, 14, -1, 1], [14, 242, 1, -1], [242, 242, -1, -1]].forEach((q) => { g.beginPath(); g.moveTo(q[0] + q[2] * 44, q[1]); g.lineTo(q[0], q[1]); g.lineTo(q[0], q[1] + q[3] * 44); g.stroke(); }); });
+      // the trading-floor art: the market screen, an LED strip of market names, four monitor faces. Light only: no numbers, axes or labels.
+      g.globalAlpha = 1; g.setLineDash([]); paintScreen(g, null);
+      g.save(); g.translate(0, 1536); g.fillStyle = 'rgba(10,24,60,0.9)'; g.fillRect(3, 3, 1018, 58); g.fillStyle = '#ffffff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '700 32px ' + FONT; g.letterSpacing = '4px';
+      g.fillText('US STOCKS  ·  SG STOCKS  ·  MY STOCKS  ·  XAUUSD  ·  BTC/USD  ·  CRYPTO  ·  FX', 16, 33, 992); g.letterSpacing = '0px'; g.restore();
+      [0, 1, 2, 3].forEach((i) => { g.save(); g.translate(i * 256, 1600); g.beginPath(); g.rect(3, 3, 250, 154); g.clip(); const gr = g.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, '#0c2f7c'); gr.addColorStop(1, '#071a48'); g.fillStyle = gr; g.fillRect(0, 0, 256, 160);
+        g.strokeStyle = 'rgba(150,190,255,0.16)'; g.lineWidth = 1; for (let y = 20; y < 160; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
+        if (i === 0) [['#67e8f9', 78, 28, 31, 0], ['#fbbf24', 98, 20, 40, 2]].forEach((r) => { g.strokeStyle = r[0]; g.lineWidth = 3.5; g.beginPath(); for (let x = 0; x <= 256; x += 4) g[x ? 'lineTo' : 'moveTo'](x, r[1] + r[2] * Math.sin(x / r[3] + r[4]) + r[2] * 0.4 * Math.sin(x / 11 + r[4])); g.stroke(); });
+        if (i === 1) for (let j = 0; j < 24; j++) { const h = 22 + 70 * Math.abs(Math.sin(j * 0.55)) * (0.6 + 0.4 * Math.sin(j * 0.21 + 1)); g.fillStyle = 'rgba(130,205,255,0.85)'; g.fillRect(9 + j * 10, 142 - h, 6, h); }
+        if (i === 2) for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++) { g.fillStyle = (q + r) % 2 ? 'rgba(59,130,246,' + (0.35 + 0.15 * ((q * 7 + r * 3) % 4)).toFixed(2) + ')' : 'rgba(34,211,238,' + (0.3 + 0.15 * ((q * 5 + r) % 4)).toFixed(2) + ')'; g.fillRect(12 + q * 60, 14 + r * 46, 52, 38); }
+        if (i === 3) for (let r = 0; r < 6; r++) { g.fillStyle = 'rgba(205,225,255,0.8)'; [[12, 58], [84, 38], [136, 26 + (r * 13) % 30], [196, 42]].forEach((q) => g.fillRect(q[0], 20 + r * 22, q[1], 7)); }
+        g.restore(); });
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = phone ? 2 : 8; return t;
     }
 
@@ -274,6 +311,25 @@
       torus(glowC(hex, 2), G, 0, cy, 0, r, t * 1.3, 0, Math.PI / 2); if (!phone) [-0.5, 0.5].forEach((s) => torus(c, G, 0, cy + s * r, 0, r * 0.866, t, 0, Math.PI / 2));
       blob('glow', glowC(hex, 2.4), G, 0, cy, 0, r * 0.16, null, null, 0); decal('hex', hex, G, 0, cy, 0, r * 1.5, r * 1.5, AZ, 0, 0.8); shade(G, 0, 0, r * 2.6, r * 2.6, 0.45); }
 
+    // a trading desk: screens on a rail, a lit front edge, a task chair. It faces -z (toward the wall screen), so its monitors face the camera.
+    function tradingDesk(G, x, hex, seed) { const g = X(G, x, 0, 0), mons = phone ? [[-0.43, 1.12], [0.43, 1.12]] : [[-0.44, 1.1], [0.44, 1.1], [0, 1.62]];
+      box('top', 0xc9d0db, g, 0, 0.76, 0, 1.84, 0.06, 0.86); [-1, 1].forEach((q) => box('dark', DARK, g, q * 0.88, 0.37, 0, 0.06, 0.73, 0.8)); box('dark', DARK, g, 0, 0.52, -0.4, 1.7, 0.42, 0.04); box('glow', glowC(hex, 1.7), g, 0, 0.72, 0.435, 1.7, 0.03, 0.02);
+      mons.forEach((m, j) => { box('frame', 0x15171c, g, m[0], m[1], -0.28, 0.84, 0.5, 0.04); decal('mon' + (1 + (seed + j) % 4), 0xffffff, g, m[0], m[1], -0.255, 0.78, 0.45, 0, 0, 1.15); });
+      box('steel', 0x2d3139, g, 0, phone ? 0.95 : 1.2, -0.325, 0.07, phone ? 0.34 : 0.84, 0.05); if (!phone) { box('steel', 0x2d3139, g, 0, 1.1, -0.315, 1.3, 0.04, 0.03); box('dark', 0x1b1e26, g, 0, 0.8, 0.14, 0.5, 0.02, 0.18); }
+      box('seat', 0x2c2f3a, g, 0, 0.5, 0.82, 0.5, 0.09, 0.5); box('seat', 0x2c2f3a, g, 0, 0.86, 1.05, 0.5, 0.62, 0.08); if (!phone) { box('steel', 0x2d3139, g, 0, 0.25, 0.82, 0.07, 0.42, 0.07); disc('steel', 0x2d3139, g, 0, 0.03, 0.82, 0.27, 0.05, null, 8); } }
+    function deskRow(G, n, hex, seed) { for (let i = 0; i < n; i++) tradingDesk(G, (i - (n - 1) / 2) * 2.0, hex, seed + i); const w = n * 2 + 0.5, c = glowC(hex, 0.9);
+      box('soft', mix(hex, NAVY, 0.9), G, 0, 0.016, 0.25, w, 0.03, 2.6); inlay(c, G, 0, -0.9, w - 0.3, 0.04); inlay(c, G, 0, 1.4, w - 0.3, 0.04); if (!phone) { inlay(c, G, -w / 2 + 0.15, 0.25, 0.04, 2.3); inlay(c, G, w / 2 - 0.15, 0.25, 0.04, 2.3); } shade(G, 0, 0.2, w + 1, 3.2, 0.4); }
+    // a glass meeting room: steel frame, glass walls with a doorway toward the camera, a table for six, a wall screen
+    function meetingRoom(G, w, d, hex) { const h = 2.6, st = 0x2d3139, c = glowC(hex, 1.7);
+      box('soft', mix(hex, NAVY, 0.9), G, 0, 0.016, 0, w, 0.03, d); [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach((q) => box('steel', st, G, q[0] * w / 2, h / 2, q[1] * d / 2, 0.1, h, 0.1));
+      [[0, d / 2, w, 0.1], [0, -d / 2, w, 0.1], [w / 2, 0, 0.1, d], [-w / 2, 0, 0.1, d]].forEach((q) => box('steel', st, G, q[0], h, q[1], q[2], 0.1, q[3]));
+      const gl = (x, z, sx, sz) => add('glass', hex, UB, X(G, x, h / 2, z, sx, h - 0.1, sz), 0.13);
+      gl(0, -d / 2, w - 0.1, 0.04); gl(-w / 2, 0, 0.04, d - 0.1); gl(w / 2, 0, 0.04, d - 0.1); gl(-w / 4 - 0.35, d / 2, w / 2 - 0.8, 0.04); gl(w / 4 + 0.35, d / 2, w / 2 - 0.8, 0.04);
+      box('glow', c, G, 0, h - 0.07, d / 2 + 0.06, w, 0.04, 0.03); box('glow', c, G, 0, 0.04, d / 2 + 0.06, w, 0.03, 0.03); box('glow', glowC(0xfff1d6, 1.5), G, 0, h - 0.1, 0, w * 0.45, 0.04, 0.22);
+      box('top', 0xc9d0db, G, 0, 0.74, 0, w * 0.5, 0.07, 1.25); [-1, 1].forEach((q) => box('dark', DARK, G, q * w * 0.17, 0.37, 0, 0.1, 0.7, 0.9));
+      const nC = phone || w < 5 ? 2 : 3; for (let i = 0; i < nC; i++) [-1, 1].forEach((q) => { const cx = (i - (nC - 1) / 2) * (w * 0.5 / nC + 0.1), cz = q * 1.05; box('seat', 0x2c2f3a, G, cx, 0.48, cz, 0.5, 0.09, 0.5); box('seat', 0x2c2f3a, G, cx, 0.84, cz + q * 0.24, 0.5, 0.6, 0.08); });
+      const sw = Math.min(2.6, w - 2.2); box('frame', 0x0b0d13, G, 0, 1.55, -d / 2 + 0.12, sw + 0.1, sw / 2 + 0.15, 0.06); decal('screen', 0xffffff, G, 0, 1.55, -d / 2 + 0.16, sw, sw / 2, 0, 0, 1.0); shade(G, 0, 0, w + 1.4, d + 1.4, 0.42); }
+
     /* ================================================================ 4) the statues: faceted metal, lofted ring by ring */
     // rings: [x, y, z, half-width, half-height up, half-height down]; the section stands across the path, 'side' gives its width axis
     function loft(rings, n, o) {
@@ -301,104 +357,103 @@
         m(loft([[-1.55 + hx, 1.9, 0.58 * s, 0.52, 0.56], [-1.25 + hx, 1.25, 0.6 * s, 0.34, 0.38], [-1.95 + hx, 0.78, 0.6 * s, 0.19, 0.21], [-1.85 + hx, 0.27, 0.6 * s, 0.15, 0.16], [-1.82 + hx, 0.16, 0.6 * s, 0.21, 0.22], [-1.74 + hx, 0, 0.6 * s, 0.23, 0.25]], NLEG));  // hind leg, hock bent back
         b(1.0, 2.15, 0.78 * s, 0.78, 0.95, 0.42); b(-1.55, 2.05, 0.66 * s, 0.85, 0.95, 0.4); });                                                                                                   // shoulder and haunch
       b(1.45, 1.72, 0, 0.62, 0.62, 0.74);                                                                                                                                                           // chest
-      m(loft([[-2.5, 2.7, 0, 0.1], [-2.95, 3.2, 0.04, 0.085], [-3.08, 3.8, 0.18, 0.07], [-2.8, 4.28, 0.38, 0.06], [-2.35, 4.45, 0.52, 0.05]], 5)); b(-2.1, 4.44, 0.6, 0.32, 0.15, 0.15);            // tail, whipped up
+      m(loft([[-2.5, 2.7, 0, 0.1], [-3.02, 3.05, 0.03, 0.09], [-3.28, 3.7, 0.08, 0.078], [-3.05, 4.28, 0.14, 0.068], [-2.5, 4.42, 0.2, 0.06], [-2.18, 4.02, 0.24, 0.052], [-2.38, 3.66, 0.26, 0.045]], 5)); b(-2.5, 3.52, 0.27, 0.2, 0.17, 0.15);   // tail, curled up in a loop
     }
-    function bear(G, col) {                    // rearing, head toward +x, one paw high to strike down; about 6.3 tall to the claws, 5.6 to the ears
+    function bear(G, col) {                    // on all fours, head toward +x and raised, jaws open in a roar; about 6.4 long, 3.7 to the hump
       const m = (g) => add('metal', col, g, G, 1, true), b = (x, y, z, sx, sy, sz) => blob('metal', col, G, x, y, z, sx, sy, sz, phone ? 0 : 1, true);
-      m(loft([[-0.12, 0.95, 0, 0.5, 0.46, 0.42], [-0.14, 1.42, 0, 1.1, 0.96, 0.94], [-0.05, 2.15, 0, 1.24, 1.02, 1.22], [0.1, 2.95, 0, 1.16, 1.0, 1.06], [0.28, 3.66, 0, 1.06, 1.0, 0.84], [0.46, 4.18, 0, 0.78, 0.8, 0.62], [0.6, 4.5, 0, 0.5, 0.5, 0.42]], NB, { sq: 0.9 }));   // torso: hips, belly, chest
-      b(-0.3, 3.85, 0, 0.72, 0.62, 0.86);                                                                                                                                                              // the hump behind the neck
-      m(loft([[0.08, 4.66, 0, 0.44, 0.44, 0.44], [0.48, 4.8, 0, 0.76, 0.68, 0.68], [0.96, 4.76, 0, 0.7, 0.6, 0.64], [1.32, 4.58, 0, 0.42, 0.3, 0.4], [1.76, 4.46, 0, 0.3, 0.22, 0.28], [1.95, 4.43, 0, 0.2, 0.15, 0.18]], phone ? 8 : 10)); b(1.98, 4.5, 0, 0.13, 0.12, 0.13);   // broad skull, long muzzle, nose
-      [1, -1].forEach((s) => { b(0.42, 5.36, 0.56 * s, 0.13, 0.3, 0.3);                                                                                                                                 // round ear
-        m(loft([[-0.12, 1.6, 0.6 * s, 0.6, 0.62], [0.14, 0.9, 0.62 * s, 0.5, 0.52], [0.02, 0.3, 0.62 * s, 0.4, 0.42], [0.04, 0.05, 0.62 * s, 0.38, 0.42]], NLEG)); b(0.46, 0.17, 0.62 * s, 0.78, 0.2, 0.44); });   // short thick leg, flat foot
-      const claws = (x, y, z, dx, dy) => { for (let i = 0; i < (phone ? 3 : 4); i++) add('metal', col, G_('claw', () => new THREE.ConeGeometry(0.065, 0.52, 5)), X(G, x, y, z + (i - (phone ? 1 : 1.5)) * 0.18, 1, 1, 1, 0, 0, Math.atan2(-dx, dy)), 1, true); };
-      m(loft([[0.24, 3.8, 0.94, 0.46], [0.52, 4.72, 1.52, 0.36], [1.0, 5.56, 1.62, 0.29], [1.22, 5.86, 1.6, 0.27]], NLEG)); b(1.36, 6.0, 1.58, 0.38, 0.32, 0.38); claws(1.68, 5.9, 1.58, 0.8, -0.6);      // the striking paw, clear above the head
-      m(loft([[0.36, 3.7, -0.94, 0.46], [1.06, 3.14, -1.26, 0.34], [1.7, 3.28, -1.1, 0.28], [1.92, 3.36, -1.06, 0.26]], NLEG)); b(2.06, 3.42, -1.04, 0.35, 0.3, 0.35); claws(2.34, 3.3, -1.04, 0.85, -0.5);   // the reaching paw
-      b(-1.08, 1.5, 0, 0.24, 0.24, 0.24);
+      m(loft([[-2.45, 2.0, 0, 0.3, 0.3, 0.35], [-2.15, 2.1, 0, 0.86, 0.72, 0.8], [-1.45, 2.2, 0, 1.02, 0.8, 0.95], [-0.55, 2.2, 0, 1.06, 0.78, 1.05], [0.35, 2.4, 0, 1.08, 0.98, 1.05], [1.05, 2.62, 0, 1.0, 1.02, 0.98], [1.65, 2.72, 0, 0.82, 0.8, 0.84],
+        [2.15, 2.86, 0, 0.7, 0.62, 0.66], [2.6, 2.98, 0, 0.64, 0.52, 0.56], [2.95, 3.04, 0, 0.46, 0.36, 0.28], [3.3, 3.2, 0, 0.34, 0.25, 0.12], [3.6, 3.34, 0, 0.25, 0.18, 0.09]], NB, { sq: 0.9 })); b(3.66, 3.47, 0, 0.13, 0.12, 0.13);   // rump, belly, hump, neck, skull, upper jaw, nose
+      b(0.9, 3.12, 0, 0.78, 0.52, 0.82);                                                                                                                                                                 // the shoulder hump
+      m(loft([[2.7, 2.56, 0, 0.4, 0.14, 0.22], [3.05, 2.4, 0, 0.32, 0.1, 0.2], [3.32, 2.3, 0, 0.24, 0.08, 0.16], [3.46, 2.27, 0, 0.16, 0.06, 0.1]], phone ? 6 : 8));                                     // the lower jaw, dropped open
+      if (!phone) [1, -1].forEach((s) => { add('metal', col, G_('fang', () => new THREE.ConeGeometry(0.05, 0.24, 5)), X(G, 3.42, 3.02, 0.17 * s, 1, 1, 1, 0, 0, Math.PI), 1, true); add('metal', col, G_('fang', () => new THREE.ConeGeometry(0.05, 0.24, 5)), X(G, 3.3, 2.5, 0.13 * s), 1, true); });
+      [1, -1].forEach((s) => { const fx = 0.22 * s, hx = -0.2 * s; b(2.5, 3.42, 0.52 * s, 0.2, 0.2, 0.22);                                                                                              // round ear
+        m(loft([[1.0 + fx, 2.1, 0.64 * s, 0.64, 0.66], [0.95 + fx, 1.25, 0.68 * s, 0.52, 0.54], [1.02 + fx, 0.5, 0.68 * s, 0.44, 0.46], [1.05 + fx, 0.08, 0.68 * s, 0.44, 0.48]], NLEG)); b(1.36 + fx, 0.16, 0.68 * s, 0.7, 0.2, 0.5);   // front leg and paw
+        m(loft([[-1.55 + hx, 2.0, 0.62 * s, 0.72, 0.76], [-1.35 + hx, 1.2, 0.66 * s, 0.58, 0.6], [-1.7 + hx, 0.55, 0.66 * s, 0.46, 0.48], [-1.62 + hx, 0.08, 0.66 * s, 0.44, 0.48]], NLEG)); b(-1.32 + hx, 0.16, 0.66 * s, 0.7, 0.2, 0.5); });   // hind leg and paw
+      b(-2.52, 2.2, 0, 0.2, 0.2, 0.2);
     }
-    const PH = 1.37;
-    function plinth(x, z, yaw, a, b, hex) { const G = X(null, x, 0, z, 1, 1, 1, yaw), s = phone ? 24 : 48, c = glowC(hex, 1.9);
-      disc('dark', 0x1b1e26, G, 0, 0.175, 0, a + 0.5, 0.35, b + 0.5, s); disc('glow', c, G, 0, 0.36, 0, a + 0.52, 0.05, b + 0.52, s, true); disc('dark', DARK, G, 0, 0.8, 0, a, 0.9, b, s);
-      if (has('scan')) { const g = new THREE.CylinderGeometry(1, 1, 1, s, 1, true), uv = g.attributes.uv, rep = Math.max(2, Math.round((a + b) * 3.14 / 2.4)); for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * rep); add('scan', glowC(hex, 1.2), g, X(G, 0, 0.8, 0, a + 0.02, 0.86, b + 0.02), 0.6); }
-      disc('glow', c, G, 0, 1.25, 0, a + 0.03, 0.05, b + 0.03, s, true); disc('dark', 0x1b1e26, G, 0, 1.31, 0, a - 0.12, 0.12, b - 0.12, s); shade(G, 0, 0, 2 * a + 3.2, 2 * b + 3.2, 0.5); }
 
     /* ================================================================ 5) the Bull & Bear plaza: the biggest open floor on the ground level */
     const camX = Math.sin(AZ), camZ = Math.cos(AZ), viewPts = {}; let plaza = null;
     (function buildPlaza() {
       const R = largest(0, ALL, null, 11, 8); if (!R) { report.skipped.push('Bull & Bear plaza: no open floor of 11 × 8 m on the ground level'); return; }
-      const W = R.x1 - R.x0, D = R.z1 - R.z0, wide = W >= D, ext = (a, b, yaw, dx, dz) => { const c = Math.cos(yaw) * dx - Math.sin(yaw) * dz, s = Math.sin(yaw) * dx + Math.cos(yaw) * dz; return Math.sqrt(a * a * c * c + b * b * s * s); };
-      const B = wide ? { x: R.x0 + 0.29 * W, z: R.z0 + 0.6 * D } : { x: R.x0 + 0.4 * W, z: R.z0 + 0.71 * D }, E = wide ? { x: R.x0 + 0.735 * W, z: R.z0 + 0.4 * D } : { x: R.x0 + 0.6 * W, z: R.z0 + 0.29 * D };
-      const dist = Math.hypot(E.x - B.x, E.z - B.z), fb = { x: (E.x - B.x) / dist, z: (E.z - B.z) / dist };
-      // the bull charges at the bear; the bear is turned part-way to the camera so its face and raised paw read in the default view
-      let fe = { x: -fb.x, z: -fb.z }; { const cr = fe.x * camZ - fe.z * camX, ang = Math.min(0.8, Math.abs(Math.atan2(cr, fe.x * camX + fe.z * camZ))) * Math.sign(cr), c = Math.cos(ang), s = Math.sin(ang); fe = { x: fe.x * c - fe.z * s, z: fe.x * s + fe.z * c }; }
-      const yawB = Math.atan2(-fb.z, fb.x), yawE = Math.atan2(-fe.z, fe.x), KE = 0.82;
-      let k = Math.max(0.7, Math.min(1.9, (wide ? W : D) / 19, (wide ? D : W) / 9.6)), ok = false, aB, bB, aE, bE, boxB, boxE;
-      const inR = (a) => a.x0 >= R.x0 + 0.4 && a.x1 <= R.x1 - 0.4 && a.z0 >= R.z0 + 0.4 && a.z1 <= R.z1 - 0.4, hit = (a, b, g) => a.x0 < b.x1 + g && a.x1 > b.x0 - g && a.z0 < b.z1 + g && a.z1 > b.z0 - g;
-      function stand(nom, hx, hz, h, other) {      // the free spot nearest the nominal one: clear floor, nothing overhead, no screen or desk hidden
-        let best = null, bd = 1e9; for (let dz = -6; dz <= 6; dz += 1.5) for (let dx = -Math.ceil(W); dx <= W; dx += 1) { const d = Math.abs(dx) + Math.abs(dz) * 1.5; if (d >= bd) continue; const a = sq(nom.x + dx, nom.z + dz, hx, hz);
-          if (!inR(a) || (other && (hit(a, other, 1.2) || (a.x0 + a.x1 - a.z0 - a.z1) <= (other.x0 + other.x1 - other.z0 - other.z1))) || typeof can(a, h) !== 'number') continue; bd = d; best = a; }
-        return best; }
-      for (let t = 0; t < 12 && !ok; t++, k *= 0.93) {
-        aB = 4.0 * k; bB = 1.8 * k; aE = 2.5 * k * KE; bE = 2.2 * k * KE;
-        boxB = stand(B, ext(aB + 0.5, bB + 0.5, yawB, 1, 0), ext(aB + 0.5, bB + 0.5, yawB, 0, 1), PH + 4.5 * k, null);
-        boxE = boxB && stand(E, ext(aE + 0.5, bE + 0.5, yawE, 1, 0), ext(aE + 0.5, bE + 0.5, yawE, 0, 1), PH + 6.4 * k * KE, boxB);
-        if (boxB && boxE) { ok = true; break; }
-      }
-      if (!ok) { report.skipped.push('Bull & Bear statues: no place on the open floor where they hide no screen'); return; }
-      B.x = (boxB.x0 + boxB.x1) / 2; B.z = (boxB.z0 + boxB.z1) / 2; E.x = (boxE.x0 + boxE.x1) / 2; E.z = (boxE.z0 + boxE.z1) / 2;
-      take('BULL 牛市 statue on its plinth', boxB, PH + 4.5 * k, { pad: 0.8 }); take('BEAR 熊市 statue on its plinth', boxE, PH + 6.4 * k * KE, { pad: 0.8 });
-      const hero = (a, y0, y1) => { for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) for (let q = 0; q <= 2; q++) seeHero.push(new V3(a.x0 + (a.x1 - a.x0) * (0.2 + 0.3 * i), y0 + (y1 - y0) * q / 2, a.z0 + (a.z1 - a.z0) * (0.2 + 0.3 * j))); };
-      plaza = { x0: R.x0, x1: R.x1, z0: R.z0, z1: R.z1, k: +k.toFixed(2), bull: [+B.x.toFixed(1), +B.z.toFixed(1)], bear: [+E.x.toFixed(1), +E.z.toFixed(1)], bullH: +(PH + 3.9 * k).toFixed(1), bearH: +(PH + 6.3 * k * KE).toFixed(1) };
-      // the bottom bar and legend lie over the canvas: a point in front of the plaza keeps the plaques clear of them
-      viewPts.g = [new V3(R.x1, 0, R.z0), new V3(R.x1 + 4, 0, R.z1 + 4), new V3(E.x, PH + 6.6 * k * KE, E.z), new V3(B.x, PH + 4.6 * k, B.z)];
-      viewPts.plaza = [new V3(R.x0, 0, R.z0), new V3(R.x1, 0, R.z0), new V3(R.x0, 0, R.z1), new V3(R.x1 + 7, 0, R.z1 + 7), new V3(E.x, PH + 7.3 * k * KE, E.z), new V3(B.x, PH + 5.4 * k, B.z)];
-      const WARM = 0xffe3ad;
-      [{ p: B, yaw: yawB, a: aB, b: bB, k: k, hex: UP, col: GOLD, top: 3.9, make: bull, off: -0.3, tile: 'bull', glyph: 'gBull', chev: 'chevUp' }, { p: E, yaw: yawE, a: aE, b: bE, k: k * KE, hex: DOWN, col: BRONZE, top: 6.3, make: bear, off: -0.45, tile: 'bear', glyph: 'gBear', chev: 'chevDown' }].forEach((s) => {
-        const x = s.p.x, z = s.p.z, ks = s.k; plinth(x, z, s.yaw, s.a, s.b, s.hex); s.make(X(X(null, x, PH, z, ks, ks, ks, s.yaw), s.off, 0, 0), s.col);
-        const alongCam = ext(s.a, s.b, s.yaw, camX, camZ), across = ext(s.a, s.b, s.yaw, camZ, -camX), topY = PH + s.top * ks;
-        // the light: a pool on the floor, a shaft from a halo above. Kept below any screen's line of sight.
-        floorDecal('pool', WARM, null, x, z, (s.a + 3.4) * 2.1, (s.b + 3.4) * 2.1, s.yaw, 0.5);
-        const rH = 1.25 * ks, rB = Math.max(s.a, s.b) * 0.82; let haloY = 0;
-        [1.7, 1.1, 0.6, 0.25].some((q) => { const hy = topY + q * ks; if (hides(sq(x, z, rH + 0.2), topY, hy + 0.3, false)) return false; haloY = hy; return true; });
-        if (haloY) { torus(glowC(WARM, 2.2), null, x, haloY, z, rH, 0.06 * ks, 0, Math.PI / 2); torus(glowC(s.hex, 1.8), null, x, haloY + 0.22 * ks, z, rH * 0.72, 0.035 * ks, 0, Math.PI / 2);
-          add('holo', WARM, new THREE.CylinderGeometry(rH, rB, haloY - PH, phone ? 20 : 36, 1, true), X(null, x, (haloY + PH) / 2, z), 0.05); add('holo', WARM, new THREE.CylinderGeometry(rH * 0.55, rB * 0.6, haloY - PH, phone ? 16 : 28, 1, true), X(null, x, (haloY + PH) / 2, z), 0.05); }
-        else report.skipped.push(s.tile + ' light shaft: would cross a screen');
-        // the holo panel behind (away from the camera): the statue reads as a dark-edged silhouette against its own colour
-        const bd = alongCam + 1.5 * ks, bx = x - camX * bd, bz = z - camZ * bd, pw = Math.max(4.2 * ks, across * 1.7), hw = pw * 0.36 + 0.3, back = sq(bx, bz, hw); let ph = 0;
-        [topY + 0.9 * ks - 0.5, topY * 0.72, topY * 0.5].some((h) => { if (typeof can(back, h + 0.6, { mask: OBST | WALK | EDGE }) === 'number') { ph = h; return true; } return false; });
-        if (ph) { const Gp = X(null, bx, 0, bz, 1, 1, 1, AZ);
-          sheet(glowC(s.hex, 1.0), Gp, 0, 0.5 + ph / 2, 0, pw, ph, 0, 0.5); const c = glowC(s.hex, 2.0); box('glow', c, Gp, 0, 0.5 + ph, 0, pw + 0.1, 0.06, 0.05); box('glow', c, Gp, 0, 0.5, 0, pw + 0.1, 0.06, 0.05);
-          [-1, 1].forEach((q) => { box('dark', 0x1b1e26, Gp, q * (pw / 2 + 0.12), (ph + 0.9) / 2, 0, 0.2, ph + 0.9, 0.2); box('glow', c, Gp, q * (pw / 2 + 0.12), (ph + 0.9) / 2 + 0.2, 0.105, 0.05, ph, 0.02); });
-          decal(s.glyph, s.hex, Gp, -pw / 2 + 1.25 * ks, 0.5 + ph - 1.25 * ks, 0.03, 1.9 * ks, 1.9 * ks, 0, 0, 1.6); decal(s.chev, s.hex, Gp, pw / 2 - 1.1 * ks, 0.5 + ph - 1.2 * ks, 0.03, 1.5 * ks, 1.5 * ks, 0, 0, 1.3);
-          mark(back, USED | FOOT); report.placed.push(s.tile + ' holo panel'); report.items.push({ name: s.tile + ' holo panel', box: [back.x0, 0, back.z0, back.x1, ph + 0.6, back.z1].map((v) => +v.toFixed(2)) }); }
-        else report.skipped.push(s.tile + ' holo panel: no free floor behind the statue, or it would hide a screen');
-        // the lit plaque, on a slanted stand toward the camera: shape (▲ or ▼), word, colour
-        const pd = alongCam + 1.25 + 0.5 * k, px = x + camX * pd, pz = z + camZ * pd, w = 3.3 * k, hh = w * 176 / 1024, st = sq(px, pz, w * 0.36 + 0.2);
-        if (take(s.tile + ' plaque', st, 1.3, { mask: OBST | WALK | EDGE })) { const Gs = X(null, px, 0, pz, 1, 1, 1, AZ), tilt = -0.62, Gt = X(Gs, 0, 0.78, 0, 1, 1, 1, 0, tilt);
-          box('dark', 0x14161d, Gt, 0, 0, 0, w + 0.3, hh + 0.3, 0.12); decal(s.tile, 0xffffff, Gt, 0, 0, 0.07, w, hh, 0, 0, 1.25); box('glow', glowC(s.hex, 2), Gt, 0, -hh / 2 - 0.13, 0.07, w + 0.3, 0.04, 0.03);
-          [-1, 1].forEach((q) => box('dark', DARK, Gs, q * (w / 2 - 0.4), 0.36, -0.14, 0.14, 0.72, 0.14)); shade(Gs, 0, 0, w + 1.2, 2.2, 0.42); }
-      });
-      // the floor between them: a medallion split green toward the bull and red toward the bear, an arena line, the plaza's name
-      const C = { x: (B.x + E.x) / 2, z: (B.z + E.z) / 2 }, rM = Math.max(1.5, Math.min(3.2, (dist - aB - aE) * 0.42)), aTo = Math.atan2(-(B.z - C.z), B.x - C.x);
-      ring(glowC(ICE, 1.5), null, C.x, C.z, rM - 0.07, rM); ring(glowC(UP, 1.7), null, C.x, C.z, rM + 0.28, rM + 0.42, aTo - 1.25, 2.5); ring(glowC(DOWN, 1.7), null, C.x, C.z, rM + 0.28, rM + 0.42, aTo + Math.PI - 1.25, 2.5);
-      floorDecal('reticle', ICE, null, C.x, C.z, rM * 1.7, rM * 1.7, 0, 0.9); for (let i = 0; i < (phone ? 12 : 24); i++) { const a = i * Math.PI * 2 / (phone ? 12 : 24); inlay(glowC(ICE, i % 2 ? 0.7 : 1.3), null, C.x + Math.cos(a) * (rM + 0.85), C.z + Math.sin(a) * (rM + 0.85), i % 2 ? 0.22 : 0.4, 0.05, -a); }
-      mark(sq(C.x, C.z, rM + 1.1), USED | FOOT);
+      // The row runs across the camera's line of sight, so the default view sees both in profile: the bear on the left facing right, the
+      // bull on the right facing left, nose to nose. Row frame: x along the row (screen right), z toward the camera.
+      const W = R.x1 - R.x0, D = R.z1 - R.z0, dX = camZ, dZ = -camX, yawRow = Math.atan2(-dZ, dX), toW = (cx, cz, lx, lz) => [cx + lx * dX + lz * camX, cz + lx * dZ + lz * camZ];
+      function rot(cx, cz, x0, x1, z0, z1, fn, clip) {      // every grid cell whose centre lies in the turned rectangle; false as soon as fn says so (or, unless clip, when it leaves the slab)
+        const c = [toW(cx, cz, x0, z0), toW(cx, cz, x1, z0), toW(cx, cz, x0, z1), toW(cx, cz, x1, z1)], xs = c.map((q) => q[0]), zs = c.map((q) => q[1]), xa = Math.min.apply(null, xs), xb = Math.max.apply(null, xs), za = Math.min.apply(null, zs), zb = Math.max.apply(null, zs);
+        if (!clip && (xa < slab.x0 || xb > slab.x1 || za < slab.z0 || zb > slab.z1)) return false; const I = span(xa, xb, slab.x0, nx), J = span(za, zb, slab.z0, nz);
+        for (let j = J[0]; j <= J[1]; j++) for (let i = I[0]; i <= I[1]; i++) { const wx = cxOf(i) - cx, wz = czOf(j) - cz, lx = wx * dX + wz * dZ, lz = wx * camX + wz * camZ; if (lx < x0 || lx > x1 || lz < z0 || lz > z1) continue; if (fn(j * nx + i) === false) return false; }
+        return true; }
+      const isFree = (q) => fid[q] === 0 && !(blk[q] & ALL), PHT = 1.05, GAP = 0.5, BEAR = 6.4, BULL = 6.96;
+      const dims = (k) => { const Lp = (BEAR + BULL) * k + GAP + 2.2, Wp = 3.0 * k + 1.6; return { Lp: Lp, Wp: Wp, Ls: Lp + 0.4, oS: Wp / 2 + 1.3, uB: -(GAP / 2 + BEAR * k / 2), uU: GAP / 2 + BULL * k / 2 }; };
+      const boxAt = (P, lx, lz, hl, hw) => { const c = toW(P.x, P.z, lx, lz); return sq(c[0], c[1], Math.abs(hl * dX) + Math.abs(hw * camX), Math.abs(hl * dZ) + Math.abs(hw * camZ)); };
+      const okBox = (a, h) => clear3D(a, 0.1, h) && !hides(a, 0.05, h, true);
+      const segs = (P, d, Hs) => { const n = Math.ceil(d.Ls / 3), out = []; for (let i = 0; i < n; i++) out.push(boxAt(P, -d.Ls / 2 + (i + 0.5) * d.Ls / n, -d.oS, d.Ls / n / 2 + 0.2, 0.35)); return out; };
+      let best = null;      // first with the screen behind; only if that fits nowhere, without it
+      for (let pass = 0; pass < 2 && !best; pass++) for (let k = Math.max(0.7, Math.min(1.7, (Math.min(W, D) * 1.41 - 6) / 16.4)), t = 0; t < 12 && !best; t++, k *= 0.93) {
+        const d = dims(k), cands = [], mx = (R.x0 + R.x1) / 2, mz = (R.z0 + R.z1) / 2;
+        for (let x = R.x0 + 4; x <= R.x1 - 4; x += 1) for (let z = R.z0 + 4; z <= R.z1 - 4; z += 1) cands.push([Math.abs(x - mx) + Math.abs(z - mz), x, z]);
+        cands.sort((a, b) => a[0] - b[0]);
+        for (let i = 0; i < cands.length && !best; i++) { const P = { x: cands[i][1], z: cands[i][2] };
+          if (!rot(P.x, P.z, -d.Ls / 2 - 0.4, d.Ls / 2 + 0.4, pass ? -d.Wp / 2 - 0.6 : -d.oS - 0.6, d.Wp / 2 + 0.7, isFree)) continue;
+          const bB = boxAt(P, d.uB, 0, BEAR * k / 2, 1.35 * k), bU = boxAt(P, d.uU, 0, BULL * k / 2, 1.35 * k); if (!okBox(bB, PHT + 3.95 * k) || !okBox(bU, PHT + 4.55 * k)) continue;
+          let Hs = 0; if (!pass) { [5.4, 4.7, 4.0, 3.4].some((q) => { if (segs(P, d, q * k).every((a) => okBox(a, 0.55 + q * k + 1.2))) { Hs = q * k; return true; } return false; }); if (!Hs) continue; }
+          best = { P: P, k: k, d: d, Hs: Hs, bB: bB, bU: bU }; } }
+      if (!best) { report.skipped.push('Bull & Bear statues: no place on the open floor where they hide no screen'); return; }
+      const P = best.P, k = best.k, d = best.d, Hs = best.Hs, Gp = X(null, P.x, 0, P.z, 1, 1, 1, yawRow), GOLDL = 0xffc85a;
+      rot(P.x, P.z, -d.Ls / 2 - 0.4, d.Ls / 2 + 0.4, Hs ? -d.oS - 0.6 : -d.Wp / 2 - 0.6, d.Wp / 2 + 0.7, (q) => { blk[q] |= USED | FOOT; });
+      const item = (name, a, h) => report.items.push({ name: name, box: [a.x0, 0, a.z0, a.x1, h, a.z1].map((v) => +v.toFixed(2)) });
+      report.placed.push('BEAR 熊市 statue', 'BULL 牛市 statue', 'statue podium');
+      const tiles = (name, x0, x1, z0, z1, h) => { const nxT = Math.max(1, Math.ceil((x1 - x0) / 1.5)), nzT = Math.max(1, Math.ceil((z1 - z0) / 1.5)), sx = (x1 - x0) / nxT, sz = (z1 - z0) / nzT; for (let i = 0; i < nxT; i++) for (let j = 0; j < nzT; j++) item(name, boxAt(P, x0 + (i + 0.5) * sx, z0 + (j + 0.5) * sz, sx / 2, sz / 2), h); };
+      tiles('statue podium', -d.Lp / 2 - 0.5, d.Lp / 2 + 0.5, -d.Wp / 2 - 0.5, d.Wp / 2 + 0.5, PHT); tiles('BEAR 熊市 statue', d.uB - BEAR * k / 2, d.uB + BEAR * k / 2, -1.3 * k, 1.3 * k, PHT + 3.95 * k); tiles('BULL 牛市 statue', d.uU - BULL * k / 2, d.uU + BULL * k / 2, -1.3 * k, 1.3 * k, PHT + 4.55 * k);
+      // the podium: one long polished block for both, lit along its edges
+      box('dark', 0x14161d, Gp, 0, 0.15, 0, d.Lp + 1.0, 0.3, d.Wp + 1.0); box('metal', 0x1b1e28, Gp, 0, 0.675, 0, d.Lp, 0.75, d.Wp);
+      const eg = glowC(GOLDL, 1.7), tg = glowC(ICE, 1.5);
+      [[0, d.Wp / 2 + 0.5, d.Lp + 1.0, 0.05], [0, -d.Wp / 2 - 0.5, d.Lp + 1.0, 0.05], [d.Lp / 2 + 0.5, 0, 0.05, d.Wp + 1.0], [-d.Lp / 2 - 0.5, 0, 0.05, d.Wp + 1.0]].forEach((q) => box('glow', eg, Gp, q[0], 0.31, q[1], q[2], 0.03, q[3]));
+      [[0, d.Wp / 2, d.Lp, 0.04], [0, -d.Wp / 2, d.Lp, 0.04], [d.Lp / 2, 0, 0.04, d.Wp], [-d.Lp / 2, 0, 0.04, d.Wp]].forEach((q) => box('glow', tg, Gp, q[0], PHT + 0.005, q[1], q[2], 0.03, q[3]));
+      shade(Gp, 0, 0, d.Lp + 3.4, d.Wp + 3.4, 0.5);
+      bear(X(Gp, -(GAP / 2 + 3.75 * k), PHT, 0, k, k, k, 0), BEARGOLD); bull(X(Gp, GAP / 2 + 3.66 * k, PHT, 0, k, k, k, Math.PI), GOLD);
+      // warm light on the polished top under each, and a lit plaque leaning on the podium's front: shape (▲ or ▼), word, colour
+      [[d.uB, 'bear', DOWN], [d.uU, 'bull', UP]].forEach((q) => { floorDecal('pool', GOLDL, Gp, q[0], 0, 6.4 * k, d.Wp * 1.05, 0, 0.3, PHT + 0.02);
+        const pw = Math.min(d.Lp / 2 - 1.6, 4.6), ph = pw * 176 / 1024, Gt = X(Gp, q[0], 0.3 + ph * 0.42, d.Wp / 2 + 0.22, 1, 1, 1, 0, -0.5);
+        box('frame', 0x0b0d13, Gt, 0, 0, 0, pw + 0.24, ph + 0.2, 0.06); decal(q[1], 0xffffff, Gt, 0, 0, 0.04, pw, ph, 0, 0, 1.3); box('glow', glowC(q[2], 2), Gt, 0, -ph / 2 - 0.08, 0.04, pw + 0.24, 0.035, 0.02); });
+      // the market screen behind them, facing the camera; an LED strip of market names along its top
+      if (Hs) { const Gs = X(Gp, 0, 0, -d.oS), cy = 0.55 + Hs / 2, bz = glowC(ICE, 1.7);
+        box('frame', 0x0a0c12, Gs, 0, cy + 0.3, 0, d.Ls + 0.5, Hs + 1.3, 0.3); decal('screen', 0xffffff, Gs, 0, cy, 0.17, d.Ls, Hs, 0, 0, 1.0);
+        [0.55 + Hs + 0.02, 0.53].forEach((y) => box('glow', bz, Gs, 0, y, 0.17, d.Ls + 0.1, 0.05, 0.03)); [-1, 1].forEach((q) => box('glow', bz, Gs, q * (d.Ls / 2 + 0.03), cy, 0.17, 0.05, Hs, 0.03));
+        const tn = Math.max(2, Math.round(d.Ls / 9)), tw = d.Ls / tn; for (let i = 0; i < tn; i++) decal('ticker', 0xbfe3ff, Gs, -d.Ls / 2 + (i + 0.5) * tw, 0.55 + Hs + 0.5, 0.17, tw - 0.3, (tw - 0.3) / 16, 0, 0, 1.2);
+        [-1, 0, 1].forEach((q) => box('dark', 0x14161d, Gs, q * (d.Ls / 2 - 1.2), 0.1, 0, 0.8, 0.2, 0.7)); shade(Gs, 0, 0, d.Ls + 2.5, 2.4, 0.45);
+        report.placed.push('market screen behind the statues'); tiles('market screen', -d.Ls / 2 - 0.25, d.Ls / 2 + 0.25, -d.oS - 0.35, -d.oS + 0.35, 0.55 + Hs + 1.2); }
+      else report.skipped.push('market screen behind the statues: it would hide a screen or a desk here');
+      const Bc = toW(P.x, P.z, d.uB, 0), Uc = toW(P.x, P.z, d.uU, 0), top = Math.max(PHT + 4.6 * k, Hs ? Hs + 1.9 : 0);
+      plaza = { x0: R.x0, x1: R.x1, z0: R.z0, z1: R.z1, k: +k.toFixed(2), centre: [+P.x.toFixed(1), +P.z.toFixed(1)], bear: Bc.map((v) => +v.toFixed(1)), bull: Uc.map((v) => +v.toFixed(1)), bearH: +(PHT + 3.75 * k).toFixed(1), bullH: +(PHT + 3.9 * k).toFixed(1), screen: Hs ? [+d.Ls.toFixed(1), +Hs.toFixed(1)] : null };
+      // the bottom bar and legend lie over the canvas: the front points keep the podium and plaques clear of them
+      const e0 = toW(P.x, P.z, -d.Ls / 2 - 1, -d.oS), e1 = toW(P.x, P.z, d.Ls / 2 + 1, -d.oS), f0 = toW(P.x, P.z, -d.Ls / 2 - 1, d.Wp / 2 + 5), f1 = toW(P.x, P.z, d.Ls / 2 + 1, d.Wp / 2 + 5);
+      viewPts.plaza = [new V3(e0[0], 0, e0[1]), new V3(e1[0], 0, e1[1]), new V3(f0[0], 0, f0[1]), new V3(f1[0], 0, f1[1]), new V3(e0[0], top, e0[1]), new V3(e1[0], top, e1[1])];
+      viewPts.g = [new V3(R.x1, 0, R.z0), new V3(R.x1 + 4, 0, R.z1 + 4), new V3(e0[0], top, e0[1]), new V3(e1[0], top, e1[1])];
+      // the floor: the plaza's name in front of the podium, an arena line with lit corners, pylons where they hide nothing
+      const lw = Math.min(d.Lp * 0.7, 15), lz = d.Wp / 2 + 1.9, flat = (q) => fid[q] === 0 && !(blk[q] & (OBST | MARK | USED | EDGE));
+      if (rot(P.x, P.z, -lw / 2, lw / 2, lz - 0.9, lz + 0.9, flat)) { floorDecal('label', SLAB, Gp, 0, lz, lw, lw / 8, 0, 1.15); rot(P.x, P.z, -lw / 2, lw / 2, lz - 0.9, lz + 0.9, (q) => { blk[q] |= USED; }); }
+      rot(P.x, P.z, -d.Lp / 2 - 0.5, d.Lp / 2 + 0.5, d.Wp / 2 + 0.7, d.Wp / 2 + 3.2, (q) => { blk[q] |= USED; }, true);
       const ln = glowC(SLAB, 1.0), i0 = 0.45; inlay(ln, null, (R.x0 + R.x1) / 2, R.z0 + i0, W - 2 * i0, 0.05); inlay(ln, null, (R.x0 + R.x1) / 2, R.z1 - i0, W - 2 * i0, 0.05); inlay(ln, null, R.x0 + i0, (R.z0 + R.z1) / 2, 0.05, D - 2 * i0); inlay(ln, null, R.x1 - i0, (R.z0 + R.z1) / 2, 0.05, D - 2 * i0);
       [[R.x0, R.z0, 1, 1], [R.x1, R.z0, -1, 1], [R.x0, R.z1, 1, -1], [R.x1, R.z1, -1, -1]].forEach((q) => { const c = glowC(ICE, 1.9); inlay(c, null, q[0] + q[2] * (i0 + 1.1), q[1] + q[3] * i0, 2.2, 0.1); inlay(c, null, q[0] + q[2] * i0, q[1] + q[3] * (i0 + 1.1), 0.1, 2.2); });
-      const lw = Math.min(W * 0.46, 15); floorDecal('label', SLAB, null, (R.x0 + R.x1) / 2, R.z1 - 1.5, lw, lw / 8, 0, 1.15); mark({ x0: (R.x0 + R.x1) / 2 - lw / 2, x1: (R.x0 + R.x1) / 2 + lw / 2, z0: R.z1 - 2.4, z1: R.z1 - 0.6 }, USED);
-      // pylons at the corners, benches along the front, planters at the ends: each only where it fits and hides nothing
-      [[R.x0 + 1.5, R.z0 + 1.5, UP], [R.x1 - 2.3, R.z0 + 1.5, DOWN], [R.x0 + 1.5, R.z1 - 1.5, UP], [R.x1 - 2.3, R.z1 - 1.5, DOWN]].slice(0, phone ? 2 : 4).forEach((q, i) => { const a = { x0: q[0] - 0.5, x1: q[0] + 1.5, z0: q[1] - 0.5, z1: q[1] + 0.5 }, H = 5.2; if (take('plaza pylon', a, H + 0.1, { quiet: false })) pylon(X(null, q[0], 0, q[1]), H, q[2]); });
-      [0.2, 0.8].forEach((t, i) => { const x = R.x0 + W * t, z = R.z1 - 1.5; if (take('plaza bench', { x0: x - 1.5, x1: x + 1.5, z0: z - 0.5, z1: z + 0.5 }, 0.95, { quiet: true })) bench(X(null, x, 0, z, 1, 1, 1, Math.PI), 2.8, i ? DOWN : UP, true); });
-      [[R.x0 + W * 0.5, R.z0 + 1.2, 5.4, 1.1], [R.x0 + W * 0.08, R.z0 + D * 0.5, 1.1, 4.2], [R.x0 + W * 0.94, R.z0 + D * 0.62, 1.1, 4.2]].slice(0, phone ? 1 : 3).forEach((q) => { const a = sq(q[0], q[1], q[2] / 2, q[3] / 2); if (take('plaza planter', a, 1.1, { quiet: true })) planter(X(null, q[0], 0, q[1]), q[2], q[3], ICE, false); });
-      hero(boxB, PH + 0.6, PH + 3.9 * k); hero(boxE, PH + 0.6, PH + 6.0 * k * KE);      // from here on, nothing may stand between the statues and a default camera
+      const hero = (a, y0, y1) => { for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) for (let q = 0; q <= 2; q++) seeHero.push(new V3(a.x0 + (a.x1 - a.x0) * (0.2 + 0.3 * i), y0 + (y1 - y0) * q / 2, a.z0 + (a.z1 - a.z0) * (0.2 + 0.3 * j))); };
+      hero(best.bB, PHT + 0.6, PHT + 3.7 * k); hero(best.bU, PHT + 0.6, PHT + 3.9 * k);      // from here on, nothing may stand between the statues and a default camera
+      for (let i = -4; i <= 4; i++) { const a = toW(P.x, P.z, i * d.Lp / 9, d.Wp / 2 + 0.3), b = toW(P.x, P.z, i * lw / 9, lz); seeHero.push(new V3(a[0], 0.4, a[1]), new V3(a[0], 0.95, a[1]), new V3(b[0], 0.05, b[1])); }      // nor before the plaques and the plaza's name
+      [[R.x0 + 1.5, R.z0 + 1.5, UP], [R.x1 - 2.3, R.z0 + 1.5, DOWN], [R.x0 + 1.5, R.z1 - 1.5, UP], [R.x1 - 2.3, R.z1 - 1.5, DOWN]].slice(0, phone ? 2 : 4).forEach((q) => { if (take('plaza pylon', { x0: q[0] - 0.5, x1: q[0] + 1.5, z0: q[1] - 0.5, z1: q[1] + 0.5 }, 5.3, { quiet: true })) pylon(X(null, q[0], 0, q[1]), 5.2, q[2]); });
     })();
 
-    tick('plaza');
-    /* ================================================================ 6) a lounge in front of every screen, sized to the free floor there */
-    const hexOfFloor = {};
+        tick('plaza');
+    /* ================================================================ 6) in front of every screen: rows of trading desks at the market screens, a lounge at the others */
+    const hexOfFloor = {}; let desks = 0;
     boards.forEach((b) => {
       if (b.n.z < 0.9) { report.skipped.push('lounge at a turned screen: only screens that face the front get one'); return; }
       const f = fidAt(b.x, b.z + 0.8); if (f <= 0 || roomFloor.has(f)) return; if (hexOfFloor[f] == null) hexOfFloor[f] = b.hex;
       const R = largest(f, ALL, { x0: b.x - b.w / 2 - 2.5, x1: b.x + b.w / 2 + 2.5, z0: b.z + 1.2, z1: b.z + 15 }, 4.4, 2.6); if (!R) { report.skipped.push('lounge at screen ' + b.kind + ': under 4.4 × 2.6 m free'); return; }
+      { const W = R.x1 - R.x0, D = R.z1 - R.z0, y = FL[f].y;
+        if ((b.kind === 'trend' || b.kind === 'block') && D >= 2.8) { const n = Math.max(2, Math.min(phone ? 3 : 5, Math.floor((W - 0.7) / 2))), w = n * 2 + 0.5, x = Math.max(R.x0 + w / 2 + 0.1, Math.min(R.x1 - w / 2 - 0.1, b.x));
+          for (let rows = !phone && D >= 6.2 ? 2 : 1; rows >= 1; rows--) { const dd = rows * 3.2 - 0.6, z0 = Math.max(R.z0 + 0.1, Math.min(R.z1 - dd - 0.1, b.z + 4.0));
+            if (take('trading desks at screen ' + b.kind, { x0: x - w / 2, x1: x + w / 2, z0: z0, z1: z0 + dd }, 1.9, { quiet: true })) { for (let r = 0; r < rows; r++) deskRow(X(null, x, y, z0 + 1.05 + r * 3.2), n, b.hex, desks + r * 3); desks += n * rows; return; } } } }
       const W = R.x1 - R.x0, D = R.z1 - R.z0, y = FL[f].y, big = W >= 5.6 && D >= 5.2, w = big ? 5.4 : Math.min(5.2, W - 0.2), d = big ? 4.8 : Math.min(2.8, D - 0.2);
       const x = Math.max(R.x0 + w / 2 + 0.1, Math.min(R.x1 - w / 2 - 0.1, b.x)), z = Math.max(R.z0 + d / 2 + 0.1, Math.min(R.z1 - d / 2 - 0.1, b.z + (big ? 6.2 : 5.2))), a = sq(x, z, w / 2, d / 2);
       if (!take('lounge at screen ' + b.kind, a, 1.0)) return; const G = X(null, x, y, z), col = mix(b.hex, 0x23252e, 0.72);
@@ -415,8 +470,9 @@
       box('dark', DARK, G, 0, 0.07, 0, 2.7, 0.14, 0.5); [-1, 1].forEach((q) => box('steel', 0x22252d, G, q * 1.3, 1.2, 0, 0.07, 2.12, 0.07));
       add('glass', hex, UB, X(G, 0, 1.22, 0, 2.5, 1.9, 0.03), 0.12); sheet(glowC(hex, 1.0), G, 0, 1.22, 0.03, 2.5, 1.9, 0, 0.1, true);
       const c = glowC(hex, 1.9); box('glow', c, G, 0, 2.2, 0, 2.66, 0.04, 0.06); box('glow', c, G, 0, 0.25, 0, 2.66, 0.04, 0.06); decal(glyph, hex, G, 0, 1.22, 0.05, 1.7, 1.7, 0, 0, 1.9); shade(G, 0, 0, 3.4, 1.4, 0.4); }
-    let globes = 0, fills = 0; const GLYPHS = ['hex', 'reticle', 'frame'];
+    let globes = 0, fills = 0, meetings = 0; const GLYPHS = ['hex', 'reticle', 'frame'];
     const PIECE = {
+      meeting: (p) => { if (meetings >= (phone ? 1 : 3)) return false; return [[6.2, 4.4], [4.6, 3.6]].some((q) => { const w = q[0], d = q[1]; if (p.W < w + 0.8 || p.D < d + 0.8 || !take('glass meeting room', sq(p.x, p.z, w / 2 + 0.1, d / 2 + 0.1), 2.75, { quiet: true })) return false; meetingRoom(p.G, w, d, p.hex); meetings++; return true; }); },
       globe: (p) => { if (globes >= (phone ? 1 : 3)) return false; const r = Math.min(1.5, p.short / 2 - 1.1); if (r < 0.8 || !take('holo globe', sq(p.x, p.z, r + 0.2), 0.85 + 2 * r, { quiet: true })) return false; globe(p.G, r, p.hex); ring(glowC(p.hex, 0.8), p.G, 0, 0, r + 0.75, r + 0.8); globes++; return true; },
       garden: (p) => { const pw = Math.min(3.2, p.W - 1.6), pd = Math.min(3.2, p.D - 1.6); if (pw < 1.2 || pd < 1.2) return false; const a = sq(p.x, p.z, pw / 2, pd / 2), tall = typeof can(a, 3.6) === 'number'; if (!take('tech garden', a, tall ? 3.6 : 1.1, { quiet: true })) return false; planter(p.G, pw, pd, p.hex, tall);
         if (!phone) { const bz = p.z + pd / 2 + 0.75; if (take('garden bench', { x0: p.x - 1.2, x1: p.x + 1.2, z0: bz - 0.45, z1: bz + 0.45 }, 0.6, { quiet: true })) bench(X(null, p.x, p.y, bz), 2.2, p.hex, false); } return true; },
@@ -428,7 +484,7 @@
         if (n) inlay(glowC(p.hex, 0.8), p.G, 0, 0, p.alongX ? L - 0.6 : 0.05, p.alongX ? 0.05 : L - 0.6); return n > 0; },
       pad: (p) => { const r = Math.min(p.short / 2 - 0.25, 1.7); if (r < 0.5) return false; ring(glowC(p.hex, 0.9), p.G, 0, 0, r - 0.05, r); floorDecal(GLYPHS[fills % 2], p.hex, p.G, 0, 0, r * 1.5, r * 1.5, 0, 0.6); report.placed.push('floor graphic'); return true; },
     };
-    const MENU = { slab: [['garden', 'pylon'], ['pylon', 'planter'], ['planter', 'bollards'], ['bollards']], work: [['globe', 'kiosk', 'garden'], ['kiosk', 'pylon', 'planter'], ['bollards', 'kiosk', 'planter'], ['bollards']], room: [['pad'], ['pad'], ['pad'], []] };
+    const MENU = { slab: [['meeting', 'pylon', 'garden'], ['pylon', 'planter'], ['bollards', 'planter'], ['bollards']], work: [['meeting', 'globe', 'kiosk', 'pylon'], ['kiosk', 'pylon', 'bollards'], ['kiosk', 'bollards'], ['bollards']], room: [['pad'], ['pad'], ['pad'], []] };
     function fill(f) {
       const kind = f === 0 ? 'slab' : roomFloor.has(f) ? 'room' : 'work', y = FL[f].y, MAXL = 9; let n = 0;
       for (let guard = 0; guard < 60; guard++) {
@@ -436,7 +492,7 @@
         if (W > MAXL) { R.x1 = R.x0 + MAXL; W = MAXL; } if (D > MAXL) { R.z1 = R.z0 + MAXL; D = MAXL; }
         const short = Math.min(W, D), x = (R.x0 + R.x1) / 2, z = (R.z0 + R.z1) / 2, p = { x: x, z: z, y: y, W: W, D: D, short: short, alongX: W >= D, hex: nearHex(f, x), G: X(null, x, y, z) };
         const menu = MENU[kind][short >= 4.4 ? 0 : short >= 3 ? 1 : short >= 1.9 && Math.max(W, D) >= 3 ? 2 : 3]; let done = false;
-        for (let i = 0; i < menu.length && !done; i++) done = PIECE[menu[(i + n) % menu.length]](p);
+        if (menu[0] === 'meeting') done = PIECE.meeting(p); for (let i = 0; i < menu.length && !done; i++) { const m = menu[(i + n) % menu.length]; if (m !== 'meeting') done = PIECE[m](p); }
         if (!done && kind !== 'room' && short >= 1.9) done = PIECE.pad(p);
         mark(R, USED); if (done) { n++; fills++; } if (phone && n >= (kind === 'slab' ? 14 : 5)) break;
       }
@@ -453,20 +509,32 @@
       if (b.flat) geo.computeVertexNormals();
       const h = hostOf[b.fin], mat = h ? h.m.clone() : FIN[b.fin].make(); mat.color.copy(b.col); if (mat.transparent) mat.opacity = b.op; made.push(mat); if (!h) own++;
       const m = new THREE.Mesh(geo, mat); m.castShadow = h ? h.cast : !!FIN[b.fin].cast; m.receiveShadow = h ? h.recv : true; if (h) { m.renderOrder = h.ro; m.layers.mask = h.layers; } root.add(m); tris += geo.attributes.position.count / 3; });
-    let atlasTex = null;
+    let atlasTex = null, timers = [];
     if (atlasList.length) { atlasTex = paintAtlas(); const geo = A.mergeGeometries(atlasList, false);
       const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: atlasTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, forceSinglePass: true })); m.name = 'invest-decor-atlas'; m.renderOrder = 2; root.add(m); tris += geo.attributes.position.count / 3; }
     scene.add(root);
     const bareAfter = FL.map((F, f) => bareOf(f, BAREMASK)), worst = bareAfter.indexOf(Math.max.apply(null, bareAfter)); tick('merge'); lap.total = Math.round(performance.now() - T0);
     report.summary = { placed: report.placed.length, skipped: report.skipped.length, fills: fills, meshesBeforeBake: root.children.length, ownMaterials: own + (atlasTex ? 1 : 0), triangles: Math.round(tris), plaza: plaza, floors: FL.length, boards: boards.length, seats: seats.length,
+      desks: desks, meetingRooms: meetings, screenArt: 'light only (no series yet)',
       largestBareRectM2: { before: Math.max.apply(null, bareBefore), after: Math.max.apply(null, bareAfter), perFloorBefore: bareBefore, perFloorAfter: bareAfter, worstAfter: bareRect(worst, BAREMASK) }, ms: lap };
     const out = { root: root, report: report, plaza: plaza, viewPts: viewPts,
       // adds a 'plaza' close-up (?view=plaza) and, on a laptop, widens the G view to take in the plaza. A phone's G view stays as it was
       // (the wider frame draws more: pass frameG: true to widen it there too). Done for you when opts.views is passed.
       extendViews: function (views) { if (!views || !plaza) return; if ((opts.frameG != null ? opts.frameG : !phone) && views.g && views.g.pts && !views.g.__decor) { views.g.pts.push.apply(views.g.pts, viewPts.g); views.g.__decor = true; } if (!views.plaza) views.plaza = { pts: viewPts.plaza, label: ['Bull & Bear plaza', '牛熊广场'], parent: 'g' }; },
-      dispose: function () { scene.remove(root); root.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); made.forEach(function (m) { m.dispose(); }); if (atlasTex) atlasTex.dispose(); } };
+      dispose: function () { scene.remove(root); root.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); made.forEach(function (m) { m.dispose(); }); if (atlasTex) atlasTex.dispose(); timers.forEach(clearTimeout); timers = []; } };
+    // The market screen draws REAL stored bars only: [{ o, h, l, c }, …], oldest first, at least 20. Anything marked sample is refused,
+    // so practice mode keeps the light-only art. Returns true when the screen was redrawn.
+    out.setSeries = function (bars, o) {
+      if (!atlasTex || !atlasG || (o && o.sample) || !bars || bars.length < 20 || !bars.every(function (k) { return k && isFinite(k.o) && isFinite(k.h) && isFinite(k.l) && isFinite(k.c) && k.c > 0; })) return false;
+      paintScreen(atlasG, bars); atlasTex.needsUpdate = true; report.summary.screenArt = 'real stored series, last ' + Math.min(72, bars.length) + ' bars'; return true; };
+    // until the app calls setSeries itself: ask the page's own series cache a few times after the start (real bars only; never sample)
+    const trendT = boards.map(function (b) { return b.t; }).filter(Boolean);
+    const poll = function () { try { const f = window.__io && window.__io.seriesOf; if (typeof f !== 'function') return; let best = null;
+      trendT.forEach(function (t) { const r = f(t); if (r && r.sample === false && r.bars && r.bars.length >= 20 && (!best || r.bars.length > best.length)) best = r.bars; });
+      if (best && out.setSeries(best)) { timers.forEach(clearTimeout); timers = []; } } catch (e) { /* stays light-only */ } };
+    if (plaza && plaza.screen && trendT.length && opts.selfServe !== false) [2500, 7000, 20000, 45000].forEach(function (ms) { timers.push(setTimeout(poll, ms)); });
     if (opts.views) out.extendViews(opts.views);
     return out;
   }
-  window.IO_DECOR = { addInvestDecor: addInvestDecor, version: VERSION };
+  window.IO_DECOR = { addInvestDecor: function (scene, THREE, opts) { var o = addInvestDecor(scene, THREE, opts); window.IO_DECOR.last = o; return o; }, version: VERSION, last: null };
 })();

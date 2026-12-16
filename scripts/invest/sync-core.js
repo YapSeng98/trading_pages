@@ -9,6 +9,7 @@
 // newer one) -> update each source's status and the "_job" heartbeat -> take the daily snapshots that are due, with
 // the page's own figure module (assets/invest-figures.js).
 const F = require('../../assets/invest-figures.js');
+const SGX = require('../../assets/invest-sgx.js');   // SGX names -> codes (DBS -> D05): SG holdings typed by name
 
 const SGT = 'Asia/Singapore';
 const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
@@ -401,6 +402,11 @@ const DIR_SQL = {
     from jsonb_to_recordset($3::jsonb) as x(symbol text, state text, code text, candidates jsonb, reason text)
     on conflict (user_id, market, symbol) do update set state = excluded.state, code = excluded.code, candidates = excluded.candidates,
       reason = excluded.reason, checked_at = excluded.checked_at`,
+  stateSG: `insert into public.inv_symbol_status (user_id, market, symbol, state, code, candidates, reason, checked_at)
+    select $1, 'SG', x.symbol, x.state, x.code, x.candidates, x.reason, $2::timestamptz
+    from jsonb_to_recordset($3::jsonb) as x(symbol text, state text, code text, candidates jsonb, reason text)
+    on conflict (user_id, market, symbol) do update set state = excluded.state, code = excluded.code, candidates = excluded.candidates,
+      reason = excluded.reason, checked_at = excluded.checked_at`,
 };
 // the one KLCI row in EODHD's index list (FTSE Bursa Malaysia KLCI); none or several: KLCI waits, nothing is guessed
 function klciRow(list) {
@@ -567,6 +573,25 @@ async function run(opt) {
       counts.codes = uniq.reduce((o, x) => { o[x.state] = (o[x.state] || 0) + 1; return o; }, {});
       priced = toPrice.filter((h) => !(h.market === 'MY' && !h.quote_code && !code.has(h.symbol))).map((h) => (h.market === 'MY' && !h.quote_code ? { ...h, quote_code: code.get(h.symbol) } : h));
     }
+  }
+
+  // SG names without an SGX code (the owner's bug, 16 Dec: "DBS" went out as DBS.XSES and got nothing): the built-in list
+  // (assets/invest-sgx.js) gives the code, kept "auto" to confirm; an unknown name is never sent (it would spend one of
+  // Marketstack's 100 calls a month): its state (008 inv_symbol_status) says to type the SGX code (e.g. D05 for DBS)
+  {
+    const sgStates = [], sgNeed = [];
+    priced = priced.filter((h) => {
+      if (h.market !== 'SG' || h.quote_code) return true;
+      const r = SGX.sgCode(h.symbol, null);
+      if (r.state !== 'ok') sgStates.push({ symbol: h.symbol, state: r.state === 'auto' ? 'auto' : 'unknown', code: r.code, candidates: null, reason: r.reason });
+      if (!r.code) sgNeed.push(h.symbol);
+      return !!r.code;
+    }).map((h) => (h.market === 'SG' && !h.quote_code ? { ...h, quote_code: SGX.sgCode(h.symbol, null).code } : h));
+    if (sgStates.length && (await db.query(DIR_SQL.has)).rows[0].ok) {
+      const seen = new Set(), uniq = sgStates.filter((x) => (seen.has(x.symbol) ? false : seen.add(x.symbol)));
+      await db.query(DIR_SQL.stateSG, [owner.user_id, iso(now), JSON.stringify(uniq)]);
+    }
+    if (sgNeed.length) counts.sgNeedsCode = new Set(sgNeed).size;   // the page reads each one's state: "type its SGX code"
   }
 
   // gold: priced by gold-api.com each run; EODHD gives its one daily bar a day (Tue-Sat after the slot, status row

@@ -415,12 +415,13 @@
   function noPriceWhy(hd) {
     var cal = st.cal || {}, srcId = ((cal.markets || {})[hd.market] || {}).source, src = (cal.sources || {})[srcId] || {}, name = src.name ? String(src.name).replace(/ \(.*\)$/, '') : 'The price source';
     var s = ((st.data && st.data.sync) || []).filter(function (x) { return x.source === srcId; })[0] || null, nx = nextTry(hd.market, src, s), next = nx ? ' · next try ' + nx : '';
-    var code = hd.market === 'MY' && !hd.quote_code && ((st.data && st.data.symbols) || []).filter(function (x) { return x.market === 'MY' && x.symbol === String(hd.symbol).toUpperCase(); })[0];
+    var code = (hd.market === 'MY' || hd.market === 'SG') && !hd.quote_code && ((st.data && st.data.symbols) || []).filter(function (x) { return x.market === hd.market && x.symbol === String(hd.symbol).toUpperCase(); })[0];
+    if (code && hd.market === 'SG' && code.state === 'unknown') return 'no price: no SGX code for this name; edit it and type its SGX code in Exchange code (e.g. D05 for DBS)';
     if (code && code.state === 'needs_code') return 'no price: several Bursa numbers match this name; edit it and pick one';
     if (code && code.state === 'unknown') return 'no price: no Bursa number found for this name; edit it and type the number';
     if (code && code.state === 'over_limit') return 'no price: over the free plan\'s limit' + next;
     var errAt = s && s.last_error && s.last_error_at ? Date.parse(s.last_error_at) : 0, okAt = s && s.last_ok_at ? Date.parse(s.last_ok_at) : 0;
-    if (errAt && errAt >= okAt) return 'no price: ' + name + ' ' + errWords(s.last_error) + ' at ' + atWords(errAt) + next;
+    if (errAt && errAt >= okAt) return 'no price: ' + name + ' ' + errWords(s.last_error) + ' at ' + atWords(errAt) + next + (hd.market === 'SG' && /^no data/.test(s.last_error) ? ' · check its SGX code in Exchange code (e.g. D05 for DBS)' : '');
     if (okAt) return 'no price yet: last price run ' + atWords(okAt) + next;
     return 'no price yet: waiting for the first price run' + next;
   }
@@ -474,8 +475,8 @@
         h('label', {}, ['Market', market]),
         h('label', {}, ['Currency', currency]),
         h('label', {}, ['Symbol', h('input', { id: 'f-symbol', value: e.symbol || '', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', maxlength: '20', placeholder: e.market === 'MY' ? 'e.g. MAYBANK' : e.market === 'GOLD' ? 'e.g. XAU' : 'e.g. D05',
-          onchange: function () { if (($('f-market') || {}).value === 'MY') lookCode(this.value); } })]),
-        e.market === 'MY' ? h('div', { id: 'code-pick', class: 'code-pick', 'aria-live': 'polite' }) : null,
+          onchange: function () { var m = ($('f-market') || {}).value; if (m === 'MY' || m === 'SG') lookCode(this.value); } })]),
+        e.market === 'MY' || e.market === 'SG' ? h('div', { id: 'code-pick', class: 'code-pick', 'aria-live': 'polite' }) : null,
         unitSel,
         h('label', {}, [e.market === 'MY' || e.market === 'SG' ? 'Units held (not lots)' : e.market === 'GOLD' ? 'Amount held' : 'Quantity held', h('input', { id: 'f-shares', value: e.shares || '', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 = watch only' })]),
         h('label', {}, ['Average cost per ' + unitWord + ', fees included', h('input', { id: 'f-cost', value: e.avg_cost || '', inputmode: 'decimal', autocomplete: 'off' })]),
@@ -502,6 +503,14 @@
   function codeRest(path) { return token().then(function (t) { return call('/rest/v1/' + path, { token: t }); }); }
   function lookCode(sym, byName) {
     sym = String(sym || '').trim().toUpperCase();
+    // SG: the built-in SGX list (assets/invest-sgx.js), in the page, no call: DBS -> D05; a code (D05, C38U) needs nothing
+    if (($('f-market') || {}).value === 'SG' && window.InvestSGX) {
+      var X = window.InvestSGX, typed = (($('f-quote') || {}).value || '').trim();
+      if (!sym || typed || (X.sgCode(sym).state === 'ok' && !byName)) { st.codeLook = null; drawCodePick(); return Promise.resolve(null); }
+      var its = X.candidates(byName || sym), sl = { symbol: sym, market: 'SG', items: its.slice(0, 5), more: its.length > 5, state: its.length === 1 && !byName ? 'one' : its.length ? 'many' : 'none', picked: null };
+      if (sl.state === 'one') sl.picked = its[0];
+      st.codeLook = sl; if (sl.picked) fillCode(sl.picked.code); drawCodePick(); return Promise.resolve(sl);
+    }
     // only a valid symbol goes into a filter (a comma or a bracket could add PostgREST conditions); a name search keeps letters,
     // digits, spaces, dots and & only
     if (FAKE || !SYMBOL_RE.test(sym) || /^\d{4}[A-Z0-9]{0,2}$/.test(sym) || (($('f-quote') || {}).value || '').trim()) { if (!byName) { st.codeLook = null; drawCodePick(); } return Promise.resolve(st.codeLook); }
@@ -534,6 +543,14 @@
     box.textContent = '';
     if (!lk) return;
     var pick = function (it) { lk.picked = it; lk.state = 'picked'; st.confirmCode = ''; var c = $('code-hint'); if (c) c.remove(); fillCode(it.code); drawCodePick(); };
+    if (lk.market === 'SG') {          // the SGX list: a pick, or type the code
+      if (lk.picked) box.appendChild(h('p', { class: 'hint', id: 'code-found' }, ['SGX code ' + lk.picked.code + ' · ' + lk.picked.name + ' ', h('button', { type: 'button', class: 'link', text: 'Not this one', onclick: function () { lk.picked = null; lk.state = lk.items.length > 1 ? 'many' : 'none'; fillCode(''); drawCodePick(); } })]));
+      else {
+        box.appendChild(h('p', { class: 'hint', text: lk.state === 'many' ? 'Several SGX listings match ' + lk.symbol + ': pick one.' : 'No listing in our SGX list matches ' + lk.symbol + ': type its SGX code in "Exchange code" (e.g. D05 for DBS).' }));
+        if (lk.items.length) box.appendChild(h('div', { class: 'row-btns', id: 'code-list' }, lk.items.map(function (it) { return h('button', { type: 'button', 'data-code': it.code, text: it.code + ' · ' + it.name, onclick: function () { pick(it); } }); })));
+      }
+      return;
+    }
     if (lk.state === 'busy') box.appendChild(h('p', { class: 'hint', text: 'Looking up ' + lk.symbol + ' in the Bursa list…' }));
     else if (lk.state === 'alias') box.appendChild(h('p', { class: 'hint', text: 'Bursa number ' + lk.picked.code + ' (as you chose for ' + lk.symbol + ' before).' }));
     else if (lk.picked) box.appendChild(h('p', { class: 'hint', id: 'code-found' }, ['Bursa number ' + lk.picked.code + ' · ' + lk.picked.name + ' ',
