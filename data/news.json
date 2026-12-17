@@ -1,11 +1,53 @@
 {
- "updated": "2026-12-17 11:18 SGT",
+ "updated": "2026-12-17 15:43 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold rebounds from two-week low as markets assess Fed rate outlook",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
+   "ms": 1797489650000,
+   "time": "12/17 14:40"
+  },
+  {
+   "t": "Gold Outlook: BOJ Rate Decision and Central Bank Buying in Focus",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-outlook-boj-rate-decision-and-central-bank-buying-in-focus-200693740",
+   "ms": 1797489300000,
+   "time": "12/17 14:35"
+  },
+  {
+   "t": "Gold Falls As Stronger Dollar And Sticky Inflation Sustain Further Fed Hike Bets By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaTFyNHRUbk91akFuRHRvNm5odFF5Y3RHTS11LTVoTW9MWGlSSkdacDFmbndhQnpzejhoemxQVzBLdEZlc1hDZzVIcEV3c2dQaWFOc3U0QnNsR0xNSU9MMmxKNVlkMGcxbnVEeHVFZ0tadDQxcm1hd3RsTTVSRWtJN1o0M084dW12bHRlRFBEaWk4OHBVMHlfQ3FaeTVPam9nNXc3ZGVtUHNxT3R0akhJSHlZNXE1S0RFWlR2YjRBdUVKWUgyN3YwR3NZRDdENHI0?oc=5",
+   "ms": 1797484799000,
+   "time": "12/17 13:19"
+  },
+  {
+   "t": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
+   "ms": 1797484560000,
+   "time": "12/17 13:16"
+  },
+  {
+   "t": "Gold Price Forecast: Could Iran Challenge to US Blockade Reshape Global Markets?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-price-forecast-could-iran-challenge-to-us-blockade-reshape-global-markets-200693724",
+   "ms": 1797484320000,
+   "time": "12/17 13:12"
+  },
+  {
+   "t": "Gold recovers further from two-week low; Fed hike bets and bullish USD to cap gains",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOb2pzaThzSXlpWGt2WXBtMXNXeXpHYTF6NmJ2SjM0M2c1RWRMM0M5akV1ZlFVR3V4bF8xdm5XZWNnWjZlRXlDZ09jMWZOdjR0SEhrQlZyQnNLZUV4YXhxTlg1eVFBMmhrRW9veS1BM1Yzay1GYk9WelRsQm5FYVBDYXpRSkROci1kMnFaeEMwWk4xeWx1RWg5MXkxRkVRT1dDU0tXeHVZeDhoUkh3QWI0Q3QzNlNUdFJRTU5PZU9WTFY3NWc?oc=5",
+   "ms": 1797482214000,
+   "time": "12/17 12:36"
+  },
   {
    "t": "Gold Price Forecast: XAU/USD remains a ‘sell-on-bounce’ trade",
    "src": "FXStreet",
@@ -14,25 +56,11 @@
    "time": "12/17 11:14"
   },
   {
-   "t": "Gold, silver prices recover after 2% fall; how global cues may influence bullion rates",
-   "src": "CNBC TV18",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSUx0NUNwOEhGYTBFeVh5MzJGelQtckFQaVdVb0M5TEctZGt5aU9obFBueXJ6SHFYN21PRnRLTjZIUFlqZGlNcXk2TXhTSzU5dGVCR0toTS1NZGpVdWZqaE9zVm94YWxnY3Y5cEwtV3BPdjBkUTBGRHRlQy1zWnQtZk55bXI2VXJSREdHWFFLRXkzUklheEh1a2FGaGJ3U2VyVTlJRWZWYmx6aHozZmJXTHhrcjZMSE5oSnNYUmVkR012UXNRaG05OHdjMWHSAdIBQVVfeXFMT2hsWmNkVVRhWS1pWC01ek15RUtQcGVRRTNlQ1gxRjJPZmdBZTBpTzg2cnUtdXBmTUtOa3lwMUprMmtuUWgxR0loVDBjdTNUWVVscnVvUXUweUdsb2FFZEdOOUpkVktHMWNyLUZxRTMwa3pXT2NIV05abHl4RUtyRW5wMnBqRWEzUVdhdDU0RXZxVWZWdkVBMzdNeVZNS2RKQTFSY0dmbjhrLXJWN1lGLVFKVHNBRG1jYU1LYXU4UTMxR1dFby0wMldWSkpSbDBEcVJR?oc=5",
-   "ms": 1797473598000,
-   "time": "12/17 10:13"
-  },
-  {
    "t": "Gold edges higher, but stronger dollar and Fed hike bets limit upside",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT2RRdG9HMVZtd0FTRThybWVhNzFWaEl1QzgzYXFjbzZiUWV5MGtEaVBwRFlpQzl6WUxQQ2hJYmtLemZHeU9LYlVNSWNpbGt5X2JRc0RZd29RVVVXdDVuWGNxNlJjSXJISDRSZXRhd2FJeWl1TDd3bUlYYUs4endla0lqYmRuN1pxalNqN0MybEFyWFp0RW52Zi1wQVpiVzNod3VoN3QwVDduNWlLaHZqVEU3aGtPTFExVDVBekwyRHJhdw?oc=5",
    "ms": 1797472885000,
    "time": "12/17 10:01"
-  },
-  {
-   "t": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-   "ms": 1797467220000,
-   "time": "12/17 08:27"
   },
   {
    "t": "Gold tumbles to near $3,650 as hawkish Fed bets pressure bullion",
@@ -49,18 +77,18 @@
    "time": "12/17 06:14"
   },
   {
-   "t": "Gold declines as U.S. dollar surges on reinforced Fed rate hike expectations",
-   "src": "Investing.com Nigeria",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQOU1hNUlKbjlWelNkb2xoRWUzdjU3ZWdIS2xCYlBrcFlhaFhfbzRXVFhZZUJia2FTR0FhODZlUXVpRWIxNVJlSXJjN3ZoU3RuV1JPbXZ2ek96eHVGNnlJTEFSZFVRZFhGazBGa2M1X0pkUnY5TUlzYVdaWFZqbW1zcDkwM0gzM1MxY1AxNnN1OS1aSXBmU29wZnpOMF9tLTZhVGZOUDVDV2pWbWFwMmh0UHdoOHJybjY4ZHc?oc=5",
-   "ms": 1797457701000,
-   "time": "12/17 05:48"
-  },
-  {
    "t": "TSX closes higher as oil price rise offsets gold drop",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNV3hXM0tfN0RWNE1UaWhWX1dtZV9YMElicjJpdGlGTnp5NHQ1NkRvd1BLWG5KVVZWU2JQazU0bVVVLWJwb2lweVpVeDNDUVUxcHB3Y2stYURUd0VjSk05WmxyamlMaFE2X01DOGM4ZVVPaHJkU2N1R3ZvVWtRRV9fODF4bjE4eGdsTWJEWnpLLWxHYjkwelJoYzBGSTVLWlFxRXc?oc=5",
    "ms": 1797457661000,
    "time": "12/17 05:47"
+  },
+  {
+   "t": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
+   "ms": 1797457175000,
+   "time": "12/17 05:39"
   },
   {
    "t": "Gold’s Fed-Driven Selloff Exposes the Limits of Central Bank Buying",
@@ -82,34 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5",
    "ms": 1797450875000,
    "time": "12/17 03:54"
-  },
-  {
-   "t": "What Australia’s Gold Sale Tells Us About Central Bank Demand",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/what-australias-gold-sale-tells-us-about-central-bank-demand-200693716",
-   "ms": 1797448800000,
-   "time": "12/17 03:20"
-  },
-  {
-   "t": "UBS forecast sees gold back above $5,500/oz in 2027 if AI bet fails and economy falters",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNGRMZG5CVlY2QzRTX1NYck54X0VhVWZ1Zlc4WlJkZzQwVjgtY2wzdUVibHAzaUNzYmxpRFBJdS12YThiajdGNXRqaUdPUFBNR3hfZ2wxS1p6SnpZa25ZVG1HMV94TEZaYzdyRk5nQjA4dXRJcG9fN3Q2WU05STJHT3BoRnNPSUU2bjJNSXdnTUZzVmQ0TG1HZmdPN3k1S0RvT0VKR2dNbHViNVhBX1QyaTJiUVBfVV9iNVdn?oc=5",
-   "ms": 1797448045000,
-   "time": "12/17 03:07"
-  },
-  {
-   "t": "Gold Sell-Off Raises Questions About Its Response to Geopolitical Turmoil",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-selloff-raises-questions-about-its-response-to-geopolitical-turmoil-200693714",
-   "ms": 1797447540000,
-   "time": "12/17 02:59"
-  },
-  {
-   "t": "Gold Slumps As U.S. Dollar Advances Following A Surge In Crude Oil Prices",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcEhRM0ZxeGlBTmJkNHFkd3huaG5seFZCdDVSdldZTzktNG9vOVB3ZWU4aWhqbVMtSzREUlZ0RFhWTm94THVhdmM0enR3ZUhtOFdQcGlOajBTNHdoMVVWdDJYRXdEVk9oNFEydmFRbnZza2dIQnV4NUMwa1o5eDlzQnJaZzNLMWk4S1RqWFk1LXFaNlY5eG9HSHg1bw?oc=5",
-   "ms": 1797446460000,
-   "time": "12/17 02:41"
   }
  ]
 }
