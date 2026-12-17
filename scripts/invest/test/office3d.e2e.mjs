@@ -556,3 +556,31 @@ test('O-signals: the 2F Signals wall (Release 2): its own view, the board\'s row
   const n = await js(`window.InvestSignals.board({ holdings: [], watch: [], prices: [], briefs: [] }, Date.now()).length`);
   assert.equal(n, 0, 'nothing watched, nothing on the wall: no made-up row');
 });
+
+test('O-yourprice: a zone priced only by the owner\'s own price says "Your price · entered <day>", never a made-up time; the card says the same', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const yday = new Date(Date.now() + 8 * 36e5 - 864e5).toISOString().slice(0, 10), lab = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(yday + 'T12:00:00Z'));
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J([{ id: 'h1', market: 'SG', symbol: 'C38U', quote_code: null, shares: '2000', unit: 'unit', avg_cost: '1.80', currency: 'SGD', account: '', note: null }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d` });
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }));
+      localStorage.setItem('inv.yourprice.v1', JSON.stringify({ 'SG/C38U': { price: '1.95', date: '${yday}' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.SG && window.__io.OFFICE.zones.SG.rows.length)`, 30000));
+    assert.equal(await js('window.__io.OFFICE.zones.SG.note[0]'), 'Your price · entered ' + lab);
+    await js(`window.__io.openCard('holding', 'SG:0')`); await until(`/C38U/.test(document.getElementById('cardB').textContent)`);
+    const card = await js(`document.getElementById('cardB').textContent`);
+    assert.ok(card.includes('Your price · entered ' + lab + ' · saved on this device (not from a source)') && !/12:00/.test(card), card.slice(0, 300));
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

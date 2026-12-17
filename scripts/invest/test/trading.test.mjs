@@ -128,3 +128,55 @@ test('TR-5: the cloud store against 007\'s real grants (PGlite, as the signed-in
   assert.equal(T.norm((await s.loadTrades())[0]).tp, '4080', 'edited in place');
   await assert.rejects(s.save({ market: 'GOLD', symbol: 'XAUUSD', direction: 'long', entry: '3990', sl: '4000', size: '0.1', size_unit: 'lot', contract_size: '100', quote_currency: 'USD', platform: '', opened_at: '2026-12-15T02:00:00Z' }), /inv_trades_sl_side_chk/, 'a wrong-side stop is refused by the database too');
 });
+
+test('TR-6: a coin SIGNAL shows its long-only record (fix B: 274 trades, won 44%), never the pooled one', () => {
+  const r = { level: 'SIGNAL', brief: { payload: { tested: { n: 486, hit2: 35, avg2: 0.19 }, tested_long: { n: 274, win2: 44, avg2: 0.29, win3: 39, avg3: 0.46 } } } };
+  assert.equal(S.statLine(r), 'Win 44% · avg +0.29R · n 274 · 2R · long only');
+  assert.equal(S.statLine({ ...r, level: 'WATCH' }), 'Win 35% · avg +0.19R · n 486 · 2R · no trade levels', 'a WATCH keeps its own line');
+});
+
+test('TR-7: the signal sizer: the risk is capped at 2% on the page (the database allows 5%), shared by same-day coin signals, and the size is rounded DOWN to the coin\'s step: the loss at the stop never exceeds the risk', () => {
+  const z = S.sizeFor(1000, 1, 0.15, 'XRP', 1);                       // 1% of 1,000 = 10.00; 10 / 0.15 = 66.67 coins -> 66.6 (XRP step 0.1), never 66.7
+  assert.deepEqual([z.pct, z.size, Number(z.loss.toFixed(4))], [1, '66.6', 9.99]);
+  assert.ok(z.loss <= z.budget, 'the loss at SL stays within the risk');
+  assert.equal(S.sizeFor(10000, 5, 100, 'BTC', 1).pct, 2, 'a 5% risk_pct is capped at 2% on the page');
+  assert.deepEqual([S.sizeFor(10000, 1, 3.33, 'ETH', 2).each, S.sizeFor(10000, 1, 3.33, 'ETH', 2).size], [0.5, '15.0150'], '1% shared by 2 same-day signals: 0.5% each; 50 / 3.33 = 15.01501... -> 15.0150');
+  assert.equal(S.sizeFor(5000, 1, 0.0123, 'DOGE', 1).size, '4065', 'DOGE in whole coins: 50 / 0.0123 = 4065.04 -> 4065');
+  for (let i = 1; i < 300; i++) { const r = S.sizeFor(1000 + i * 37, 1, 0.01 * i + 0.003, 'SOL', 1); assert.ok(r.loss <= r.budget + 1e-12, 'never over: ' + JSON.stringify(r)); }
+  assert.equal(S.sizeFor(0, 1, 1, 'ETH', 1), null);
+});
+
+test('TR-8: the live check of a fired coin SIGNAL against the streamed price: inside the zone (levels move with the fill), above (no chase), below, stop reached, T1 reached, no live price, window closed', () => {
+  const at = Date.parse('2026-12-14T03:00:00Z');                         // 11:00 SGT on the 14th; the bar of the 13th; the window ends 00:00 UTC on the 15th
+  const r = (px, live = true) => ({ level: 'SIGNAL', plan: { entry: 176.03, zone: [175.2, 176.86], sl: 172.7, tp1: 182.68, tp2: 186.01 }, price: px == null ? null : { price: String(px), live },
+    brief: { payload: { atr14: 1.66, data: { bar_date: '2026-12-13' } } } });
+  const st = (px, live, now = at) => { const c = S.liveCheck(r(px, live), now); return c && c.state; };
+  assert.deepEqual([st(176), st(178), st(174), st(172.5), st(183), st(176, false), st(176, true, Date.parse('2026-12-15T00:00:00Z'))], ['zone', 'above', 'below', 'stop', 't1', 'nolive', 'closed']);
+  const z = S.liveCheck(r(176), at);
+  assert.deepEqual([z.words[0], Number(z.levels.sl.toFixed(2)), Number(z.levels.tp1.toFixed(2)), Number(z.levels.tp2.toFixed(2))], ['Inside the entry zone (the 08:00 open is not known here).', 172.68, 182.64, 185.96], 'at 176.00: stop -2 ATR, T1 +4 ATR, T2 +6 ATR');
+  assert.equal(S.liveCheck(r(178), at).words[0], 'Above the entry zone: the rule doesn\'t chase.');
+  assert.equal(S.liveCheck({ ...r(176), level: 'WATCH' }, at), null, 'a WATCH has no plan to check');
+  // the day's 08:00 open (Binance's daily open, the live layer's base): the tested fill
+  const ro = (px, open) => ({ ...r(px), price: { price: String(px), live: true, base: 'binance-open', base_wait: false, prev_close: String(open) } });
+  assert.deepEqual([S.liveCheck(ro(176, 178), at).state, S.liveCheck(ro(176, 178), at).words[0]], ['missed', 'Missed at the 08:00 open (it opened outside the entry zone): the rule skips this one.'], 'opened above the zone, drifted back in: still missed');
+  assert.equal(S.liveCheck(ro(172.5, 174.9), at).state, 'missed', 'opened below the zone: missed, for the rest of the window');
+  const n = S.liveCheck(ro(176.5, 176), at);
+  assert.deepEqual([n.state, n.words[0], Number(n.levels.sl.toFixed(2)), Number(n.levels.tp1.toFixed(2))], ['near', 'Close to, but not, the tested entry (the 08:00 open, 176).', 172.68, 182.64], 'opened inside: the levels of the tested fill (the open)');
+  assert.equal(S.liveCheck(ro(172.6, 176), at).state, 'stop', 'opened inside, then the stop: void');
+  assert.equal(S.liveCheck({ ...ro(176, 176), price: { ...ro(176, 176).price, base_wait: true } }, at).state, 'zone', 'no open for today yet: the plain zone line, said so');
+});
+
+test('TR-9: "Add a trade" pre-fills levels only for a fill the rule allows now: the live price with the moved stop and target; otherwise nothing, and why', () => {
+  const at = Date.parse('2026-12-14T03:00:00Z');
+  const r = (px, open, live = true) => ({ level: 'SIGNAL', plan: { entry: 176.03, zone: [175.2, 176.86], sl: 172.7, tp1: 182.68, tp2: 186.01 },
+    price: { price: String(px), live, base: 'binance-open', base_wait: open == null, prev_close: open == null ? null : String(open) }, brief: { payload: { atr14: 1.66, data: { bar_date: '2026-12-13' } } } });
+  assert.deepEqual(S.prefillFor(r(176.5, 176), at).levels, { entry: '176.5', sl: '173.18', tp: '183.14' }, 'opened inside, now inside: 176.5, stop -2 ATR, target +4 ATR');
+  assert.equal(S.prefillFor(r(176.5, 178), at).levels, undefined, 'opened above: no levels');
+  assert.match(S.prefillFor(r(176.5, 178), at).why[0], /^Missed at the 08:00 open/);
+  assert.match(S.prefillFor(r(176.5, null), at).why[0], /08:00 open is not known/);
+  assert.match(S.prefillFor(r(177.5, 176), at).why[0], /^Above the entry zone/);
+  assert.equal(S.prefillFor({ ...r(176.5, 176), level: 'WATCH' }, at).why[0], 'a WATCH has no trade levels');
+  // the size at the moved stop never risks more than the cap (at the old stop it could reach 1.25x)
+  const p = S.prefillFor(r(176.86, 176.86), at).levels, z = S.sizeFor(10000, 1, Number(p.entry) - Number(p.sl), 'ETH', 1);
+  assert.ok(z.size * (Number(p.entry) - Number(p.sl)) <= 100 + 1e-9);
+});

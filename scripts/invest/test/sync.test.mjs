@@ -101,7 +101,7 @@ test('J-1: after the Asian closes: MY, SG, crypto, gold and FX fetched once each
   assert.equal(c.sources.SRC_US, 'market closed');
   assert.ok(calls.some((u) => /\/api\/eod\/1155\.KLSE/.test(u)) && !calls.some((u) => /\/real-time\/[^?]*KLSE/.test(u)), 'MY from end of day only: no live call (it is empty on the free plan)');
   for (const s of ['SRC_MY', 'SRC_SG', 'SRC_CRYPTO', 'SRC_GOLD', 'SRC_FX']) assert.match(c.sources[s], /^ok \d+$/, s + ': ' + c.sources[s]);
-  assert.equal(c.written, 12, 'MY 2, SG 3 + the ES3 benchmark, BTC + ETH, gold + the XAU benchmark, USDSGD and MYRSGD: ' + JSON.stringify(c));
+  assert.equal(c.written, 18, 'MY 2, SG 3 + the ES3 benchmark, BTC + ETH + the 6 other SIGNAL coins scanned (keyless), gold + the XAU benchmark, USDSGD and MYRSGD: ' + JSON.stringify(c));
   assert.equal((await sql(`select count(*)::int as n from public.inv_price_daily where market = 'SG'`))[0].n, 8, 'the completed end-of-day bars Marketstack already returns: 2 each for D05, C38U, OXMU, ES3');
   assert.equal((await sql(`select count(*)::int as n from public.inv_price_daily where market = 'MY'`))[0].n, 4, 'and EODHD\'s for MY: 2 each for MAYBANK and YTLREIT');
   const fxBars = await sql(`select symbol, open::text as o, high::text as h, low::text as l, close::text as c from public.inv_price_daily where market = 'FX'`);
@@ -142,7 +142,7 @@ test('J-3: the next run fetches only what is due; nothing is counted twice; an o
   mode.coinbaseTime = new Date(T('2026-12-10T15:00:00+08:00')).toISOString();      // older than the stored 17:44 quote
   const before = (await sql(`select as_of from public.inv_prices where symbol = 'BTC'`))[0].as_of.getTime();
   const c2 = await runAt('2026-12-10T21:55:00+08:00');
-  assert.equal(c2.keptNewer, 2, 'the older quotes (BTC and ETH) are refused by the database');
+  assert.equal(c2.keptNewer, 8, 'the older quotes (the 8 coins) are refused by the database');
   assert.equal((await sql(`select as_of from public.inv_prices where symbol = 'BTC'`))[0].as_of.getTime(), before);
   mode.coinbaseTime = null;
 });

@@ -59,3 +59,4 @@
 @media (max-width: 700px) {
   .tr-sheet { top: auto; left: 0; width: 100%; max-height: 88vh; border-radius: 16px 16px 0 0; }
 }
+.tr-l5 { font-size: 14px; } .tr-l5.live-zone, .tr-l5.live-near { color: var(--up); } .tr-l5.live-missed { color: var(--muted); } .tr-l5.live-above, .tr-l5.live-t1, .tr-l5.live-below { color: var(--amber); } .tr-l5.live-stop { color: var(--down); } .tr-l5.live-closed, .tr-l5.live-nolive { color: var(--muted); }

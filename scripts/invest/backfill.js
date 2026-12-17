@@ -7,7 +7,8 @@
 // free call per pair for the year, close only). Needs INV_DB_URL (the price writer), INV_DB_CA and the source keys. Logs counts only. NOT RUN YET.
 const fs = require('fs'), path = require('path');
 const core = require('./sync-core.js');
-const NEED = 250, MIN = 60e3, DAY = 864e5;
+const NEED = 220, MIN = 60e3, DAY = 864e5;   // the brief's full view needs 220 bars (a year of Bursa is about 245)
+const SGX = require('../../assets/invest-sgx.js');
 const iso = (ms) => new Date(ms).toISOString();
 const n = (v) => (v == null || v === '' ? null : Number(v));
 // Before 009 (no inv_take_calls): this run's calls are ADDED to the counters at the end, and nothing else in the row is touched
@@ -43,7 +44,23 @@ async function fetchBars(src, code, key, now, ctx) {
 async function run(opt) {
   const { db, cal, env } = opt, now = opt.now || Date.now(), log = opt.log || (() => {}), job = cal.job || {};
   const counts = { instruments: 0, skipped: 0, bars: 0, refused: 0, budget: 0, errors: 0 };
-  const holdings = (await db.query(core.SQL.holdings)).rows;
+  const caps = opt.caps || {};               // per budget, the most calls this run may take (the daily top-up keeps prices' budget)
+  const own = (await db.query(core.SQL.holdings)).rows;
+  const watch = (await db.query(`select to_regclass('public.inv_watchlist') is not null as ok`)).rows[0].ok
+    ? (await db.query(`select market, symbol, quote_code from public.inv_watchlist`)).rows.filter((w) => !own.some((h) => h.market === w.market && h.symbol === w.symbol))
+      .map((w) => ({ market: w.market, symbol: w.symbol, quote_code: w.quote_code, shares: '0', unit: w.market === 'GOLD' ? 'oz' : 'unit', currency: (cal.markets[w.market] || {}).currency || (w.market === 'FX' ? w.symbol.slice(3) : 'USD'), watch: true })) : [];
+  // codes as the job resolves them: MY from 008 (alias, or the job's state with a code), SG from the SGX list, KLCI from the index list
+  const has008 = (await db.query(`select to_regclass('public.inv_symbol_status') is not null as ok`)).rows[0].ok;
+  const myCode = new Map(has008 ? (await db.query(`select symbol, code from public.inv_symbol_status where market = 'MY' and code is not null and state in ('ok', 'auto')`)).rows.map((r) => [r.symbol, r.code]) : []);
+  const klci = has008 ? ((await db.query(`select code from public.inv_symbol_dir where market = 'MY' and type = 'INDEX' and name ilike '%KLCI%' order by fetched_at desc limit 1`)).rows[0] || {}).code : null;
+  const holdings = own.concat(watch).map((h) => {
+    if (h.quote_code) return h;
+    if (h.market === 'MY' && myCode.has(h.symbol)) return { ...h, quote_code: myCode.get(h.symbol) };
+    if (h.market === 'SG') { const c = SGX.sgCode(h.symbol, null).code; return c ? { ...h, quote_code: c } : null; }
+    return h;
+  }).filter(Boolean);
+  const watchKey = new Set(watch.map((w) => w.market + '/' + w.symbol));
+  const calRun = klci && cal.benchmarks && cal.benchmarks.MY ? { ...cal, benchmarks: { ...cal.benchmarks, MY: cal.benchmarks.MY.map((b) => (b.symbol === 'KLCI' && !b.code ? { ...b, code: klci } : b)) } } : cal;
   const status = new Map((await db.query(core.SQL.status)).rows.map((s) => [s.source, s]));
   const have = new Map((await db.query('select market, symbol, count(*)::int as n from public.inv_price_daily group by market, symbol')).rows.map((r) => [r.market + '/' + r.symbol, r.n]));
   const used = new Map(), taken = new Map(), share = Number(job.budgetShare) || 0.9;
@@ -54,7 +71,7 @@ async function run(opt) {
     const eod = cal.sources.SRC_MY || {}, via = src.kind === 'finnhub' ? { kind: 'eodhd', key: eod.key, budget: eod.budget || 'SRC_MY', perDay: eod.perDay, perMonth: eod.perMonth }
       : src.kind === 'goldapi' ? src.bar || {} : src;
     if (!via.kind) continue;
-    const reqs = core.requestsFor(id, src, cal, holdings, cal.defaults && cal.defaults.approxCurrency).map((r) => (src.kind === 'finnhub' ? { ...r, code: r.code + '.US' } : src.kind === 'goldapi' ? { ...r, code: via.format } : r));
+    const reqs = core.requestsFor(id, src, calRun, holdings, cal.defaults && cal.defaults.approxCurrency).sort((a, b) => (b.rows.some((x) => x.benchmark) ? 1 : 0) - (a.rows.some((x) => x.benchmark) ? 1 : 0) || (a.rows.some((x) => watchKey.has(x.market + '/' + x.symbol)) ? 1 : 0) - (b.rows.some((x) => watchKey.has(x.market + '/' + x.symbol)) ? 1 : 0)).map((r) => (src.kind === 'finnhub' ? { ...r, code: r.code + '.US' } : src.kind === 'goldapi' ? { ...r, code: via.format } : r));
     const key = via.key ? env[via.key] : '';
     if (via.key && !key) { counts.errors++; continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
@@ -62,7 +79,7 @@ async function run(opt) {
       const todo = r.rows.filter((row) => (have.get(row.market + '/' + row.symbol) || 0) < NEED);
       if (!todo.length) { counts.skipped++; continue; }
       const budgetId = via.budget || id, b = core.budgetLeft(budgetId, via, status, now, Number(job.budgetShare) || 0.9), need = src.kind === 'coinbase' ? 2 : 1;
-      if (b.left - (used.get(budgetId) || 0) < need) { counts.budget++; continue; }
+      if (b.left - (used.get(budgetId) || 0) < need || (caps[budgetId] != null && (used.get(budgetId) || 0) + need > caps[budgetId])) { counts.budget++; continue; }
       // reserve the calls in the database first (009), against the same 90% caps as the job and inv-price-now, so the three
       // never pass a free limit together; before 009: counted at the end (ADD_CALLS)
       const rsv = await core.reserve(db, budgetId, need, via, share, now);

@@ -34,7 +34,8 @@ function runFor(cal, now) {
     for (const a of anchors) { const t = openToday(cal, a, now); if (t && now >= t + 5 * MIN && now <= t + WINDOW_MIN * MIN) return { run, opened: t }; }
   }
   const w = sgtWall(now);
-  if ((w.wd === 'Sat' || w.wd === 'Sun') && w.min >= hm('09:05') && w.min <= hm('09:05') + WINDOW_MIN) return { run: 'weekend', opened: null };
+  const asiaShut = ['SG', 'MY'].every((m) => !openToday(cal, m, now));
+  if ((w.wd === 'Sat' || w.wd === 'Sun' || asiaShut) && w.min >= hm('09:05') && w.min <= hm('09:05') + WINDOW_MIN) return { run: 'weekend', opened: null };   // weekends and Asian holidays (25 Dec)
   return null;
 }
 // The last completed session date before now, for a market (its bar must be at least this new, else STALE)
@@ -51,9 +52,13 @@ function sessionsAhead(cal, market) {
   return (d, n) => { const m = cal.markets[market]; let t = Date.parse(d + 'T12:00:00Z'), k = 0; while (k < n) { t += DAY; const x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (market === 'CRYPTO' || (wd !== 0 && wd !== 6 && !(m.closed && m.closed[x]))) k++; } return new Date(t).toISOString().slice(0, 10); };
 }
 
+// fix B: the 7 coins' S2 longs, bought spot (review/invest-alerts.md §2, back-test of 2026-12-14): win = share of trades with R > 0
+const COINS7 = ['ETH', 'BNB', 'LTC', 'XRP', 'ADA', 'DOGE', 'SOL'];
+const LONG7 = { n: 274, win2: 44, avg2: 0.29, win3: 39, avg3: 0.46, group: '7 coins, long only, bought spot', source: 'invest-alerts.md §2 (2026-12-14)' };
 const SQL = {
   owner: 'select user_id from public.inv_owner limit 1',
   holdings: 'select market, symbol, quote_code, unit, currency, avg_cost::text as avg_cost from public.inv_holdings order by market, symbol',
+  watch: `select market, symbol from public.inv_watchlist where to_regclass('public.inv_watchlist') is not null order by market, symbol`,
   prices: 'select market, symbol, price::text as price, prev_close::text as prev_close, currency, unit, as_of, source, delayed_by from public.inv_prices',
   bars: `select bar_date::text as d, open::float8 as o, high::float8 as h, low::float8 as l, close::float8 as c, volume::float8 as v
          from public.inv_price_daily where market = $1 and symbol = $2 order by bar_date desc limit 400`,
@@ -83,14 +88,14 @@ async function run(opt) {
   const owner = (await db.query(SQL.owner)).rows[0];
   if (!owner) { log('No owner set yet: nothing to do.'); return counts; }
   const S = SR.create(E, { fmt: (x) => (x == null || !isFinite(x) ? '-' : Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(x) < 1 ? 4 : 2 })) });
-  const holdings = (await db.query(SQL.holdings)).rows, prices = new Map((await db.query(SQL.prices)).rows.map((p) => [`${p.market}/${p.symbol}`, p]));
+  const holdings = (await db.query(SQL.holdings)).rows, watch = await db.query(SQL.watch).then((r) => r.rows, () => []), prices = new Map((await db.query(SQL.prices)).rows.map((p) => [`${p.market}/${p.symbol}`, p]));
   const results = [], signals = [], rows = [], sgt = (ms) => sgtWall(ms).hm + ' SGT';
   for (const market of RUNS[due.run].markets) {
     const session = F.marketState(cal, market, now).session;
     if ((await db.query(SQL.done, ['brief', session, due.run])).rows.some((r) => r.market === market)) { counts.skipped++; continue; }
     counts.markets++;
     const bench = (cal.benchmarks && cal.benchmarks[market]) || [];
-    const syms = bench.map((b) => ({ symbol: b.symbol, name: b.name, benchmark: true })).concat(holdings.filter((h) => h.market === market && !bench.some((b) => b.symbol === h.symbol)).map((h) => ({ symbol: h.symbol, name: h.symbol, holding: h })));
+    const syms = bench.map((b) => ({ symbol: b.symbol, name: b.name, benchmark: true })).concat(watch.filter((w) => w.market === market && !bench.some((b) => b.symbol === w.symbol) && !holdings.some((h) => h.market === market && h.symbol === w.symbol)).map((w) => ({ symbol: w.symbol, name: w.symbol, watch: true }))).concat(holdings.filter((h) => h.market === market && !bench.some((b) => b.symbol === h.symbol)).map((h) => ({ symbol: h.symbol, name: h.symbol, holding: h })));
     const need = lastCompleted(cal, market, now), out = [];
     for (const it of syms) {
       const bars = (await db.query(SQL.bars, [market, it.symbol])).rows.reverse();
@@ -98,7 +103,7 @@ async function run(opt) {
       const ctx = p ? F.lineCtx(cal, market, now, { as_of: new Date(asOf).toISOString(), delayed_by: p.delayed_by }) : null;
       const stale = !bars.length || bars[bars.length - 1].d < need;
       const data = p ? { last: Number(p.price), asOf, timeSgt: sgt(asOf), source: (cal.sources[p.source] || {}).name || p.source, delayMin: p.delayed_by, delay: market === 'SG' ? 'end of day' : `delayed ~${p.delayed_by} min`,
-        state: stale ? 'STALE' : ctx && F.isDelayed(ctx) ? 'DELAYED' : '' } : null;
+        state: stale ? 'STALE' : ctx && F.isDelayed(ctx) ? 'DELAYED' : '' } : stale ? { last: bars.length ? bars[bars.length - 1].c : null, asOf: bars.length ? Date.parse(bars[bars.length - 1].d + 'T12:00:00Z') : now, timeSgt: bars.length ? bars[bars.length - 1].d + ' (last bar)' : '', source: 'no price row', delayMin: 0, delay: '', state: 'STALE' } : null;   // fix A: old bars, no price row: never a new signal
       // gold and crypto at the US run: no newly completed bar since the Asia run, so lines 5-7 only and no new signal
       const newBar = !(due.run === 'us_open' && (market === 'GOLD' || market === 'CRYPTO'));
       const ms = cal.markets[market] || {};   // the owner's per-market settings: shorts (off unless true), holdingType (cash | financed)
@@ -124,6 +129,7 @@ async function run(opt) {
   const ranked = (results.length ? S.rank(signals) : { top: [], also: [] });
   ranked.top.forEach((sg) => {
     const session = F.marketState(cal, sg.market, now).session, { rank3, ...payload } = sg;
+    if (sg.market === 'CRYPTO' && sg.direction === 'LONG' && COINS7.includes(sg.symbol)) payload.tested_long = LONG7;   // fix B: the 7 coins' long-only record (never BTC's)
     rows.push({ user_id: owner.user_id, market: sg.market, kind: 'signal', session_date: session, run: due.run, title: clip(`${sg.direction} ${sg.symbol} (S2)` + (sg.short_note ? ' · ' + sg.short_note : ''), 140), payload: { ...payload, labels: SR.LABELS } });
   });
   ranked.also.forEach((sg) => { const b = rows.find((r) => r.kind === 'brief' && r.market === sg.market); if (b) (b.payload.also_seen = b.payload.also_seen || []).push(`${sg.direction} ${sg.symbol} (S2), confidence ${sg.confidence}`); });

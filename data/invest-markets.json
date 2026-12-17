@@ -67,7 +67,7 @@
     "SG": [{ "symbol": "ES3", "name": "STI (ES3)" }],
     "MY": [{ "symbol": "KLCI", "name": "FBM KLCI", "quote_code": null, "code": null, "after": "17:00", "_code": "EODHD index code, e.g. XXX.INDX: unconfirmed until tested with the key (review/invest-index-data.md §1); null = KLCI waits" }],
     "GOLD": [{ "symbol": "XAU", "name": "XAUUSD" }],
-    "CRYPTO": [{ "symbol": "BTC", "name": "Bitcoin" }, { "symbol": "ETH", "name": "Ether" }]
+    "CRYPTO": [{ "symbol": "BTC", "name": "Bitcoin" }, { "symbol": "ETH", "name": "Ether" }, { "symbol": "BNB", "name": "BNB", "scan": true }, { "symbol": "LTC", "name": "Litecoin", "scan": true }, { "symbol": "XRP", "name": "XRP", "scan": true }, { "symbol": "ADA", "name": "Cardano", "scan": true }, { "symbol": "DOGE", "name": "Dogecoin", "scan": true }, { "symbol": "SOL", "name": "Solana", "scan": true }]
   },
   "sessions": {
     "_about": "FX session windows for the 3D office's rings, strip and map pins (spec invest-office-3d-design.md §14; Analyst's data §2). A convention, not exchange rules. All three are off from Friday 17:00 to Sunday 17:00 New York (the FX week).",

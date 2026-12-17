@@ -167,7 +167,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=11'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=13'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -217,8 +217,59 @@
   // price for display and the figures, a stale or failed one gives the stored price with its age, as before. Nothing is
   // ever stored: the price job's rows stay the record and the snapshots' source. Practice mode stays as it is.
   var live = null, livePaintAt = 0, livePaintT = null, liveOfficeAt = 0;
-  function followList() { return ((st.data && st.data.holdings) || []).map(function (hd) { return { market: hd.market, symbol: hd.symbol }; }); }
-  function withLive(d) { if (!d || !live) return d; try { return Object.assign({}, d, { prices: live.overlay(d.prices || [], followList()) }); } catch (e) { return d; } }
+  function followList() {                  // holdings, the watchlist and any instrument with a fresh signal (one socket for all)
+    var d = st.data || {}, since = now() - 2 * 864e5;
+    return (d.holdings || []).concat(d.watch || []).map(function (x) { return { market: x.market, symbol: x.symbol }; })
+      .concat((d.briefs || []).filter(function (b) { return b.kind === 'signal' && Date.parse(b.created_at) > since && b.payload && b.payload.symbol; }).map(function (b) { return { market: b.payload.market || b.market, symbol: String(b.payload.symbol) }; }));
+  }
+  // ---------------------------------------------------------------- "your price": a price the owner types for a holding with no
+  // source price (SG mainly: Marketstack's free plan may not cover SGX), with the date it is from. Kept in this browser only
+  // (localStorage), never sent to Supabase, never in a snapshot (the job never sees it). A source price from that date or
+  // later replaces it, and it is then forgotten. Labelled "your price · <date> · saved on this device" wherever it shows.
+  var YOURS = 'inv.yourprice.v1';
+  function yourOk(v) {                       // a price above 0 and a real date, not in the future
+    if (!v || typeof v !== 'object' || !/^\d+(\.\d{1,8})?$/.test(String(v.price)) || !(Number(v.price) > 0) || !/^\d{4}-\d\d-\d\d$/.test(String(v.date))) return false;
+    var t = Date.parse(v.date + 'T00:00:00+08:00'); return isFinite(t) && new Date(t + 8 * 3600000).toISOString().slice(0, 10) === v.date && t <= now();
+  }
+  function yours() {
+    var y; try { y = JSON.parse(ls(YOURS) || '{}'); } catch (e) { y = {}; }
+    if (!y || typeof y !== 'object' || Array.isArray(y)) y = {};
+    var out = {}, bad = false; Object.keys(y).forEach(function (k) { if (yourOk(y[k])) out[k] = y[k]; else bad = true; });
+    if (bad) ls(YOURS, JSON.stringify(out));                         // drop what can't be right
+    return out;
+  }
+  function setYours(k, v) { var y = yours(); if (v) y[k] = v; else delete y[k]; ls(YOURS, JSON.stringify(y)); }
+  function withYours(d) {
+    if (!d || FAKE) return d;
+    try { return withYours0(d); } catch (e) { return d; }       // a fault here never blanks the page
+  }
+  function withYours0(d) {
+    var y = yours(), keys = Object.keys(y); if (!keys.length) return d;
+    var prices = (d.prices || []).slice(), changed = false;
+    (d.holdings || []).forEach(function (hd) {
+      var k = hd.market + '/' + hd.symbol, v = y[k]; if (!v) return;
+      var at = Date.parse(v.date + 'T12:00:00+08:00'), src = prices.filter(function (p) { return p.market === hd.market && p.symbol === hd.symbol && p.price; })[0];
+      if (src && Date.parse(src.as_of) >= at - 12 * 3600000) { setYours(k, null); return; }      // a source price from that day or later: it wins
+      prices = prices.filter(function (p) { return !(p.market === hd.market && p.symbol === hd.symbol); });
+      prices.push({ market: hd.market, symbol: hd.symbol, price: v.price, prev_close: null, currency: hd.currency, unit: hd.unit === 'g' ? 'oz' : hd.unit || 'unit',
+        as_of: new Date(at).toISOString(), source: 'YOUR', delayed_by: 0, status: 'ok', yours: true, yours_date: v.date });
+      changed = true;
+    });
+    return changed ? Object.assign({}, d, { prices: prices }) : d;
+  }
+  function yourWords(p) { return 'your price · ' + dayLabel(p.yours_date) + ' · saved on this device'; }
+  function yourForm(hd) {                   // "Enter your price": the price and the date it is from (e.g. from the broker's app)
+    var k = hd.market + '/' + hd.symbol, err = h('span', { class: 'err' });
+    var pr = h('input', { id: 'yp-price-' + hd.id, inputmode: 'decimal', autocomplete: 'off', placeholder: 'Price in ' + hd.currency, 'aria-label': 'Your price for ' + hd.symbol + ' in ' + hd.currency });
+    var dt = h('input', { id: 'yp-date-' + hd.id, type: 'date', 'aria-label': 'The date of that price' }); dt.value = new Date(now() + 8 * 3600000).toISOString().slice(0, 10);
+    return h('div', { class: 'row-btns yp-form' }, [pr, dt, h('button', { class: 'primary', text: 'Save on this device', onclick: function () {
+      var v = String(pr.value || '').trim(), d = String(dt.value || '');
+      if (!/^\d+(\.\d{1,8})?$/.test(v) || !(Number(v) > 0)) { err.textContent = 'A price above 0, e.g. 3.95'; return; }
+      var t = Date.parse(d + 'T00:00:00+08:00'); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !(t <= now()) || !yourOk({ price: v, date: d })) { err.textContent = 'A real date up to today'; return; }
+      setYours(k, { price: v, date: d, saved: new Date().toISOString() }); st.yourOpen = null; st.note = hd.symbol + ': your price is saved on this device only.'; render();
+    } }), h('button', { text: 'Cancel', onclick: function () { st.yourOpen = null; render(); } }), err]);
+  }
+  function withLive(d, noYours) { if (!noYours) d = withYours(d); if (!d || !live) return d; try { return Object.assign({}, d, { prices: live.overlay(d.prices || [], followList()) }); } catch (e) { return d; } }
   function startLive() {                     // a live-layer fault never stops the page: the stored prices stay
     if (FAKE || !window.InvestLive || !st.cal || !st.data || !st.data.owner) return;
     try { if (!live) live = window.InvestLive.create({ cal: st.cal, onChange: liveRepaint }); live.follow(followList()); }
@@ -256,7 +307,7 @@
     if (st.tab !== 'holdings' && drawTab(app)) return;
     var fig = compute();
     app.appendChild(briefPanel());
-    if (fig.cross) app.appendChild(crossCard(fig.cross));
+    if (fig.cross) app.appendChild(crossCard(fig.cross, fig.blocks));
     var grid = h('section', { class: 'blocks', id: 'blocks', 'aria-label': 'Markets' });
     fig.blocks.forEach(function (b) { grid.appendChild(blockCard(b)); });
     if (!fig.blocks.length) grid.appendChild(h('p', { class: 'card muted', text: 'No holdings yet: add your first one below.' }));
@@ -283,7 +334,9 @@
     if (st.note) { b.appendChild(h('div', { class: 'fake', id: 'note', text: st.note })); st.note = ''; }   // shown once
     b.hidden = !b.firstChild;
   }
-  function crossCard(c) {
+  function crossCard(c, blocks) {
+    // the owner's own prices in the total, by symbol: "· includes your price for DBS"
+    var mine = []; (blocks || []).forEach(function (b) { b.items.forEach(function (x) { if (x.p && x.p.yours && x.l.status === 'OK' && mine.indexOf(x.h.symbol) < 0) mine.push(x.h.symbol); }); });
     var colors = ['#6aa8ff', '#3ecf8e', '#ffbf47', '#c792ea', '#ff9e64', '#7dcfff'];
     var bar = h('div', { class: 'bar', role: 'img', 'aria-label': 'Share of each market, approximate' });
     var legend = h('div', { class: 'legend' });
@@ -300,7 +353,7 @@
       rates.push(p.pair + ' ' + F.fmtPrice(p.rate, 'FX') + ' (' + sourceName(p.source) + ', ' + when + ')');
     });
     return h('section', { class: 'card cross', id: 'cross' }, [
-      h('h2', { text: 'All markets ≈ ' + F.fmtMoney(c.total, c.currency) }),
+      h('h2', { text: 'All markets ≈ ' + F.fmtMoney(c.total, c.currency) + (mine.length ? ' · includes your price for ' + mine.join(', ') : '') }),
       h('p', { class: 'hint', text: 'Approximate, converted only for this view at reference rates (' + (rates.join('; ') || 'no conversion needed') + '). Each market below stays in its own currency.' }),
       bar, legend,
       c.missing.length ? h('p', { class: 'notes', text: 'Not included (no rate yet): ' + c.missing.map(function (m) { return m.market + ' ' + m.currency; }).join(', ') + '.' }) : null]);
@@ -362,6 +415,8 @@
     var notes = [];
     if (waitNote) notes.push(waitNote);
     if (b.leftOut.count) notes.push(b.leftOut.count + ' holding' + (b.leftOut.count > 1 ? 's' : '') + ' left out (cost ' + F.fmtMoney(b.leftOut.cost, cur) + '): ' + Object.keys(b.leftOut.reasons).map(reasonWords).join('; ') + '.');
+    var mine = b.items.filter(function (x) { return x.p && x.p.yours && x.l.status === 'OK'; }).map(function (x) { return x.h.symbol; });
+    if (mine.length) notes.push('Includes your price for ' + mine.join(', ') + ' (saved on this device, not from a source).');
     if (b.delayedCount) notes.push('Includes ' + b.delayedCount + ' delayed price' + (b.delayedCount > 1 ? 's' : '') + '.');
     if (dateNote) notes.push(dateNote);
     if (b.suspectCount) notes.push(b.suspectCount + ' price' + (b.suspectCount > 1 ? 's' : '') + ' marked suspect by the price job.');
@@ -448,7 +503,7 @@
   }
   function setTab(t) { st.tab = t; ls('inv.tab', t); render(); window.scrollTo(0, 0); }
   function tabBar() {
-    var n = 0; try { n = window.InvestSignals ? window.InvestSignals.counts(window.InvestSignals.board(withLive(st.data), now())).SIGNAL : 0; } catch (e) { n = 0; }
+    var n = 0; try { n = window.InvestSignals ? window.InvestSignals.counts(window.InvestSignals.board(withLive(st.data, true), now())).SIGNAL : 0; } catch (e) { n = 0; }
     var bar = h('nav', { class: 'tabs', 'aria-label': 'Office pages' });
     TABS.forEach(function (x) { bar.appendChild(h('button', { type: 'button', 'data-tab': x[0], 'aria-current': st.tab === x[0] ? 'page' : 'false', text: x[1] + (x[0] === 'signals' && n ? ' (' + n + ')' : ''), onclick: function () { setTab(x[0]); } })); });
     return bar;
@@ -456,7 +511,7 @@
   function drawTab(app) {                    // true when a Release 2 screen was drawn
     var mod = { signals: window.InvestSignals, trades: window.InvestTrades, watchlist: window.InvestWatchlist }[st.tab];
     if (!mod || !window.InvestUI) return false;
-    var sec = h('section', { class: 'card panel', id: 'tab-' + st.tab }), d = withLive(st.data);
+    var sec = h('section', { class: 'card panel', id: 'tab-' + st.tab }), d = withLive(st.data, true);   // never "your price": it could reach a pre-fill
     var ctx = { lang: 'en', cal: st.cal, F: F, now: now, fake: FAKE, store: tradingStore(), refresh: function () { loadTrading().then(render); },
       data: { holdings: d.holdings || [], prices: d.prices || [], briefs: d.briefs || [], watch: d.watch || [], trades: d.trades || [], symbols: d.symbols || [], sync: d.sync || [] } };
     if (st.tab === 'signals') { ctx.series = FAKE ? null : series; ctx.onAddTrade = function (p) { st.prefill = p; setTab('trades'); }; }
@@ -483,7 +538,7 @@
     // close more than a session behind says how old it is (MY and SG rotate on the free plan)
     var earlier = p && p.price_date && (F.marketState(st.cal, hd.market, now()) || {}).session > p.price_date;
     var behind = earlier ? sessionsBehind(hd.market, p.price_date) : 0;
-    var when = p && p.live && window.InvestLive ? window.InvestLive.label(p) : p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + (behind > 1 ? ' · ' + behind + ' trading days old' : '') : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
+    var when = p && p.yours ? yourWords(p) : p && p.live && window.InvestLive ? window.InvestLive.label(p) : p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + (behind > 1 ? ' · ' + behind + ' trading days old' : '') : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));
@@ -492,6 +547,8 @@
     else if (l.status === 'WATCH') right = [h('div', { class: 'muted', text: 'not in totals' })];
     else right = [h('div', { class: 'muted', text: 'left out' }), h('div', { class: 'muted', text: 'cost ' + F.fmtMoney(l.cost, cur) })];
     var acts = h('div', { class: 'acts' });
+    if (!FAKE && l.reason === 'no price' && st.yourOpen !== hd.id) acts.appendChild(h('button', { class: 'yp-open', text: 'Enter your price', 'aria-label': 'Enter your price for ' + hd.symbol, onclick: function () { st.yourOpen = hd.id; render(); var f = $('yp-price-' + hd.id); if (f) f.focus(); } }));
+    if (p && p.yours) acts.appendChild(h('button', { class: 'link', text: 'Remove your price', onclick: function () { setYours(hd.market + '/' + hd.symbol, null); render(); } }));
     if (st.confirmDelete === hd.id) {
       acts.appendChild(h('span', { class: 'muted', text: 'Delete ' + hd.symbol + '?' }));
       acts.appendChild(h('button', { class: 'danger', text: 'Yes, delete', onclick: function () { remove(hd.id); } }));
@@ -505,7 +562,7 @@
         h('div', { class: 'meta', text: F.fmtQty(hd.shares) + unit + (hd.avg_cost != null && hd.avg_cost !== '' ? ' at ' + F.fmtPrice(hd.avg_cost, hd.market) + ' avg' : '') }),
         h('div', { class: 'meta' }, [priceTxt ? priceTxt + (when ? ' · ' + when : '') + ' ' : (l.reason === 'no price' ? (FAKE ? reasonWords('no price') : noPriceWhy(hd)) : '')].concat(badges)),
         l.status === 'LEFT_OUT' && l.reason !== 'no price' ? h('div', { class: 'notes', text: reasonWords(l.reason) }) : null,
-        autoNote(hd)]),
+        autoNote(hd), st.yourOpen === hd.id ? yourForm(hd) : null]),
       h('div', { class: 'right' }, right), acts]);
   }
 

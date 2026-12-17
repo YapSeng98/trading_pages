@@ -209,3 +209,29 @@ test('ST-10: the owner\'s settings per market: holding type and shorts; grades a
   const b = S.analyse(inst('CRYPTO', 'BTC', base), NOW, true);
   assert.deepEqual([b.signal, b.noTrade, b.lines[6]], [null, 4, 'Watch: S2 breakout above the 20-day high; no proven edge here (46 long trades tested, under 50), so no signal.'], 'BTC: Watch (46 long trades)');
 });
+
+test('ST-11: the brief scans all 7 SIGNAL coins (not only what is held); an old breakout with no price row never fires as new (fix A); a weekday with SG and MY both shut still checks the coins (25 Dec)', async () => {
+  const { seededBars, A } = await import('./pglite-db.mjs');
+  const { pg, db } = await makeDb(); await seedStrategist(pg);
+  // SOL: a fresh breakout on the last completed coin bar (13 Dec), its price row there -> it may signal; XRP: the same breakout
+  // 10 days old and no price row -> stale: never a new signal
+  const put = async (s, seed, end, price) => { const b = seededBars(seed, 260, 'up', 'breakout', end, true);
+    await pg.query(`insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, volume, currency, unit, source) select * from jsonb_to_recordset($1::jsonb) as x(market text, symbol text, bar_date date, open numeric, high numeric, low numeric, close numeric, volume numeric, currency text, unit text, source text)`,
+      [JSON.stringify(b.map((x) => ({ market: 'CRYPTO', symbol: s, bar_date: x.d, open: x.o, high: x.h, low: x.l, close: x.c, volume: x.v, currency: 'USD', unit: 'unit', source: 'SRC_CRYPTO' })))]);
+    if (price) await pg.query(`insert into public.inv_prices (market, symbol, price, prev_close, currency, unit, as_of, source, delayed_by) values ('CRYPTO', $1, $2, $3, 'USD', 'unit', $4, 'SRC_CRYPTO', 0)`, [s, b[b.length - 1].c, b[b.length - 2].c, new Date(NOW - 5 * 60e3).toISOString()]); };
+  await put('SOL', 31, '2026-12-13', true); await put('XRP', 32, '2026-12-03', false);
+  await pg.query(`delete from public.inv_price_daily where symbol = 'BTC'`); await put('BTC', 33, '2026-12-13', false);   // BTC breaks out too (financed: WATCH on the page)
+  await pg.exec('set role inv_brief_writer');
+  let c; try { c = await core.run({ db, cal: CAL, now: NOW }); } finally { await pg.exec('reset role'); }
+  const rows = (await pg.query(`select kind, payload from public.inv_briefs where market = 'CRYPTO'`)).rows;
+  const brief = rows.find((r) => r.kind === 'brief').payload;
+  assert.deepEqual(brief.instruments.map((i) => i.symbol).sort(), ['ADA', 'BNB', 'BTC', 'DOGE', 'ETH', 'LTC', 'SOL', 'XRP'], 'all 8 coins in the brief, held or not');
+  const sigs = rows.filter((r) => r.kind === 'signal').map((r) => r.payload.symbol).concat(brief.also_seen || []).join(' ');
+  assert.ok(/SOL/.test(sigs) || /ETH/.test(sigs), 'a fresh breakout can signal: ' + sigs);
+  assert.ok(!/XRP/.test(sigs), 'XRP: a 10-day-old breakout and no price row: no signal (fix A)');
+  rows.filter((r) => r.kind === 'signal').forEach((r) => assert.equal(r.payload.tested_long ? r.payload.tested_long.n : 'none', r.payload.symbol === 'BTC' ? 'none' : 274, 'fix B: the 7 coins carry the long-only record; BTC never'));
+  assert.match(JSON.stringify(brief.instruments.find((i) => i.symbol === 'XRP').lines), /data not current/);
+  assert.deepEqual(core.runFor(CAL, Date.parse('2026-12-25T09:10:00+08:00')), { run: 'weekend', opened: null }, 'Christmas (a Friday, SG and MY shut): the coins\' run still comes');
+  assert.equal(core.runFor(CAL, Date.parse('2026-12-24T09:10:00+08:00')).run, 'asia_open', 'a normal weekday: the Asia run');
+  void c; void A;
+});

@@ -754,6 +754,24 @@ async function run(opt) {
     }))]);
   });
 
+  // The daily back-fill top-up (opt.backfill, the scheduled job): once a day, anything under 220 daily bars (a new holding, a
+  // watch row, a scanned coin) fills by itself, so no owner click is needed. At most 3 EODHD and 2 Marketstack calls a day:
+  // the prices keep their budget. Status row '_backfill'; counts only in the log.
+  if (opt.backfill) {
+    const bst = status.get('_backfill') || {}, day = sgtWall(now).date, t = (v) => (v ? Date.parse(v instanceof Date ? v.toISOString() : v) : 0), tried = Math.max(t(bst.last_ok_at), t(bst.last_error_at)), last = tried ? sgtWall(tried).date : '';   // once a day, ok or not
+    if (last !== day && sgtWall(now).min >= hm('06:00')) {
+      let fail = null;
+      try {
+        const BF = require('./backfill.js');
+        const r = await BF.run({ db, cal, env, fetch: fetchFn, now, caps: { EODHD: 3, SRC_SG: 2 } });
+        counts.backfill = `bars ${r.bars}, instruments ${r.instruments}, over budget ${r.budget}`;
+      } catch (e) { fail = category(e); counts.backfill = 'top-up: ' + fail; }
+      // a failed top-up says so in its status row (never a clean last_ok_at)
+      await db.query(SQL.upsertStatus, [JSON.stringify([statusOut(fail ? { source: '_backfill', last_ok_at: bst.last_ok_at || null, last_error: 'top-up: ' + fail, last_error_at: iso(now), updated_at: iso(now) }
+        : { source: '_backfill', last_ok_at: iso(now), last_error: null, updated_at: iso(now) })])]);
+    }
+  }
+
   // Daily snapshots with the page's own figures.
   const wanted = snapshotsDue(cal, holdings, now);
   if (wanted.length) {

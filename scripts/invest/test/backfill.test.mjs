@@ -95,3 +95,50 @@ test('BF-3: the job, inv-price-now and the back-fill share one EODHD cap: with t
   assert.ok(count <= 18, `${count} EODHD calls today: never over the 90% cap`);
   assert.ok(eod >= 1 && c.budget >= 1, 'the back-fill took what was left, then stopped at the cap');
 });
+
+test('BF-4: the back-fill uses the job\'s own list: SGX codes for SG names, Bursa numbers from 008, the KLCI code, the watchlist, the 7 coins; done at 220 bars', async () => {
+  const { pg, db } = await makeDb();
+  for (const f of ['007_inv_trades.sql', '008_inv_symbol_codes.sql']) await pg.exec(fs.readFileSync(path.join(ROOT, 'supabase', 'invest', f), 'utf8'));
+  await pg.exec(`insert into public.inv_holdings (user_id, market, symbol, quote_code, shares, unit, avg_cost, currency) values ('${A}', 'SG', 'DBS', null, 100, 'unit', 38, 'SGD'), ('${A}', 'MY', 'MAYBANK', null, 1000, 'unit', 9.8, 'MYR');
+    insert into public.inv_symbol_status (user_id, market, symbol, state, code, reason) values ('${A}', 'MY', 'MAYBANK', 'auto', '1155', 'matched');
+    insert into public.inv_symbol_dir (market, code, name, type, source, fetched_at) values ('MY', 'TESTKLCI', 'FTSE Bursa Malaysia KLCI', 'INDEX', 'SRC_MY', now());
+    insert into public.inv_watchlist (user_id, market, symbol) values ('${A}', 'US', 'MSFT');`);
+  const urls = [];
+  await bf.run({ db, cal: CAL, env: ENV, fetch: answers(urls), now: NOW });
+  const has = (re) => urls.some((u) => re.test(u));
+  assert.ok(has(/marketstack\.com\/v2\/eod\?access_key=KEY&symbols=D05\.XSES/) && !has(/symbols=DBS\.XSES/), 'DBS as D05 (SGX list), on Marketstack v2');
+  assert.ok(has(/eodhd\.com\/api\/eod\/1155\.KLSE/) && !has(/MAYBANK\.KLSE/), 'MAYBANK as its Bursa number from 008');
+  assert.ok(has(/eodhd\.com\/api\/eod\/TESTKLCI\.INDX|eodhd\.com\/api\/eod\/TESTKLCI\?/), 'the KLCI by the code the job found');
+  assert.ok(has(/eodhd\.com\/api\/eod\/MSFT\.US/), 'the watchlist too');
+  for (const c of ['BNB', 'LTC', 'XRP', 'ADA', 'DOGE', 'SOL']) assert.ok(has(new RegExp('/products/' + c + '-USD/candles')), c + ': the scanned coins');
+  const n = Object.fromEntries((await pg.query(`select symbol, count(*)::int as n from public.inv_price_daily group by symbol`)).rows.map((r) => [r.symbol, r.n]));
+  assert.ok(n.DBS >= 220 && n.MAYBANK >= 220 && n.MSFT >= 220 && n.SOL >= 220, JSON.stringify(n));
+});
+
+test('BF-5: the daily top-up in the price job: once a day, at most 3 EODHD and 2 Marketstack calls; nothing again the same day', async () => {
+  const { pg, db } = await makeDb();
+  await pg.exec(fs.readFileSync(path.join(ROOT, 'supabase', 'invest', '009_inv_price_now.sql'), 'utf8'));
+  await pg.exec(`insert into public.inv_holdings (user_id, market, symbol, quote_code, shares, unit, avg_cost, currency) values ${['AAPL', 'MSFT', 'NVDA', 'AMZN', 'META'].map((s) => `('${A}', 'US', '${s}', null, 1, 'unit', 100, 'USD')`).join(', ')}, ('${A}', 'SG', 'D05', null, 100, 'unit', 38, 'SGD'), ('${A}', 'SG', 'O39', null, 100, 'unit', 15, 'SGD'), ('${A}', 'SG', 'U11', null, 100, 'unit', 30, 'SGD');`);
+  const core = require(path.join(ROOT, 'scripts', 'invest', 'sync-core.js')), urls = [];
+  const at = Date.parse('2026-12-19T10:00:00+08:00');
+  const c = await core.run({ db, cal: CAL, env: ENV, now: at, fetch: answers(urls), backfill: true });
+  const eod = urls.filter((u) => /eodhd\.com\/api\/eod\/[A-Z]+\.US/.test(u)).length, ms = urls.filter((u) => /marketstack\.com\/v2\/eod\?.*limit=320/.test(u)).length;
+  assert.ok(eod <= 3 && ms <= 2 && eod >= 1, `the top-up: ${eod} EODHD, ${ms} Marketstack (${c.backfill})`);
+  assert.match(c.backfill, /^bars \d+, instruments \d+, over budget \d+$/);
+  const n = urls.length;
+  const c2 = await core.run({ db, cal: CAL, env: ENV, now: at + 30 * 6e4, fetch: answers(urls), backfill: true });
+  assert.equal(c2.backfill, undefined, 'not again the same day');
+  assert.ok(!urls.slice(n).some((u) => /limit=320|from=2025/.test(u)), 'no history call the second time');
+});
+
+test('BF-6: a failed top-up says so in its status row ("top-up: <cause>"), never a clean last_ok_at; it waits for the next day', async () => {
+  const { pg, db } = await makeDb();
+  const core = require(path.join(ROOT, 'scripts', 'invest', 'sync-core.js'));
+  const bad = { query: (q, p) => (/count\(\*\)::int as n from public\.inv_price_daily/.test(q) ? Promise.reject(new Error('boom')) : db.query(q, p)) };
+  const at = Date.parse('2026-12-19T10:00:00+08:00');
+  const c = await core.run({ db: bad, cal: CAL, env: ENV, now: at, fetch: answers([]), backfill: true });
+  const s = (await pg.query(`select last_ok_at, last_error from public.inv_sync_status where source = '_backfill'`)).rows[0];
+  assert.deepEqual([c.backfill, s.last_ok_at, s.last_error], ['top-up: network', null, 'top-up: network']);
+  const c2 = await core.run({ db: bad, cal: CAL, env: ENV, now: at + 30 * 6e4, fetch: answers([]), backfill: true });
+  assert.equal(c2.backfill, undefined, 'tried today: not again until tomorrow');
+});

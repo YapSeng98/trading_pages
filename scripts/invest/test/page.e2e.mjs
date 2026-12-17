@@ -688,3 +688,111 @@ test('P-tabs: Release 2 on the real page: Signals (only a spot coin long is SIGN
     await js(`localStorage.setItem('inv.tab', 'holdings')`).catch(() => {}); await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('P-yourprice: a holding with no source price takes the owner\'s own price and date: labelled, in the totals (said so), on this device only; a newer source price replaces it', async () => {
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window); window.__out = [];
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); o = o || {}; window.__out.push(u + ' ' + (o.body || '')); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J([{ id: 'h1', market: 'SG', symbol: 'C38U', quote_code: null, shares: '2000', unit: 'unit', avg_cost: '1.80', currency: 'SGD', account: '', note: null }, { id: 'h2', market: 'US', symbol: 'AAPL', quote_code: null, shares: '10', unit: 'unit', avg_cost: '150', currency: 'USD', account: '', note: null }]));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(JSON.parse(localStorage.getItem('test.prices') || '[]').concat([{ market: 'US', symbol: 'AAPL', price: '230.00', prev_close: '229.00', currency: 'USD', unit: 'unit', as_of: new Date(Date.now() - 6e5).toISOString(), source: 'SRC_US', delayed_by: 15, status: 'ok' }, { market: 'FX', symbol: 'USDSGD', price: '1.30', prev_close: '1.30', currency: 'SGD', unit: 'unit', as_of: new Date(Date.now() - 6e5).toISOString(), source: 'SRC_FX', delayed_by: 0, status: 'ok' }])));
+      if (u.includes('/inv_trades')) return Promise.resolve(J([{ id: 't9', market: 'SG', symbol: 'C38U', direction: 'long', entry: '1.80000000', sl: '1.70000000', tp: '2.00000000', size: '1000.00000000', size_unit: 'unit', contract_size: null, quote_currency: 'SGD', platform: 'B', opened_at: '2026-12-10T02:00:00Z' }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  const sgDay = (t) => new Date(t + 8 * 36e5).toISOString().slice(0, 10), today = sgDay(Date.now()), yday = sgDay(Date.now() - 864e5);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.ln[data-symbol="C38U"] .yp-open')`), 'no source price: "Enter your price"');
+    await js(`document.querySelector('.ln[data-symbol="C38U"] .yp-open').click()`);
+    await js(`(() => { document.getElementById('yp-price-h1').value = '1.95'; document.getElementById('yp-date-h1').value = '${yday}'; [...document.querySelectorAll('.yp-form button')].find((b) => b.textContent === 'Save on this device').click(); })()`);
+    assert.ok(await until(`/your price · \\w{3} \\d{1,2} \\w{3} · saved on this device/.test(document.querySelector('.ln[data-symbol="C38U"]').textContent)`), 'labelled on the row: ' + await js(`document.querySelector('.ln[data-symbol="C38U"]').textContent + ' | ' + localStorage.getItem('inv.yourprice.v1') + ' | ' + ((document.querySelector('.yp-form .err') || {}).textContent || '')`));
+    const b = (await js(BLOCK_TEXT))['SG/SGD'];
+    assert.equal(b.value, 'S$3,900.00', '2,000 x 1.95');
+    assert.ok(b.notes.includes('Includes your price for C38U (saved on this device, not from a source).'), b.notes);
+    assert.ok(!(await js(`window.__out.some((x) => /1\\.95/.test(x))`)), 'never sent anywhere');
+    assert.match(await js(`document.querySelector('#cross h2').textContent`), /^All markets ≈ S\$[\d,]+\.\d\d · includes your price for C38U$/, 'the cross-market total says so');
+    assert.match(await js(`localStorage.getItem('inv.yourprice.v1')`), /"SG\/C38U":\{"price":"1\.95","date":"\d{4}-\d\d-\d\d"/);
+    // the tabs never see it: no pre-fill of a close or an entry can carry the owner's own price to Supabase
+    await js(`document.querySelector('nav.tabs button[data-tab="trades"]').click()`);
+    assert.ok(await until(`!!document.querySelector('#tab-trades .tr-open')`));
+    assert.ok(!/1\.95/.test(await js(`document.getElementById('tab-trades').textContent`)), 'Trades: the C38U trade has no price from it');
+    await js(`document.querySelector('#tab-trades .tr-open').click()`);
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Close trade').click()`);
+    assert.equal(await js(`document.getElementById('tc-price').value`), '', 'the close price is not pre-filled from it');
+    await js(`[...document.querySelectorAll('.tr-sheet button')].find((b) => b.textContent === 'Cancel').click()`);
+    await js(`document.querySelector('nav.tabs button[data-tab="signals"]').click()`);
+    assert.ok(!/1\.95/.test(await js(`document.getElementById('tab-signals').textContent`)), 'Signals: not there either');
+    await js(`document.querySelector('nav.tabs button[data-tab="holdings"]').click()`);
+    // the 17:40 run's price for a later day arrives: it replaces the owner's, which is forgotten
+    await js(`localStorage.setItem('test.prices', JSON.stringify([{ market: 'SG', symbol: 'C38U', price: '1.98', prev_close: '1.95', currency: 'SGD', unit: 'unit', as_of: '${today}T09:40:00Z', source: 'SRC_SG', delayed_by: 0, status: 'ok' }]))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`/1\\.98 SGD/.test((document.querySelector('.ln[data-symbol="C38U"]') || {}).textContent || '')`), 'the source price');
+    assert.ok(!/your price/.test(await js(`document.querySelector('.ln[data-symbol="C38U"]').textContent`)));
+    assert.equal(await js(`localStorage.getItem('inv.yourprice.v1')`), '{}', 'forgotten once a source price from that day or later is in');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-yourprice-bad: corrupted saved prices (an impossible date, a price below 0, not an object) are dropped on read; the page still draws', async () => {
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J([{ id: 'h1', market: 'SG', symbol: 'C38U', quote_code: null, shares: '2000', unit: 'unit', avg_cost: '1.80', currency: 'SGD', account: '', note: null }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }));
+      localStorage.setItem('inv.yourprice.v1', JSON.stringify({ 'SG/C38U': { price: '1.95', date: '2026-13-01' }, 'SG/X': { price: '-1', date: '2026-12-01' }, 'SG/Y': 'junk', 'SG/Z': { price: '2', date: '2999-01-01' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.ln[data-symbol="C38U"] .yp-open')`), 'the page draws, and C38U still asks for a price');
+    assert.equal(await js(`localStorage.getItem('inv.yourprice.v1')`), '{}', 'every bad entry dropped');
+    assert.equal(await js(`document.getElementById('app').getAttribute('aria-busy')`), 'false');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-signal-live: a fresh SOL signal, not held or watched, is on the Signals tab, streamed over the one socket, with its live line (the 08:00 open in SOL\'s own format)', async () => {
+  const now = Date.now(), dayUtc = (t) => new Date(t).toISOString().slice(0, 10);
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.WebSocket = class { constructor(u) { (window.__ws = window.__ws || []).push(u); this.readyState = 0; setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); this.onmessage && this.onmessage({ data: JSON.stringify({ data: { s: 'SOLUSDT', c: '200.50' } }) }); }, 30); } close() {} send() {} };
+    window.fetch = (u, o) => { u = String(u);
+      if (u.includes('/klines') && u.includes('SOLUSDT')) { const d0 = Date.parse('${dayUtc(now)}T00:00:00Z'); return Promise.resolve(J([[d0, '200.12345', '0', '0', '0', '0', d0 + 86399999]])); }
+      if (/binance|gold-api/.test(u)) return Promise.resolve(J({}));
+      if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_briefs')) return Promise.resolve(J([{ id: 'b9', kind: 'signal', market: 'CRYPTO', created_at: '${new Date(now - 36e5).toISOString()}', seen_at: '${new Date(now).toISOString()}', payload: { market: 'CRYPTO', symbol: 'SOL', direction: 'LONG',
+        entry: 200.1, entry_zone: [199.0, 201.0], stop: 196.0, targets: [208.3, 212.4], atr14: 2.05, reason: 'close above the 20-day high', data: { bar_date: '${dayUtc(now - 864e5)}' }, tested_long: { n: 274, win2: 44, avg2: 0.29, win3: 39, avg3: 0.46, group: '7 coins', source: 'x' } } }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done'); localStorage.setItem('inv.tab', 'signals');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`/SOL/.test((document.querySelector('#tab-signals .tr-row') || {}).textContent || '')`), 'SOL is on the board though not held or watched');
+    assert.ok(await until(`/◉ Close to, but not, the tested entry \\(the 08:00 open, 200\\.12\\)\\./.test((document.querySelector('#tab-signals .tr-row .tr-l5') || {}).textContent || '')`, 10000), 'its live line, the open as 200.12: ' + await js(`(document.querySelector('#tab-signals .tr-row') || {}).textContent`));
+    assert.deepEqual(await js(`window.__ws`), ['wss://data-stream.binance.vision/stream?streams=solusdt@miniTicker'], 'one socket, the signal coin in it');
+    await js(`document.querySelector('#tab-signals .tr-open').click()`);
+    assert.match(await js(`document.querySelector('.tr-sheet').textContent`), /Pre-filled at the live price: entry 200\.50, stop 196\.40, target 208\.70 \(moved with the fill, as tested\)\./, 'the pre-filled levels say where they come from');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});

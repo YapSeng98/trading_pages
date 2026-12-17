@@ -115,13 +115,14 @@ function build() {
   ['US', 'SG', 'MY', 'CRYPTO', 'GOLD', 'FX'].forEach((id) => {
     const mk = MKT[id], blocks = fig.blocks.filter((b) => b.items[0].h.market === id);
     const home = blocks.find((b) => b.currency === mk.home) || blocks[0] || null, ordered = home ? [home].concat(blocks.filter((b) => b !== home)) : [];
-    const ms = F.marketState(CAL, id, NOW), rows = []; let delayed = 0, newest = 0, liveN = 0, storedOld = 0;
+    const ms = F.marketState(CAL, id, NOW), rows = []; let delayed = 0, newest = 0, liveN = 0, storedOld = 0; const yourDays = [];
     ordered.forEach((b) => {
       const w = {}; b.alloc.forEach((a) => { w[a.symbol + '|' + a.account] = a.pct; });
       b.items.forEach((x) => {
         const l = x.l, p = x.p, h = x.h;
         if (l.flags.delayed) delayed++;
-        if (p && p.as_of) { newest = Math.max(newest, Date.parse(p.as_of)); if (p.live) liveN++; else storedOld = storedOld ? Math.min(storedOld, Date.parse(p.as_of)) : Date.parse(p.as_of); }
+        if (p && p.yours) { yourDays.push(p.yours_date); }
+        else if (p && p.as_of) { newest = Math.max(newest, Date.parse(p.as_of)); if (p.live) liveN++; else storedOld = storedOld ? Math.min(storedOld, Date.parse(p.as_of)) : Date.parse(p.as_of); }
         rows.push({ sym: h.symbol, market: id, cur: b.currency, other: b !== home, st: l.status, reason: l.reason, unit: h.unit,
           qty: F.fmtQty(h.shares) + (h.unit === 'g' ? ' g' : h.unit === 'oz' ? ' oz' : ''), avg: h.avg_cost ? F.fmtPrice(h.avg_cost, id) : '—',
           last: p ? F.fmtPrice(p.price, id) : '—', lastN: p ? Number(p.price) : null, prevN: p && p.prev_close ? Number(p.prev_close) : null,
@@ -130,14 +131,17 @@ function build() {
           asOf: p && p.as_of ? Date.parse(p.as_of) : null, source: p ? p.source : null, delayMin: p ? p.delayed_by : null,
           pdate: l.flags.date, inDay: l.dayChg != null && (!b.dayDate || l.flags.date === b.dayDate), dayDate: b.dayDate || null,
           why: l.reason === 'no price' && src.whyNoPrice ? src.whyNoPrice(h) : null,
-          liveWords: p && p.live && window.InvestLive ? window.InvestLive.label(p, lang) : null });   // the real reason, its time and the next try (the page's)
+          liveWords: p && p.live && window.InvestLive ? window.InvestLive.label(p, lang) : null,
+          yours: p && p.yours ? tr('Your price · entered ' + dayL(p.yours_date) + ' · saved on this device (not from a source)', '你的价格 · 输入于 ' + dayL(p.yours_date) + ' · 保存在本设备（非来源价格）') : null });   // the real reason, its time and the next try (the page's)
       });
     });
     rows.sort((a, b) => (b.valC == null ? -1 : b.valC) - (a.valC == null ? -1 : a.valC));
     // nothing priced yet (newest 0): say so, never a 1970 time
     // a block with live and stored prices never says "as at <the newest>" for all of them (the Accountant, 16 Dec)
-    let note = !rows.length ? ['No holdings yet', '还没有持仓'] : !newest ? ['Nothing priced yet', '尚无价格'] : liveN && storedOld ? ['Live + stored (oldest ' + sgt(storedOld, true) + ' SGT)', '实时 + 已保存（最早 ' + sgt(storedOld, true) + ' SGT）'] : liveN ? ['Live', '实时'] : ms.state === 'OPEN' ? [(delayed ? 'Delayed · ' : '') + 'as at ' + sgt(newest) + ' SGT', (delayed ? '延迟 · ' : '') + '截至 ' + sgt(newest) + ' SGT'] : ['Prices at ' + sgt(newest, true), '价格截至 ' + sgt(newest, true)];
+    const yourDay = yourDays.length ? dayL(yourDays.sort()[0]) : '';
+    let note = !rows.length ? ['No holdings yet', '还没有持仓'] : !newest && yourDay ? ['Your price · entered ' + yourDay, '你的价格 · 输入于 ' + yourDay] : !newest ? ['Nothing priced yet', '尚无价格'] : liveN && storedOld ? ['Live + stored (oldest ' + sgt(storedOld, true) + ' SGT)', '实时 + 已保存（最早 ' + sgt(storedOld, true) + ' SGT）'] : liveN ? ['Live', '实时'] : ms.state === 'OPEN' ? [(delayed ? 'Delayed · ' : '') + 'as at ' + sgt(newest) + ' SGT', (delayed ? '延迟 · ' : '') + '截至 ' + sgt(newest) + ' SGT'] : ['Prices at ' + sgt(newest, true), '价格截至 ' + sgt(newest, true)];
     if (home && home.leftOut.count) note = [note[0] + ' · ' + home.leftOut.count + ' left out', note[1] + ' · ' + home.leftOut.count + ' 个未计入'];
+    const mine = rows.filter((r) => r.yours).map((r) => r.sym); if (mine.length && newest) note = [note[0] + ' · includes your price for ' + mine.join(', '), note[1] + ' · 含你的价格：' + mine.join('、')];
     const also = ordered.slice(1).map((b) => F.fmtMoney(b.value, b.currency));
     OFFICE.zones[id] = { id, rows, home, blocks: ordered, status: delayed ? 'DELAYED' : ms.state, ms, next: nextChange(id, ms), note, also,
       cur: home ? home.currency : mk.home, val: home ? home.value : 0, cost: home ? home.cost : 0, pnl: home ? home.pnl : 0, pnlPct: home && home.pnlPct ? F.fmtPct(home.pnlPct) : null,
@@ -222,7 +226,7 @@ const arw = (v) => (!okN(v) ? '' : v < 0 ? '▼ ' : '▲ ');
 const upWord = (v) => (!okN(v) ? '' : v < 0 ? tr('Down', '下跌') : tr('Up', '上涨'));
 const WAITING = () => tr('waiting for the first price', '等待第一个价格');
 // a price date ('YYYY-MM-DD', the market's own day) as 'Thu 10 Dec'; the rows priced on another day than the block's total
-const dayL = (d) => (d ? new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(d + 'T12:00:00Z')) : '');
+function dayL(d) { return d ? new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(d + 'T12:00:00Z')) : ''; }   // hoisted: build() uses it before this line
 // the day change's base for a block (assets/invest-live.js baseWords), when its counted rows share one: "vs Wed 9 Dec close"
 function baseOf(b, mk) {
   if (!b || opt.fake || !window.InvestLive) return '';
@@ -1065,7 +1069,8 @@ function holdingNode(id, row) {
     else { box.appendChild(el('p', 'meta', NOHIST() + tr('.', '。'))); loadSeries({ key: [id, r.sym], id: 'h:' + k, mk: id }); }
     ap(d, el('h3', 'sec', tr('Chart', '图表')), box);
   }
-  if (r.liveWords) ap(d, el('p', 'meta live', tr('Price: ', '价格：') + r.liveWords + tr(' (display only; the price job\'s stored price stays the record)', '（仅显示；价格任务保存的价格为准）')));
+  if (r.yours) ap(d, el('p', 'meta yours', r.yours));
+  else if (r.liveWords) ap(d, el('p', 'meta live', tr('Price: ', '价格：') + r.liveWords + tr(' (display only; the price job\'s stored price stays the record)', '（仅显示；价格任务保存的价格为准）')));
   else ap(d, el('p', 'meta', r.asOf ? (opt.fake ? tr('Source: sample prices (practice mode) · as at ', '来源：示例价格（练习模式）· 截至 ') : tr('Source: ', '来源：') + (r.source || '') + tr(' · as at ', ' · 截至 ')) + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '') : tr('No price yet', '暂无价格')),
     el('p', 'hint2', opt.fake ? tr('Price PnL (excl. dividends). The chart is made up until the data step; the figures above are the page\'s own.', '价格盈亏（不含股息）。接入数据前图表为虚构；上方数字来自页面本身。') : tr('Price PnL (excl. dividends).', '价格盈亏（不含股息）。')));   // the made-up wording: practice mode only
   const back = el('button', 'act', tr('All ', '全部 ') + tr(MKT[id].name[0], MKT[id].name[1])); back.type = 'button'; back.addEventListener('click', () => openCard('block', id, back)); d.appendChild(back);

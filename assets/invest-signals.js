@@ -33,6 +33,7 @@
     (d.holdings || []).concat(d.watch || []).forEach(function (x) { var k = x.market + '/' + up(x.symbol); if (!seen[k]) { seen[k] = 1; list.push({ market: x.market, symbol: up(x.symbol) }); } });
     var fresh = (d.briefs || []).filter(function (b) { return (b.kind === 'signal' || b.kind === 'watch') && Date.parse(b.created_at) > now - 2 * 864e5; })
       .sort(function (a, b) { return Date.parse(b.created_at) - Date.parse(a.created_at); });
+    fresh.forEach(function (b) { var p = b.payload || {}, m = p.market || b.market, s = up(p.symbol), k = m + '/' + s; if (m && s && !seen[k] && !list.some(function (x) { return x.market === m && base(x.symbol) === base(s); })) { seen[k] = 1; list.push({ market: m, symbol: s }); } });   // a fresh signal, even if not held or watched
     var rows = list.map(function (x) {
       var b = fresh.filter(function (r) { return same(x.market, x.symbol, r); })[0] || null, p = (b && b.payload) || {};
       var px = (d.prices || []).filter(function (r) { return r.market === x.market && up(r.symbol) === x.symbol; })[0] || null;
@@ -46,9 +47,44 @@
   // the stats line for the fired direction: "Win 35% · avg +0.19R · n 486 · 2R"; WATCH adds "· no trade levels"
   function statLine(r, tr) {
     tr = tr || function (en) { return en; };
+    var L = r.level === 'SIGNAL' && r.brief && r.brief.payload && r.brief.payload.tested_long;
+    if (L && L.n) return tr('Win ', '胜率 ') + L.win2 + '% · ' + tr('avg ', '平均 ') + (L.avg2 > 0 ? '+' : '') + Number(L.avg2).toFixed(2) + 'R · n ' + L.n + ' · 2R · ' + tr('long only', '仅做多');   // fix B
     var t = r.brief && r.brief.payload && r.brief.payload.tested;
     var s = !t || !t.n ? tr('Not tested yet', '尚未测试') : (t.hit2 != null ? tr('Win ', '胜率 ') + t.hit2 + '% · ' : '') + tr('avg ', '平均 ') + (isFinite(Number(t.avg2)) && t.avg2 != null ? (t.avg2 > 0 ? '+' : '') + Number(t.avg2).toFixed(2) : '—') + 'R · n ' + t.n + ' · 2R';
     return r.level === 'WATCH' ? s + tr(' · no trade levels', ' · 无交易价位') : s;
+  }
+  // The live check of a fired coin SIGNAL (review/invest-brief-fix.md §3): the price the page already streams (invest-live.js,
+  // Binance) against the plan, until the entry window closes at the next coin daily close (08:00 SGT). The signal itself stays
+  // on completed daily bars; this only says where the price is now. Inside the zone, the levels move with the fill (as tested).
+  function liveCheck(r, now) {
+    if (!r || r.level !== 'SIGNAL' || !r.plan || !r.brief) return null;
+    var p = r.brief.payload || {}, bar = (p.data && p.data.bar_date) || null, tr2 = function (en, zh) { return [en, zh]; };
+    var closeAt = bar ? Date.parse(bar + 'T00:00:00Z') + 2 * 864e5 : null;       // bar D closes 00:00 UTC D+1; the window runs to the next close
+    if (closeAt && now >= closeAt) return { state: 'closed', words: tr2('Entry window closed: the next daily close (08:00 SGT) has passed.', '入场时段已结束：下一个日收盘（新加坡时间 08:00）已过。') };
+    var px = r.price && r.price.live ? Number(r.price.price) : null;
+    if (!(px > 0)) return { state: 'nolive', words: tr2('No live price now: the check needs the streamed coin price.', '暂无实时价格：此检查需要实时币价。') };
+    var z = r.plan.zone || [r.plan.entry, r.plan.entry], sl = Number(r.plan.sl), t1 = Number(r.plan.tp1), atr = Number(p.atr14);
+    // the rule was tested with the fill at the 08:00 SGT open (the day's Binance open, the live layer's base for this coin):
+    // an open outside the zone means the rule skipped it, whatever the price does later in the window
+    var o = r.price.base === 'binance-open' && !r.price.base_wait && Number(r.price.prev_close) > 0 ? Number(r.price.prev_close) : null;
+    var fo = function (v) { var F = root.InvestFigures; return F && F.fmtPrice ? F.fmtPrice(String(Number(Number(v).toFixed(8))), r.market) : String(v); };
+    if (o != null && (o > Number(z[1]) || o < Number(z[0]))) return { state: 'missed', px: px, open: o, words: tr2('Missed at the 08:00 open (it opened outside the entry zone): the rule skips this one.', '在 08:00 开盘时已错过（开盘价不在入场区间）：规则跳过此信号。') };
+    if (px <= sl) return { state: 'stop', px: px, words: tr2('Stop reached: the signal is void.', '已触及止损：信号作废。') };
+    if (t1 > 0 && px >= t1) return { state: 't1', px: px, words: tr2('T1 reached: the move is missed.', '已到目标 1：已错过。') };
+    if (px > Number(z[1])) return { state: 'above', px: px, words: tr2('Above the entry zone: the rule doesn\'t chase.', '高于入场区间：规则不追价。') };
+    if (px < Number(z[0])) return { state: 'below', px: px, words: tr2('Below the entry zone (above the stop).', '低于入场区间（高于止损）。') };
+    if (o != null) return { state: 'near', px: px, open: o, words: tr2('Close to, but not, the tested entry (the 08:00 open, ' + fo(o) + ').', '接近但不是测试的入场价（08:00 开盘价 ' + fo(o) + '）。'), levels: atr > 0 ? { sl: o - 2 * atr, tp1: o + 4 * atr, tp2: o + 6 * atr } : null };   // the levels of the tested fill
+    return { state: 'zone', px: px, words: tr2('Inside the entry zone (the 08:00 open is not known here).', '在入场区间内（此处未知 08:00 开盘价）。'), levels: atr > 0 ? { sl: px - 2 * atr, tp1: px + 4 * atr, tp2: px + 6 * atr } : null };
+  }
+  // What "Add a trade" may pre-fill (the reviewer, 17 Dec): only a fill the rule allows now, at the live price, with the stop and
+  // target moved with it (-2 ATR, +4 ATR, as tested), so the size from the sizer never risks more than the cap. That is the live
+  // check's in-zone state with the 08:00 open inside the zone. Otherwise no levels, and why.
+  function prefillFor(r, now) {
+    var c = liveCheck(r, now), atr = r.brief && r.brief.payload ? Number(r.brief.payload.atr14) : NaN, n = function (v) { return String(Number(v.toFixed(8))); };
+    if (c && c.state === 'near' && atr > 0 && c.px > 0) return { levels: { entry: n(c.px), sl: n(c.px - 2 * atr), tp: n(c.px + 4 * atr) } };
+    if (!c) return { why: ['a WATCH has no trade levels', '观察信号没有交易价位'] };
+    if (c.state === 'zone') return { why: ['the 08:00 open is not known here, so the tested entry can\'t be checked', '此处未知 08:00 开盘价，无法核对测试的入场'] };
+    return { why: [c.words[0], c.words[1]] };
   }
   function counts(rows) { var c = { SIGNAL: 0, WATCH: 0, quiet: 0 }; rows.forEach(function (r) { c[r.level]++; }); return c; }
 
@@ -113,7 +149,7 @@
       ap(b, ap(el('div', 'tr-l1'), lvl, el('b', null, r.symbol), dir, el('span', 'tr-mk', tr(MK[r.market][0], MK[r.market][1]))),
         el('div', 'tr-l2', priceWords(r)),
         r.brief ? el('div', 'tr-l3', String((r.brief.payload || {}).reason || '')) : null,
-        r.brief ? el('div', 'tr-l4', statLine(r, tr)) : null);
+        r.brief ? el('div', 'tr-l4', statLine(r, tr)) : null, (function () { var c = liveCheck(r, now); return c ? el('div', 'tr-l5 live-' + c.state, '◉ ' + tr(c.words[0], c.words[1])) : null; })());
       return ap(li, b);
     }
     function panel(r) {
@@ -126,24 +162,39 @@
         [[tr('Entry zone', '入场区间'), r.plan.zone ? dp(r.plan.zone[0]) + ' – ' + dp(r.plan.zone[1]) : dp(r.plan.entry)], [tr('Stop (SL)', '止损'), dp(r.plan.sl)], [tr('Target 1 (2R)', '目标 1（2R）'), dp(r.plan.tp1)],
           [tr('Target 2 (3R)', '目标 2（3R）'), dp(r.plan.tp2)], [tr('Time stop', '时间止损'), r.plan.timeStop || '—']].forEach(function (x) { ap(dl, el('dt', null, x[0]), el('dd', null, x[1])); });
         ap(body, el('h3', null, tr('Trade plan', '交易计划')), dl);
+        var lc = liveCheck(r, now);
+        if (lc) ap(body, el('h3', null, tr('Live check', '实时检查')), el('p', 'tr-l5 live-' + lc.state, (lc.px ? F.fmtPrice(String(lc.px), r.market) + ' (' + tr('live', '实时') + ') · ' : '') + tr(lc.words[0], lc.words[1])),
+          lc.levels ? el('p', 'tr-note', (lc.open != null ? tr('At the 08:00 open (the tested fill): stop ', '按 08:00 开盘价（测试的成交价）：止损 ') : tr('At today\'s price: stop ', '按当前价：止损 ')) + dp(lc.levels.sl) + ' · T1 ' + dp(lc.levels.tp1) + ' · T2 ' + dp(lc.levels.tp2) + tr(' (the levels move with the fill, as tested)', '（价位随成交价移动，与测试一致）')) : null);
         var acct = el('input'); acct.type = 'text'; acct.setAttribute('inputmode', 'decimal'); acct.id = 'tr-acct'; acct.value = localStore('inv.account') || '';
         var out = el('p', 'tr-note'), lab = el('label', null, tr('Account size (kept on this device only)', '账户规模（只保存在本设备）')); lab.htmlFor = 'tr-acct';
         var calc = function () {
+          // fix C: the signal's own risk (risk_pct, risk_per_unit), not a hard-coded 1%; D: same-day coin signals share it
           var a = Number(acct.value), e = Number(r.plan.entry), sl = Number(r.plan.sl); localStore('inv.account', acct.value);
-          out.textContent = a > 0 && e > 0 && sl > 0 && e !== sl ? tr('Loss at SL = 1% = ', '止损亏损 = 1% = ') + (a / 100).toFixed(2) + tr(' → size ', ' → 数量 ') + (a / 100 / Math.abs(e - sl)).toFixed(4) + ' ' + r.symbol : tr('Type the account size to see the size for a 1% risk.', '输入账户规模，计算 1% 风险的数量。');
+          var per = Number(p.risk_per_unit) > 0 ? Number(p.risk_per_unit) : Math.abs(e - sl);
+          var day = function (x) { return x && x.brief ? String(x.brief.created_at).slice(0, 10) : ''; }, k = (localStore('inv.coinRisk') || 'shared') === 'shared' ? rows.filter(function (x) { return x.level === 'SIGNAL' && day(x) === day(r); }).length || 1 : 1;
+          var z = sizeFor(a, p.risk_pct, per, r.symbol, k);
+          out.textContent = z ? tr('Risk ', '风险 ') + z.pct + '%' + (k > 1 ? tr(' shared by ' + k + ' coin signals today → ' + z.each.toFixed(2) + '% each', '，今日 ' + k + ' 个币信号共用 → 每个 ' + z.each.toFixed(2) + '%') : '') + tr(': loss at SL = ', '：止损亏损 = ') + z.loss.toFixed(2) + tr(' → size ', ' → 数量 ') + z.size + ' ' + r.symbol : tr('Type the account size to see the size for this risk.', '输入账户规模，计算此风险的数量。');
         };
         acct.addEventListener('input', calc); calc();
-        ap(body, el('h3', null, tr('Risk at 1%', '1% 风险')), lab, acct, out);
+        var mode = el('select'); mode.id = 'tr-riskmode'; [['shared', tr('Same-day coin signals share one risk (recommended)', '同日币信号共用一份风险（推荐）')], ['each', tr('Each signal its own risk', '每个信号各自风险')]].forEach(function (o) { var x = el('option', null, o[1]); x.value = o[0]; mode.appendChild(x); });
+        mode.value = localStore('inv.coinRisk') || 'shared'; mode.setAttribute('aria-label', tr('How same-day coin signals share the risk', '同日币信号如何分配风险'));
+        mode.addEventListener('change', function () { localStore('inv.coinRisk', mode.value); calc(); });
+        ap(body, el('h3', null, tr('Risk', '风险')), lab, acct, mode, out);
       } else if (r.brief) ap(body, el('p', 'tr-note', tr('No trade levels: this direction has no proven edge (see the track record).', '无交易价位：此方向没有经过验证的优势（见历史记录）。')));
-      var t = p.tested;
-      ap(body, el('h3', null, tr('Track record', '历史记录')), el('p', null, t && t.n ? (t.group || '—') + ' · ' + (t.from || '—') + '–' + (t.to || '—') + ' · n ' + t.n + ' · ' + tr('2R: win ', '2R：胜率 ') + dash(t.hit2, '%') + ', avg ' + dash(t.avg2, 'R') + ' · ' + tr('3R: win ', '3R：胜率 ') + dash(t.hit3, '%') + ', avg ' + dash(t.avg3, 'R') : tr('Not tested yet (one year of bars on disk).', '尚未测试（仅有一年数据）。')),
+      var t = p.tested, L = r.level === 'SIGNAL' ? p.tested_long : null;   // the long-only record: SIGNAL rows only
+      ap(body, el('h3', null, tr('Track record', '历史记录')), L && L.n ? el('p', null, L.group + ' · n ' + L.n + ' · ' + tr('2R: win ', '2R：胜率 ') + dash(L.win2, '%') + ', avg ' + dash(L.avg2, 'R') + ' · ' + tr('3R: win ', '3R：胜率 ') + dash(L.win3, '%') + ', avg ' + dash(L.avg3, 'R') + ' (' + L.source + ')') : null, L && L.n ? null : el('p', null, t && t.n ? (t.group || '—') + ' · ' + (t.from || '—') + '–' + (t.to || '—') + ' · n ' + t.n + ' · ' + tr('2R: win ', '2R：胜率 ') + dash(t.hit2, '%') + ', avg ' + dash(t.avg2, 'R') + ' · ' + tr('3R: win ', '3R：胜率 ') + dash(t.hit3, '%') + ', avg ' + dash(t.avg3, 'R') : tr('Not tested yet (one year of bars on disk).', '尚未测试（仅有一年数据）。')),
         el('p', 'tr-note', tr(WINRATE[0], WINRATE[1])));
       if (p.reason || p.invalidation) ap(body, el('h3', null, tr('Why now', '为何现在')), p.reason ? el('p', null, p.reason) : null, p.invalidation ? el('p', 'tr-note', tr('Invalidated by ', '失效条件：') + p.invalidation) : null);
       ap(body, el('p', 'tr-label', tr('For your own decisions; not financial advice. Markets can move against any signal. Nothing trades automatically: you decide and place any order yourself.', '仅供你自行决策，并非投资建议。市场可能与任何信号相反。不会自动交易：由你决定并自行下单。')));
       var foot = [btn(null, tr('Close', '关闭'), U.closeSheet)];
-      if (ctx.onAddTrade && r.dir) foot.push(btn('primary', tr('Add a trade from this', '据此添加交易'), function () {
-        U.closeSheet(); ctx.onAddTrade({ market: r.market, symbol: r.symbol, direction: r.dir, entry: r.plan ? r.plan.entry : r.price && r.price.price, sl: r.plan ? r.plan.sl : null, tp: r.plan ? r.plan.tp1 : null });
-      }));
+      if (ctx.onAddTrade && r.dir) {
+        var pf = prefillFor(r, now);
+        if (!pf.levels) ap(body, el('p', 'tr-note', tr('Levels not pre-filled: ', '未预填价位：') + tr(pf.why[0], pf.why[1])));
+        else ap(body, el('p', 'tr-note prefill', tr('Pre-filled at the live price: entry ', '按实时价预填：入场 ') + F.fmtPrice(pf.levels.entry, r.market) + tr(', stop ', '，止损 ') + F.fmtPrice(pf.levels.sl, r.market) + tr(', target ', '，目标 ') + F.fmtPrice(pf.levels.tp, r.market) + tr(' (moved with the fill, as tested).', '（随成交价移动，与测试一致）。')));
+        foot.push(btn('primary', pf.levels ? tr('Add a trade at the live price', '按实时价添加交易') : tr('Add a trade (no levels)', '添加交易（无价位）'), function () {
+          U.closeSheet(); ctx.onAddTrade(Object.assign({ market: r.market, symbol: r.symbol, direction: r.dir }, pf.levels || { entry: null, sl: null, tp: null }));
+        }));
+      }
       U.openSheet(r.symbol + ' · ' + tr(MK[r.market][0], MK[r.market][1]), body, foot, tr('Close', '关闭'));
     }
     function drawChart(box, r) {           // our own daily closes (the page's series loader), SMA 20/50, and the plan's levels (SIGNAL only)
@@ -169,6 +220,17 @@
     draw();
   }
   function dash(v, unit) { return v == null || v === '' || !isFinite(Number(v)) ? '—' : v + unit; }   // a missing figure: "—", never "undefined"
+  // The size for a signal: risk_pct capped at 2% on the page (the database allows 5%), shared by k same-day coin signals, and the
+  // size rounded DOWN to the coin's trading step, so the loss at the stop never exceeds the chosen risk. null without inputs.
+  var STEP = { BTC: 0.00001, ETH: 0.0001, BNB: 0.001, LTC: 0.001, SOL: 0.001, XRP: 0.1, ADA: 0.1, DOGE: 1 };
+  function sizeFor(account, riskPct, perUnit, symbol, k) {
+    var a = Number(account), per = Number(perUnit); if (!(a > 0) || !(per > 0)) return null;
+    var pct = Math.min(2, Number(riskPct) > 0 ? Number(riskPct) : 1), each = pct / Math.max(1, k || 1), budget = a * each / 100;
+    var step = STEP[String(symbol || '').toUpperCase().replace(/[-/ ]?USDT?$/, '')] || 0.0001, dp = Math.max(0, Math.round(-Math.log10(step)));
+    var units = Math.floor(budget / per / step + 1e-9), size = units * step;
+    if (size * per > budget + 1e-9) { units -= 1; size = units * step; }     // never over the risk, even by a float hair
+    return { pct: pct, each: each, budget: budget, size: size.toFixed(dp), loss: size * per };
+  }
   function localStore(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
-  return { render: render, board: board, levelOf: levelOf, statLine: statLine, counts: counts, drawWall: drawWall, COINS7: COINS7 };
+  return { render: render, board: board, levelOf: levelOf, statLine: statLine, counts: counts, drawWall: drawWall, sizeFor: sizeFor, liveCheck: liveCheck, prefillFor: prefillFor, COINS7: COINS7 };
 });

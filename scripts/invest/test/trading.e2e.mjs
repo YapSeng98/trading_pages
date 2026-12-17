@@ -47,6 +47,7 @@ test('R2-1: Signals: ETH (a spot coin long) is SIGNAL with its plan; BTC is WATC
   await open(1366);
   const rows = await js(`[...document.querySelectorAll('#sig .tr-row')].map((r) => r.querySelector('.tr-lvl').textContent + ' ' + r.querySelector('b').textContent)`);
   assert.deepEqual(rows, ['● SIGNAL ETH', '◐ WATCH BTC'], 'quiet rows hidden at first');
+  assert.equal(await js(`document.querySelector('#sig .tr-row .tr-l5').textContent`), '◉ No live price now: the check needs the streamed coin price.', 'the live check: the harness\'s ETH price is stored, not live');
   assert.match(await js(`document.querySelector('#sig .tr-more').textContent`), /^Show 2 quiet$/, 'MAYBANK and EURUSD');
   assert.equal(await js(`document.querySelector('#sig .tr-counts').textContent`), '1 Signal · 1 Watch · 2 quiet');
   await click(`document.querySelectorAll('#sig .tr-open')[1]`);
@@ -57,9 +58,13 @@ test('R2-1: Signals: ETH (a spot coin long) is SIGNAL with its plan; BTC is WATC
   const s = await js(`document.querySelector('.tr-sheet').textContent`);
   assert.ok(/Entry zone175\.20 – 176\.86/.test(s) && /Stop \(SL\)172\.70/.test(s) && /Target 1 \(2R\)182\.68/.test(s) && /Win|win/.test(s) && /High win rate ≠ profit/.test(s), s.slice(0, 400));
   assert.ok(await until(`!!document.querySelector('.tr-sheet .tr-chart svg')`), 'its chart: our daily closes');
-  await click(btnText('.tr-sheet', 'Add a trade from this'));
+  await type('#tr-acct', '10000');
+  assert.equal(await js(`document.querySelector('#tr-acct').parentNode.querySelector('#tr-riskmode').value`), 'shared', 'shared by default (the owner confirms)');
+  assert.match(await js(`[...document.querySelectorAll('.tr-sheet p.tr-note')].map((p) => p.textContent).join(' | ')`), /Risk 1%: loss at SL = 100\.00 → size 30\.0300 ETH/, 'fix C: the signal\'s own risk (1%) and its distance to the stop');
+  assert.match(await js(`document.querySelector('.tr-sheet').textContent`), /Levels not pre-filled: No live price now/, 'no live price: no levels, and why');
+  await click(btnText('.tr-sheet', 'Add a trade (no levels)'));
   assert.ok(await until(`/Add a trade/.test((document.querySelector('.tr-sheet h2') || {}).textContent || '')`));
-  assert.deepEqual(await js(`['tf-market', 'tf-symbol', 'tf-dir', 'tf-entry', 'tf-sl', 'tf-tp'].map((i) => document.getElementById(i).value)`), ['CRYPTO', 'ETH', 'long', '176.03', '172.7', '182.68']);
+  assert.deepEqual(await js(`['tf-market', 'tf-symbol', 'tf-dir', 'tf-entry', 'tf-sl', 'tf-tp'].map((i) => document.getElementById(i).value)`), ['CRYPTO', 'ETH', 'long', '', '', ''], 'the instrument and direction only: never the original levels');
   await click(btnText('.tr-sheet', 'Cancel'));
   assert.deepEqual(errors(), []);
 });

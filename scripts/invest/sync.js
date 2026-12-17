@@ -31,7 +31,7 @@ const { run, category } = require('./sync-core.js');
     return;
   }
   try {
-    await run({ db: client, env: process.env, cal, log: (m) => console.log(m) });
+    await run({ db: client, env: process.env, cal, log: (m) => console.log(m), backfill: true });   // with the daily back-fill top-up
   } catch (e) {
     // a query failed (database restarting, a timeout): no detail, which could name a holding
     console.log('::warning::The run stopped early (' + (e && e.code ? 'database ' + String(e.code).replace(/[^A-Z0-9]/g, '') : category(e)) + '): nothing half-written; the next run tries again.');
