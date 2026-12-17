@@ -45,13 +45,23 @@
     }).sort(function (a, b) { var o = ['US', 'SG', 'MY', 'CRYPTO', 'GOLD', 'FX']; return o.indexOf(a.market) - o.indexOf(b.market) || (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : 0); });
   }
   // the pace line per rotating market: "20 MY stocks -> each updates every 2 trading days (the close, about 20:45 SGT)"
-  function pace(list, tr) {
+  // cal (data/invest-markets.json), when given: a near-live source for the market (Yahoo) is named first, by its own label,
+  // and the free plan's pace is its fallback's
+  function liveSource(cal, m) {
+    var S = (cal && cal.sources) || {};
+    return Object.keys(S).map(function (id) { return S[id]; }).filter(function (x) { return x && !x.eod && (x.markets || []).indexOf(m) >= 0; })[0] || null;
+  }
+  function pace(list, tr, cal) {
     tr = tr || function (en) { return en; };
     var out = [];
     ['MY', 'SG'].forEach(function (m) {
       var n = list.filter(function (x) { return x.market === m; }).length; if (!n) return;
-      var every = Math.ceil(n / PER_DAY[m]), when = m === 'MY' ? tr(' (the close, about 20:45 SGT)', '（收盘价，约新加坡时间 20:45）') : tr(' (end of day)', '（收盘数据）');
-      out.push(tr(n + ' ' + m + ' stock' + (n > 1 ? 's' : '') + ' → ' + (every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days'), n + ' 只' + MK[m][1] + ' → ' + (every <= 1 ? '每个交易日更新' : '每 ' + every + ' 个交易日更新一次')) + when);
+      var S = (cal && cal.sources) || {}, fb = S[((cal && cal.markets) || {})[m] ? cal.markets[m].source : ''] || {}, live = liveSource(cal, m), name = live && (live.label || live.name);
+      var every = Math.ceil(n / PER_DAY[m]), slot = fb.mode === 'eod' && fb.slots ? fb.slots[0] : '';
+      var when = slot ? tr(' (the close, about ' + slot + ' SGT)', '（收盘价，约新加坡时间 ' + slot + '）') : fb.eod ? tr(' (end of day)', '（收盘数据）') : '';
+      var plan = tr(every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days', every <= 1 ? '每个交易日更新' : '每 ' + every + ' 个交易日更新一次');
+      out.push(tr(n + ' ' + m + ' stock' + (n > 1 ? 's' : '') + ' → ', n + ' 只' + MK[m][1] + ' → ') +
+        (live ? tr(name + ': every price run (30 min) while it trades; if it fails, ' + (fb.name || m) + ': ', name + '：交易时段每次价格任务（30 分钟）更新；若失败，' + (fb.name || m) + '：') : '') + plan + when);
     });
     out.push(tr('US, forex, crypto and XAUUSD: every price run (30 min) while they trade; no limit on how many.', '美股、外汇、加密和 XAUUSD：交易时段每次价格任务（30 分钟）更新；数量不限。'));
     return out;
@@ -78,7 +88,8 @@
     var id = cal && cal.markets && cal.markets[m] && cal.markets[m].source, s = id && cal.sources[id];
     if (!s) return '';
     var when = s.slots ? tr('at ' + s.slots.join(' and ') + ' SGT', s.slots.join('、') + ' SGT') : s.every === 'run' ? tr('every price run (30 min) while it trades', '交易时段每次价格任务（30 分钟）') : s.everyHours ? tr('every ' + s.everyHours + ' h', '每 ' + s.everyHours + ' 小时') : '';
-    return String(s.name || id) + ' · ' + when;
+    var live = liveSource(cal, m);
+    return (live ? (live.label || live.name) + ' · ' + tr('every price run (30 min) while it trades; if it fails, ', '交易时段每次价格任务（30 分钟）；若失败，') : '') + String(s.name || id) + ' · ' + when;
   }
 
   // ---------------------------------------------------------------- the screen
@@ -117,7 +128,7 @@
       });
       U.openSheet(tr('Add ', '添加 ') + x.s, body, [btn(null, tr('Cancel', '取消'), U.closeSheet), add], tr('Close', '关闭'));
     }
-    var paceBox = ap(el('div', 'tr-pace'), pace(list, tr).map(function (t) { return el('p', null, t); }));
+    var paceBox = ap(el('div', 'tr-pace'), pace(list, tr, ctx.cal).map(function (t) { return el('p', null, t); }));
     var ul = el('ul', 'tr-list');
     function rows() {
       ul.textContent = '';

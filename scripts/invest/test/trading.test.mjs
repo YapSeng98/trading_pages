@@ -20,7 +20,10 @@ test('TR-1: the watchlist: held and watched once each, held can\'t be removed, n
     sync: [{ source: '_job', last_ok_at: '2026-12-16T01:30:00Z' }] });
   assert.deepEqual(list.map((x) => [x.market, x.symbol, x.held, x.id, x.state]), [['SG', 'D05', false, null, 'no price'], ['MY', 'MAYBANK', true, 'w1', 'priced'], ['MY', 'TENAGA', false, 'w3', 'needs_code'], ['CRYPTO', 'SOL', false, 'w2', 'checking']]);
   const many = Array.from({ length: 20 }, (_, i) => ({ market: 'MY', symbol: 'S' + i }));
-  assert.equal(W.pace(many)[0], '20 MY stocks → each updates every 2 trading days (the close, about 20:45 SGT)', '14 a day (gold-api.com frees one EODHD call)');
+  // the words come from data/invest-markets.json: Yahoo near-live first (its own label), EODHD's close as the fallback (17 Dec)
+  assert.equal(W.pace(many, null, CAL)[0], '20 MY stocks → Yahoo · ~15–20 min delay · unofficial: every price run (30 min) while it trades; if it fails, EODHD: each updates every 2 trading days (the close, about 20:45 SGT)', '14 a day (gold-api.com frees one EODHD call)');
+  const noYahoo = JSON.parse(JSON.stringify(CAL)); delete noYahoo.sources.SRC_YAHOO;
+  assert.equal(W.pace(many, null, noYahoo)[0], '20 MY stocks → each updates every 2 trading days (the close, about 20:45 SGT)', 'no near-live source: the end-of-day pace alone');
   assert.match(W.pace([])[0], /no limit on how many/);
   assert.deepEqual(W.search('sol', list, CAL).map((x) => [x.s, x.m, x.watched]), [['SOL', 'CRYPTO', true]]);
   assert.deepEqual(W.search('mayb', [], CAL).map((x) => [x.s, x.m]).slice(0, 1), [['MAYBANK', 'MY']], 'Bursa short names (data/invest-markets.json)');

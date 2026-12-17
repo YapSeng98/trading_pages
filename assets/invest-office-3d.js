@@ -153,13 +153,22 @@ function build() {
   // ES3 (Marketstack) for the STI, KLCI (EODHD), gold, BTC. In practice mode the index levels are SAMPLE (none in the made-up
   // prices); signed in, a benchmark not priced yet waits ("waiting for the first price"), nothing is made up for it.
   const px = (m, s) => d.prices.find((p) => p.market === m && p.symbol === s);
+  // the source of a tile's row, by its name in data/invest-markets.json; no row yet: the market's sources, the end-of-day one
+  // as the fallback (SG: Yahoo, fallback Marketstack)
+  const srcWords = (row, mk) => {
+    const S = CAL.sources || {}, nm = (id) => (S[id] || {}).label || (S[id] || {}).name || id;
+    if (row && row.source && S[row.source]) return nm(row.source);
+    const ids = Object.keys(S).filter((id) => ((CAL.markets || {})[mk] || {}).source === id || (S[id].markets || []).includes(mk));
+    const live = ids.filter((id) => !S[id].eod).map(nm), eod = ids.filter((id) => S[id].eod).map(nm);
+    return live.length && eod.length ? live.join(' / ') + ' (fallback: ' + eod.join(' / ') + ')' : live.concat(eod).join(' / ');
+  };
   const btc = px('CRYPTO', 'BTC'), xau = px('GOLD', 'XAU') || px('GOLD', 'XAU-OZ'), spy = px('US', 'SPY'), es3 = px('SG', 'ES3'), klci = px('MY', 'KLCI');
   const idx = (row, sampleLast, samplePrev) => (row || !opt.fake ? { p: row } : { last: sampleLast, prev: samplePrev });
   const T = [
     { id: 'US', mk: 'US', name: spy || !opt.fake ? ['US · S&P 500 (via SPY ETF)', '美国 · 标普 500（以 SPY ETF 代表）'] : ['US · S&P 500', '美国 · 标普 500'], sym: spy || !opt.fake ? 'SPY' : 'S&P 500', ...idx(spy, 6000, 5978.4),
       unit: spy || !opt.fake ? ['US$ per SPY share', '美元 / 每股 SPY'] : ['points', '点'], key: ['US', 'SPY'], src: ['Source: Finnhub, SPY ETF (the index itself is not free) · ~15 min delayed while open.', '来源：Finnhub SPY ETF（指数本身不免费）· 开市时延迟约 15 分钟。'] },
     { id: 'SG', mk: 'SG', name: es3 || !opt.fake ? ['Singapore · STI (via ES3 ETF)', '新加坡 · 海峡时报指数（以 ES3 ETF 代表）'] : ['Singapore · STI', '新加坡 · 海峡时报指数'], sym: es3 || !opt.fake ? 'ES3' : 'STI', ...idx(es3, 3900, 3911.7),
-      unit: es3 || !opt.fake ? ['S$ per ES3 unit', '新元 / 每单位 ES3'] : ['points', '点'], key: ['SG', 'ES3'], src: ['Source: Marketstack, ES3 ETF (no free STI source) · end of day.', '来源：Marketstack ES3 ETF（无免费 STI 数据）· 每日收盘。'] },
+      unit: es3 || !opt.fake ? ['S$ per ES3 unit', '新元 / 每单位 ES3'] : ['points', '点'], key: ['SG', 'ES3'], src: ['Source: ' + srcWords(es3, 'SG') + ', ES3 ETF (no free STI source).', '来源：' + srcWords(es3, 'SG') + '，ES3 ETF（无免费 STI 数据）。'] },
     { id: 'MY', mk: 'MY', name: ['Malaysia · FBM KLCI', '马来西亚 · 富时综合指数'], sym: 'FBM KLCI', ...idx(klci, 1600, 1596.8), unit: ['points', '点'], key: ['MY', 'KLCI'],
       src: ['Source: EODHD, FBM KLCI index · the close, once a day about 20:45 SGT.', '来源：EODHD 富时综合指数 · 每日收盘价，约 20:45 SGT 更新一次。'] },
     { id: 'GOLD', mk: 'GOLD', name: ['XAUUSD', 'XAUUSD'], sym: 'XAUUSD', p: xau, unit: ['US$ / troy oz', '美元 / 金衡盎司'], key: ['GOLD', xau ? xau.symbol : 'XAU'],
@@ -197,7 +206,8 @@ function build() {
 build();
 // The freshness line (UI/UX spec §4), judged by the price's measured age: Live only for a price with no stated delay that
 // is under 2 minutes old (BTC between runs is "As at", never "Live"); a stated delay; the last close when the market is shut;
-// end of day (SG) or a reference rate (FX); an old price past its next expected update (amber). Returns [kind, words].
+// end of day (a source marked eod in data/invest-markets.json) or a reference rate (FX); a source's own label (Yahoo: its delay,
+// unofficial; never "last close"); an old price past its next expected update (amber). Returns [kind, words].
 function fresh(t) {
   if (t.waiting) return ['wait', WAITING()];
   if (!t.real || !t.p || !t.p.as_of) return ['sample', tr('SAMPLE level', '示例点位')];
@@ -206,7 +216,8 @@ function fresh(t) {
   const every = src.every === 'run' ? 60 * 60000 : src.everyHours ? src.everyHours * 3600000 + 30 * 60000 : 26 * 3600000;
   if (t.p.live && age >= -60000 && age < 3 * 60000 && window.InvestLive) return ['live', window.InvestLive.label(t.p, lang)];   // the page's live layer (coins, gold): display only
   if (t.mk === 'FX') return ['close', tr('Reference rate · ' + day + ' · not a dealing quote', '参考汇率 · ' + day + ' · 非成交报价')];
-  if (t.mk === 'SG') return ['close', tr('End of day · ' + day, '收盘数据 · ' + day)];
+  if (src.eod) return ['close', tr('End of day · ' + day, '收盘数据 · ' + day)];
+  if (src.label) { const w = t.status === 'OPEN' ? hm : sgt(at, true) + ' SGT'; return [age > every ? 'old' : 'delayed', tr(src.label + ' · as at ' + w, src.label + ' · 截至 ' + w)]; }
   if (age > every) return ['old', tr('Old price · as at ' + sgt(at, true), '旧价格 · 截至 ' + sgt(at, true))];
   if (t.status !== 'OPEN' && t.mk !== 'CRYPTO') return ['close', tr('Last close · ' + day, '最近收盘 · ' + day)];
   if (delay === 0 && age >= 0 && age < 2 * 60000) return ['live', tr('Live · ' + hm, '实时 · ' + hm)];
@@ -1071,10 +1082,17 @@ function holdingNode(id, row) {
   }
   if (r.yours) ap(d, el('p', 'meta yours', r.yours));
   else if (r.liveWords) ap(d, el('p', 'meta live', tr('Price: ', '价格：') + r.liveWords + tr(' (display only; the price job\'s stored price stays the record)', '（仅显示；价格任务保存的价格为准）')));
-  else ap(d, el('p', 'meta', r.asOf ? (opt.fake ? tr('Source: sample prices (practice mode) · as at ', '来源：示例价格（练习模式）· 截至 ') : tr('Source: ', '来源：') + (r.source || '') + tr(' · as at ', ' · 截至 ')) + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '') : tr('No price yet', '暂无价格')),
+  else ap(d, el('p', 'meta', r.asOf ? (opt.fake ? tr('Source: sample prices (practice mode) · as at ', '来源：示例价格（练习模式）· 截至 ') + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '') : sourceLine(r)) : tr('No price yet', '暂无价格')),
     el('p', 'hint2', opt.fake ? tr('Price PnL (excl. dividends). The chart is made up until the data step; the figures above are the page\'s own.', '价格盈亏（不含股息）。接入数据前图表为虚构；上方数字来自页面本身。') : tr('Price PnL (excl. dividends).', '价格盈亏（不含股息）。')));   // the made-up wording: practice mode only
   const back = el('button', 'act', tr('All ', '全部 ') + tr(MKT[id].name[0], MKT[id].name[1])); back.type = 'button'; back.addEventListener('click', () => openCard('block', id, back)); d.appendChild(back);
   return d;
+}
+// A holding card's source line, in the source's own words from data/invest-markets.json (Yahoo: its label), never its id;
+// an end-of-day source says "end of day · <day>".
+function sourceLine(r) {
+  const S = (CAL.sources || {})[r.source] || {}, name = String(S.label || S.name || r.source || '');
+  if (S.eod) return tr('Source: ', '来源：') + name.replace(/ \(.*\)$/, '') + tr(' · end of day · ', ' · 收盘数据 · ') + sgt(r.asOf, true).replace(/,? \d\d:\d\d$/, '');
+  return tr('Source: ', '来源：') + name + tr(' · as at ', ' · 截至 ') + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin && !S.label ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '');
 }
 /* ---------------------------------------------------------------- the index / instrument card (UI/UX spec v1, §1-4)
    Quote, freshness line, chips 1D · 5D · 1M · YTD · 1Y, read-out, chart (CH.priceChart) with a crosshair, notes. Data:

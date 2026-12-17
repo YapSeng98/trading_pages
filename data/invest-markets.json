@@ -78,15 +78,18 @@
     ]
   },
   "sources": {
-    "_about": "One entry per source. The code format turns a holding's symbol or exchange code into the source's code. Limits are the free plans' (Analyst §1); the job uses at most 90% of each. Times are SGT.",
+    "_about": "One entry per source. The code format turns a holding's symbol or exchange code into the source's code. eod: true for a source that gives the day's close only (the page says end of day / last close for its prices); label: the words the page shows for a price from that source in place of its delay or \"last close\". Limits are the free plans' (Analyst §1); the job uses at most 90% of each. Times are SGT.",
     "SRC_US":     { "name": "Finnhub", "kind": "finnhub", "key": "INV_SRC_FINNHUB_KEY", "format": "{symbol}", "delayMin": 15, "perMinute": 60, "every": "run", "whileOpen": true },
-    "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["20:45", "21:45"], "mode": "eod", "rotate": "day", "addReserve": 2, "_mode": "EODHD's live quote for Bursa is empty on the free plan, so MY is priced from end-of-day data: EODHD updates each exchange 2-3 hours after its close (eodhd.com, historical data API page, checked 2026-12-15); Bursa closes 17:00, so 20:45 SGT, with one retry at 21:45 if the day's bar is not out yet" },
-    "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "rotate": "month", "tradingDaysOnly": true },
+    "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["20:45", "21:45"], "mode": "eod", "eod": true, "rotate": "day", "addReserve": 2, "_mode": "EODHD's live quote for Bursa is empty on the free plan, so MY is priced from end-of-day data: EODHD updates each exchange 2-3 hours after its close (eodhd.com, historical data API page, checked 2026-12-15); Bursa closes 17:00, so 20:45 SGT, with one retry at 21:45 if the day's bar is not out yet" },
+    "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "rotate": "month", "tradingDaysOnly": true, "eod": true },
     "SRC_CRYPTO": { "name": "Coinbase", "kind": "coinbase", "format": "{symbol}-{currency}", "delayMin": 0, "every": "run" },
     "SRC_GOLD":   { "name": "gold-api.com (spot gold)", "kind": "goldapi", "key": null, "format": "XAU", "delayMin": 0, "every": "run", "whileOpen": true, "priceUnit": "oz",
                     "bar": { "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "perDay": 20, "budget": "EODHD", "slots": ["08:30"] },
                     "_source": "gold-api.com: free, keyless, commercial use permitted (its terms §9; checked 2026-12-16, review/invest-live-layer.md §3). It has no bars, so EODHD gives one daily bar a day (Tue-Sat 08:30 SGT, after the 17:00 New York roll): the previous close and the charts. That frees one EODHD call a day for MY stocks." },
-    "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 }
+    "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 },
+    "SRC_YAHOO":  { "name": "Yahoo · ~15–20 min delay · unofficial", "label": "Yahoo · ~15–20 min delay · unofficial", "kind": "yahoo", "key": null, "markets": ["SG", "MY"], "formats": { "SG": "{code}.SI", "MY": "{code}.KL" },
+                    "delayMin": 20, "whileOpen": true, "gapMs": 3000, "maxPerRun": 25, "hosts": ["query1.finance.yahoo.com", "query2.finance.yahoo.com"], "userAgent": "Mozilla/5.0",
+                    "_source": "Yahoo Finance chart API v8 (keyless, unofficial, may break; the owner accepted this on 17 Dec), as scripts/update_quotes.py reads it: SG and MY near-live, every run while each market is open, in its lunch break and once after its close. One request per code, 3 s apart, at most 25 a run (oldest price first). SRC_SG (Marketstack) and SRC_MY (EODHD's evening close) stay as the fallback; a newer price is never overwritten." }
   },
   "job": {
     "timeoutMs": 10000, "retries": 1, "backoffBaseMin": 5, "backoffMaxMin": 120, "budgetShare": 0.9,

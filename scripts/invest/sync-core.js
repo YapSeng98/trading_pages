@@ -44,13 +44,13 @@ function category(e) {
 class SourceError extends Error { constructor(kind, http) { super(kind); this.kind = kind; this.http = http || 0; } }
 
 // ---------------------------------------------------------------- HTTP with a timeout and one retry
-async function getJson(fetchFn, url, job) {
+async function getJson(fetchFn, url, job, headers) {
   let last;
   for (let attempt = 0; attempt <= (job.retries ?? 1); attempt++) {
     const ac = new AbortController();
     const timer = setTimeout(() => ac.abort(), job.timeoutMs || 10000);
     try {
-      const r = await fetchFn(url, { signal: ac.signal, headers: { accept: 'application/json' } });
+      const r = await fetchFn(url, { signal: ac.signal, headers: { accept: 'application/json', ...(headers || {}) } });
       if (!r.ok) {
         const err = new SourceError(r.status >= 500 ? 'HTTP 5xx' : `HTTP ${r.status}`, r.status);
         try { const b = await r.json(); err.detail = b && b.error ? String(b.error.type || b.error.code || '').slice(0, 40) : ''; } catch { err.detail = ''; }
@@ -72,19 +72,26 @@ function codeFor(src, h) {
   return src.format.replace('{symbol}', h.symbol).replace('{code}', h.quote_code || h.symbol).replace('{currency}', h.currency);
 }
 // The quote requests a source needs: one per distinct code; each lists the (market, symbol) rows it prices.
-function requestsFor(sourceId, src, cal, holdings, approxCurrency, now) {
-  const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === sourceId);
+// A source for several markets (src.markets, Yahoo: SG and MY) has one code format per market (src.formats); `only` keeps
+// the markets due this run.
+function requestsFor(sourceId, src, cal, holdings, approxCurrency, now, only) {
+  const markets = src.markets ? src.markets.filter((m) => !only || only.includes(m)) : [Object.keys(cal.markets).find((m) => cal.markets[m].source === sourceId)];
   const byCode = new Map();
   const add = (code, row) => { if (!byCode.has(code)) byCode.set(code, { code, rows: [] }); const e = byCode.get(code); if (!e.rows.some((x) => x.symbol === row.symbol)) e.rows.push(row); };
-  for (const h of holdings) if (h.market === market) add(h.quote_code && src.kind === 'frankfurter' ? h.quote_code : codeFor(src, h), { market, symbol: h.symbol, currency: h.currency, unit: h.unit });
-  // each market's benchmarks for the Strategist brief (data/invest-markets.json); a benchmark with no known code waits
-  // `code` is a benchmark's full source code (KLCI: EODHD's index code, set once confirmed); `after` its first SGT hour of the
-  // day (KLCI: one call a day, at the 17:10 close)
-  for (const b of ((cal.benchmarks || {})[market] || [])) {
-    if (market === 'MY' && !b.quote_code && !b.code) continue;
-    if (b.after && now != null && sgtWall(now).min < hm(b.after)) continue;
-    const cur = (cal.markets[market] || {}).currency || 'USD', h = { symbol: b.symbol, quote_code: b.quote_code || null, currency: cur, unit: market === 'GOLD' ? 'oz' : 'unit' };
-    add(b.code || codeFor(src, h), { market, symbol: b.symbol, currency: cur, unit: h.unit, benchmark: true });
+  for (const market of markets) {
+    const s = src.markets ? { ...src, format: (src.formats || {})[market] } : src;
+    if (!s.format) continue;
+    for (const h of holdings) if (h.market === market) add(h.quote_code && s.kind === 'frankfurter' ? h.quote_code : codeFor(s, h), { market, symbol: h.symbol, currency: h.currency, unit: h.unit });
+    // each market's benchmarks for the Strategist brief (data/invest-markets.json); a benchmark with no known code waits
+    // `code` is a benchmark's full source code (KLCI: EODHD's index code, set once confirmed); `after` its first SGT hour of the
+    // day (KLCI: one call a day, at the 17:10 close). That code is EODHD's: a source for several markets never sends it.
+    for (const b of ((cal.benchmarks || {})[market] || [])) {
+      if (market === 'MY' && !b.quote_code && !b.code) continue;
+      if (src.markets && b.code) continue;
+      if (b.after && now != null && sgtWall(now).min < hm(b.after)) continue;
+      const cur = (cal.markets[market] || {}).currency || 'USD', h = { symbol: b.symbol, quote_code: b.quote_code || null, currency: cur, unit: market === 'GOLD' ? 'oz' : 'unit' };
+      add(b.code || codeFor(s, h), { market, symbol: b.symbol, currency: cur, unit: h.unit, benchmark: true });
+    }
   }
   // The approximate S$ total needs a rate for each other currency held (USDSGD, MYRSGD): FX rows, never holdings.
   if (src.kind === 'frankfurter' && approxCurrency) {
@@ -199,12 +206,51 @@ const SOURCES = {
     }
     return out;
   },
+  // Yahoo Finance chart API v8 (keyless, unofficial, may break: the owner's choice, 17 Dec), as scripts/update_quotes.py
+  // reads it: SG {code}.SI and MY {code}.KL at about 15-20 min delay. One request per code, src.gapMs apart, with a normal
+  // User-Agent; query2 if query1 fails. The price is meta.regularMarketPrice at meta.regularMarketTime; the previous close
+  // is the last daily bar before that day (range=5d), never a guess. A code Yahoo doesn't know (404, no result) is "no data";
+  // a refusal, an outage or a timeout stops the batch: thrown if nothing came yet (the run backs off), else ctx.stopped.
+  async yahoo(reqs, key, ctx, src) {
+    const out = [];
+    for (let i = 0; i < reqs.length; i++) {
+      const r = reqs[i];
+      if (i) await ctx.sleep(src.gapMs || 0);
+      let j = null, err = null;
+      for (const host of src.hosts || ['query1.finance.yahoo.com']) {
+        ctx.calls++;
+        try { j = await getJson(ctx.fetch, `https://${host}/v8/finance/chart/${encodeURIComponent(r.code)}?range=5d&interval=1d`, ctx.job, { 'user-agent': src.userAgent || 'Mozilla/5.0' }); err = null; break; }
+        catch (e) { err = e; if (e.http === 404) break; }
+      }
+      if (err && err.http !== 404) { if (!out.length) throw err; ctx.stopped = err; break; }
+      const tz = ((ctx.cal.markets || {})[r.rows[0].market] || {}).tz || SGT;
+      const q = err ? null : yahooQuote(j, tz);
+      if (!q) { ctx.noData++; continue; }
+      out.push({ code: r.code, ...q, currency: q.currency || r.rows[0].currency });
+    }
+    return out;
+  },
 };
+// The day of an instant in a market's zone ('YYYY-MM-DD').
+const dayIn = (tz, ms) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+// Yahoo's numbers carry float noise (4.846000194549561): 6 decimals, as text
+const r6 = (v) => (num(v) == null ? null : String(Number(Number(v).toFixed(6))));
+function yahooQuote(j, tz) {
+  const res = j && j.chart && Array.isArray(j.chart.result) ? j.chart.result[0] : null, m = res && res.meta;
+  const at = m ? Number(m.regularMarketTime) * 1000 : NaN;
+  if (!m || !r6(m.regularMarketPrice) || !(at > 0)) return null;
+  const day = dayIn(tz, at), ts = Array.isArray(res.timestamp) ? res.timestamp : [];
+  const close = (((res.indicators || {}).quote || [])[0] || {}).close || [];
+  let prev = null, prevT = 0;
+  ts.forEach((t, i) => { if (r6(close[i]) && Number(close[i]) > 0 && Number(t) > prevT && dayIn(tz, Number(t) * 1000) < day) { prev = r6(close[i]); prevT = Number(t); } });
+  return { price: r6(m.regularMarketPrice), prev_close: prev, as_of: at, currency: /^[A-Z]{3}$/.test(String(m.currency || '')) ? String(m.currency) : null };
+}
 
 // ---------------------------------------------------------------- is a source due this run?
 function due(sourceId, src, cal, status, now) {
   const st = status.get(sourceId) || {};
   if (st.backoff_until && Date.parse(st.backoff_until) > now) return 'backing off';
+  if (src.markets) return src.markets.some((m) => { const s = settleOf(src, cal, m, now); return s.open || s.at > 0; }) ? '' : 'market closed';
   const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === sourceId);
   const ms = market ? F.marketState(cal, market, now) : { state: 'OPEN' };
   const lastOk = st.last_ok_at ? Date.parse(st.last_ok_at) : 0;
@@ -231,6 +277,34 @@ function due(sourceId, src, cal, status, now) {
     return 'market closed';
   }
   return '';
+}
+// A source for several markets (Yahoo: SG and MY), one market: { open } while it trades (every run); in its lunch break or
+// after its close, { at }: the instant its prices are final for that break (the session's last end + the delay + 5 min, as
+// the last trades arrive late); { at: 0 } when it is shut (before the open, a holiday, a weekend).
+function settleOf(src, cal, market, now) {
+  const m = cal.markets[market], ms = m ? F.marketState(cal, market, now) : null;
+  if (!ms) return { at: 0 };
+  if (ms.state === 'OPEN') return { open: true, session: ms.session };
+  if (ms.state !== 'LUNCH' && ms.why !== 'after the close') return { at: 0 };
+  const ends = ((m.half || {})[ms.session] || m.sessions || []).map((s) => closeTimeMs(cal, market, ms.session, hm(s[1]))).filter((t) => t && t <= now);
+  return ends.length ? { at: Math.max(...ends) + ((src.delayMin || 0) + 5) * MIN, session: ms.session } : { at: 0 };
+}
+const msOf = (v) => (v ? Date.parse(v instanceof Date ? v.toISOString() : v) : 0);
+// A stored price is final for that break: fetched at or after it settled, or the session's close from an end-of-day source.
+function settled(p, cal, market, at, session) {
+  if (!p) return false;
+  if ((cal.sources[p.source] || {}).eod && dayIn((cal.markets[market] || {}).tz || SGT, msOf(p.as_of)) >= session) return true;
+  return msOf(p.fetched_at) >= at;
+}
+// One row needs this source this run: its market is open, or in a break with the row's price not final yet. So the pass
+// after a close goes on run after run (a capped, failed or backed-off call included) until each row has its final price,
+// per market and per row (`stored`: the prices table by market/symbol).
+function needsFetch(src, cal, now, stored, row) {
+  const s = settleOf(src, cal, row.market, now);
+  return !!s.open || (s.at > 0 && !settled(stored.get(`${row.market}/${row.symbol}`), cal, row.market, s.at, s.session));
+}
+function dueMarkets(src, cal, now, stored, rows) {
+  return (src.markets || []).filter((m) => rows.some((x) => x.market === m && needsFetch(src, cal, now, stored, x)));
 }
 function closeTimeMs(cal, market, date, closeMin) {
   // the close, as an instant: search the day's minutes in the market's zone (DST-safe)
@@ -291,7 +365,7 @@ const SQL = {
   owner: 'select user_id from public.inv_owner limit 1',
   holdings: `select user_id, market, symbol, quote_code, shares::text as shares, unit, avg_cost::text as avg_cost, currency, account
              from public.inv_holdings order by market, symbol, account`,
-  prices: `select market, symbol, price::text as price, prev_close::text as prev_close, currency, unit, as_of, source, delayed_by, status from public.inv_prices`,
+  prices: `select market, symbol, price::text as price, prev_close::text as prev_close, currency, unit, as_of, fetched_at, source, delayed_by, status from public.inv_prices`,
   status: `select source, last_ok_at, last_error_at, last_error, fail_count, backoff_until, calls_day::text as calls_day, calls_count,
             month_start::text as month_start, month_count from public.inv_sync_status`,
   upsertPrices: `insert into public.inv_prices (market, symbol, price, prev_close, currency, unit, as_of, fetched_at, source, delayed_by, status)
@@ -344,7 +418,7 @@ function snapshotsDue(cal, holdings, now) {
     const m = cal.markets[market]; if (!m) continue;
     if (m.kind === 'exchange') {
       const s = F.marketState(cal, market, now);
-      if (s.state === 'CLOSED' && (s.why === 'after the close' || s.why === 'before the open')) out.push({ market, date: s.session });
+      if (s.state === 'CLOSED' && (s.why === 'before the open' || (s.why === 'after the close' && now >= settleMs(cal, market, s.session)))) out.push({ market, date: s.session });
     } else if (m.kind === 'always') {
       const t = new Date(now); if (t.getUTCHours() === 23 && t.getUTCMinutes() >= 40) out.push({ market, date: iso(now).slice(0, 10) });
     } else {
@@ -354,6 +428,14 @@ function snapshotsDue(cal, holdings, now) {
     }
   }
   return out;
+}
+// A market a source for several markets prices near-live (Yahoo: SG and MY): its day's snapshot waits for that source's
+// after-close run (the close + its delay + 5 min), so it holds the day's close, never a delayed mid-session trade.
+function settleMs(cal, market, session) {
+  const waits = Object.values(cal.sources || {}).filter((x) => x && Array.isArray(x.markets) && x.markets.includes(market)).map((x) => ((x.delayMin || 0) + 5) * MIN);
+  if (!waits.length) return 0;
+  const m = cal.markets[market], ss = (m.half || {})[session] || m.sessions;
+  return closeTimeMs(cal, market, session, Math.max(...ss.map((x) => hm(x[1])))) + Math.max(...waits);
 }
 function buildSnapshots(cal, ownerId, holdings, prices, wanted, done, now) {
   const rows = [];
@@ -367,6 +449,13 @@ function buildSnapshots(cal, ownerId, holdings, prices, wanted, done, now) {
     });
     // Only once the session's own prices are in (SG's end-of-day prices come after the close).
     if (!lines.some((x) => x.p && x.p.price_date === date)) continue;
+    // A market a near-live source prices (Yahoo: SG, MY): only once each held row's price from that source for this session
+    // is final (fetched at or after close + delay + 5 min; an end-of-day source's close always is). A delayed mid-session
+    // trade (a failed, capped or backed-off call after the close) never becomes the day's row, which is never rewritten; the
+    // next run tries again.
+    const settle = settleMs(cal, market, date), tz = (cal.markets[market] || {}).tz || SGT;
+    const nearLive = (id) => ((cal.sources[id] || {}).markets || []).includes(market);
+    if (settle && mine.some((h) => { const p = priceOf.get(`${h.market}/${h.symbol}`); return p && nearLive(p.source) && dayIn(tz, msOf(p.as_of)) === date && msOf(p.fetched_at) < settle; })) continue;
     const groups = new Map();
     for (const x of lines) { const k = `${x.h.market}/${x.h.currency}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
     for (const [k, xs] of groups) {
@@ -501,6 +590,8 @@ async function run(opt) {
   const { db, cal, env } = opt;
   const now = opt.now || Date.now(), log = opt.log || (() => {}), job = cal.job || {};
   const fetchFn = opt.fetch || fetch;
+  // the polite pause between one source's requests (Yahoo: src.gapMs); a stand-in fetch (the tests) has no server to spare
+  const sleep = opt.sleep || (opt.fetch ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)));
   const counts = { written: 0, keptNewer: 0, rejected: 0, snapshots: 0, bars: 0, barsRejected: 0, sources: {} };
 
   const owner = (await db.query(SQL.owner)).rows[0];
@@ -649,6 +740,13 @@ async function run(opt) {
     if (!reqs.length) { counts.sources[id] = 'nothing held'; continue; }
     const why = due(id, src, cal, status, now);
     if (why) { counts.sources[id] = why; continue; }
+    if (src.markets) {
+      // a source for several markets (Yahoo): only the rows that need it this run (needsFetch); the oldest prices first, at
+      // most maxPerRun (the rest come in the next runs)
+      const age = (r) => Math.min(...r.rows.map((x) => { const p = stored.get(`${x.market}/${x.symbol}`); return p && p.as_of ? msOf(p.as_of) : 0; }));
+      reqs = reqs.filter((r) => r.rows.some((x) => needsFetch(src, cal, now, stored, x))).sort((x, y) => age(x) - age(y)).slice(0, src.maxPerRun || Infinity);
+      if (!reqs.length) { counts.sources[id] = 'not due'; continue; }
+    }
     const key = src.key ? env[src.key] : '';
     if (src.key && !key) { counts.sources[id] = 'no key'; touch(id, { last_error_at: iso(now), last_error: 'no key' }); continue; }
     const budgetId = src.budget || id;
@@ -666,7 +764,7 @@ async function run(opt) {
     const share = Number(job.budgetShare) || 0.9, rsv = await reserve(db, budgetId, needed, src, share, now);
     if (rsv === 'refused') { counts.sources[id] = 'budget'; continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
-    const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0, goldPrev };
+    const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0, goldPrev, sleep, cal };
     try {
       let quotes = src.mode === 'eod' && src.kind === 'eodhd' ? await SOURCES.eodhdEod(reqs, key, ctx, src, market) : await SOURCES[src.kind](reqs, key, ctx, src, market);
       const same = (r, q) => r.code === q.code || r.code.toUpperCase() === String(q.code).toUpperCase();
@@ -708,13 +806,15 @@ async function run(opt) {
       const notOut = day ? quotes.filter((q) => q.as_of && new Date(q.as_of + 8 * HOUR).toISOString().slice(0, 10) < day).length : 0;
       counts.sources[id] = `ok ${good}` + (missing ? `, no data ${missing}` : '') + (notOut ? `, not out yet ${notOut}` : '');
       // Marketstack with no bar for a code: the symbol is not covered (on the free plan) or the code is wrong; said plainly
-      const noData = src.kind === 'marketstack' ? `no data ${missing}: Marketstack not covered` : `no data ${missing}`;
+      // Yahoo: its errors say "Yahoo: ...", with the cause when it stopped the batch part way ("Yahoo: HTTP 429, no data 2")
+      const noData = src.kind === 'marketstack' ? `no data ${missing}: Marketstack not covered`
+        : src.kind === 'yahoo' ? 'Yahoo: ' + (ctx.stopped ? category(ctx.stopped) + ', ' : '') + `no data ${missing}` : `no data ${missing}`;
       if (notOut && !missing) touch(id, { last_error: `end of day not out yet ${notOut}`, last_error_at: iso(now), fail_count: 0, backoff_until: null });
       else if (!missing) touch(id, { last_ok_at: iso(now), last_error: null, fail_count: 0, backoff_until: null });
       else if (good) touch(id, { last_ok_at: iso(now), last_error: noData, last_error_at: iso(now), fail_count: 0, backoff_until: null });
       else touch(id, { last_error: noData, last_error_at: iso(now), fail_count: ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1, backoff_until: null });
     } catch (e) {
-      const cat = category(e);
+      const cat = (src.kind === 'yahoo' ? 'Yahoo: ' : '') + category(e);
       const fails = ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1;
       const wait = Math.min((job.backoffBaseMin || 5) * 2 ** (fails - 1), job.backoffMaxMin || 120) * MIN;
       const backoff = /429|5xx|timeout|network/.test(cat) ? iso(now + wait) : null;
@@ -728,9 +828,14 @@ async function run(opt) {
     if (rsv !== 'reserved') taken.set(budgetId, (taken.get(budgetId) || 0) + used);   // reserved calls are counted already
   }
 
+  // Two sources can price one row in a run (Yahoo and SG's 17:40 Marketstack call): the newer quote only (one write per
+  // row; on a tie the source listed first, the official close), and an older one never replaces a newer stored one.
+  const newest = new Map();
+  for (const p of priceRows) { const k = `${p.market}/${p.symbol}`, o = newest.get(k); if (!o || Date.parse(p.as_of) > Date.parse(o.as_of)) newest.set(k, p); }
+  const writeRows = [...newest.values()];
   await tx(db, async () => {
     if (priceRows.length) {
-      const r = await db.query(SQL.upsertPrices, [JSON.stringify(priceRows)]);
+      const r = await db.query(SQL.upsertPrices, [JSON.stringify(writeRows)]);
       const n = r.affectedRows ?? r.rowCount ?? priceRows.length;
       counts.written = n; counts.keptNewer = priceRows.length - n;
     }
@@ -738,9 +843,9 @@ async function run(opt) {
     if (priceRows.length && (await db.query(`select to_regclass('public.inv_price_ticks') is not null as ok`)).rows[0].ok) {
       await db.query(`insert into public.inv_price_ticks (market, symbol, ts, price) select x.market, x.symbol, x.ts, x.price
         from jsonb_to_recordset($1::jsonb) as x(market text, symbol text, ts timestamptz, price numeric) on conflict do nothing`,
-        [JSON.stringify(priceRows.map((r) => ({ market: r.market, symbol: r.symbol, ts: r.as_of, price: r.price })))]);
+        [JSON.stringify(writeRows.map((r) => ({ market: r.market, symbol: r.symbol, ts: r.as_of, price: r.price })))]);
       await db.query(`delete from public.inv_price_ticks where ts < $1::timestamptz`, [iso(now - 48 * HOUR)]);
-      counts.ticks = priceRows.length;
+      counts.ticks = writeRows.length;
     }
     const okBars = barRows.filter(goodBar);
     counts.barsRejected = barRows.length - okBars.length;
@@ -801,4 +906,4 @@ function summary(c) {
   return `prices written ${c.written}, older kept ${c.keptNewer}, rejected ${c.rejected}, daily bars ${c.bars || 0}${c.barsRejected ? ' (' + c.barsRejected + ' refused)' : ''}, snapshots ${c.snapshots}; ${parts.join('; ')}`;
 }
 
-module.exports = { prevWeekday, run, due, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, barsOf, goodBar, getJson, reserve, SQL, SOURCES };
+module.exports = { prevWeekday, run, due, dueMarkets, needsFetch, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, barsOf, goodBar, getJson, reserve, SQL, SOURCES };

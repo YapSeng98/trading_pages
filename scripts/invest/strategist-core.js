@@ -102,7 +102,7 @@ async function run(opt) {
       const p = prices.get(`${market}/${it.symbol}`) || null, asOf = p ? Date.parse(p.as_of) : null;
       const ctx = p ? F.lineCtx(cal, market, now, { as_of: new Date(asOf).toISOString(), delayed_by: p.delayed_by }) : null;
       const stale = !bars.length || bars[bars.length - 1].d < need;
-      const data = p ? { last: Number(p.price), asOf, timeSgt: sgt(asOf), source: (cal.sources[p.source] || {}).name || p.source, delayMin: p.delayed_by, delay: market === 'SG' ? 'end of day' : `delayed ~${p.delayed_by} min`,
+      const data = p ? { last: Number(p.price), asOf, timeSgt: sgt(asOf), source: (cal.sources[p.source] || {}).name || p.source, delayMin: p.delayed_by, delay: (cal.sources[p.source] || {}).eod ? 'end of day' : `delayed ~${p.delayed_by} min`,
         state: stale ? 'STALE' : ctx && F.isDelayed(ctx) ? 'DELAYED' : '' } : stale ? { last: bars.length ? bars[bars.length - 1].c : null, asOf: bars.length ? Date.parse(bars[bars.length - 1].d + 'T12:00:00Z') : now, timeSgt: bars.length ? bars[bars.length - 1].d + ' (last bar)' : '', source: 'no price row', delayMin: 0, delay: '', state: 'STALE' } : null;   // fix A: old bars, no price row: never a new signal
       // gold and crypto at the US run: no newly completed bar since the Asia run, so lines 5-7 only and no new signal
       const newBar = !(due.run === 'us_open' && (market === 'GOLD' || market === 'CRYPTO'));

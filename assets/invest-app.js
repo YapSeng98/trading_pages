@@ -167,7 +167,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=13'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=14'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -377,8 +377,13 @@
     // MY: EODHD's 18 a day less gold's daily bar 1 (its price comes from gold-api.com), KLCI 1 and 2 kept for adds = 14 closes an
     // evening; SG: Marketstack's 90 a month = about 4 a day
     var per = market === 'MY' ? 14 : market === 'SG' ? 4 : 0; if (!per || !count) return '';
-    var every = Math.ceil(count / per);
-    return 'Free plan: ' + count + ' ' + market + ' stock' + (count > 1 ? 's' : '') + ' → ' + (every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days') + (market === 'SG' ? ' (end of day).' : ' (the close, about 20:45 SGT).');
+    var every = Math.ceil(count / per), cal = st.cal || {}, S = cal.sources || {}, fb = S[((cal.markets || {})[market] || {}).source] || {};
+    // the sources' own words (data/invest-markets.json): a near-live source for this market first (Yahoo), the end-of-day
+    // free plan as its fallback
+    var live = Object.keys(S).map(function (id) { return S[id]; }).filter(function (x) { return x && !x.eod && (x.markets || []).indexOf(market) >= 0; })[0];
+    var when = fb.mode === 'eod' && fb.slots ? ' (the close, about ' + fb.slots[0] + ' SGT).' : ' (end of day).';
+    return (live ? (live.label || live.name) + ': every price run (30 min) while it trades' + (live.maxPerRun && count > live.maxPerRun ? ', up to ' + live.maxPerRun + ' a run' : '') + '. If it fails, ' + (fb.name || 'the end-of-day source') + ' · ' : '') +
+      'Free plan: ' + count + ' ' + market + ' stock' + (count > 1 ? 's' : '') + ' → ' + (every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days') + when;
   }
   function blockCard(b) {
     var market = b.items[0].h.market, cur = b.currency, name = (MARKETS[market] || {}).name || market;
@@ -538,7 +543,11 @@
     // close more than a session behind says how old it is (MY and SG rotate on the free plan)
     var earlier = p && p.price_date && (F.marketState(st.cal, hd.market, now()) || {}).session > p.price_date;
     var behind = earlier ? sessionsBehind(hd.market, p.price_date) : 0;
-    var when = p && p.yours ? yourWords(p) : p && p.live && window.InvestLive ? window.InvestLive.label(p) : p && p.as_of ? (l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + (behind > 1 ? ' · ' + behind + ' trading days old' : '') : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
+    // a source with its own label (Yahoo: its delay, unofficial) is named with the price's time, never "last close"; an
+    // end-of-day source's price is the last close (data/invest-markets.json)
+    var lab = p && st.cal && st.cal.sources && (st.cal.sources[p.source] || {}).label, old = behind > 1 ? ' · ' + behind + ' trading days old' : '';
+    var when = p && p.yours ? yourWords(p) : p && p.live && window.InvestLive ? window.InvestLive.label(p) : p && p.as_of ? (lab ? lab + ' · as of ' + atWords(Date.parse(p.as_of)) + ' SGT' + old
+      : l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + old : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));

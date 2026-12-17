@@ -325,8 +325,9 @@ test('P-price: a new holding gets its price at once from inv-price-now (Supabase
     const row = await js(`document.querySelector('.ln[data-symbol="YTL"]').textContent`);
     assert.ok(row.includes('RM 2,350.00') && row.includes('+RM 250.00') && /as of \d\d:\d\d SGT|last close/.test(row), 'value, PnL and the price\'s time: ' + row);
     await fill({ 'f-market': 'MY', 'f-symbol': 'MAXIS', 'f-shares': '100', 'f-cost': '3.50' });
-    assert.ok(await until(`((document.getElementById('banner') || {}).textContent || '').startsWith('Saved MAXIS.')`), 'the note for MAXIS');
-    assert.equal(await js(`document.getElementById('banner').textContent`), 'Saved MAXIS. The free price calls are used up for now: next update Fri 12:35 SGT.');
+    // the banner says "Saved MAXIS." first, then the price call's answer: wait for the final text (QA's race, 17 Dec)
+    const maxisNote = 'Saved MAXIS. The free price calls are used up for now: next update Fri 12:35 SGT.';
+    assert.ok(await until(`((document.getElementById('banner') || {}).textContent || '') === ${JSON.stringify(maxisNote)}`), 'the note for MAXIS: ' + await js(`(document.getElementById('banner') || {}).textContent`));
     assert.equal(await js(`document.querySelector('.ln[data-symbol="MAXIS"]').dataset.status`), 'LEFT_OUT', 'no price yet: left out, as before');
     await js(`document.querySelector('.ln[data-symbol="YTL"] button[aria-label="Edit YTL"]').click()`);
     await fill({ 'f-shares': '2000' });
@@ -459,6 +460,8 @@ test('P-plan: many MY stocks: the free plan\'s pace in one line, and an older cl
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
     assert.ok(await until(`!!document.querySelector('.blk[data-key="MY/MYR"]')`), 'the MY block');
     assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /Free plan: 20 MY stocks → each updates every 2 trading days \(the close, about 20:45 SGT\)\./);
+    // 17 Dec: the near-live source is named by its own label from data/invest-markets.json, EODHD as its fallback
+    assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /Yahoo · ~15–20 min delay · unofficial: every price run \(30 min\) while it trades\. If it fails, EODHD · Free plan: 20 MY stocks/);
     assert.match(await js(`document.querySelector('.ln[data-symbol="S00"]').textContent`), /last close \w{3} \d{1,2} \w{3} · \d trading days old/, 'an older close says how old it is');
     // the reviewer's nit: a typed symbol with a comma or brackets never reaches the filter; a clean one is trimmed and upper-cased
     const type = (v) => js(`(() => { const e = document.getElementById('f-symbol'); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('change')); })()`);
@@ -466,6 +469,38 @@ test('P-plan: many MY stocks: the free plan\'s pace in one line, and an older cl
     await type('  maxis ');
     assert.ok(await until(`window.__dir.length >= 1`), 'one lookup');
     assert.deepEqual(await js(`window.__dir.map((u) => u.split('inv_symbol_dir?')[1])`), ['select=code,name&market=eq.MY&or=(code.eq.MAXIS,name.ilike.MAXIS*)&order=name&limit=6'], 'only the clean symbol was looked up');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-yahoo: a 2D row names its real source and time: Yahoo by its label ("as of"), never "last close"; an end-of-day source keeps "last close <day>"', async () => {
+  const now = Date.now(), y = new Date(now - 25 * 6e4).toISOString(), e = new Date(now - 3 * 864e5).toISOString();
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    const H = [{ id: 'h1', market: 'SG', symbol: 'C38U', quote_code: 'C38U', shares: '1000', unit: 'unit', avg_cost: '2', currency: 'SGD', account: '', note: null },
+      { id: 'h2', market: 'MY', symbol: 'MAXIS', quote_code: '6012', shares: '1000', unit: 'unit', avg_cost: '4', currency: 'MYR', account: '', note: null }];
+    const P = [{ market: 'SG', symbol: 'C38U', price: '2.31', prev_close: '2.28', currency: 'SGD', unit: 'unit', as_of: '${y}', source: 'SRC_YAHOO', delayed_by: 20, status: 'ok' },
+      { market: 'MY', symbol: 'MAXIS', price: '4.10', prev_close: '4.05', currency: 'MYR', unit: 'unit', as_of: '${e}', source: 'SRC_MY', delayed_by: 0, status: 'ok' }];
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.ln[data-symbol="C38U"]') && !!document.querySelector('.ln[data-symbol="MAXIS"]')`), 'both rows');
+    const sg = await js(`document.querySelector('.ln[data-symbol="C38U"]').textContent`), my = await js(`document.querySelector('.ln[data-symbol="MAXIS"]').textContent`);
+    assert.match(sg, /Yahoo · ~15–20 min delay · unofficial · as of (\w{3} \d{1,2} \w{3}, )?\d\d:\d\d SGT/, 'the Yahoo row: ' + sg);
+    assert.ok(!/last close|SRC_YAHOO/.test(sg), 'never "last close" or the id: ' + sg);
+    assert.match(my, /last close \w{3} \d{1,2} \w{3}/, 'the end-of-day row: ' + my);
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
     await js(`localStorage.clear()`).catch(() => {});

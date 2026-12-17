@@ -557,6 +557,39 @@ test('O-signals: the 2F Signals wall (Release 2): its own view, the board\'s row
   assert.equal(n, 0, 'nothing watched, nothing on the wall: no made-up row');
 });
 
+test('O-source: a holding card names its real source from data/invest-markets.json: Yahoo by its label, never "SRC_YAHOO"; an end-of-day source says "end of day · <day>"', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const now = Date.now(), y = new Date(now - 25 * 6e4).toISOString(), e = new Date(now - 3 * 864e5).toISOString();
+  const lab = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(e));
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J([{ id: 'h1', market: 'SG', symbol: 'C38U', quote_code: 'C38U', shares: '1000', unit: 'unit', avg_cost: '2', currency: 'SGD', account: '', note: null },
+        { id: 'h2', market: 'MY', symbol: 'MAXIS', quote_code: '6012', shares: '1000', unit: 'unit', avg_cost: '4', currency: 'MYR', account: '', note: null }]));
+      if (u.includes('/inv_prices')) return Promise.resolve(J([{ market: 'SG', symbol: 'C38U', price: '2.31', prev_close: '2.28', currency: 'SGD', unit: 'unit', as_of: '${y}', source: 'SRC_YAHOO', delayed_by: 20, status: 'ok' },
+        { market: 'MY', symbol: 'MAXIS', price: '4.10', prev_close: '4.05', currency: 'MYR', unit: 'unit', as_of: '${e}', source: 'SRC_MY', delayed_by: 0, status: 'ok' }]));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d` });
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.SG && window.__io.OFFICE.zones.SG.rows.length && window.__io.OFFICE.zones.MY.rows.length)`, 30000));
+    await js(`window.__io.openCard('holding', 'SG:0')`); await until(`/C38U/.test(document.getElementById('cardB').textContent)`);
+    const sg = await js(`document.getElementById('cardB').textContent`);
+    assert.ok(/Source: Yahoo · ~15–20 min delay · unofficial · as at \w{3} \d{1,2} \w{3},? \d\d:\d\d SGT/.test(sg) && !sg.includes('SRC_YAHOO'), 'the Yahoo card: ' + sg.slice(0, 400));
+    await js(`window.__io.openCard('holding', 'MY:0')`); await until(`/MAXIS/.test(document.getElementById('cardB').textContent)`);
+    const my = await js(`document.getElementById('cardB').textContent`);
+    assert.ok(my.includes('Source: EODHD · end of day · ' + lab) && !my.includes('SRC_MY'), 'the end-of-day card: ' + my.slice(0, 400));
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
 test('O-yourprice: a zone priced only by the owner\'s own price says "Your price · entered <day>", never a made-up time; the card says the same', async () => {
   await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
   const yday = new Date(Date.now() + 8 * 36e5 - 864e5).toISOString().slice(0, 10), lab = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(yday + 'T12:00:00Z'));
