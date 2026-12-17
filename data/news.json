@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 10:11 SGT",
+ "updated": "2026-12-17 11:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,15 +7,29 @@
  ],
  "items": [
   {
+   "t": "Gold Price Forecast: XAU/USD remains a ‘sell-on-bounce’ trade",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTGh4bUxOMDM2ekZnRFZQTkZhcUh5LWxGalQyYy1nc1RRdDJnRDVfM3lldzdzYmx5eFZ2dmlWVEY1TF9Ea3Q1bmQzQ0FyaEJudFprSmNUZTcyNXdJUEpxWEdyQVBMazFuSFdwTXd6U2Y3dk5KSlprWWQwMWJyME1YTmdfV1J5RWtYYUFyVW1HSjk5blZaSWdwVUFKTkd5U3EtMUM4QU9reVE?oc=5",
+   "ms": 1797477263000,
+   "time": "12/17 11:14"
+  },
+  {
+   "t": "Gold, silver prices recover after 2% fall; how global cues may influence bullion rates",
+   "src": "CNBC TV18",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSUx0NUNwOEhGYTBFeVh5MzJGelQtckFQaVdVb0M5TEctZGt5aU9obFBueXJ6SHFYN21PRnRLTjZIUFlqZGlNcXk2TXhTSzU5dGVCR0toTS1NZGpVdWZqaE9zVm94YWxnY3Y5cEwtV3BPdjBkUTBGRHRlQy1zWnQtZk55bXI2VXJSREdHWFFLRXkzUklheEh1a2FGaGJ3U2VyVTlJRWZWYmx6aHozZmJXTHhrcjZMSE5oSnNYUmVkR012UXNRaG05OHdjMWHSAdIBQVVfeXFMT2hsWmNkVVRhWS1pWC01ek15RUtQcGVRRTNlQ1gxRjJPZmdBZTBpTzg2cnUtdXBmTUtOa3lwMUprMmtuUWgxR0loVDBjdTNUWVVscnVvUXUweUdsb2FFZEdOOUpkVktHMWNyLUZxRTMwa3pXT2NIV05abHl4RUtyRW5wMnBqRWEzUVdhdDU0RXZxVWZWdkVBMzdNeVZNS2RKQTFSY0dmbjhrLXJWN1lGLVFKVHNBRG1jYU1LYXU4UTMxR1dFby0wMldWSkpSbDBEcVJR?oc=5",
+   "ms": 1797473598000,
+   "time": "12/17 10:13"
+  },
+  {
    "t": "Gold edges higher, but stronger dollar and Fed hike bets limit upside",
-   "src": "Investing.com Canada",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRkdSck9uUTljRDN1VkRqMVkzekhJLWlXR2tXOFdkdFY0NC1mZVNMTERHSDNvTDQzeHllbzZXWGtTX2JIU2Qwc0d6aEY2aU5wODZEOXdsWmZnVU9iU3hVdkF4d0t6OVpyZ2lUSXhRMGtnTVFjVEVTMERpanNVNjJNYUt0N2xLVXhhLWR2VXdaRmtwdmI5cVhPV2syNkZsVkxHTVFITERGRkZuSkF6TzRmVnFGSVdSVy1YTTRCaThPdWw?oc=5",
-   "ms": 1797473025000,
-   "time": "12/17 10:03"
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT2RRdG9HMVZtd0FTRThybWVhNzFWaEl1QzgzYXFjbzZiUWV5MGtEaVBwRFlpQzl6WUxQQ2hJYmtLemZHeU9LYlVNSWNpbGt5X2JRc0RZd29RVVVXdDVuWGNxNlJjSXJISDRSZXRhd2FJeWl1TDd3bUlYYUs4endla0lqYmRuN1pxalNqN0MybEFyWFp0RW52Zi1wQVpiVzNod3VoN3QwVDduNWlLaHZqVEU3aGtPTFExVDVBekwyRHJhdw?oc=5",
+   "ms": 1797472885000,
+   "time": "12/17 10:01"
   },
   {
    "t": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
    "ms": 1797467220000,
    "time": "12/17 08:27"
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcEhRM0ZxeGlBTmJkNHFkd3huaG5seFZCdDVSdldZTzktNG9vOVB3ZWU4aWhqbVMtSzREUlZ0RFhWTm94THVhdmM0enR3ZUhtOFdQcGlOajBTNHdoMVVWdDJYRXdEVk9oNFEydmFRbnZza2dIQnV4NUMwa1o5eDlzQnJaZzNLMWk4S1RqWFk1LXFaNlY5eG9HSHg1bw?oc=5",
    "ms": 1797446460000,
    "time": "12/17 02:41"
-  },
-  {
-   "t": "Gold Slumps As USD Advances Following A Surge In Crude Oil Prices",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWEI1WUE5bkc1YTdIMGlLcWJoOUxBRmdZb25sMkJINTRfSFl2SE9fZDk0XzNPbzh0b01YdFdqczZwbzRGZDNmbER3MGZqYTg0a3NlV0JhalAtUkJrM2prdTFrNzlxRDYyRG1WdFhuRnJkSjN3bGR1UWwyYlAtQzJoYUJMLVVZV292aEJNd09LbWs4VmM?oc=5",
-   "ms": 1797446460000,
-   "time": "12/17 02:41"
-  },
-  {
-   "t": "Gold price dips to two-week low as dollar, yields rise; Fed hike concerns loom",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-dips-to-two-week-low-as-dollar-yields-rise-fed-hike-concerns-loom/",
-   "ms": 1797445347000,
-   "time": "12/17 02:22"
   }
  ]
 }
