@@ -1,11 +1,39 @@
 {
- "updated": "2026-12-18 10:10 SGT",
+ "updated": "2026-12-18 13:58 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion By Investing.com",
+   "src": "Investing.com South Africa",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZVcxOWNyT25KV1dxSWkxNmx3dUhuYk5JR2FFaXpVVzNQOTAxTU12YUt2T0RiUmZRTDVyeDV2bnNPWkFRTnY4bm5oSXZWaXFvN3hFbXhkeEFEODM0VG1haXVZUXNlUlRqYlhtWE5lSjlsUi1udWJWUnJnTDRPeHVSQ05fZi1CSXlMaTVOZ1BhcElzYnJhcHFFcDBzMTY3RlJNM1pMa2xZRHUzeDEwa1pXQWc5VE5yNC1iVUl4VnVOOW1SbVFaaWc?oc=5",
+   "ms": 1797571530000,
+   "time": "12/18 13:25"
+  },
+  {
+   "t": "Gold set for second weekly fall as Fed rate concerns loom",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+   "ms": 1797570509000,
+   "time": "12/18 13:08"
+  },
+  {
+   "t": "Gold Price Forecast: XAU/USD sellers keep lurking above $3,700",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcFBUM0tRd3poSVpCeGFEYk52ZWdaTkhkTTVXQ1dkUl9GOG81ZVJHQXhWUUtZTjFaUTJEZWQ1b3hxdGdYYVpseFAyR3A4X0RwR2dLWjFoNWhGSGhHLXNodnUtRFdOM1pKV0xrcERlSTVuUVFJYXRHZThPejVPYmlEUFdmLUh4QURNdWhBMmFiZl94eUVGU3JZNG1vdExMLVBORG1ZbXNtbHI4NEE?oc=5",
+   "ms": 1797568816000,
+   "time": "12/18 12:40"
+  },
+  {
+   "t": "Gold struggles to find acceptance above $3,700 as Fed hike bets counter softer USD",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUEJjRzI0NUNtWHpPdVNXalhtUm9FSWUtc2lTSUdMVVIzT2l5Vi04bUUxNnJPZ0ZaSUNyLXdQdWtFVVNCc3AyWThSSnR2X1NIWk9pcmY4VzgyV0pqSWJEekI4Qi1NaHZpTXNhb25WcFNlQVV0ajBDd3RFUmNYZk8tWXltTmlNWndJbHN1VFBsYzZ4Nnd1M2ZpalZNSGYyTkxRMm1MZnRnS0ljb0RrSjV3U3VhekhSV1Z4cTY5NVRWQkpzQQ?oc=5",
+   "ms": 1797565158000,
+   "time": "12/18 11:39"
+  },
   {
    "t": "Gold prices hold gains as dollar rally stalls, tech stocks revive risk appetite",
    "src": "Investing.com",
@@ -14,18 +42,18 @@
    "time": "12/18 09:41"
   },
   {
-   "t": "Gold poised for second weekly fall as Fed rate concerns loom",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
-   "ms": 1797555806000,
-   "time": "12/18 09:03"
-  },
-  {
    "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
    "ms": 1797555540000,
    "time": "12/18 08:59"
+  },
+  {
+   "t": "Annual Price Patterns in Gold, Silver, Platinum and Palladium",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbHgwckFVUm1qbEVOakx2andYdjJrSVRCM25CaTJsVXdGR29Dbk1CbjlJUlZWdjBYYUZORmdlUW5yN1hLUHpfSEVlN1JRcFNBOVBTeFVTUmN1ZDRCQmJWWjBHb2JHV3dneUtYSkN0bkY0eTNDUEU5SnZSRDVXaGw5X2E3VHdhd2JpNVE?oc=5",
+   "ms": 1797552486000,
+   "time": "12/18 08:08"
   },
   {
    "t": "Gold rebounds to near $3,700 on weaker US Dollar, hawkish Fed expectations cap gains",
@@ -43,7 +71,7 @@
   },
   {
    "t": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
    "ms": 1797543401000,
    "time": "12/18 05:36"
@@ -56,18 +84,18 @@
    "time": "12/18 04:29"
   },
   {
-   "t": "Gold’s 33% Drawdown Exposes the Cost of Rising Real Yields",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVWt2N2stSnpaYkxTcms0S0FkdXJ5RW1kS3dTQXduMG9OcllpcFBYcWtMRS14MXhtTUtSbnk5SS1NTXFlQ0pHaTh4S0lvd21mRUlfSThSNXlLQXlLWXFhUHAzZnkwV25YdlE0aXZ4bVhzaThyUUpta0ZGNDdUd2tvOFJ6R3M3WmNuTUhkV0ZMb3RQY1cyVHhyU3V2MmR1bDRLdUtV?oc=5",
-   "ms": 1797539185000,
-   "time": "12/18 04:26"
-  },
-  {
    "t": "Investors shouldn’t want to wait too long to buy gold in 2027 - Britannia Bullion",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUzFrNlQzS0V6cFROSGlJR0stRU95bGJ6NlNoMW15elE5NjI1enZ6LUZTZTJpcXg1Z2JPNGlxbFVZQURHSGZMSTdhT0Y0TDdFOTBtVUMzVnlwVFV3T25aY2lhaUhsSmxpQ3BtVm1Yc09QMFowdEUyV2tSNkNxYXFQX3NjY3U1VE5PZmlTUTh6Yk9iWjdRSmREVVBsaVdqVzF0eDFPXzM0QTFhUTYwR3VEZnc3bzZGUQ?oc=5",
    "ms": 1797538312000,
    "time": "12/18 04:11"
+  },
+  {
+   "t": "Gold’s 33% Drawdown Exposes the Cost of Rising Real Yields",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-33-drawdown-exposes-the-cost-of-rising-real-yields-200693801",
+   "ms": 1797536580000,
+   "time": "12/18 03:43"
   },
   {
    "t": "Gold could reach $5,000/oz in 2027, silver could reclaim $75/oz, but PGMs will remain under pressure – Heraeus",
@@ -82,34 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
    "ms": 1797534517000,
    "time": "12/18 03:08"
-  },
-  {
-   "t": "Gold price rises from two-week low as dollar eases, Fed outlook caps gains",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-rises-from-two-week-low-as-dollar-eases-fed-outlook-caps-gains/",
-   "ms": 1797529184000,
-   "time": "12/18 01:39"
-  },
-  {
-   "t": "Gold struggles below $3,700 as hawkish Fed outlook caps upside",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcW00N200Yk8xWUN1aGl2dnljRVpoSkl0YkFZWlFzS1lRa3M5Mng4RmIzVnhKUDNTY0V3UVNaRWZzajlVZHd4UjZnaHBpTW9vN0EwbEdySFcyLXlJY0x3RG9hcUFWVm8xVkJBUUVuZl9MY1FlTEk1SkVGeHpKU1NnN0RnUTR3bGRfX2xDUlB0aDZXYXNGTmFlRUVVR1JWZHE3VVNzaXphX19GYXFoRVE?oc=5",
-   "ms": 1797527828000,
-   "time": "12/18 01:17"
-  },
-  {
-   "t": "Gold can still push to $5,000 in 2027 after Fed hawkishness peaks – State Street",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRjFrcjAwR0I4MFlqMzlOak1pQmJwa0h2ZU5zRFptMlRUbWpmdlVVWDFNNTdGVzhWaDVqT1dqQnlfVXJkal9rQm14ZmZ0UzZHYWxBU3VlVndia2xESUw4Rnc3RFN6dXlBTWNUTU1PNURUX3FwVm9nWl94YWlUMEV2X25DLUwzcllxU1ppWU9rS0dFeDFDNE9wd0UxMjJRZFEwcW1DZ0tURjUxczE2Z0RmMGx1UGVONVU?oc=5",
-   "ms": 1797527121000,
-   "time": "12/18 01:05"
-  },
-  {
-   "t": "Gold Faces Renewed Selling Pressure After US House Rejects $1.15T Defense Bill",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-faces-renewed-selling-pressure-after-us-house-rejects-115t-defense-bill-200693790",
-   "ms": 1797526320000,
-   "time": "12/18 00:52"
   }
  ]
 }

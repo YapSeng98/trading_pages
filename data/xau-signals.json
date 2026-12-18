@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1797559200000,
+ "lastChecked": 1797572700000,
  "a3": -1,
- "a5": 0,
- "open": null,
- "nextId": 27,
+ "a5": -1,
+ "open": 27,
+ "nextId": 28,
  "signals": [
   {
    "id": 1,
@@ -415,6 +415,19 @@
    "exitPrice": 3714.03,
    "nights": 0,
    "R": -1
+  },
+  {
+   "id": 27,
+   "time": "2026-12-18 10:45 SGT",
+   "ms": 1797561900000,
+   "side": "做空",
+   "entry": 3683.23,
+   "stop": 3728.95,
+   "target": 3546.07,
+   "risk": 45.72,
+   "atr": 15.24,
+   "spread": 0.55,
+   "status": "open"
   }
  ],
  "events": [
@@ -663,16 +676,22 @@
    "time": "2026-12-18 02:15 SGT",
    "type": "closed",
    "text": "做空 #26 止损，−1.00R"
+  },
+  {
+   "ms": 1797561900000,
+   "time": "2026-12-18 10:45 SGT",
+   "type": "go",
+   "text": "信号 #27：做空 3,683.2"
   }
  ],
  "summary": {
-  "signals": 26,
-  "taken": 11,
+  "signals": 27,
+  "taken": 12,
   "closed": 11,
   "wins": 5,
   "totalR": 9,
   "avgR": 0.82,
-  "open": 0
+  "open": 1
  },
  "changes": [
   {
@@ -2082,6 +2101,17 @@
    "level": 3698.69,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1797561900000,
+   "time": "2026-12-18 10:45 SGT",
+   "tf": "15M",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 3683.23,
+   "level": 3684.93,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
@@ -2089,7 +2119,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bearish",
-  "15M": "bullish"
+  "15M": "bearish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2097,10 +2127,10 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": null,
-    "nextId": 6,
+    "open": 6,
+    "nextId": 7,
     "skipped": 12,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2201,23 +2231,38 @@
       "exitPrice": 3714.03,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 6,
+      "time": "2026-12-18 10:45 SGT",
+      "ms": 1797561900000,
+      "side": "做空",
+      "entry": 3683.23,
+      "stop": 3728.95,
+      "initStop": 3728.95,
+      "target": null,
+      "risk": 45.72,
+      "spread": 0.55,
+      "best": 3670.4880000000003,
+      "day": 20805,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 5,
+     "taken": 6,
      "closed": 5,
      "wins": 2,
      "totalR": 5.18,
      "avgR": 1.04,
-     "open": 0
+     "open": 1
     }
    },
    "noW": {
     "name": "不看周线，目标 3R",
-    "open": null,
-    "nextId": 9,
+    "open": 9,
+    "nextId": 10,
     "skipped": 9,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2378,23 +2423,38 @@
       "exitPrice": 3714.03,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 9,
+      "time": "2026-12-18 10:45 SGT",
+      "ms": 1797561900000,
+      "side": "做空",
+      "entry": 3683.23,
+      "stop": 3728.95,
+      "initStop": 3728.95,
+      "target": 3546.07,
+      "risk": 45.72,
+      "spread": 0.55,
+      "best": 3683.23,
+      "day": 20805,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 8,
+     "taken": 9,
      "closed": 8,
      "wins": 4,
      "totalR": 8,
      "avgR": 1,
-     "open": 0
+     "open": 1
     }
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": null,
-    "nextId": 6,
+    "open": 6,
+    "nextId": 7,
     "skipped": 12,
-    "prev": 0,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2495,15 +2555,30 @@
       "exitPrice": 3714.03,
       "nights": 0,
       "R": -1
+     },
+     {
+      "id": 6,
+      "time": "2026-12-18 10:45 SGT",
+      "ms": 1797561900000,
+      "side": "做空",
+      "entry": 3683.23,
+      "stop": 3728.95,
+      "initStop": 3728.95,
+      "target": null,
+      "risk": 45.72,
+      "spread": 0.55,
+      "best": 3670.4880000000003,
+      "day": 20805,
+      "status": "open"
      }
     ],
     "summary": {
-     "taken": 5,
+     "taken": 6,
      "closed": 5,
      "wins": 2,
      "totalR": 5.18,
      "avgR": 1.04,
-     "open": 0
+     "open": 1
     }
    }
   }
