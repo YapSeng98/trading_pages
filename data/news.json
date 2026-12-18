@@ -1,11 +1,46 @@
 {
- "updated": "2026-12-18 05:05 SGT",
+ "updated": "2026-12-18 08:45 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
+   "ms": 1797552000000,
+   "time": "12/18 08:00"
+  },
+  {
+   "t": "Gold rebounds to near $3,700 on weaker US Dollar, hawkish Fed expectations cap gains",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNLTVDR0lLN2VYZ29qbUlUMUVUek1SNHJxZWNRTDY5X0FSNG56TmtEQkZMeGZyNmtldDJORHQtWWNpOTlfNWJrSFg3OEw3ZlJfZy1yVEhxUm9mWmlqZnJYazA1ZFFEVHJtRnd3UHZHZ3Y2VTh6ZWpNcXNJeFBKVXRPV0o1MTk0bHh4TW9DTU54anRFaHA3dWpERzZodDllcnRxd3VxMzRDd3U4UTlrM0N6TDNkdW9PckdLRllIVG5QSk9NX3c?oc=5",
+   "ms": 1797549604000,
+   "time": "12/18 07:20"
+  },
+  {
+   "t": "iFOREX Launches Gold Market Experience as \"Gold Price\" Searches Almost Double Since 2024",
+   "src": "Yahoo Finance UK",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTnZTbFd6djRraTJENGtrYjdxNnFjSnUzdjc5ZnA3V05XSmRoaVRyMzliZDlsS0VGd1cxQmxHalM5TEh5X2ZRTTNSZzQ1NjJ4bl8zZy1aUWE4ajhPd3RCX01iSDhTTVd3WDQ3Rmk5cVVjQVBrMWhhUl9iZmc4NlR6SV91djJ5dl8zLUJXMzdMN20?oc=5",
+   "ms": 1797545880000,
+   "time": "12/18 06:18"
+  },
+  {
+   "t": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdmFiTDc3VjVTSEtoTHIzSWFTM29GeGZpUkV6dEt1SEVhU2NPUXR5aUxLTnljd2JBbV9YZUZGS01IdC1TZEFzSVVDeGtKQVh3dFBudk5ValBmYkhOYzBlVVJyUVd2b0cySXY1TzJ3RV9laTBjWE1aZlV5RzhPMUdsUkNVcjFya2xINk93dlM4UFVweHVHNlphSjBKQmR4MkJKYy1maUhTQjltM0ZOSm13aERFenNKdmNYMVFfV3pR?oc=5",
+   "ms": 1797544517000,
+   "time": "12/18 05:55"
+  },
+  {
+   "t": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
+   "ms": 1797543401000,
+   "time": "12/18 05:36"
+  },
   {
    "t": "Silver’s Fed-Driven Selloff Exposes US Dollar’s Grip Despite Softer Real Yields",
    "src": "Investing.com",
@@ -14,18 +49,18 @@
    "time": "12/18 04:29"
   },
   {
+   "t": "Gold’s 33% Drawdown Exposes the Cost of Rising Real Yields",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVWt2N2stSnpaYkxTcms0S0FkdXJ5RW1kS3dTQXduMG9OcllpcFBYcWtMRS14MXhtTUtSbnk5SS1NTXFlQ0pHaTh4S0lvd21mRUlfSThSNXlLQXlLWXFhUHAzZnkwV25YdlE0aXZ4bVhzaThyUUpta0ZGNDdUd2tvOFJ6R3M3WmNuTUhkV0ZMb3RQY1cyVHhyU3V2MmR1bDRLdUtV?oc=5",
+   "ms": 1797539185000,
+   "time": "12/18 04:26"
+  },
+  {
    "t": "Investors shouldn’t want to wait too long to buy gold in 2027 - Britannia Bullion",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUzFrNlQzS0V6cFROSGlJR0stRU95bGJ6NlNoMW15elE5NjI1enZ6LUZTZTJpcXg1Z2JPNGlxbFVZQURHSGZMSTdhT0Y0TDdFOTBtVUMzVnlwVFV3T25aY2lhaUhsSmxpQ3BtVm1Yc09QMFowdEUyV2tSNkNxYXFQX3NjY3U1VE5PZmlTUTh6Yk9iWjdRSmREVVBsaVdqVzF0eDFPXzM0QTFhUTYwR3VEZnc3bzZGUQ?oc=5",
    "ms": 1797538312000,
    "time": "12/18 04:11"
-  },
-  {
-   "t": "Gold’s 33% Drawdown Exposes the Cost of Rising Real Yields",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-33-drawdown-exposes-the-cost-of-rising-real-yields-200693801",
-   "ms": 1797536580000,
-   "time": "12/18 03:43"
   },
   {
    "t": "Gold could reach $5,000/oz in 2027, silver could reclaim $75/oz, but PGMs will remain under pressure – Heraeus",
@@ -40,13 +75,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
    "ms": 1797534517000,
    "time": "12/18 03:08"
-  },
-  {
-   "t": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-   "ms": 1797533195000,
-   "time": "12/18 02:46"
   },
   {
    "t": "Gold price rises from two-week low as dollar eases, Fed outlook caps gains",
@@ -82,34 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZDJmZWwxY191ZUhKanJ0T204S3FHMmYzaXdWYW1RZ1AxS2J2UWxuZVlCdTJCbnJic0NoVV8tTVFUMDVJTlQxRTMzTXFiWGthWmFpeE5ZdkJPdDdfTWZOMVdMV1hOTlVnUDBTNDJOQ0pFMDZvZ25ERWtZQkFtVHJKYWpQelNZcGg3V084OEUyUV9ZWF9MZkQ5Sm5Ldw?oc=5",
    "ms": 1797524801000,
    "time": "12/18 00:26"
-  },
-  {
-   "t": "Fed minutes initial market reaction equities rally gold briefly surges dollar spikes down before reb",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNM2dyLS1HcUhvT2V0c3hEVHRQcDkxamFURXh2c0xtbk4ybzc4RGoxVDdGaVJQNU9UQTlrZm9Wa2hKdldPM29sdEtMelZSM3lMU1dBU2lFUC1OMjBMMGdHeXhCWXJSSlRZRzNOUUJ4dHY4TkduejdiaDdaT2ZZN0Qtd3RlZUJsODd2eTdhMEFsOEExWGM2d2toZHgxVEFkTXo2T09VaHA2TmNGQjdpdnNWcXNIUEI0enBhTTRmZW41T045MVU4N1lXQU0takwtVDZqelBja1ljLTVhNHlzR0tBWA?oc=5",
-   "ms": 1797521239000,
-   "time": "12/17 23:27"
-  },
-  {
-   "t": "Fed 'loosened tremendously' the same week it raised rates, and inflation is 'baked in the cake' – Steve Hanke",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQm5fTnZ5bFZoY3FBQ2JqSkVWcUZQdGhsQVdjbG1XYVVMa0luOVNaUVRabE8wcmxkN19zRXN4RFdndlVZcjljbFNQVlRMMnpweVEzMWtBeVRQZ1JDMzliSHFkekcxQllwcHJSSlBuYXlvbUkwZTNQU3lPOXFEUmtOQTBDODd4MGdNWUxKUl8yYkN0OW42ZVdycl9kY0p2c19KZE8yRno4X21QSzNUMG5zeVBuUEk3VTJW?oc=5",
-   "ms": 1797520721000,
-   "time": "12/17 23:18"
-  },
-  {
-   "t": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNX3B3bG1LSDR6ZWJkVFlUT3dVN0ttekRJVXNWMVF5Zjd2ZkRJUlZfMDhqOUFHeXNnaWptUGVzcmlvVm95NTEwZU5Qb085RjQzb19EdE11dm12a1JrdVoxSlZCX2dXWFJ4NmZuX3dRRDJPTEw2MjVtT2Y0dkpVdml5WXlVRl9KaEhiYmxVQUpicmRQWEJ1N3cyb1Y4WnNWZjFNSGtGSg?oc=5",
-   "ms": 1797517509000,
-   "time": "12/17 22:25"
-  },
-  {
-   "t": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQT0tsT2NXemJwb2k2UnUycUFqSGZCNGN5cG0tS1Q5MDBQTHF4VWIwRU5HUEVzeGN1VTVCOVpVYWtpNDIwTGs0S0VWQVhFVkpKcU1iOHFmUmZjb1ZwME90RndGRjRRZDV0RDAyWDMwUnctOTl1MVAtX0h0Q2hndXFzQ1V5am1jYm52TXh1Q3hZTlZfTllSa1ByMlhLb0YwcWNLRXNVUTFIeVJNNHF1N3lNR2l6WENnUjdqNlZ0Rk93?oc=5",
-   "ms": 1797516792000,
-   "time": "12/17 22:13"
   }
  ]
 }
