@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1797615900000,
+ "lastChecked": 1797630300000,
  "a3": -1,
  "a5": -1,
  "open": 27,
- "nextId": 28,
+ "nextId": 29,
  "signals": [
   {
    "id": 1,
@@ -428,6 +428,20 @@
    "atr": 15.24,
    "spread": 0.55,
    "status": "open"
+  },
+  {
+   "id": 28,
+   "time": "2026-12-19 05:00 SGT",
+   "ms": 1797627600000,
+   "side": "做空",
+   "entry": 3647.18,
+   "stop": 3686.69,
+   "target": 3528.65,
+   "risk": 39.51,
+   "atr": 13.17,
+   "spread": 0.55,
+   "status": "skipped",
+   "why": "已有纸面持仓"
   }
  ],
  "events": [
@@ -682,10 +696,16 @@
    "time": "2026-12-18 10:45 SGT",
    "type": "go",
    "text": "信号 #27：做空 3,683.2"
+  },
+  {
+   "ms": 1797627600000,
+   "time": "2026-12-19 05:00 SGT",
+   "type": "skipped",
+   "text": "信号 #28（做空）已有纸面持仓，按规则跳过"
   }
  ],
  "summary": {
-  "signals": 27,
+  "signals": 28,
   "taken": 12,
   "closed": 11,
   "wins": 5,
@@ -2112,6 +2132,28 @@
    "level": 3684.93,
    "a3": -1,
    "a5": -1
+  },
+  {
+   "ms": 1797618600000,
+   "time": "2026-12-19 02:30 SGT",
+   "tf": "15M",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 3660.14,
+   "level": 3659.88,
+   "a3": -1,
+   "a5": 0
+  },
+  {
+   "ms": 1797627600000,
+   "time": "2026-12-19 05:00 SGT",
+   "tf": "15M",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 3647.18,
+   "level": 3648.37,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
@@ -2129,7 +2171,7 @@
     "name": "同一信号，跟踪止损出场",
     "open": 6,
     "nextId": 7,
-    "skipped": 12,
+    "skipped": 13,
     "prev": -1,
     "trades": [
      {
@@ -2261,7 +2303,7 @@
     "name": "不看周线，目标 3R",
     "open": 9,
     "nextId": 10,
-    "skipped": 9,
+    "skipped": 10,
     "prev": -1,
     "trades": [
      {
@@ -2453,7 +2495,7 @@
     "name": "不看周线，跟踪止损出场",
     "open": 6,
     "nextId": 7,
-    "skipped": 12,
+    "skipped": 13,
     "prev": -1,
     "trades": [
      {

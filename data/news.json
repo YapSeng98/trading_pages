@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 01:51 SGT",
+ "updated": "2026-12-19 05:50 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,53 @@
  ],
  "items": [
   {
+   "t": "Gold’s resilience faces another test as U.S. dollar hits 21-month high",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcGFJOVpFck5NU2VhWEZLTkxpRVVlTV9fZG5GZnRoYnM4cEh4Qk5qYzF2MENsVmlsZG9pRDZMT0ZWUC1jbU1EZjQtVFZYeUlDSzNPUWN3bnNZYkwtVy1nenFiZ3liajkyWHpRSjhCaUp0eEpRR1pZYkZOc1F3X3h2RXd0eGNZNjdGX0x4SjlaUW1yRWl2enl5cG9zRzlsUzlrYW9fNk5EcTQ3LVJMSHZ3?oc=5",
+   "ms": 1797628985000,
+   "time": "12/19 05:23"
+  },
+  {
+   "t": "Gold Slides for a Second Week as Global Rate Hikes Bite",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNREdMYndWLWlHTUJ2cHA4dmkxWlotVVlRdWJZZzJReUtUYVhVWXlhUFE1R1NpU01HMEFmTkxGeGJLQkJDd1NrRlpSdlFZc3llbFkxRVp4aldrUGxOb1JCV3Z6XzhLY0NnOUYzMWExUGs1VVVPVWxYR2NmNnFLTk9ZLV9ib0htVnY4NXdWcFh5ejNoRTcybTQ4YXYzRjdNaXVBRWc?oc=5",
+   "ms": 1797624220000,
+   "time": "12/19 04:03"
+  },
+  {
+   "t": "Gold 2027: The skew is back",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNQnhzZ0hfczFycFdEOVg4VkdvbWxvOUMwRlNxdF93VGwxMzV3Zk5XR3FDNXYwUU9KTXFuOUFkUm9oSXh5enQ4VTR0UGF4SG1oNEgxcnN2VzRYeHNoaU45WEJ4QlVLaUllOGE1MA?oc=5",
+   "ms": 1797623024000,
+   "time": "12/19 03:43"
+  },
+  {
+   "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+   "ms": 1797621700000,
+   "time": "12/19 03:21"
+  },
+  {
    "t": "Gold Could Stage a Powerful Comeback as the US Dollar Rally Overheats",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-could-stage-a-powerful-comeback-as-the-us-dollar-rally-overheats-200693886",
-   "ms": 1797614880000,
-   "time": "12/19 01:28"
+   "ms": 1797620100000,
+   "time": "12/19 02:55"
+  },
+  {
+   "t": "Gold Slumps Amid Intensifying Fed Rate Hike Expectations, Profit-Booking",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMFpvR1ByUTRKbk9aSURYLXd0TjB6aU5wb1RYNmFSdjZDNWNGSnNkTHQ5Z2FKMHJUWDFzdG42azJKZkoxTG1DS3Y4WkF4UE5ZaHVwWkl6d2tTNk1yeVlvaUZ2SnlUSVh6YnhoUnNRZmlEX285V1VwU2JmNzdvWGZ5bm90N2pNa2JHc3U2RGtsbVdVTTluUVdPenpLeFRBWGR2WU0wWkFB?oc=5",
+   "ms": 1797618840000,
+   "time": "12/19 02:34"
+  },
+  {
+   "t": "Gold Extends Weekly Losses as Rate Hike Fears Put $3,618 in Focus",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-extends-weekly-losses-as-rate-hike-fears-put-3618-in-focus-200693887",
+   "ms": 1797615960000,
+   "time": "12/19 01:46"
   },
   {
    "t": "The price of gold today, Dec. 18, 2026 — and the best places to buy",
@@ -29,7 +71,7 @@
   },
   {
    "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
    "ms": 1797611374000,
    "time": "12/19 00:29"
@@ -68,48 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRERMdFZQb3ZGU21MaS1yUW9MVlhjT2dsLVU3dEY0MXBfSV9OdzRlc3VnV3gtTHhScVYxSjk2UDhaQ2hsNE9CekJNTnM4SUduTXVsR3pYV1c2a0VEaWZabTBPdHZENlN4Wnh5R3VVV2I3cV9SaTNMS0RUZFMwZ1A3bkJoR3lMVHZmNlRKemxhZ1o0UWxUMUhOTWxzX2xQekFZVzVfaFFHMTQwTk9oeWhV?oc=5",
    "ms": 1797604169000,
    "time": "12/18 22:29"
-  },
-  {
-   "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
-   "ms": 1797604025000,
-   "time": "12/18 22:27"
-  },
-  {
-   "t": "Current price of gold as of December 18, 2026",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ndDh5VlRlZjR5SEM4OVB3NnlJcXRNNC1OT3laZHZoTy1MWThDVjNncmVhTEliTWpZTnRMVFRZblNKenBpV3dYRzR4LTg1N05YNUtVVHl5RmZ0QUJTMFNnTG5xWjBvSmNTU1dRTjdB?oc=5",
-   "ms": 1797603540000,
-   "time": "12/18 22:19"
-  },
-  {
-   "t": "US Dollar: Hawkish Fed supports 3–6 month outlook - Nordea",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMVNYdVI1YlNTZ1g5ckU4dXR1R0w3RzFTZnBVT3ZDR1BDbnplTFNwMlZsTEI2SGlBQW0tODlURFYydXlvZ3pXZXF1ZU9IWmJaUDBXS044M1RDRXA1cTA3U0NpTEdZRzFwY21pZ0k4Z2VGR0JFelhJM25xdlItTVFjOGNNQThNUjQ4dVctcmtSWTZfbnByUVFMb2Y4bDE1Rzg?oc=5",
-   "ms": 1797602783000,
-   "time": "12/18 22:06"
-  },
-  {
-   "t": "Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms – Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPT1pEYkVCNzhOTVNIUEJMQmw1ZktSOHBkN2h6WF9aYUt2al9PTDdWX2c1a1JfMHBpVWkwdTdONlVWSGFEajFBU2xBZFZkb1JMRnBvYlowVmhNX0huYnhwS01YQUgxTnZYNWtmMTBkcnY5U0ZNU0Y2ZkRPNjJUTUJsSzRHQTJpeC1odkVHZGpGZUk0VWJNa2Jtb3d0X1plSFl3Y0k5eXY5TkVvdnlWcmloaF8tcDZ3cDQ?oc=5",
-   "ms": 1797602255000,
-   "time": "12/18 21:57"
-  },
-  {
-   "t": "Gold heads for second straight weekly loss amid Fed rate hike bets, stable dollar",
-   "src": "Investing.com Nigeria",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOENhV25YSHQxdjZDUUV4WlI4Zm80MFVwSEM0Skd5ZTNrSDI0b1pSWXcxcFcyMmVWVHFDSU5HUnhjQnNPRTFWcng5QnpZQURtU3ZpTkVJM192NHhycEpiTjV3ZTVUXzA5M2dOV1loa0h4b0JjWGRkU2VqQkI2UTk1bDdOczJuMWVwTEtWNEpjdXFYSGlYRTNLMUNfaVhJTTJfSVRmSVB5SFlva3FHRGpLTW5jT2xOeW1pU2tZSXo0eE5YMEI3NXc?oc=5",
-   "ms": 1797599426000,
-   "time": "12/18 21:10"
-  },
-  {
-   "t": "Experts agree: Gold stays under pressure before \"a rebound later in 2027\"",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNlBhd1U4MEsxQTJHeTZxX3NsWC1fSk9Td2xJVUY1MVhkaGdBc3lKcGpGODRjUUQ4WWRra1JyQjBIUld4ZzFlNnd3WXZVY3F1Z2hpSDNCUFhBeWdCTnVWWGxmcFlPbGgxeDhZUlo5LV8zSWg3V0V6Tl9fRTlOTG81RDU0cDJteVUwNXlVbzdfeW8zSDBUUXZqRTVPcG9sR0g5Xzk0SlhDRng0V3RiR3R1R3JGUlJOQVZk?oc=5",
-   "ms": 1797599259000,
-   "time": "12/18 21:07"
   }
  ]
 }
