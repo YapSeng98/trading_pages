@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-18 13:58 SGT",
+ "updated": "2026-12-18 15:08 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
+   "ms": 1797574140000,
+   "time": "12/18 14:09"
+  },
+  {
+   "t": "Annual Price Patterns in Gold, Silver, Platinum and Palladium",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbHgwckFVUm1qbEVOakx2andYdjJrSVRCM25CaTJsVXdGR29Dbk1CbjlJUlZWdjBYYUZORmdlUW5yN1hLUHpfSEVlN1JRcFNBOVBTeFVTUmN1ZDRCQmJWWjBHb2JHV3dneUtYSkN0bkY0eTNDUEU5SnZSRDVXaGw5X2E3VHdhd2JpNVE?oc=5",
+   "ms": 1797574087000,
+   "time": "12/18 14:08"
+  },
   {
    "t": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion By Investing.com",
    "src": "Investing.com South Africa",
@@ -19,6 +33,13 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
    "ms": 1797570509000,
    "time": "12/18 13:08"
+  },
+  {
+   "t": "Gold Prices Rebound From Two-Week Low As Bargain-Hunting Follows The Price Dip By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTTlVSF9yWHhWcUtjZm0yNGlIS21leTMwbWx4bUxCZkZjcnVjT0V0UGtJZHVMVU4wYVZwd3dBcU92Sm5XcXgzOEZodkJLNzlvM1EtZWMyRDd1LWpQTWFsTDJTdU9ISDFRQ2pSUFpwellWSFlxb1Jqa0FVdlVKdHBIYVJnQjBHUElaRmpIaVdPSWQtNThPcm9PTnBzR056M29TY2ZnTU9UbE5sWjZKYmhyWmVnOHFkc3JUVlAtZEE1MUN5eFgwMC1rLWlGRQ?oc=5",
+   "ms": 1797569361000,
+   "time": "12/18 12:49"
   },
   {
    "t": "Gold Price Forecast: XAU/USD sellers keep lurking above $3,700",
@@ -40,20 +61,6 @@
    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeWllNXBYcUZsbmJmMFJmaGFCd3hQaEVOY1ZlcF9pei1DTEprUjV1Z2Fld1J2bmhFVUxmMlU5U21Rb3R3ZTFyVjlsLTB6UUc3VkNqQU43QTEtMUZsQUNSZXJMbW1DRkVJb3hjYXJLXzFTN2huMzg2VnpIQU9IbHFTTkIwZFctQngtNTJwdXdrMlVBcFYzSF93eUlpYXBNLTlZLVlldUpQNzVOTFZnb2dndjViNmd6RXhESVZ1OWJqX0g2TUxvZkhUNXllMW9xakE?oc=5",
    "ms": 1797558091000,
    "time": "12/18 09:41"
-  },
-  {
-   "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
-   "ms": 1797555540000,
-   "time": "12/18 08:59"
-  },
-  {
-   "t": "Annual Price Patterns in Gold, Silver, Platinum and Palladium",
-   "src": "BullionVault",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbHgwckFVUm1qbEVOakx2andYdjJrSVRCM25CaTJsVXdGR29Dbk1CbjlJUlZWdjBYYUZORmdlUW5yN1hLUHpfSEVlN1JRcFNBOVBTeFVTUmN1ZDRCQmJWWjBHb2JHV3dneUtYSkN0bkY0eTNDUEU5SnZSRDVXaGw5X2E3VHdhd2JpNVE?oc=5",
-   "ms": 1797552486000,
-   "time": "12/18 08:08"
   },
   {
    "t": "Gold rebounds to near $3,700 on weaker US Dollar, hawkish Fed expectations cap gains",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYkVJMjF1YTVoeUN0VkRRdUlMYkhjWXlEYXpndEd6NHgyZFQtNzUxSVJsRTdfem1qV1laSTZZTGJxc19xdEowdFY5VjJENVdMdTZkSU9BbEFTMUk4Qm1oNFh5bmRNUzl3dEZ5S1RzenY2UUhYSl9SRG5oSlBtdmJSZTFCRGZTMVRWNm02d21DaUFvS19HUUNaTFBBNFU4NU1tbTM0MHVsY0k0V0d0ekFqbWM3WnVvamQz?oc=5",
    "ms": 1797535934000,
    "time": "12/18 03:32"
-  },
-  {
-   "t": "Gold rises from two-week low as dollar eases, Fed outlook caps gains",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
-   "ms": 1797534517000,
-   "time": "12/18 03:08"
   }
  ]
 }
