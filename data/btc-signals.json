@@ -2,9 +2,9 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1797597000000,
+ "lastChecked": 1797615900000,
  "a3": -1,
- "a5": -1,
+ "a5": 0,
  "open": 19,
  "nextId": 29,
  "signals": [
@@ -674,17 +674,6 @@
   "open": 1
  },
  "changes": [
-  {
-   "ms": 1793116800000,
-   "time": "2026-10-28 00:00 SGT",
-   "tf": "1H",
-   "from": "bearish",
-   "to": "bullish",
-   "price": 80562.27,
-   "level": 80388.37,
-   "a3": 0,
-   "a5": 0
-  },
   {
    "ms": 1793191500000,
    "time": "2026-10-28 20:45 SGT",
@@ -2323,6 +2312,17 @@
    "level": 44489.26,
    "a3": -1,
    "a5": -1
+  },
+  {
+   "ms": 1797605100000,
+   "time": "2026-12-18 22:45 SGT",
+   "tf": "15M",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 45072.39,
+   "level": 44716.42,
+   "a3": -1,
+   "a5": 0
   }
  ],
  "trends": {
@@ -2330,7 +2330,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bearish",
-  "15M": "bearish"
+  "15M": "bullish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2341,7 +2341,7 @@
     "open": 10,
     "nextId": 11,
     "skipped": 18,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2534,7 +2534,7 @@
       "target": null,
       "risk": 1741.86,
       "spread": 13.36,
-      "best": 44219.66,
+      "best": 43831.16,
       "day": 20805,
       "status": "open"
      }
@@ -2553,7 +2553,7 @@
     "open": 9,
     "nextId": 10,
     "skipped": 20,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2745,7 +2745,7 @@
     "open": 11,
     "nextId": 12,
     "skipped": 18,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2958,7 +2958,7 @@
       "target": null,
       "risk": 1741.86,
       "spread": 13.36,
-      "best": 44219.66,
+      "best": 43831.16,
       "day": 20805,
       "status": "open"
      }
