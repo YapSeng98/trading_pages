@@ -2,7 +2,7 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1797630300000,
+ "lastChecked": 1797642000000,
  "a3": -1,
  "a5": 0,
  "open": 19,
@@ -2338,7 +2338,7 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": 10,
+    "open": null,
     "nextId": 11,
     "skipped": 18,
     "prev": 0,
@@ -2535,17 +2535,22 @@
       "risk": 1741.86,
       "spread": 13.36,
       "best": 43831.16,
-      "day": 20805,
-      "status": "open"
+      "day": 20806,
+      "status": "stop",
+      "exitTime": "2026-12-19 08:45 SGT",
+      "exitMs": 1797641100000,
+      "exitPrice": 46289.44,
+      "nights": 1,
+      "R": -1.01
      }
     ],
     "summary": {
      "taken": 10,
-     "closed": 9,
+     "closed": 10,
      "wins": 3,
-     "totalR": 10.12,
-     "avgR": 1.12,
-     "open": 1
+     "totalR": 9.11,
+     "avgR": 0.91,
+     "open": 0
     }
    },
    "noW": {
@@ -2742,7 +2747,7 @@
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": 11,
+    "open": null,
     "nextId": 12,
     "skipped": 18,
     "prev": 0,
@@ -2959,17 +2964,22 @@
       "risk": 1741.86,
       "spread": 13.36,
       "best": 43831.16,
-      "day": 20805,
-      "status": "open"
+      "day": 20806,
+      "status": "stop",
+      "exitTime": "2026-12-19 08:45 SGT",
+      "exitMs": 1797641100000,
+      "exitPrice": 46289.44,
+      "nights": 1,
+      "R": -1.01
      }
     ],
     "summary": {
      "taken": 11,
-     "closed": 10,
+     "closed": 11,
      "wins": 4,
-     "totalR": 10.24,
-     "avgR": 1.02,
-     "open": 1
+     "totalR": 9.23,
+     "avgR": 0.84,
+     "open": 0
     }
    }
   }

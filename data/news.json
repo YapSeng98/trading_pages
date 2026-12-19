@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-19 05:50 SGT",
+ "updated": "2026-12-19 09:10 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeTVOVXhwbklPYmt4akg4eE15Q0R3bGk4amJyNVRibkJsVHExLXhwbWloRTk5aDBuVEEySldKb09Ya0s5aWQxcFo3VWNWN0RiMGttOS0zcEwza0VpN05FS0JSNXhrbHV0ay1zemU1cXRvVVpUMFd0NlhJVnhSbFN2eC1RS0loQTdHQWFlMDVGSnFtUkRRVmt0aFQ4VU1tSzhNblp3ekQ3bzhocE8zSXh3MlA5R2dkUzA?oc=5",
+   "ms": 1797633379000,
+   "time": "12/19 06:36"
+  },
+  {
+   "t": "Wall Street stampedes to the sidelines ahead of the holidays; Main Street perfectly balanced with PCE on deck",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0FhS0V4cG5KdnBVMUxtVUtIaTFIbUg0YzE3LV9pVHdOMWttZnpuUm0tSHRDY05mR1c0bVZHMnROT3VRNGU1SHhka0xBYTR1Zl9SVGhsSWdoZjBKTGtRdnU1MnduM1FqN3YzSUk2SWViTERoWHF5azRNbks5djRVZ3pQR1d5ZUVMRTZsenhhYU1wRlBvb3J4NFhPSVVObnFfX3pEM0hOR3NsNkM3WFNlc2hOSTM?oc=5",
+   "ms": 1797633178000,
+   "time": "12/19 06:32"
+  },
   {
    "t": "Gold’s resilience faces another test as U.S. dollar hits 21-month high",
    "src": "Kitco",
@@ -35,6 +49,13 @@
    "time": "12/19 03:21"
   },
   {
+   "t": "Gold could return to $5,000 in 2027 as pent-up demand is unleashed – EverBank’s Gaffney",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPLXpDU2NweGM2T1Itc19TWmRjOXdzM0lPQ2t0a0d1TnRfNXVkeXNfU1JqMWJJUFZST09hQjByZnZveDFHOW85RHVUQ2k0UVFaS21McndyNWVrQ3U1c0ZmX1NfeDFfNmxSNG5NRk1jNXlRLW9TY282U3RfTTZWaTM4VUxiajFGVGtqaW90U3E1SG02Yks5WFI2dDhPY2pFTjQ4Qi1OeU5NeWtMUTFSZkJtVkw5RQ?oc=5",
+   "ms": 1797621608000,
+   "time": "12/19 03:20"
+  },
+  {
    "t": "Gold Could Stage a Powerful Comeback as the US Dollar Rally Overheats",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-could-stage-a-powerful-comeback-as-the-us-dollar-rally-overheats-200693886",
@@ -47,6 +68,13 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMFpvR1ByUTRKbk9aSURYLXd0TjB6aU5wb1RYNmFSdjZDNWNGSnNkTHQ5Z2FKMHJUWDFzdG42azJKZkoxTG1DS3Y4WkF4UE5ZaHVwWkl6d2tTNk1yeVlvaUZ2SnlUSVh6YnhoUnNRZmlEX285V1VwU2JmNzdvWGZ5bm90N2pNa2JHc3U2RGtsbVdVTTluUVdPenpLeFRBWGR2WU0wWkFB?oc=5",
    "ms": 1797618840000,
    "time": "12/19 02:34"
+  },
+  {
+   "t": "Dollar bulls defend a breakout. Can Gold hold support?",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQllLQ2pIUGNyZUxaZmNEMGhkUk9TYnM1QzlKT2EwQ1J3cWZGa2dyTUg0bHY2TGlpaG1pQm9qUEw4XzFDVDVnNlRJNkRHZTNBS0VCUUVRSjROaXZBR05mZ3JJQ1FLR25QWjJiaHpOX3V5ckZCRGkzRmxWM3NNcmNXcUNqR2h3aVM0eXFhNWR0bHNybnRJX3E1V2xvRFVrSjhs?oc=5",
+   "ms": 1797617847000,
+   "time": "12/19 02:17"
   },
   {
    "t": "Gold Extends Weekly Losses as Rate Hike Fears Put $3,618 in Focus",
@@ -71,7 +99,7 @@
   },
   {
    "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
    "ms": 1797611374000,
    "time": "12/19 00:29"
@@ -82,34 +110,6 @@
    "url": "https://www.mining.com/web/asia-gold-demand-muted-as-price-volatility-seasonal-lull-weigh-on-buying/",
    "ms": 1797609794000,
    "time": "12/19 00:03"
-  },
-  {
-   "t": "Rate Rises, RBA Sales and 'Struggling' China See Gold Fall into Christmas Week",
-   "src": "BullionVault",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdlo5NWkxR2pfTnNQbmdJNUNmd0ZfeWExVHVKTDRTdlJjeTdUdmVNdVdrYnl6ZDdvaVpSTEhZQTVhV2g0c2lwV0ZnaHJNU09lQXJId0RRQXlacnhTUk8ybFU4eEJCaVBmMVJ3TmVleHowS0xvN3g2el8zZDRsZW1kem9BY1Q4NHVMbksyWEc1UWJTS2xZMVE?oc=5",
-   "ms": 1797606898000,
-   "time": "12/18 23:14"
-  },
-  {
-   "t": "Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNd0NLZTlrSFNkWWd0TS1CaFpIQmR5NkpZekVCekNfQnBSTkRKdXpNOGdqY0Z1T2ZKUkMxVnZDNHVVT0JPVHgyenBDMWNpaGx1dmtVOGFzNzktYXdTWUVuLUlmQ0Mwc3NpMFNpQjctYjZIRzlaQ0w3UXRLRzRidHFheHhQcHdka1RSOHA4OUhhZUM3NlIxMmJjT2dFYm8td0YzNTJJUUlka3AtS3BxZHhhbUNIbHVPZkhYNnhn?oc=5",
-   "ms": 1797606044000,
-   "time": "12/18 23:00"
-  },
-  {
-   "t": "Gold heads for second straight weekly fall on hawkish Fed signals, dollar strength",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdEUwNjZLZ2p6LUYxaXZZNG5YN21WMmhCR2kwX3NpU1huRGJXTEZkLTcwZWhROVFVdE9vRTRkMnJlUkxFdmNGTHVFWDM5TkMxazd2bEh3VHZNMVRoa0QzMlp4VzR3XzFyNlU3ZG1sXzlOX3h6ZmZQTVA5S2haaFVqejZBaU9kcklZOWl3VUZmLWIxYW1zTlpydG43Yy1ScFZ2aXZXWFJnSVBuVG0wZ3VSSnVoQlBmT0U?oc=5",
-   "ms": 1797605318000,
-   "time": "12/18 22:48"
-  },
-  {
-   "t": "Gold heads for second straight weekly loss amid hawkish Fed outlook",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRERMdFZQb3ZGU21MaS1yUW9MVlhjT2dsLVU3dEY0MXBfSV9OdzRlc3VnV3gtTHhScVYxSjk2UDhaQ2hsNE9CekJNTnM4SUduTXVsR3pYV1c2a0VEaWZabTBPdHZENlN4Wnh5R3VVV2I3cV9SaTNMS0RUZFMwZ1A3bkJoR3lMVHZmNlRKemxhZ1o0UWxUMUhOTWxzX2xQekFZVzVfaFFHMTQwTk9oeWhV?oc=5",
-   "ms": 1797604169000,
-   "time": "12/18 22:29"
   }
  ]
 }
