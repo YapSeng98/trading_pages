@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-19 09:10 SGT",
+ "updated": "2026-12-19 13:17 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ3kyTDloUUNVM0FWRGtmcjZtZE55WHZUcW8tb1J6REJkcGZMVWpoMV9rSjBMcF9mOG02bWlGLWFmX3lPVUxldzZHMUN1b2d5TkVtaVpJbjBqT3pjR0hUTGs0S29fa2drTjdwNVJsWE92XzJfRHpIX0J0dGU3bzBsX1RmM1FzXzBiOEl1T2F4RXI3R3FsVE03LVkyME5CUnppMjlwZ2ZncUtDdw?oc=5",
+   "ms": 1797652524000,
+   "time": "12/19 11:55"
+  },
   {
    "t": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report",
    "src": "Kitco",
@@ -28,11 +35,25 @@
    "time": "12/19 05:23"
   },
   {
+   "t": "2027 gold and silver outlook and this is the way you could play It",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY2ZyZVBYdnhrLXZkWllJTGh0eWpVdHpHU2drZXU4Wm9KbjlTMUZIVW1HSG9wajd2dmtaSDN4c2tGbUk4angxOWhuX01EWkc4dVBaSkY4VlA2UTF1QTB4V1FyVFlFbnZpY0o4cjNlaXBGQXd5Y0dnZ0Y0VTI4SmQ3UGowM0hsa3BfM0ZSVXVqNzF0OGpSUUMwdVZXdw?oc=5",
+   "ms": 1797625348000,
+   "time": "12/19 04:22"
+  },
+  {
    "t": "Gold Slides for a Second Week as Global Rate Hikes Bite",
    "src": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNREdMYndWLWlHTUJ2cHA4dmkxWlotVVlRdWJZZzJReUtUYVhVWXlhUFE1R1NpU01HMEFmTkxGeGJLQkJDd1NrRlpSdlFZc3llbFkxRVp4aldrUGxOb1JCV3Z6XzhLY0NnOUYzMWExUGs1VVVPVWxYR2NmNnFLTk9ZLV9ib0htVnY4NXdWcFh5ejNoRTcybTQ4YXYzRjdNaXVBRWc?oc=5",
    "ms": 1797624220000,
    "time": "12/19 04:03"
+  },
+  {
+   "t": "Gold forecast: Fed decision and CPI could expose limits to dollar strength",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSU9kUl9SNmxORktfTnhRcDAwWmVRekhOT3ZaWFhHVmtXSC1QVzBZMFdBSDhqLU9fSkZXYjFMRFB2REJqMHE4X1drcXNyWWZPMTVEWkhpUXdTT1RPeUFzX3oxQzE1RERhUnAxQWtDb3lkR2xsWmw1RVhUVXBwWjE0Rm9QWVVhc0puZ09pVVluT2cteC16TTRQa25HTXFpRnpaN1lVc18xblJ2Qkh6aVhaNzhzTld3N0ZZUHNXWA?oc=5",
+   "ms": 1797624127000,
+   "time": "12/19 04:02"
   },
   {
    "t": "Gold 2027: The skew is back",
@@ -63,6 +84,13 @@
    "time": "12/19 02:55"
   },
   {
+   "t": "US Dollar Bulls Face a High Fed Hurdle, Gold Rallies Towards Resistance",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMWZlcU1TdkRER1htaFYtMkFaemo2dTNJbVBmb1BrU0lJNkZzMXg1Rmp1cU5mVlFTSkc5Zko2ejJldGZDbWlHMDR2VFRDRUVrMUxZY1FOaXpFQ1NseGVsRkxFRlAtLWJmT1NheFN1MHo3MUtJUzZ6STdWdDdPcGpfa2gyZC1PVl9rUy01VFNjX3BLTXl0OUlsVzhkVk50b3ZXNERWRlZ6OWZMRFFMZk9uZW5MWmx4SXdr?oc=5",
+   "ms": 1797619215000,
+   "time": "12/19 02:40"
+  },
+  {
    "t": "Gold Slumps Amid Intensifying Fed Rate Hike Expectations, Profit-Booking",
    "src": "Nasdaq",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMFpvR1ByUTRKbk9aSURYLXd0TjB6aU5wb1RYNmFSdjZDNWNGSnNkTHQ5Z2FKMHJUWDFzdG42azJKZkoxTG1DS3Y4WkF4UE5ZaHVwWkl6d2tTNk1yeVlvaUZ2SnlUSVh6YnhoUnNRZmlEX285V1VwU2JmNzdvWGZ5bm90N2pNa2JHc3U2RGtsbVdVTTluUVdPenpLeFRBWGR2WU0wWkFB?oc=5",
@@ -82,34 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-extends-weekly-losses-as-rate-hike-fears-put-3618-in-focus-200693887",
    "ms": 1797615960000,
    "time": "12/19 01:46"
-  },
-  {
-   "t": "The price of gold today, Dec. 18, 2026 — and the best places to buy",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBtUWlPS0NmbW9XTW44Z1oyZ3RoWGVZeU4yRTZmblVha1pfNDZQRUE0QmtOQWh5Z2RLcVhVMGRLcXhhSEZCZXNWNGdjTkZzVENxeTNzMlVkV3F5WkN1a1pnZVhqcEhPa3JMMkdSajItdnV3QdIBd0FVX3lxTFA5RVk5VE8teGtLa19ybzNuZjVkLWh1c204V0szX29BWDVrWDZwQ1laMUNkMXg0S2JuVFU0UjdxNVpaY2piZFliVnhqeGwyVXgtSUZUZGxHSTBpSkRyUjlCVjlZamdkTjBiS293YlF3QkhGbC0wSEM4?oc=5",
-   "ms": 1797612415000,
-   "time": "12/19 00:46"
-  },
-  {
-   "t": "Gold price set for second weekly fall as hawkish Fed keeps investors wary",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-set-for-second-weekly-fall-as-hawkish-fed-keeps-investors-wary/",
-   "ms": 1797612025000,
-   "time": "12/19 00:40"
-  },
-  {
-   "t": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
-   "ms": 1797611374000,
-   "time": "12/19 00:29"
-  },
-  {
-   "t": "Asia gold demand muted as price volatility, seasonal lull weigh on buying",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/asia-gold-demand-muted-as-price-volatility-seasonal-lull-weigh-on-buying/",
-   "ms": 1797609794000,
-   "time": "12/19 00:03"
   }
  ]
 }
