@@ -1,30 +1,26 @@
 {
- "updated": "2026-12-20 05:23 SGT",
+ "updated": "2026-12-20 13:07 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 47205.6,
- "priceTime": "2026-12-20 05:15 SGT",
+ "price": 46399,
+ "priceTime": "2026-12-20 13:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
-  "open": 45741.6,
-  "high": 47478,
-  "low": 45712.2,
-  "changeFromPrevClose": 1464,
-  "changePct": 3.2,
+  "open": 47076.7,
+  "high": 47079.2,
+  "low": 46148,
+  "changeFromPrevClose": -677.7,
+  "changePct": -1.44,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
-  "date": "2026-12-18",
-  "open": 44843.4,
-  "high": 46222,
-  "low": 43817.8,
-  "close": 45741.6
+  "date": "2026-12-19",
+  "open": 45741.6,
+  "high": 47478,
+  "low": 45712.2,
+  "close": 47076.7
  },
  "recentDays": [
-  {
-   "date": "12/12",
-   "close": 47625.4
-  },
   {
    "date": "12/13",
    "close": 47601.2
@@ -48,6 +44,10 @@
   {
    "date": "12/18",
    "close": 45741.6
+  },
+  {
+   "date": "12/19",
+   "close": 47076.7
   }
  ],
  "verdict": {
@@ -69,7 +69,7 @@
    {
     "label": "形态",
     "ok": null,
-    "text": "4 小时头肩底（已向上突破），只作参考"
+    "text": "日线、4 小时、1 小时都没有已完成的形态"
    }
   ]
  },
@@ -80,7 +80,7 @@
    "text": "4 小时收盘跌破这里，就三周期同向向下"
   }
  ],
- "score": -2,
+ "score": -6,
  "timeframes": [
   {
    "tf": "W",
@@ -97,8 +97,8 @@
    "name": "日线",
    "trend": "向下",
    "since": "2026-10-09 08:00 SGT",
-   "rsi": 33.2,
-   "atr": 3093.07,
+   "rsi": 37.7,
+   "atr": 2998.27,
    "turnsUpAbove": 81196,
    "turnsDownBelow": 40832.9
   },
@@ -107,84 +107,84 @@
    "name": "4 小时",
    "trend": "向上",
    "since": "2026-12-19 12:00 SGT",
-   "rsi": 58.7,
-   "atr": 977.87,
+   "rsi": 54,
+   "atr": 942.45,
    "turnsUpAbove": null,
    "turnsDownBelow": 43817.8
   },
   {
    "tf": "1H",
    "name": "1 小时",
-   "trend": "向上",
-   "since": "2026-12-19 10:00 SGT",
-   "rsi": 58.5,
-   "atr": 367.81,
-   "turnsUpAbove": 47453.4,
-   "turnsDownBelow": 43817.8
+   "trend": "向下",
+   "since": "2026-12-20 12:00 SGT",
+   "rsi": 40.5,
+   "atr": 333.97,
+   "turnsUpAbove": 47333.3,
+   "turnsDownBelow": null
   },
   {
    "tf": "15M",
    "name": "15 分钟",
-   "trend": "向上",
-   "since": "2026-12-20 05:15 SGT",
-   "rsi": 58.5,
-   "atr": 160.56,
-   "turnsUpAbove": null,
-   "turnsDownBelow": 46579.7
+   "trend": "向下",
+   "since": "2026-12-20 10:15 SGT",
+   "rsi": 31.3,
+   "atr": 149.02,
+   "turnsUpAbove": 47079.2,
+   "turnsDownBelow": 46148
   }
  ],
  "resistance": [
   {
-   "price": 47478,
-   "what": "4小时区间顶、1小时等高点（止损密集）、1小时前高、1小时区间顶、1小时近期小高点、4小时近期小高点",
-   "strength": 8
-  },
-  {
-   "price": 48767,
-   "what": "4小时等高点（止损密集）",
-   "strength": 2
-  },
-  {
-   "price": 50621.7,
-   "what": "4小时头肩底目标",
+   "price": 46493.3,
+   "what": "4小时向上转折位",
    "strength": 1
   },
   {
-   "price": 51100.2,
-   "what": "上周高点",
-   "strength": 4
+   "price": 46579.7,
+   "what": "1小时向下转折位",
+   "strength": 1
   },
   {
-   "price": 52718,
-   "what": "日线区间中点",
-   "strength": 1
-  }
- ],
- "support": [
-  {
-   "price": 46777.5,
+   "price": 46824.9,
    "what": "4小时头肩底关键位",
    "strength": 2
   },
   {
-   "price": 46579.7,
-   "what": "1小时近期小低点",
+   "price": 47333.3,
+   "what": "1小时前高、1小时区间顶、1小时近期小高点",
+   "strength": 3
+  },
+  {
+   "price": 47478,
+   "what": "昨日高点、4小时区间顶、1小时等高点（止损密集）、4小时近期小高点",
+   "strength": 8
+  }
+ ],
+ "support": [
+  {
+   "price": 46148,
+   "what": "1小时区间底",
    "strength": 1
   },
   {
-   "price": 46493.3,
-   "what": "4小时向上转折位、1小时向上转折位",
-   "strength": 2
-  },
-  {
-   "price": 46222,
-   "what": "昨日高点",
+   "price": 45712.2,
+   "what": "昨日低点",
    "strength": 3
   },
   {
    "price": 45649.2,
    "what": "上周低点、4小时区间中点",
    "strength": 5
+  },
+  {
+   "price": 43817.8,
+   "what": "4小时前低、4小时区间底、4小时近期小低点",
+   "strength": 5
+  },
+  {
+   "price": 42507,
+   "what": "日线熊旗关键位",
+   "strength": 2
   }
  ],
  "record": {

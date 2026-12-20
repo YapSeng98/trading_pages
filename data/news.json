@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 05:23 SGT",
+ "updated": "2026-12-20 13:07 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,18 +7,39 @@
  ],
  "items": [
   {
-   "t": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVjVpNU5LNTlLNUtNX2txLU9QYm1CUTN2dWZEdnVXTlR1VzhkYVRDS0Q0dWx5YUxrd3JyVjZKUEZwOVZ3eWxNMl9XcC05Ymp4cnM0cUZrOHNCZUZDNURwMWh0cTg2a1FCN1psVXNDT3hudy1yVW44blMzNlhGeE9wWWRhT3hoTU42a3lCU1liaGxyNHk4MURLdA?oc=5",
-   "ms": 1797704436000,
-   "time": "12/20 02:20"
+   "t": "Dollar Finishes Higher and Gold Slides on Hawkish Fed Comments",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQ2xRTGlzMzVNck84a0tRUnJRTkNKaGVJMk5MYmQyR3l2NWZJbFFNR1FNSUR2U3ZnaFhBSzg3ZHFQVGJ3UzA3anZKRDVTWnZBOUVrMDA5QzZsRlJ6THEtR3JTQ0xxVzB1TFF4czl1M19MZWxGMGZFQm5LUTlsU0FORS1PcDB4a1ZvUDJXaXZhaTVqT2hVdHc?oc=5",
+   "ms": 1797726360000,
+   "time": "12/20 08:26"
   },
   {
    "t": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk",
    "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQakFHSnNHbnNLLWIzNkhZcG9vQXFsNXY1Y1pUUkRKSU51Z2I1dTEyZlVTMGVYOTlWTXVMMk13ODEtZGM3MUtOMmw5czNPcGdaM2JTT21zM0dzNFljZnhlamhoeF9VbjhkM0x2Rk4tTU0tRV9Qb1VXTWNkRENWNmdjc3dDYm81Q3p4QTFiUmlEa2NGa3Z1R05uQTk3RnNoaEM4bmhhaXNvYUlKR0ZQT0FzdU5KenZoX1pGVk5Qc0FB?oc=5",
-   "ms": 1797703985000,
-   "time": "12/20 02:13"
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTlNxZkt6TGhtbUQ3WElNUzBVX3NhRTZtbGVHQWxzb3p0YWdmcTd2elItMnRzVlZuc3ZFX05GMzJXOWJjSVZvbkoxZ3lhamZLTVdPeXFzLTFaTkJCSnNGLXNFaUNtcVVtVWNVdHN6NURqU1M0MWtPS2YwM3ZabTREQUpMRFktdWRpSEtHRXNFc19nSTlsTVZvbUkzdnBLUDJlRVcyaUlBc1VZRzVCTE1Wc1RaSmpVaFNQeWFyNWpmUmdLUQ?oc=5",
+   "ms": 1797720966000,
+   "time": "12/20 06:56"
+  },
+  {
+   "t": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ3kyTDloUUNVM0FWRGtmcjZtZE55WHZUcW8tb1J6REJkcGZMVWpoMV9rSjBMcF9mOG02bWlGLWFmX3lPVUxldzZHMUN1b2d5TkVtaVpJbjBqT3pjR0hUTGs0S29fa2drTjdwNVJsWE92XzJfRHpIX0J0dGU3bzBsX1RmM1FzXzBiOEl1T2F4RXI3R3FsVE03LVkyME5CUnppMjlwZ2ZncUtDdw?oc=5",
+   "ms": 1797714122000,
+   "time": "12/20 05:02"
+  },
+  {
+   "t": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVjVpNU5LNTlLNUtNX2txLU9QYm1CUTN2dWZEdnVXTlR1VzhkYVRDS0Q0dWx5YUxrd3JyVjZKUEZwOVZ3eWxNMl9XcC05Ymp4cnM0cUZrOHNCZUZDNURwMWh0cTg2a1FCN1psVXNDT3hudy1yVW44blMzNlhGeE9wWWRhT3hoTU42a3lCU1liaGxyNHk4MURLdA?oc=5",
+   "ms": 1797712661000,
+   "time": "12/20 04:37"
+  },
+  {
+   "t": "Gold forecast: Fed decision and CPI could expose limits to dollar strength",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSU9kUl9SNmxORktfTnhRcDAwWmVRekhOT3ZaWFhHVmtXSC1QVzBZMFdBSDhqLU9fSkZXYjFMRFB2REJqMHE4X1drcXNyWWZPMTVEWkhpUXdTT1RPeUFzX3oxQzE1RERhUnAxQWtDb3lkR2xsWmw1RVhUVXBwWjE0Rm9QWVVhc0puZ09pVVluT2cteC16TTRQa25HTXFpRnpaN1lVc18xblJ2Qkh6aVhaNzhzTld3N0ZZUHNXWA?oc=5",
+   "ms": 1797708488000,
+   "time": "12/20 03:28"
   },
   {
    "t": "Gold outlook: XAU/USD struggles to find support as dollar extends rally",
@@ -42,13 +63,6 @@
    "time": "12/19 17:35"
   },
   {
-   "t": "Gold forecast: XAU/USD under pressure as dollar hits 2026 high on weak global data",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTzhNNXd2QXk5ZmpNbkpaLWlvVUttakFnWVpxYUZtQ0tUU2FqRlh3SEZTMmRlQnd1WjM3T0JmTXpHMVJPMDFfY0tiQ0ljaFcyc1pKcWN6REdvdUdBN1VEWWY3eUppTXpWUTh4MFQ5V2ZCamZBc2gzbVZjRWl5SFh0VjhXWE4za051RGFtblJmYUtmNGpzNTVINDlSQ0I4OXlCVWgyWV9EVHIwbmpOa2YwOGtzbW1fa0xHM3FuaExWZGxKZ29HUWJN?oc=5",
-   "ms": 1797667701000,
-   "time": "12/19 16:08"
-  },
-  {
    "t": "Gold outlook: resilient dollar caps XAU/USD upside as Fed hikes loom",
    "src": "Forex.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPR2xzMlBLSXEzNTMzZ3JtcjhPcWlnMmhsLU9kSDhvdUdENFllSS16dmxSN1I0ZGRhQXpjYXhjdXlSUlNGOWFWVGN3bVZJUDdQSDVDcGtMbTJJdzRpQWZwRTk2WUpKMmxZeUg3UVltQnZkRVN1emlBUnNfY0ZHbmZMUHQ4WGlJWlJaNnJnRXZrTUJ0WExNc3lvd05Scy1wb095d1laZzN3M2FLZUYtUFhFQVhRa1M?oc=5",
@@ -70,11 +84,11 @@
    "time": "12/19 13:53"
   },
   {
-   "t": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again",
+   "t": "Gold forecast: XAU/USD under pressure as dollar hits 2026 high on weak global data",
    "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ3kyTDloUUNVM0FWRGtmcjZtZE55WHZUcW8tb1J6REJkcGZMVWpoMV9rSjBMcF9mOG02bWlGLWFmX3lPVUxldzZHMUN1b2d5TkVtaVpJbjBqT3pjR0hUTGs0S29fa2drTjdwNVJsWE92XzJfRHpIX0J0dGU3bzBsX1RmM1FzXzBiOEl1T2F4RXI3R3FsVE03LVkyME5CUnppMjlwZ2ZncUtDdw?oc=5",
-   "ms": 1797652524000,
-   "time": "12/19 11:55"
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcjBqMUVyUGt2bDR4QnphdDRBWGJtbmNta0NWU05HNFk3MzdFWEViTkhvWjF4aE1PSGdrNjRCRlNIcEtvQXBpb09PUFV1V3Zlci1QMDEtdm9Jb1l5YldmQ1JoUWFvOUxsWHRZcTNjTHV2dzQ5cko5dHRUVDNDUmhQMWR2cVF3MHNmbDZVakFHOHBRdkJDXzVfMWJ6eWlLZkFBZHdsb3BHRFpjdkgwNmtDakstaUdQQmtNeWE5aWhqOW9tLWxZTmM0?oc=5",
+   "ms": 1797634918000,
+   "time": "12/19 07:01"
   },
   {
    "t": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcGFJOVpFck5NU2VhWEZLTkxpRVVlTV9fZG5GZnRoYnM4cEh4Qk5qYzF2MENsVmlsZG9pRDZMT0ZWUC1jbU1EZjQtVFZYeUlDSzNPUWN3bnNZYkwtVy1nenFiZ3liajkyWHpRSjhCaUp0eEpRR1pZYkZOc1F3X3h2RXd0eGNZNjdGX0x4SjlaUW1yRWl2enl5cG9zRzlsUzlrYW9fNk5EcTQ3LVJMSHZ3?oc=5",
    "ms": 1797628985000,
    "time": "12/19 05:23"
-  },
-  {
-   "t": "The dollar's weekly RSI topped 77. Here's what followed",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNVd1aGRSZ3BhbnZrQXZ5VF9ueE1GNFNmbDVNN0xjMnZfWWp6UkhWTkVfSTBrdUpnRzVMdkM0TDEySWYtM183ZS1GdmFEXzdkaHVBTWI0US1HaGg3b3dXMEw0YzJxRTRPYXNYLXJLdHR4bXVBbWJQSEx2em5fTUk3NjY3Q2pTX3dhRnZVM0V2NXpDT2M?oc=5",
-   "ms": 1797626538000,
-   "time": "12/19 04:42"
-  },
-  {
-   "t": "2027 gold and silver outlook and this is the way you could play It",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY2ZyZVBYdnhrLXZkWllJTGh0eWpVdHpHU2drZXU4Wm9KbjlTMUZIVW1HSG9wajd2dmtaSDN4c2tGbUk4angxOWhuX01EWkc4dVBaSkY4VlA2UTF1QTB4V1FyVFlFbnZpY0o4cjNlaXBGQXd5Y0dnZ0Y0VTI4SmQ3UGowM0hsa3BfM0ZSVXVqNzF0OGpSUUMwdVZXdw?oc=5",
-   "ms": 1797625348000,
-   "time": "12/19 04:22"
   }
  ]
 }
