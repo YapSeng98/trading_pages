@@ -1,11 +1,95 @@
 {
- "updated": "2026-12-21 15:49 SGT",
+ "updated": "2026-12-21 21:16 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold prices today, Monday, December 21, 2026: Gold prices down nearly 16% year over year this morning",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNeTBUQ2Q2a1ZjT3B0RzVJSDRieTV0TXg3M3ZvUDlIdTZnRlNPREhtVXFKSUpocHpuV2FhZVJNNldzNEVndUNpVlVWVVFoS0lReU4xZUc0bmlCMmJSSUp6aG9qSFFQRU5WMjAyRnNQSEc4akRyVW5WV3FVb1YxbmROUUVFeE9EQnNzSFFCLWRvV0JJQ0RqWHFleHN4WWw1TTFzS3NGOHI4Y2hSdFN0Vk80d21MbmRubmJreWx1ZkJLcTZCQmw1bkNKdmhtQVRZSzkwalczV1BWLXpCYXRuSlAxemYxZHNENXdROE5GNG5xMlUyRFdkY09ZdTVkMFBZaXBHaXc?oc=5",
+   "ms": 1797856159000,
+   "time": "12/21 20:29"
+  },
+  {
+   "t": "Gold Options: What 1 Standard Deviation Costs per Contract Next to Margin",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-options-what-1-standard-deviation-costs-per-contract-next-to-margin-200693998",
+   "ms": 1797855900000,
+   "time": "12/21 20:25"
+  },
+  {
+   "t": "Gold slips on hawkish Fed rate outlook ahead of US inflation data",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
+   "ms": 1797854674000,
+   "time": "12/21 20:04"
+  },
+  {
+   "t": "Gold starts Christmas week on the back foot amid hawkish Fed outlook",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZ3ZiY0x5Y1l6bm9kekpWNXljd2NZM2xLR2FuNWwtclVRSWRoVTNxSWJ3bnZiZDBkVUdsNG1JVTlDQy1RM20yb0VCMk5TR0FYVkZsdmRHNkpEYThpbUtSUkpheERYTzdJX2hXSjY1WWozbjVRUDFhdnB6Z056LWNHaDNHWkJXeGdXMm84NWdlVXA3NTh1NG9EdFVDbm5SaEpMYncyTVZXdmhybERjUDhXQg?oc=5",
+   "ms": 1797850995000,
+   "time": "12/21 19:03"
+  },
+  {
+   "t": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMFRFUGpnenJIYThPQlgyYndUTlNyaGtTUW5JVmc1elFGVzZmQ3UwU2FONkVKZnJqSUNKOTNOc2YwUDY0OFVBTV9PenZRNFZpYlF4NEcwbmVYQXJWWEhqWVJhUm1WWERuNGZoOE8tU1V1a0lvTWxadm94Zm5TU0VQYlBDSWNQYTZUSzk2LXdWR3REYmhua3FfOTVjN3E?oc=5",
+   "ms": 1797849876000,
+   "time": "12/21 18:44"
+  },
+  {
+   "t": "Gold’s Downtrend Deepens, but 2027 Could Bring a Turnaround",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-downtrend-deepens-but-2027-could-bring-a-turnaround-200693991",
+   "ms": 1797848880000,
+   "time": "12/21 18:28"
+  },
+  {
+   "t": "Gold Prices Remain Broadly Stable Ahead of US Inflation Data as Dollar Strength Limits Gains",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU1lMZS1nWmt1Y0VFVmw1YXhQZmtNTl9STUVQV25yc19NYXRUZVJhSGpWSENGRDBXNkhGSmJIbmhvYWVSWnpTY0R1WlZlTS1leEc3clFXdmhJcUlGWWRYNGJoT1VpeGJjQ2tLOGJsRmZfdEJZdzVVRTBDRFhOeDJDZklrdHllZlluMnc3SlR1dVRMYzNzZjlfbHkzNG1qdEdIZXZjWGpB?oc=5",
+   "ms": 1797848832000,
+   "time": "12/21 18:27"
+  },
+  {
+   "t": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
+   "ms": 1797847151000,
+   "time": "12/21 17:59"
+  },
+  {
+   "t": "United States: Core PCE inflation seen near peak - Wells Fargo",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOV3p6aXFTeTZJS2pldGd6UEF5TUViTmZvSjhxNTZqTVRFeXRUVk1xLWt4UXlFNjBNUVNqeTJGbXA4dG5vbHVNdG9ST3RDdVk4M29mVFRmWjFXRFBqRUVObTloYmFtaDUxd1o1TkcyTk9obUxtaWo5M3JpeEFvUE1yN1gtVnFMZ3JSeTU1dHBLc1RsYzk0bHdyczRaR0lSNWdmcVlZZA?oc=5",
+   "ms": 1797846602000,
+   "time": "12/21 17:50"
+  },
+  {
+   "t": "Gold slides below $3,650 as Fed hike bets and Iran risks support USD ahead of US PCE data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQkV0c2xGMFR5YlFiWGdSN0R6WWcyNzI0cnVnaFVNeEhNZEZOUklrRlFaRm1MbGdNYU1QT0pqWlFLTjVhNEVZQlFhd1FaN1FhYVd6XzlRdTl6Q1ZnSDVPNDBBS3dfUFp6bWpaQTlOdmlHSzFBMmVIVVdNalRlanFUQmVrZnpNZGRydnZhamZWdXAwWHJBX0JOSEoyOTlFSUZIc2FIeVVQUEtKMV9TRkpvMVQ0b2Z6d283dV94N3ZvWFhGQlkzWmJN?oc=5",
+   "ms": 1797844303000,
+   "time": "12/21 17:11"
+  },
+  {
+   "t": "Gold, Silver Outlook: Dollar Breaks Ranks as AI Trade Unravels",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSkJyV1RxTzFadTNQalFnR2NHcklna2xqakJpUDFzS2RMbE9URjZPb0R6TXk0NGp6Vjg0aWNpcTBBV3JhOVRCTk9iTlI0b3ktVFVmeEQ5NmNtT2xWVUxkZF9aT3Y5b3NUc3U3N1RKcGJXUmtsTms1WlRWT05mTk5mWGtsaHBHNGN3dmZIVWNXSzlnUmtvT3JnV0RIcnd5a25OeDBTZE5YVTAwbFk?oc=5",
+   "ms": 1797841395000,
+   "time": "12/21 16:23"
+  },
+  {
+   "t": "United States Dollar Index eases despite safe-haven demand, Fed hawkish signal",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdktCZVRKTllsclIwTC14NlB1cUNWdnQxX1J1SkZOMEhhRVc2d05oa25ieW1YclR1RllrV0k0OVZUMW1ZTERwMTIybXlYN3RuNjh5djZabnFXUFV1SGFnUllWNkdHdVduNzN2bVNhcVNHRXlILXdiYTA4eDFzQmNJZzZZQm1RamNfNldLWnlPalA4Y3I0UXJfVjRBYm5KSWJPWHUwSmVvM09aM0lndU1mU1ZEMDRzc1BpTkpsLQ?oc=5",
+   "ms": 1797840163000,
+   "time": "12/21 16:02"
+  },
   {
    "t": "Oil Exports Through Hormuz Have Rebounded, at a Cost",
    "src": "Investing.com",
@@ -14,18 +98,11 @@
    "time": "12/21 14:49"
   },
   {
-   "t": "2. Gold Outlook: Why the Hormuz Crisis Could Change Bullion’s Downtrend",
+   "t": "Gold Outlook: Why the Hormuz Crisis Could Change Bullion’s Downtrend",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/2-gold-outlook-why-the-hormuz-crisis-could-change-bullions-downtrend-200693964",
    "ms": 1797833940000,
    "time": "12/21 14:19"
-  },
-  {
-   "t": "Gold holds steady as markets await inflation data for Fed rate clues",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
-   "ms": 1797833869000,
-   "time": "12/21 14:17"
   },
   {
    "t": "1. Gold Is Compressed, Not Depressed: What Comes Next for Bullion?",
@@ -33,83 +110,6 @@
    "url": "https://www.investing.com/analysis/1-gold-is-compressed-not-depressed-what-comes-next-for-bullion-200693963",
    "ms": 1797833340000,
    "time": "12/21 14:09"
-  },
-  {
-   "t": "Gold Outlook 2027: State Street Sees Path to $4,750, What Could Drive $5,500?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-outlook-2027-state-street-sees-path-to-4750-what-could-drive-5500-200693961",
-   "ms": 1797832260000,
-   "time": "12/21 13:51"
-  },
-  {
-   "t": "Gold Market Outlook: VC PMI Signals Critical Reversal Window Ahead",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-market-outlook-vc-pmi-signals-critical-reversal-window-ahead-200693954",
-   "ms": 1797830640000,
-   "time": "12/21 13:24"
-  },
-  {
-   "t": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMFRFUGpnenJIYThPQlgyYndUTlNyaGtTUW5JVmc1elFGVzZmQ3UwU2FONkVKZnJqSUNKOTNOc2YwUDY0OFVBTV9PenZRNFZpYlF4NEcwbmVYQXJWWEhqWVJhUm1WWERuNGZoOE8tU1V1a0lvTWxadm94Zm5TU0VQYlBDSWNQYTZUSzk2LXdWR3REYmhua3FfOTVjN3E?oc=5",
-   "ms": 1797828941000,
-   "time": "12/21 12:55"
-  },
-  {
-   "t": "Gold surrenders modest gains as Fed rate hike bets outweigh softer USD and cap upside",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQkV0c2xGMFR5YlFiWGdSN0R6WWcyNzI0cnVnaFVNeEhNZEZOUklrRlFaRm1MbGdNYU1QT0pqWlFLTjVhNEVZQlFhd1FaN1FhYVd6XzlRdTl6Q1ZnSDVPNDBBS3dfUFp6bWpaQTlOdmlHSzFBMmVIVVdNalRlanFUQmVrZnpNZGRydnZhamZWdXAwWHJBX0JOSEoyOTlFSUZIc2FIeVVQUEtKMV9TRkpvMVQ0b2Z6d283dV94N3ZvWFhGQlkzWmJN?oc=5",
-   "ms": 1797828267000,
-   "time": "12/21 12:44"
-  },
-  {
-   "t": "Gold Falls As Hawkish Fed Signals Further Rate Hikes And Dollar Gains Strength By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNeW9kMzhSY3JiZGNlMjI1M0x3SnNJaU1hd19PeXlTbWVMVkxfNnkzS0gyZVZOQ3lERHo4dFVDaEdwZUFYZGFXaTNtUlo2Y1NOUzQ4NHB4a3dKMnZyMzJWTGl0YTJDU214V0VFd3RwbFRCQ2tWRU1FUGt1aXNPRWFpWWVkV1pkdUF5aWVGdzV5bXhNcWF1VGI1RWYxRUlubnNQYUkxYnFTbFVEQlk2eEFBY3B5Y245QXVGTmpCLWV3ZmdNUS1WcnhRU1U5MmVGdw?oc=5",
-   "ms": 1797826998000,
-   "time": "12/21 12:23"
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD bearish bias prevails whilst below $3,700",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOREQ0SWVGU3hQVzhjaUlWNDMtcE5YMjNXd1ZnNG1ySkhpYTBrWHdyV2lfUnZFbFJkSnJ5TVNjWUxZY3p4ZXFwU2YwbllaU2VzMzZrbkYyZ0JLMWZGRGs2anVieWZZaHJaeUp5MDJWNmo4RGU0NkNhTjRpQ2JUZ0o2UTd1RTlVSGtWZU84OHFDRmE5MnJ5dXBxa3hzRkVOZmlDWUFPUXRpek9Ya1QzUTBiM01ZM3owUQ?oc=5",
-   "ms": 1797826658000,
-   "time": "12/21 12:17"
-  },
-  {
-   "t": "US Dollar Bulls Face a High Fed Hurdle, Gold Rallies Towards Resistance",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdUVzdGFIaHM0enBxZVRESFhUdXJWRVc2VE94Rm9YQTNmbGRETnduQU5HRXp6bzZxMWVUQkZHQU85T3A5dkhBOWdmNDBIVXlkUmc2UVRlWDNvR0FGZWFjV2FKT3FOQWJZbURYQ2tzWHp5aktveVpNZFhEUGtoYjJ0RmlKUjBGZjl5Sml6V01hSkpheVhDWGRjdEVVUTJfb0dBUHdmZHRyYWJadi00QzJwaERyWW9vV3Va?oc=5",
-   "ms": 1797824629000,
-   "time": "12/21 11:43"
-  },
-  {
-   "t": "Gold rises on softer dollar ahead of key U.S. inflation data",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxON0U1M2tLblctOU9HdXhNVHVFRy1TazNBdll6MWJBTTd4Z2c0dWRldmJFQWJmU25UbjBoNWw3b2t4UzZ5RnJnOUNjaEVDSGc2VHA1TUlpb0x3Q1NFeS1rQ2RhaHFvM0lOeWViRFFUQXZBSjhRbkgzay15ci1JclFyS1JR0gGHAUFVX3lxTE1Ga1NJNFVHYVNvcXlEMkxrVFNHTWpUanNMS21KQTBVM3ltX1ZuNDEwOHhNVUVxeDVkalhHaDNFTERZcGdScXpBSHVxYkRCYThWTEpfRW9QdTc0QnlJMGtlaS1DeG1CaWQ5dVFiUVpUREZlRUV0RS1oTEFBUW1rX1N5MUZXU3JwQQ?oc=5",
-   "ms": 1797822360000,
-   "time": "12/21 11:06"
-  },
-  {
-   "t": "US Dollar Index softens below 106.50 as traders await US PCE inflation release",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSl9aWUh0eEFvT21lWjY0OWxvYXRZdkI3RnAwaHk1MldRdGxKRE9MVmphcVVNNUZubEFFQnpGZHNzZE94eG9LV0tUOHA4aWFqYmFISzFIUFJ3eDJWVGJ1SVNHdXd2VE1RZm5QVVF1M29IYzN4ODI2eHRvV1JNckRqeXV3aW55RFN0WmRsN2dMOVdPRnlhOUJpbUhFWVZnNW5PSUZEY25ZRmxLRU5wNDhEaXF1VzRoZmVUV3RaMw?oc=5",
-   "ms": 1797821921000,
-   "time": "12/21 10:58"
-  },
-  {
-   "t": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
-   "ms": 1797819600000,
-   "time": "12/21 10:20"
-  },
-  {
-   "t": "Gold edges higher as traders await U.S. inflation data, assess dollar strength",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcDJFZnZzbGNYd2Fkb2djZ2RrREpQY1VVTVRWUVFwaGlBOHd3UjA3RVhwaTBzN2hMOUlwcW96aHUzdGladGhJUFRKd19hZFhiZDNVZGJCVlc5MTFEMEpuN0ZaNjBvS1hWWTdZWFgzeXRfVWREY1Fqa2hCSXpSSU02MVdnMEozbDhBME5sS3dvVnVpeG8zbXlaLUZWekZxdGFxNlB3dlRmaDFSZWU0QlpFUmZnTHl5dk5BN1M2VDV2UjZBZFhjYjlfcTVnWQ?oc=5",
-   "ms": 1797817771000,
-   "time": "12/21 09:49"
   }
  ]
 }
