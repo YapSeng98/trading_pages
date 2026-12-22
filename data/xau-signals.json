@@ -2,9 +2,9 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1797933600000,
+ "lastChecked": 1797960600000,
  "a3": -1,
- "a5": -1,
+ "a5": 0,
  "open": 27,
  "nextId": 31,
  "signals": [
@@ -2238,6 +2238,17 @@
    "level": 3612.08,
    "a3": -1,
    "a5": -1
+  },
+  {
+   "ms": 1797949800000,
+   "time": "2026-12-22 22:30 SGT",
+   "tf": "15M",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 3595.12,
+   "level": 3594.93,
+   "a3": -1,
+   "a5": 0
   }
  ],
  "trends": {
@@ -2245,7 +2256,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bearish",
-  "15M": "bearish"
+  "15M": "bullish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2256,7 +2267,7 @@
     "open": 6,
     "nextId": 7,
     "skipped": 15,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2369,7 +2380,7 @@
       "target": null,
       "risk": 45.72,
       "spread": 0.55,
-      "best": 3587.418,
+      "best": 3568.2450000000003,
       "day": 20809,
       "status": "open"
      }
@@ -2388,7 +2399,7 @@
     "open": 9,
     "nextId": 10,
     "skipped": 12,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2580,7 +2591,7 @@
     "open": 6,
     "nextId": 7,
     "skipped": 15,
-    "prev": -1,
+    "prev": 0,
     "trades": [
      {
       "id": 1,
@@ -2693,7 +2704,7 @@
       "target": null,
       "risk": 45.72,
       "spread": 0.55,
-      "best": 3587.418,
+      "best": 3568.2450000000003,
       "day": 20809,
       "status": "open"
      }
