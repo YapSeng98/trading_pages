@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-22 15:54 SGT",
+ "updated": "2026-12-22 18:00 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold extends losses on rate-hike bets; key US inflation in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+   "ms": 1797930497000,
+   "time": "12/22 17:08"
+  },
+  {
+   "t": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMFRFUGpnenJIYThPQlgyYndUTlNyaGtTUW5JVmc1elFGVzZmQ3UwU2FONkVKZnJqSUNKOTNOc2YwUDY0OFVBTV9PenZRNFZpYlF4NEcwbmVYQXJWWEhqWVJhUm1WWERuNGZoOE8tU1V1a0lvTWxadm94Zm5TU0VQYlBDSWNQYTZUSzk2LXdWR3REYmhua3FfOTVjN3E?oc=5",
+   "ms": 1797923393000,
+   "time": "12/22 15:09"
+  },
   {
    "t": "Gold seems vulnerable below $3,600, three-week low as Fed bets and Iran risks boost USD",
    "src": "FXStreet",
@@ -19,20 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQaERRV2pTQUR2SEFZXzdTRkd3c0RjbGZBaGhHa2cxVDRFb2huODFKN1BYWm5CY2VwRW1rRjkzd3IzaDI3VWpSY2NUVmRQYkxqdGRmbjNYdXRRbm4wdG5DdDRsb21ZclRUV0ItU3R4NklWQUVnbWJxc0VsX0dLMEx1RFhqb3MxaUYyMlktZlN1WENRaHZsc0c5bU1pRDJQeGtMUHNmdTJJQXZZM1lhcXo0UGM2VnFfUGdKMHVNTDNEajQzZ1YzUWk5ME9QcXN1VEVYUUlR?oc=5",
    "ms": 1797921062000,
    "time": "12/22 14:31"
-  },
-  {
-   "t": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMFRFUGpnenJIYThPQlgyYndUTlNyaGtTUW5JVmc1elFGVzZmQ3UwU2FONkVKZnJqSUNKOTNOc2YwUDY0OFVBTV9PenZRNFZpYlF4NEcwbmVYQXJWWEhqWVJhUm1WWERuNGZoOE8tU1V1a0lvTWxadm94Zm5TU0VQYlBDSWNQYTZUSzk2LXdWR3REYmhua3FfOTVjN3E?oc=5",
-   "ms": 1797919899000,
-   "time": "12/22 14:11"
-  },
-  {
-   "t": "Gold hits near three-week low; US inflation data in focus",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-   "ms": 1797919004000,
-   "time": "12/22 13:56"
   },
   {
    "t": "Gold Extends Loss as Rally in Crude Oil Revives Inflation Risks",
@@ -49,11 +49,25 @@
    "time": "12/22 11:42"
   },
   {
+   "t": "Gold hits near three-week low; U.S. inflation data in focus",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUzhsVDlzZzIza2pta21GR0xUNnVVSktaX2g1YVBRbFZCM1Y2N0N1YXU3cDFwYWFhWGNCVWROa2RPbjJiR0wxMHVLRXR3ampWYWFhNVlVbXBTUkRGb1RUNWw2bDRvYmNGV2V4ZWIzSDJKTVZwU3lwUTZPZFJQZ0JZbDR30gGHAUFVX3lxTE5FTlV6cVNDWm95MkFPSld0ZXZiMHpILXlqX09waEdtZVgxa1A4S3VuUk5hNmduaWlHVS15M1lmalptNUFlM2g1WTJnRldMaVAyTXdpU18yY2s3MlFmN2ZYZWRLZkZnYXo3d2FqOG9LLWk2Wjd0LUtETGVEcjNtY19SSWdRdm5sQQ?oc=5",
+   "ms": 1797907440000,
+   "time": "12/22 10:44"
+  },
+  {
    "t": "British Pound struggles near mid-1.2700s vs USD as traders eye UK GDP, US PCE",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSzZsSzlmdG9teHdhcVF1eWRmQmZKLXdxbFRCUUxmVFYwaUFQSm94UEpZcVZLejlzQUVFbUdKZnRnVnFmOGdBRkpvM21lY3llNV9wRUpfNlBKbTZtQzhhOGU5UkRud2UwWDhneU5VR0F0REhqR2FxM0ViS1h2WlVpbHZOd3BuWlFOOXVta3hYblM1X1NueXBQTllkTGZRTE5CTGRpaWFPVkpRMzZGdlR1SWlieExJSnY5Wnc?oc=5",
    "ms": 1797905428000,
    "time": "12/22 10:10"
+  },
+  {
+   "t": "Gold rebalancing by central banks remains a key risk: Standard Chartered",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUFRDWlc3eWdHamxvNDVkeFdnZzdhNHpISmo1U2RFU2k1UzlPSFVqa3lmRTlCZVVDVVM0bkRVUUZabF9vMkM3QkNzR0dPVEtMQkYwNlNaZkpCUkpiOU5qRGtPYzItbmVwZ3Z4WjRUamd5YUFmOEZ6ZTFUenJBeVNwTVN0TFBEUldsUlMzTDlIMXhjT2lhRXV6SkdTcjlERm5yQ1ZtMlB4TUltQQ?oc=5",
+   "ms": 1797905160000,
+   "time": "12/22 10:06"
   },
   {
    "t": "An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOX2VpTFZWUUFmQWluYkM2b1BpY3BieWI2Tll0dE5pZUh0aHRJOVZhVENVOVk2eld1dmJNQlhPVVhoUW5Yak0xVEVDNXJwRktac0l3T29kMl92bnJFZjB5Nlk5TFNYbWhjNXliTzVMNUl1REZrUkdNQk9aMlVMSDQ5WGRGV2tXcnJydE5PNGxhVEtoSHE0OExWM2xDZzA5WWxZMklIaGRua1A5Zw?oc=5",
    "ms": 1797882096000,
    "time": "12/22 03:41"
-  },
-  {
-   "t": "Dollar Finishes Higher and Gold Slides on Hawkish Fed Comments",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQ2xRTGlzMzVNck84a0tRUnJRTkNKaGVJMk5MYmQyR3l2NWZJbFFNR1FNSUR2U3ZnaFhBSzg3ZHFQVGJ3UzA3anZKRDVTWnZBOUVrMDA5QzZsRlJ6THEtR3JTQ0xxVzB1TFF4czl1M19MZWxGMGZFQm5LUTlsU0FORS1PcDB4a1ZvUDJXaXZhaTVqT2hVdHc?oc=5",
-   "ms": 1797878520000,
-   "time": "12/22 02:42"
-  },
-  {
-   "t": "DXY, EUR/USD, GBP/USD, USD/CAD, Gold Weekly Technical Outlook",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcGU4bHd0ODQyVlVMalU4YmdfTEJyTm96bFlBVWh0ZVcwV2VTR3pqWkJUeF9wWHhRVTM1dU5xZHlCTnd2WmF0dlNlemhpczhnMURWRWdJU1pLd0tyZVhOeGJrbEd4ek5jLWQ2RmpnT3RodHEtZExQWHF4Q19XRVl4NVlWMUJhdUNINXVpVFZHRGVCeTltLTNOWUNZcjk2YVMtY1dpVnppU2VOU29ULXF5X2hB?oc=5",
-   "ms": 1797877961000,
-   "time": "12/22 02:32"
   }
  ]
 }
