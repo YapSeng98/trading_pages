@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 01:30 SGT",
+ "updated": "2026-12-23 06:24 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,74 @@
  ],
  "items": [
   {
+   "t": "Gold and silver prices decline for third straight session as investors brace for key PCE data – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdGNJMlBlWDZwYjZlOWpNZTc3TFpMY3Fzbi1YS0dvbmZwWVBqWWZqUmExVmZJQzVkR05QMGRncGRtTXh5dHNFV2lhQnpnaGkyWWlmNXZsT3VFV0N1MDRvYkNaRU9rUXpvOHhSOFVSekF3SUZGcG0xVE55cGo1TjBIVnFtUUxEcmczbGFTOXFkNHVvUHFQS2RRVHBoaW5NQzR4RTBuREcyWkl1VFN3OHNrXzlVVUQxMDJWbVZZ?oc=5",
+   "ms": 1797976169000,
+   "time": "12/23 05:49"
+  },
+  {
+   "t": "Gold hits more than three-week low as energy-driven inflation fears lift yields",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+   "ms": 1797968557000,
+   "time": "12/23 03:42"
+  },
+  {
+   "t": "Gold Slides As Crude Oil Price Surge Accelerates Fed Rate Hike Expectations",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRXkzTW9YWUptUnQ1elh0YzBCVGFCNmVqcmd2cFVyT3dLZWYwUzhJMHhHMlJ3YzRmRkk4Vy0wMHJqUUtYVFNBZ29zeWZoVTRRbFJueG5KS0xSZ3dNZDA2NUdFOW00b1MzOW94S2M5UTJlMVJGOFY4d25sT2xxc3djR2VvS2w2OTEtMHhqb3dXeUF5SlRKcklXeEtyOHY1UGxiY2lzenhFNA?oc=5",
+   "ms": 1797964800000,
+   "time": "12/23 02:40"
+  },
+  {
+   "t": "Gold Finder Resources Ltd. (GLD.V) | Stock Price & Latest News",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpLXgxNWtqRDlmMGo3TzEzSFl3ZzEzelM5TVNhSS02UFJsZWFWbHMtcW1wdFh0RTVSc0hoUHctZk9pUEoyX1h1RG5BR2otUVJvV3NRNS0xaEpFVXlOeFVsN1gyTzN3SzVRYUE?oc=5",
+   "ms": 1797964080000,
+   "time": "12/23 02:28"
+  },
+  {
+   "t": "Gold: $5,000 in sight for late 2027 despite selloff - TD Securities",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQekhfWnBsZHJFYUNFS2wxVzE0R1ljS0hKb3FMTFdPa0ZWZmJXYWNZWXlLdUtWdklHX01kOWhFOTBfRThtT0VOOTRneVdBU1h1eE5kT1JyUUFISmIxQXdJTmplMWlOaE83ajJWNjVmNGk0YWd5bU1YUU9WSmxqUWFwYXQzbzVyOVpYZ2pzZnFDSFFMbVhESXpabEhubFNTcnhVWVhVeUw1cURIZw?oc=5",
+   "ms": 1797962983000,
+   "time": "12/23 02:09"
+  },
+  {
+   "t": "An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQOG8xVmYxSXB2OVp2N2dqdHB2LThMZURKazRzM3VtR1U1MUFEMzVMREJLV0V5WmVKelhFRTJ4Z2kwdW0wTDFIRU1uWmhvOE9YQ1I4SVVBLU9jTk1lSE1LNm5TWVhnbXVLM25VdWlnMjVtMC1Sd1NrZGs5OEh4S2g3bkIydVpMQnJ3a1dpMmpoSWthR3lTOGtDRkVMNXNfNDNKYTV2bld5TTRuQXRKMFZ5b0VCYm9vV3FJSXdFcG5mV2dfTVJYR0p3MU5Zcw?oc=5",
+   "ms": 1797959057000,
+   "time": "12/23 01:04"
+  },
+  {
+   "t": "Gold Ahead of the Inflation Test: Pre-Christmas Volatility Intensifies",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-ahead-of-the-inflation-test-prechristmas-volatility-intensifies-200694113",
+   "ms": 1797958440000,
+   "time": "12/23 00:54"
+  },
+  {
+   "t": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
+   "ms": 1797958282000,
+   "time": "12/23 00:51"
+  },
+  {
+   "t": "Current price of gold as of December 22, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DSTJWYndHaEtzbnlhYU8zT1NETXhhQjNTaVIxcmprSDhmckhjQmNPY0ttR2w4ZEp6NkMyT3RzNi1TYVY0dHFNQWlBbEFEZGNKYnVjT0JFSVIzbjZOTDdLaUgtTjNIMzlVNDdkay1R?oc=5",
+   "ms": 1797957540000,
+   "time": "12/23 00:39"
+  },
+  {
    "t": "Gold Price Hits 4-Week Low, Rebounds on US Tech Sell-Off",
    "src": "BullionVault",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOV0JuTjFsSmJveDFmc1FhYU9lcmtXblBRRGJ3Y0dyZkktWV8yc1hnalJ1WE5UeUJzcjFKT0F4NzlEYk1xU2habTNUM0RMWEpQSjdMNko4cklQTkM5U1Y5MFh6Mks4Z0wxZFI5Wk00NW8tV0F4RWZ6NzVNaHdpd0RxamtnREpDdVZySlJV?oc=5",
-   "ms": 1797953916000,
-   "time": "12/22 23:38"
+   "ms": 1797954046000,
+   "time": "12/22 23:40"
   },
   {
    "t": "Gold climbs back above $3,600 as US Dollar rally stalls, US PCE inflation looms",
@@ -38,15 +101,8 @@
    "t": "The price of gold today, Dec. 22, 2026 — and the best places to buy",
    "src": "CNBC",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9YeXI2ZlMyV0YwUjVoUUVZTHEyT0duMm1yTmdvZ1BCaDcyR2p2WEFPOVZGZkZUV0EzUE9VY2JnWjdsR0lXYl8zVWlYNkF1WTdJTmZhc2VqTE9ZNF85QUJ2aW9vaDdVMW84dUhhZk9CNHhuZ9IBd0FVX3lxTFB3aVFELUhQdUkwRGlTeUh2SUJXcjRMUVhKRlppdlE1ZVJHdWQ5azdRdUVLcXpDN1pJRWR3WDMyZFRjbmRCVmU0ZmJvWnFDNTZob3ZKYzVrSWd2RnNmSXNxazNwZGFzQlBVYm5hUjNFLXd2aF9KejNF?oc=5",
-   "ms": 1797951224000,
-   "time": "12/22 22:53"
-  },
-  {
-   "t": "Gold hits more than three-week low as oil-driven inflation fears lift yields",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-   "ms": 1797950207000,
-   "time": "12/22 22:36"
+   "ms": 1797951352000,
+   "time": "12/22 22:55"
   },
   {
    "t": "Experts agree: Gold \"remains vulnerable to a bearish continuation\" in the near term",
@@ -54,62 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOY3p2YXZZdktjbWZHRkVSenNlRXdJLWF1dC1KSmFXTno1WU5SdWxyZVNRaFZmbEYwbXVFQWxiQ2UwZF9vNUtNdG9kVWU2dFh1SjZNVWhqMDBKWUtITENySVpDcGY3MXNFTk1Ia0s1dWVLVHF4N2VTWWZrUndVZjR1NjBsamNSV25tUldhbW1fLWExTG5XVEJSUmtLSGxSOFQ5WWtWR0t4UU5ZSkVpdDIwcVE4MU4yNVhHZklxdG5Qc0xoQk93WGc?oc=5",
    "ms": 1797948630000,
    "time": "12/22 22:10"
-  },
-  {
-   "t": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTTdrV2Rmd2ZROXhWQTVWQkZ5WUNmVmVidVRmVWpMY3J1UnNqWVNEcXBsSlBWRXZna20yaUg0VmpySzkzX2IzeGlmdkZoTjdsWlgwSkdIZ183TXFBejVPaXQxX1Z3UzVQRnkwcmRPTWdRb2htS3VKb3hwN01nbmt2MjBoMkRMVG1MMXlTZUJjZGVHQUNpSm03ZnZOOTlFRkRpSzE2QzFmTUk5dkpHZUIyb3FERDdjS29pblZrSg?oc=5",
-   "ms": 1797947467000,
-   "time": "12/22 21:51"
-  },
-  {
-   "t": "Gold extends losses as dollar firms ahead of US inflation data",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-   "ms": 1797945416000,
-   "time": "12/22 21:16"
-  },
-  {
-   "t": "Gold & Silver Christmas Week Sell-Off: Is a Major Reversal Coming?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold--silver-christmas-week-selloff-is-a-major-reversal-coming-200694099",
-   "ms": 1797945240000,
-   "time": "12/22 21:14"
-  },
-  {
-   "t": "Gold hit a wall in 2026 — here's where strategists think it's headed next year",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSzVuUFlFejJneGFHNE9obkxrVEpra1BHUG5PQlh2eHg4RU4yZ2N4cElZRnc5T21OUFFyQ3d0ZFVTaEVETjZFZWZjTkwtTjRQV0JYNXEzLXlhWHJhbmJVMlpZZEppQ3RDYkZsZVRadTg1THBtRHQ1WkxPTDdkcTNoODlmOU1Pd241c2ZnZGpweF91ZDFJQ0x4QklEOG51ZG1mS3hYOS1OenhTQ2hQb1ZIekpwai1lcTVObGJVNHhmMzBXeUVsT2R3ay0xY1VVb0NWOFRDcHctMEo?oc=5",
-   "ms": 1797944672000,
-   "time": "12/22 21:04"
-  },
-  {
-   "t": "Gold price today, Tuesday, December 22, 2026: Gold is down nearly 17% in the past year as investors look to 2027",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNWDZWaDM5MU93QTFRN0N3MlAyM3p3N0JHVjB4aTVPajRRaGVERTBfTVd1VWpBZmJNc1BlV0ZNYXI1eVRMZ0FUUWt0MW9wcnlXWjE2Q1drR1E2QklhWHhvR21YbmFDRUt4RDNtNml5WFgxbDZ1TkV6NnBwQXk0ZFdISm1TR0hZOFJtSUswdEZINjBMX0VheHRnRzB5alRfd2xpVFFKM2wtWWJCNmFTNklncWpfT3pDOEZFMEktRjR6a2VFUmFkLVJxSjJKOVE3TjNMeXhwOTZXRnFxZGlTeWRCOExqd1VQMWN4RGs1dmtNT2VlaUhiRzJyc2ZDTXRCc2lxTVdHR2xjRGVJTWd3Y0FlUw?oc=5",
-   "ms": 1797942180000,
-   "time": "12/22 20:23"
-  },
-  {
-   "t": "AUD/USD Rebounds, US Dollar sideways, Gold and Silver resume downtrends [Video]",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLVUzY3F2Y0RIUlplcmZsRWNoQXpOYmF2d0p3anVWUmZ3djBIQ2hnWERJcE84MVI0THh3ZlllRF9HN0Q0LW9HZDRNS2YtYTlISUVKanFVc0JFSXBSTi1pZ3I2bUQ4R1NwQUQxb3RVcWF0bWwtdVhXa2pUcDlvZldGRkx4WUtVdVYybElYQ0dmcmxrTE1FdWlYeXp5MWJXV0NGZ21aR2xoNExmU2xSTmxNa3hWRm5TZnhqcUpWYU42WQ?oc=5",
-   "ms": 1797941585000,
-   "time": "12/22 20:13"
-  },
-  {
-   "t": "Gold prices fall as dollar steadies ahead of U.S. inflation data",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQaERRV2pTQUR2SEFZXzdTRkd3c0RjbGZBaGhHa2cxVDRFb2huODFKN1BYWm5CY2VwRW1rRjkzd3IzaDI3VWpSY2NUVmRQYkxqdGRmbjNYdXRRbm4wdG5DdDRsb21ZclRUV0ItU3R4NklWQUVnbWJxc0VsX0dLMEx1RFhqb3MxaUYyMlktZlN1WENRaHZsc0c5bU1pRDJQeGtMUHNmdTJJQXZZM1lhcXo0UGM2VnFfUGdKMHVNTDNEajQzZ1YzUWk5ME9QcXN1VEVYUUlR?oc=5",
-   "ms": 1797937464000,
-   "time": "12/22 19:04"
-  },
-  {
-   "t": "Gold Extends Loss as Rally in Crude Oil Revives Inflation Risks",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
-   "ms": 1797936641000,
-   "time": "12/22 18:50"
   }
  ]
 }
