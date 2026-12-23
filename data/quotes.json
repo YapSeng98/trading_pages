@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23 17:49 SGT",
- "checked": "2026-12-23 17:49 SGT",
+ "updated": "2026-12-24 00:52 SGT",
+ "checked": "2026-12-24 00:52 SGT",
  "source": "Yahoo Finance chart API, daily bars",
  "failed": [],
  "quotes": {
@@ -46,8 +46,8 @@
    "r6m": -2.81,
    "r1y": 14.45,
    "ytd": 15.51,
-   "divTtm": 3.32,
-   "yield": 0.83,
+   "divTtm": 2.67,
+   "yield": 0.67,
    "vol1y": 49.8,
    "mdd1y": -39.5,
    "ma50": 335.54,
