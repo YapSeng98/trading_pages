@@ -1,11 +1,32 @@
 {
- "updated": "2026-12-23 15:47 SGT",
+ "updated": "2026-12-23 17:47 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+   "src": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
+   "ms": 1798017767000,
+   "time": "12/23 17:22"
+  },
+  {
+   "t": "Oil Futures Head Lower as Trump Turns Softer on Iran",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/oil-futures-head-lower-as-trump-turns-softer-on-iran-200694148",
+   "ms": 1798016640000,
+   "time": "12/23 17:04"
+  },
+  {
+   "t": "Oil Prices Fall as Trump Signals No Immediate Strikes on Iran",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/oil-prices-fall-as-trump-signals-no-immediate-strikes-on-iran-200694145",
+   "ms": 1798015140000,
+   "time": "12/23 16:39"
+  },
   {
    "t": "Gold prices mixed as stronger dollar, Fed rate outlook weigh on bullion",
    "src": "Investing.com",
@@ -21,11 +42,39 @@
    "time": "12/23 15:18"
   },
   {
+   "t": "Gold under pressure as markets await PCE and GDP data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQUVzYmVqQUF2WEhhaVRPWWpuRUNkSlllVERWcWd6NjV1eWFSOXZJSlNpTTE5Q2lmcy1ubnBzRmVuYmpwOWtBOUZlNWNqSmd1MHBSdEZERExNMDZzSE5mNnA5eFZaNXlTSVB0MjV3bjBzdks0bE5tSndIZnpHODVqX2FFY1NuXzhkZUZWbVNkX05YbzVraW5pY1lLXzREdFdaeEE?oc=5",
+   "ms": 1798009988000,
+   "time": "12/23 15:13"
+  },
+  {
    "t": "Gold retains negative bias below $3,600 amid Fed bets and bullish USD, ahead of US PCE",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOVzA0c3ZqWENTdFhmc0dTWVRYa3F5THl4X25xV3JXS1NqQ2RNaHBLbGowelhQbXJpYmtLQXBmNnE0NzRqWXZWbnM1OENCYmZ4eGFXbUtLNGxMdW4ybmVoanlfdVVZblA2LXl0eHhWREZ3bDVYTklYQUZVOFVuVEdMWGxWVXM3NDlGSzY4WElOampKNXE5NlJxYWlITU1SMkNtOGcxNk5SeEJzUXFRdC1JcEFraTA2VlFndHNDMVNkazk4d3R3RkZr?oc=5",
    "ms": 1798009841000,
    "time": "12/23 15:10"
+  },
+  {
+   "t": "Forex Today: US Dollar gathers strength as PCE inflation data takes centre stage",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUE1rT1Z1T1RDN1NITk4tUG9XejFhUHZpd3J3ZnMzR1lRTmhqY2pCVkR1NEY5MHdxbXRwZkMzYnVfR2xrRWJDVVVHejhiQ21VeG4tMXFuS0k3OWtYempVYTFyT2Vta3ZTNXJ2MUVCdmFTZjhmTFNZMVNhLTh0ZS1QWDN0UXRyMThRM2dMOXRoVm9MOXhGMVVpSnBRWjlfSnZGVzh3bnJQSUk1VnQ2UmFkZmw1cXI2MVhsR2RmNHYzSQ?oc=5",
+   "ms": 1798008567000,
+   "time": "12/23 14:49"
+  },
+  {
+   "t": "Live Gold Prices | Gold News And Analysis | Mining News | KITCO",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiOkFVX3lxTE1MSHpVaXo3MDFUeWJjUmJ0NlB6NkktRGxIcDBqMW1vaVlSc3pUbmJ6OTl3cUgzTHUtemc?oc=5",
+   "ms": 1798008524000,
+   "time": "12/23 14:48"
+  },
+  {
+   "t": "Gold Struggles to Find Support Despite Growing Geopolitical Risks",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-struggles-to-find-support-despite-growing-geopolitical-risks-200694139",
+   "ms": 1798007100000,
+   "time": "12/23 14:25"
   },
   {
    "t": "Gold muted as markets await US inflation data",
@@ -35,18 +84,25 @@
    "time": "12/23 14:05"
   },
   {
-   "t": "Gold holds ground as markets await U.S. inflation data",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTjZOUnU3ZXc5dHNWTTJzMnZvcUJkVms2SXYxb3hPOWhDVG93dF9LT2FoQVBGdk1HeVVNaW1YU3dEUDJUZS1xeW1pT19mUzZnYmlnRndEZTRfRXZtWFhCVks0SkFKYlE1dktxbEdhZVpNb1lNcTUxSndZTDNuYzgwYUhB0gGHAUFVX3lxTE5ycTVWOGFZaHRxUXFoTlNjNjlnUkRuUzVuSW1hbXl2Y1JQQ3Q5YzZYT0R2aGZkWEJsZ09XMG9pU040UmJvVWJTZ1JSWlhodU9YM0xXNEJwRmR5M1hraGpNdDBwaWJiS19XMnhWOTVuU29rWGx6YXJmd3UxZUZncklET2lpSV9kOA?oc=5",
-   "ms": 1798001160000,
-   "time": "12/23 12:46"
+   "t": "Gold and Palladium Face Critical Tests as Bears Press On",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-palladium-face-critical-tests-as-bears-press-on-200694136",
+   "ms": 1798004460000,
+   "time": "12/23 13:41"
   },
   {
-   "t": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
-   "ms": 1797996960000,
-   "time": "12/23 11:36"
+   "t": "Gold’s Worst Year Since 2013 Looms: What the Bond Market Is Signaling for 2027",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-worst-year-since-2013-looms-what-the-bond-market-is-signaling-for-2027-200694129",
+   "ms": 1798002600000,
+   "time": "12/23 13:10"
+  },
+  {
+   "t": "OPEC Loses Its Grip on Oil Markets After Iran War",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/opec-loses-its-grip-on-oil-markets-after-iran-war-200694126",
+   "ms": 1798002060000,
+   "time": "12/23 13:01"
   },
   {
    "t": "Gold Price Forecast: XAU/USD bulls come for air ahead of critical US PCE inflation data",
@@ -54,62 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQR0FOdXlpYzFhLUdUM1VjRmN0ZlN1aXRtRUR0aWdDRTA1X2VFaVk0Q3RnT0tja3NzOENocW1IckZmZjJjaGRkaWFzQkc4S1V3NzhRYjRRcGNZbXFvUEtwR1RjMWY1Q1oya2EyaVBfSzBvZFY0cjNXQnZkaF95NWtmUkZCQXZPdmJ5bF83RTRZaUZCWjAyTVpEMVNlNlB6V2NBN1ZQdS1GTmdjWUtJWHYwUkFXZFBXYm82aml4dEQ2TV9VUXVZX1ZnSXk5WWE0Zw?oc=5",
    "ms": 1797996219000,
    "time": "12/23 11:23"
-  },
-  {
-   "t": "Gold prices hold near recent lows as oil surge fuels inflation, Fed rate concerns",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOOUJPZ0lUZ2NnMmVLT1VKWndtUllvM0EwbmEyR0d1VEpkZ1RDcUZEOE1XUGlwakltQVN4TzNxNmY0WW11ek5QeTF6OHhXVzZiYmlLTllhdzBvengtVmlxdURLX05WTDNNd2VSckdVNzlXWGdPeTBCSzExN2NDUWhuek5Kal9kZmVvUEFZbndLLXdZSkZiT1oxR2dLYTdBVkdVZ3NZdnVMUjl1ZEk3YkVrZXFHR3d2SGlGQVB5RWlTSEZYNE1LM0hGaTJSWHFaaGJXbVE?oc=5",
-   "ms": 1797992445000,
-   "time": "12/23 10:20"
-  },
-  {
-   "t": "November Chinese wholesale Gold demand highest in five years",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLWFhR01GVjEzUmZrbnJ5djZfMzNveUR0SDl5TGIyS1VOVS15cjlVQ05VeXJQT25pWHpiUWw4dHpoMXhwYWliOWNSS1dGendGRVBCdk1ITU1GN0tjZU0tdnFXeExBcmo4Qm9PdmdERlZ3VURwNjRJS3RKendYVVlvY09JUHkzVWRNamtsYW9obDV2aGE0QTlnc0U2N1dmdW1DLVJSVWxOVUVhMHc?oc=5",
-   "ms": 1797989165000,
-   "time": "12/23 09:26"
-  },
-  {
-   "t": "Gold price breaks $3,635 support but holds key Fibonacci level",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQampHaHpfUUgxM3hfQ1JaM2VCcW4yaEx3NlhSSHF4eHhPSW9lendCU0I3N25uN09KZlItMXM0XzZxdW1BRmJ0N2YwVVlFbVEzZ3ZsbUhPcnFEemhnSjZGRU9wTGVyUHBkUHJ3ZkJkeDRMNEJvQkU2Y0ZjeHJVZGx1UHRLelFuUlhkVEhxTUZMaHNVa3I1czRmby1ZVEpndw?oc=5",
-   "ms": 1797982255000,
-   "time": "12/23 07:30"
-  },
-  {
-   "t": "Gold falls to three-week low near $3,600 ahead US PCE inflation data",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNU9yZURyMEdBTmRHLXh1enlkcmZYOG5GYUhTbk51VUQxMXF5ZUQ3SDlzQzFfZDBUMEdwaDFvd0g3LXIwYW9NeFNRcGVxelhSM0tzM3lFazBtRXZPbkEzSHhQa2tubXdfRmg5TmZ4cnN6NkU4d19wZGNDbkhZUWgxNHlZSTFaVC11WFFza1o0cV9zQkNyckFRZ2dqMjB0QmQxSG9xLVNtV193bXZyQ2dV?oc=5",
-   "ms": 1797981151000,
-   "time": "12/23 07:12"
-  },
-  {
-   "t": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
-   "ms": 1797976921000,
-   "time": "12/23 06:02"
-  },
-  {
-   "t": "Gold and silver prices decline for third straight session as investors brace for key PCE data – Kitco PM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdGNJMlBlWDZwYjZlOWpNZTc3TFpMY3Fzbi1YS0dvbmZwWVBqWWZqUmExVmZJQzVkR05QMGRncGRtTXh5dHNFV2lhQnpnaGkyWWlmNXZsT3VFV0N1MDRvYkNaRU9rUXpvOHhSOFVSekF3SUZGcG0xVE55cGo1TjBIVnFtUUxEcmczbGFTOXFkNHVvUHFQS2RRVHBoaW5NQzR4RTBuREcyWkl1VFN3OHNrXzlVVUQxMDJWbVZZ?oc=5",
-   "ms": 1797976169000,
-   "time": "12/23 05:49"
-  },
-  {
-   "t": "Federal Reserve may hike 75 bps or hold steady in H1 2027 as conditions evolve while doves replace hawks on FOMC",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMlI0TjB4N21Zb2ZETDRTQmYtSmhnVmFGREZHUjNzamM5aDBmWkNHMGVzVVJxbXlIR21aTDJSZFVnM3NIT0ZFZjBMSEVEZ2p6U1o3emJvOVliVl9mWWw2R0N0UjlLa3BFaTQwWTNzYjkzeFFMNTNXVVVpcjlkT09jRmNkb09xOG9Fd1d2Yk5wekNBS2JsMXFXNndTNzJKV2c0aDZxekR4bjI0anUyUG55UGFsSXBRSEdvZlE?oc=5",
-   "ms": 1797973301000,
-   "time": "12/23 05:01"
-  },
-  {
-   "t": "Gold hits more than three-week low as energy-driven inflation fears lift yields",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-   "ms": 1797968557000,
-   "time": "12/23 03:42"
   }
  ]
 }
