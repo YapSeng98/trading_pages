@@ -1,11 +1,60 @@
 {
- "updated": "2026-12-23 06:24 SGT",
+ "updated": "2026-12-23 10:50 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold prices hold near recent lows as oil surge fuels inflation, Fed rate concerns",
+   "src": "Investing.com Australia",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZFN1T3NVVzVPbGxySE04akpybUQ4eklDQ01yZ3oxaXlLWXpyOF82WlBDaUVlZUEyMDdvWFVVZnFxSExLOTQ5Wm5mN3FJR0o3WTh2dWNidG9sX1NaQ29PVDRXbGlJT3RYekY0UURWNEdlZDJjYjNCd2JTclpxNGJFSFdYbFlad2E3Tk1yd2MxTXl1MzJnMGZuaG5sMmJwZjRRZzhVTC1tREdJSnhVRWtjeElqZUFCX0hjQTEyWnp0YUl5dlNyZ2hJRVh6eG9wS29L?oc=5",
+   "ms": 1797992832000,
+   "time": "12/23 10:27"
+  },
+  {
+   "t": "Gold holds ground as markets await US inflation data",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRmJDVjB4WW5VUUtfX3ZFTE1mak9NTGg3YnRiTzNZMXBxRHNVM0diRURfQWJXZnYwVE9oU0MxSHNUZlptaHNFcmtKRFRKXzI5RURWMzNxRGtIQnhyemUxV0hkbFA3Ymk5ZlVDb09IRUpDSGFkM19GQS13dWdoSS1ZYmhnbGxiQ1NkODJfSzBBUmVoRmhSWXhiUWdKdUNpZw?oc=5",
+   "ms": 1797992414000,
+   "time": "12/23 10:20"
+  },
+  {
+   "t": "Gold, silver prices: What's behind the latest correction and will bullion recover",
+   "src": "CNBC TV18",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTlR0bGRpRzJpVmpxOVdlbHZRaXJWZTFhOGpmMXFTNWRhTzVTQldCT1BxaE8zRkMzTnU5WHcwajZrQnUtRDBSdk9sM0Z3Um53Q0g0dk1Kd2VSQ182WHpja2NjX09FMmltQXV2X0ZmczBkeFZEZWlieGJINkkyOEV0SEg5aXhmRkFkM1RjUjhWVXcweEV1Smx3cmcyU0oyLVNVZ3BMU29KNTVHbUp0OWh3MzdCRmxuZFo2LTItMmdVWl8tby1Mem02TtIBzgFBVV95cUxONW1QRURJejlxMm1pbmZ5SkpCX1BZdkNtTThkemUyUTFyc0Q1cko4M3d4am1mZkxiU0UwcC0tYXBxTDNhU1lva3JneTM1ZWxQMTBpTU1NVnBoR0VJR1VzTGlWM2VOZi1XNmRZaGY2Q2pDU3lqQXdfQ0VMMlg1MlZSQ0E2NGFZdnFlTWhxdWxOcnE2d2NnX3UtTUYtLU1KQmdVb0NuOHN4WVlmYkdhTnFDczcxeWg0SUJscjlleUhSWTJNRkczUVZUOGI3V29kZw?oc=5",
+   "ms": 1797991924000,
+   "time": "12/23 10:12"
+  },
+  {
+   "t": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
+   "ms": 1797987480000,
+   "time": "12/23 08:58"
+  },
+  {
+   "t": "Gold price breaks $3,635 support but holds key Fibonacci level",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQampHaHpfUUgxM3hfQ1JaM2VCcW4yaEx3NlhSSHF4eHhPSW9lendCU0I3N25uN09KZlItMXM0XzZxdW1BRmJ0N2YwVVlFbVEzZ3ZsbUhPcnFEemhnSjZGRU9wTGVyUHBkUHJ3ZkJkeDRMNEJvQkU2Y0ZjeHJVZGx1UHRLelFuUlhkVEhxTUZMaHNVa3I1czRmby1ZVEpndw?oc=5",
+   "ms": 1797982255000,
+   "time": "12/23 07:30"
+  },
+  {
+   "t": "Gold falls to three-week low near $3,600 ahead US PCE inflation data",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNU9yZURyMEdBTmRHLXh1enlkcmZYOG5GYUhTbk51VUQxMXF5ZUQ3SDlzQzFfZDBUMEdwaDFvd0g3LXIwYW9NeFNRcGVxelhSM0tzM3lFazBtRXZPbkEzSHhQa2tubXdfRmg5TmZ4cnN6NkU4d19wZGNDbkhZUWgxNHlZSTFaVC11WFFza1o0cV9zQkNyckFRZ2dqMjB0QmQxSG9xLVNtV193bXZyQ2dV?oc=5",
+   "ms": 1797981151000,
+   "time": "12/23 07:12"
+  },
+  {
+   "t": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
+   "ms": 1797976921000,
+   "time": "12/23 06:02"
+  },
   {
    "t": "Gold and silver prices decline for third straight session as investors brace for key PCE data – Kitco PM Report",
    "src": "Kitco",
@@ -28,13 +77,6 @@
    "time": "12/23 02:40"
   },
   {
-   "t": "Gold Finder Resources Ltd. (GLD.V) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpLXgxNWtqRDlmMGo3TzEzSFl3ZzEzelM5TVNhSS02UFJsZWFWbHMtcW1wdFh0RTVSc0hoUHctZk9pUEoyX1h1RG5BR2otUVJvV3NRNS0xaEpFVXlOeFVsN1gyTzN3SzVRYUE?oc=5",
-   "ms": 1797964080000,
-   "time": "12/23 02:28"
-  },
-  {
    "t": "Gold: $5,000 in sight for late 2027 despite selloff - TD Securities",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQekhfWnBsZHJFYUNFS2wxVzE0R1ljS0hKb3FMTFdPa0ZWZmJXYWNZWXlLdUtWdklHX01kOWhFOTBfRThtT0VOOTRneVdBU1h1eE5kT1JyUUFISmIxQXdJTmplMWlOaE83ajJWNjVmNGk0YWd5bU1YUU9WSmxqUWFwYXQzbzVyOVpYZ2pzZnFDSFFMbVhESXpabEhubFNTcnhVWVhVeUw1cURIZw?oc=5",
@@ -42,25 +84,11 @@
    "time": "12/23 02:09"
   },
   {
-   "t": "An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQOG8xVmYxSXB2OVp2N2dqdHB2LThMZURKazRzM3VtR1U1MUFEMzVMREJLV0V5WmVKelhFRTJ4Z2kwdW0wTDFIRU1uWmhvOE9YQ1I4SVVBLU9jTk1lSE1LNm5TWVhnbXVLM25VdWlnMjVtMC1Sd1NrZGs5OEh4S2g3bkIydVpMQnJ3a1dpMmpoSWthR3lTOGtDRkVMNXNfNDNKYTV2bld5TTRuQXRKMFZ5b0VCYm9vV3FJSXdFcG5mV2dfTVJYR0p3MU5Zcw?oc=5",
-   "ms": 1797959057000,
-   "time": "12/23 01:04"
-  },
-  {
    "t": "Gold Ahead of the Inflation Test: Pre-Christmas Volatility Intensifies",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-ahead-of-the-inflation-test-prechristmas-volatility-intensifies-200694113",
    "ms": 1797958440000,
    "time": "12/23 00:54"
-  },
-  {
-   "t": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
-   "ms": 1797958282000,
-   "time": "12/23 00:51"
   },
   {
    "t": "Current price of gold as of December 22, 2026",
@@ -82,34 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORThkRklxSW5RZ3FrTDZFZnNXZkNPajRBdFU4VU1vbXRMTWsyMV92am9SVmNULTVSUFFBUWY2MmRNdEpVRlNOYVhPcjBWbFVoNjgtNnU5MzNmbWNDeEFtcHpsZmprd1U1YlRvOE5Zb2c4Uk1zVFFqbi01QXRxQUs4UXJKYjlHMThNN0NYb3VVS2MxRHhCbFA3YWlCOXNzODduaG1xVVNRQ2ppV1BnNHFzSw?oc=5",
    "ms": 1797953568000,
    "time": "12/22 23:32"
-  },
-  {
-   "t": "Gold Prices Hang on Trump’s Response After Meeting Eisenkot",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-prices-hang-on-trumps-response-after-meeting-eisenkot-200694108",
-   "ms": 1797952980000,
-   "time": "12/22 23:23"
-  },
-  {
-   "t": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVGZsSjVJZjBDN3FkM20tZ0xVcFVXVUFETHN0WURZR2tVaTBuOEJuekRTSXQ4UjdCbmFZTlNQUWZ6QjlSNVVXZVJkWlpfa1J3SUpJWWxoTFVJdmE3VGNGaERYM2gwNGJyd2RmV1FoTHdxOUdpNUF1YTEyU0JyNHQ4bjVYRzIzQ3pyWW01SWhieVNIZ1lNa1Z5eDQ2RUtvcmhqVl9kWnBHYVhYVEpEaGk2MXNNYw?oc=5",
-   "ms": 1797951635000,
-   "time": "12/22 23:00"
-  },
-  {
-   "t": "The price of gold today, Dec. 22, 2026 — and the best places to buy",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9YeXI2ZlMyV0YwUjVoUUVZTHEyT0duMm1yTmdvZ1BCaDcyR2p2WEFPOVZGZkZUV0EzUE9VY2JnWjdsR0lXYl8zVWlYNkF1WTdJTmZhc2VqTE9ZNF85QUJ2aW9vaDdVMW84dUhhZk9CNHhuZ9IBd0FVX3lxTFB3aVFELUhQdUkwRGlTeUh2SUJXcjRMUVhKRlppdlE1ZVJHdWQ5azdRdUVLcXpDN1pJRWR3WDMyZFRjbmRCVmU0ZmJvWnFDNTZob3ZKYzVrSWd2RnNmSXNxazNwZGFzQlBVYm5hUjNFLXd2aF9KejNF?oc=5",
-   "ms": 1797951352000,
-   "time": "12/22 22:55"
-  },
-  {
-   "t": "Experts agree: Gold \"remains vulnerable to a bearish continuation\" in the near term",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOY3p2YXZZdktjbWZHRkVSenNlRXdJLWF1dC1KSmFXTno1WU5SdWxyZVNRaFZmbEYwbXVFQWxiQ2UwZF9vNUtNdG9kVWU2dFh1SjZNVWhqMDBKWUtITENySVpDcGY3MXNFTk1Ia0s1dWVLVHF4N2VTWWZrUndVZjR1NjBsamNSV25tUldhbW1fLWExTG5XVEJSUmtLSGxSOFQ5WWtWR0t4UU5ZSkVpdDIwcVE4MU4yNVhHZklxdG5Qc0xoQk93WGc?oc=5",
-   "ms": 1797948630000,
-   "time": "12/22 22:10"
   }
  ]
 }
