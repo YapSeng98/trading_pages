@@ -2,11 +2,11 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1798019100000,
+ "lastChecked": 1798045200000,
  "a3": -1,
- "a5": 0,
+ "a5": -1,
  "open": 27,
- "nextId": 32,
+ "nextId": 33,
  "signals": [
   {
    "id": 1,
@@ -484,6 +484,20 @@
    "spread": 0.54,
    "status": "skipped",
    "why": "已有纸面持仓"
+  },
+  {
+   "id": 32,
+   "time": "2026-12-23 22:00 SGT",
+   "ms": 1798034400000,
+   "side": "做空",
+   "entry": 3577.94,
+   "stop": 3618.59,
+   "target": 3455.99,
+   "risk": 40.65,
+   "atr": 13.55,
+   "spread": 0.54,
+   "status": "skipped",
+   "why": "已有纸面持仓"
   }
  ],
  "events": [
@@ -762,10 +776,16 @@
    "time": "2026-12-23 12:30 SGT",
    "type": "skipped",
    "text": "信号 #31（做空）已有纸面持仓，按规则跳过"
+  },
+  {
+   "ms": 1798034400000,
+   "time": "2026-12-23 22:00 SGT",
+   "type": "skipped",
+   "text": "信号 #32（做空）已有纸面持仓，按规则跳过"
   }
  ],
  "summary": {
-  "signals": 31,
+  "signals": 32,
   "taken": 12,
   "closed": 11,
   "wins": 5,
@@ -2291,6 +2311,17 @@
    "level": 3599.7,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1798034400000,
+   "time": "2026-12-23 22:00 SGT",
+   "tf": "15M",
+   "from": "bullish",
+   "to": "bearish",
+   "price": 3577.94,
+   "level": 3582.48,
+   "a3": -1,
+   "a5": -1
   }
  ],
  "trends": {
@@ -2298,7 +2329,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bearish",
-  "15M": "bullish"
+  "15M": "bearish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2308,8 +2339,8 @@
     "name": "同一信号，跟踪止损出场",
     "open": 6,
     "nextId": 7,
-    "skipped": 16,
-    "prev": 0,
+    "skipped": 17,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2440,8 +2471,8 @@
     "name": "不看周线，目标 3R",
     "open": 9,
     "nextId": 10,
-    "skipped": 13,
-    "prev": 0,
+    "skipped": 14,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
@@ -2632,8 +2663,8 @@
     "name": "不看周线，跟踪止损出场",
     "open": 6,
     "nextId": 7,
-    "skipped": 16,
-    "prev": 0,
+    "skipped": 17,
+    "prev": -1,
     "trades": [
      {
       "id": 1,
