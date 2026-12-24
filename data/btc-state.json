@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-25 00:38 SGT",
+ "updated": "2026-12-25 05:38 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 49647.5,
- "priceTime": "2026-12-25 00:30 SGT",
+ "price": 48503.1,
+ "priceTime": "2026-12-25 05:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 47067.7,
   "high": 49964.8,
   "low": 46889.7,
-  "changeFromPrevClose": 2579.8,
-  "changePct": 5.48,
+  "changeFromPrevClose": 1435.4,
+  "changePct": 3.05,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -107,8 +107,8 @@
    "name": "4 小时",
    "trend": "向上",
    "since": "2026-12-19 12:00 SGT",
-   "rsi": 68.5,
-   "atr": 986.87,
+   "rsi": 59.8,
+   "atr": 1036.22,
    "turnsUpAbove": 49588,
    "turnsDownBelow": 44468
   },
@@ -117,8 +117,8 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-24 14:00 SGT",
-   "rsi": 82.4,
-   "atr": 450.49,
+   "rsi": 56.6,
+   "atr": 500.39,
    "turnsUpAbove": null,
    "turnsDownBelow": 46132.6
   },
@@ -127,20 +127,25 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-24 04:30 SGT",
-   "rsi": 69.4,
-   "atr": 337.35,
-   "turnsUpAbove": null,
+   "rsi": 42.8,
+   "atr": 270.2,
+   "turnsUpAbove": 49964.8,
    "turnsDownBelow": 48155.2
   }
  ],
  "resistance": [
   {
-   "price": 49907.8,
-   "what": "4小时区间顶、1小时区间顶",
+   "price": 49588,
+   "what": "4小时前高、4小时近期小高点",
    "strength": 3
   },
   {
-   "price": 52051.9,
+   "price": 49964.8,
+   "what": "4小时区间顶、1小时区间顶、1小时近期小高点",
+   "strength": 4
+  },
+  {
+   "price": 52015.2,
    "what": "4小时 200 均线",
    "strength": 2
   },
@@ -157,14 +162,9 @@
  ],
  "support": [
   {
-   "price": 49588,
-   "what": "4小时前高、4小时近期小高点",
-   "strength": 3
-  },
-  {
    "price": 48146.7,
-   "what": "昨日高点",
-   "strength": 3
+   "what": "昨日高点、1小时近期小低点",
+   "strength": 4
   },
   {
    "price": 48031.9,
@@ -172,14 +172,19 @@
    "strength": 4
   },
   {
-   "price": 47442.2,
-   "what": "4小时向上突破位",
+   "price": 47368,
+   "what": "1小时向上转折位、4小时向上突破位",
+   "strength": 2
+  },
+  {
+   "price": 47216.4,
+   "what": "4小时区间中点",
    "strength": 1
   },
   {
-   "price": 47368,
-   "what": "1小时向上转折位",
-   "strength": 1
+   "price": 47130.7,
+   "what": "1小时头肩底关键位",
+   "strength": 2
   }
  ],
  "record": {

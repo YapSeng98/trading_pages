@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 00:37 SGT",
+ "updated": "2026-12-25 05:38 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,81 @@
  ],
  "items": [
   {
+   "t": "Retail traders see gold as top metal in 2027, Wall Street experts see potential for silver, with platinum and copper under pressure",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMWF5T002emxFRnJ4dlNTT3haVXB5Z3BuQk5LLUVkbFBpYnhET1JsWExKeTdkN3M4LUhPd0xkb2JKX0ZhSEZQTlNQQm9uc1RmRFZ3Mnh1T01yM1U1NENkY1RyZ0FHUjBFRGNoeTZmSlVSeUFrd0ZNVzh5Z09WVWlaNklxbVBITGxhRU0wOTZxbEV1NkZWZlNiM0U1RVpYdDhINmpyU2dFbzBnMkZ1LXZVT2NoSFVJdXpnX3c?oc=5",
+   "ms": 1798146103000,
+   "time": "12/25 05:01"
+  },
+  {
+   "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSE9KWURWTWhld3ZueDVKdkVvTU1nRmJxYnE0U21kcjJNdVpyR1NWVHhreFl4bWlCYjlDQzNpMk9SLW1HTEhGZ0thMmlWbEZ4OFQ3ZExnWXZqcTFPQUQ5SUtvYVB3WHo0UmxxV2pQdW9nOVJHSXBQTHQtOGJjN1pWX0RXVWRnTEIzc0hOdFVUM0lrUDhsQjZ1T1NqX0xibV9jZ0RySFYyYVFIUy1OTnZaMUloeThPWkE1Vll3?oc=5",
+   "ms": 1798144621000,
+   "time": "12/25 04:37"
+  },
+  {
+   "t": "No precious metals market report on Friday, Dec 25",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
+   "ms": 1798144618000,
+   "time": "12/25 04:36"
+  },
+  {
+   "t": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTUpqX05ZVmFkZ3YyUE5BbWRhbkxPMVRJaHFxVW1hbEt0Zk1lbTk4ZGMxeUlac2IteFo4SlZHei12S2dZREw5SVpBTDVPQ3JnXzVRWWYwTmVpZ0g1d3dSdWhsaTEtWkp1YThacWJldXFfaGVGSnh5QjNCbUtIVmozTnZ1UGZPXzJIY3ROSm85QnVuM01CdGZBcmxYc2RSU1VWeUYwRE9ISklFYW56TF9Ra29nejhRamM?oc=5",
+   "ms": 1798142965000,
+   "time": "12/25 04:09"
+  },
+  {
+   "t": "Gold Price Forecast: ETF Inflows and Chinese Demand Support Recovery",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-price-forecast-etf-inflows-and-chinese-demand-support-recovery-200694236",
+   "ms": 1798141500000,
+   "time": "12/25 03:45"
+  },
+  {
    "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
-   "ms": 1798127751000,
-   "time": "12/24 23:55"
+   "ms": 1798138601000,
+   "time": "12/25 02:56"
+  },
+  {
+   "t": "Gold Advances As U.S. Dollar Weakens Amid Easing Middle East War Concerns",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUmpIbUFXOE5CcEVSTlYzTFV4N2t1LUdIRnlhN2tWS1d6YmpHeEFzYVJrTzNNbmZJdEVBV0RYdVJmZU9PU0pFX1J2VzFzckZXSV9GME0tY2M3Rmp2QUpEVWtyTnZERVFtb2YtVVptTEpCeXdtekpEVmdHc3J5eHhsRk43Rm9NQ3FwaVdBeHVQWE9rWHRTMGdyU3lSejZoRlozdHc?oc=5",
+   "ms": 1798137420000,
+   "time": "12/25 02:37"
+  },
+  {
+   "t": "Gold’s Christmas Eve Breakdown Puts the Downside Risk in Focus",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-christmas-eve-breakdown-puts-the-downside-risk-in-focus-200694226",
+   "ms": 1798131240000,
+   "time": "12/25 00:54"
+  },
+  {
+   "t": "Gold heads for third straight weekly loss on Fed rate hike concerns",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZVJ3b3VVNWJoQ1lpdndwaWRlY2czUnhlNUt6VGhfdThfTDBwY0hpakg5MXAxM0l1NDNKN1p6bW9HbFBrVktFU0N4eExMaUVKaUxUWnBNQTEwU3FYb2R5c2N1WXV0WGd3OWhzbHg5ZTFWTzBQdWhGUkRnUHRPUHc2V1NfSmcxQ0ROZ09lSGw2S3laNlhTZWtFLXhFRTlUMm96eUlxUzdrdjFjRXdjSXFXbg?oc=5",
+   "ms": 1798128455000,
+   "time": "12/25 00:07"
+  },
+  {
+   "t": "Gold forecast: XAU/USD steadies as the dollar loses some momentum",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONzh2dHljV2VKZkoxdERvOEVUZDVYZU84WmZqeWtzOHNqT2MzLVhoSlFqT2E3amJ6ZTJHZW0tWTg0RG93R3F0WmE1OGZvMTRHZnpaU1dXMk53anVWQ0U2SmE3TzZmbUdRaXVnNl81SlFMRXF0NzM5RjlreVJuQjg3MXhySHpiT1R5andQMlhLVjFrLWRlR3NjckVqbV9LLU1TVnk2bHFHcmNETTY1Z2ZSVw?oc=5",
+   "ms": 1798127563000,
+   "time": "12/24 23:52"
+  },
+  {
+   "t": "Gold gains ground above $3,600 but hawkish Fed outlook remains a headwind",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQzBLQU9uYkN4WEN0dVVWd0xpT2lYNWdWeEFYb2g1VGdHaFQxZG5ra3pIVXY2N3c5QnhvVTNIejhpM0J1X0pqLVc4cy1FMnV6Yjd1TG0zTkpwVzhOSUJyWDFlSXJOMzJqTFh4aXpmYkdDTDJMS2Nxd01YZUtsTWUxWk0tSkNfRXlkM083YWNOV21wRHRBRXBTdGdGWnlIUXQ5aldvaUQzS3hMZkFQei1WZEg0cVpsQQ?oc=5",
+   "ms": 1798126703000,
+   "time": "12/24 23:38"
   },
   {
    "t": "Gold demand holds firm in India; China trade subdued ahead of holidays",
@@ -19,6 +89,13 @@
    "url": "https://www.mining.com/web/gold-demand-holds-firm-in-india-china-trade-subdued-ahead-of-holidays/",
    "ms": 1798125973000,
    "time": "12/24 23:26"
+  },
+  {
+   "t": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
+   "src": "Yahoo Finance Australia",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAtN1B0ZGxhYUJpUWZkMDlrQnJGMzhBMGVldWFWUmhJUEc3MTFhNW1kb3BPeWtjZ1RjZnBBaEx2QVJocmtTN2p0ajBTZXY0NWx4QjFZeDdOSlc3LVlfOHZfV0p2MVRZaTduQmhqa3pFbGtDVkUwRlh2VXJNZGpDUjQ?oc=5",
+   "ms": 1798125000000,
+   "time": "12/24 23:10"
   },
   {
    "t": "Current price of gold as of December 24, 2026",
@@ -33,83 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSDR6aUFoa0VMd1dxRlhic0JSOXJoSTJSUlJtbUFLcTh5Y1NGalM5UjdkVC0xZWN4UnRHckR4bVhIZDNTZTBjcFV1ZFJxOVV1NkFEbmZhOEZPam5iWUdZU2xGQU03T0dKRjJEbTM2dVpLTERtYVpHOHR5VEFael9Tc2Z0b2FSVW9FejFYWTZEYjdqS3NWRzNGY01RQlBFWkdKT0RqSmVNZVVkc0ZCVDFrSjgyVGo?oc=5",
    "ms": 1798120485000,
    "time": "12/24 21:54"
-  },
-  {
-   "t": "Gold heads for third straight weekly loss on Fed rate hike concerns",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
-   "ms": 1798120112000,
-   "time": "12/24 21:48"
-  },
-  {
-   "t": "Gold gains ground above $3,600 but hawkish Fed outlook remains a headwind",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQzBLQU9uYkN4WEN0dVVWd0xpT2lYNWdWeEFYb2g1VGdHaFQxZG5ra3pIVXY2N3c5QnhvVTNIejhpM0J1X0pqLVc4cy1FMnV6Yjd1TG0zTkpwVzhOSUJyWDFlSXJOMzJqTFh4aXpmYkdDTDJMS2Nxd01YZUtsTWUxWk0tSkNfRXlkM083YWNOV21wRHRBRXBTdGdGWnlIUXQ5aldvaUQzS3hMZkFQei1WZEg0cVpsQQ?oc=5",
-   "ms": 1798117693000,
-   "time": "12/24 21:08"
-  },
-  {
-   "t": "Gold Down 20% from Last Christmas Eve, Silver Drops 40%",
-   "src": "BullionVault",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcjhneVZGNzB3Yy0wOWN3dUEzVC1XbVZ1ZXlvaHU1dThRMXhrTW96SVJxVXoySGw5Y1ZuZXIzV0EyZE9INnFyWEF0UU5SSk1Db3pyYy1FWFMzcXB2VEtiMkR0U2VjVkVXUi0zNVVqN3gwQnRIcVRhdXlmOGFfRnZDTlZDcTFNMTBHalJlWWVkVGlzZDRmZEEyWQ?oc=5",
-   "ms": 1798117520000,
-   "time": "12/24 21:05"
-  },
-  {
-   "t": "Gold Outlook: Can Bullion Hold $3,620 Amid Rising Geopolitical Uncertainty?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/3-gold-outlook-can-bullion-hold-3620-amid-rising-geopolitical-uncertainty-200694215",
-   "ms": 1798116000000,
-   "time": "12/24 20:40"
-  },
-  {
-   "t": "Gold holds $3,600: Analyst says \"Gold's upside appears limited\"",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPandLTTl2aC1uXzE0aF9VUDlaZTNSaGhKZU9QYW96TlJrb2ZFcmlRY3R3eHNvRnV2NE5mak5CMXVCeElCUWF4U3RieDdnQi1pcHFLOGNCQWVNTDJNdUlRWS1Kd080eTJxRV9aRFU0bVVfeUsyLXpLdlNSU1FzZmdOSGl0dDl2ODRWeUVXSl94a01laXVITk1SY2k4ajhPaEgtbU1OeF9adjU?oc=5",
-   "ms": 1798111770000,
-   "time": "12/24 19:29"
-  },
-  {
-   "t": "What happened to the gold price in 2026?",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPajBnUHFjRDktY05kYWFLYUpNNG1YVHZtZjdoeWM0RnVtekNPbTNZOVduaEdBRGxHZmJrSWRMY1hpQ096ckU0ZVFLTVpBV0xZOW9zNGNURDE3elAzcTdhcWVwR1ZyZWNvN2o3b1c1VXZ4b3VEYVRVN2tWQ1BmTDZhS0FPQ2FnNFBVYXhvQnN5QVhKTUxGb0E?oc=5",
-   "ms": 1798111301000,
-   "time": "12/24 19:21"
-  },
-  {
-   "t": "Gold’s Festive Surge: A Glimmer of Recovery in a Fragile Market",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-festive-surge-a-glimmer-of-recovery-in-a-fragile-market-200694209",
-   "ms": 1798109100000,
-   "time": "12/24 18:45"
-  },
-  {
-   "t": "Gold Rises As Dollar Pauses Rally",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DT1YyM2xqZHItbGZ4NVIxWFdoREVKd1p2N2dwbk1MZTIzY1NBQUhOUlpEaWltcXRGUTBJeTZNMGVZclVILUl1d3BDYUQ4ZEVybXBsdmNPVW5DSTltTnplSlJyTXRqR1B2Y2EzSWg2bw?oc=5",
-   "ms": 1798106880000,
-   "time": "12/24 18:08"
-  },
-  {
-   "t": "Gold looks to build on move above $3,650 as bulls retain intraday control amid softer USD",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOV0psdEYwX1ZXdGlvTjEzeDZHaWlORUNEbXl5NU5qREl6cHBmTGF0TUpsb2VHbDJIc2ZYWEhJRENQNEFEejRtMnBlNXFUN01xUG1hS0NwODNnTEhDOGVCTWNEZkFoQ0tHOExyd2I4dXVuSkJwSFRQbTF2bWdoNUl3bEZtTGhWWnpZYV9YclM0ZVVmQ1JVNUgtUkR2Y3VCblNFZnpXRzEyYVhRZ1puNWZVM2w1RWtnMVRkSURNYzN6YjQ5OWQzTlp2NEp3?oc=5",
-   "ms": 1798101671000,
-   "time": "12/24 16:41"
-  },
-  {
-   "t": "Gold Finds Its Footing: Can the Bounce Last?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-finds-its-footing-can-the-bounce-last-200694197",
-   "ms": 1798097820000,
-   "time": "12/24 15:37"
-  },
-  {
-   "t": "Gold Reflects Evolving War Dynamics Amid Prolonged Selling",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-reflects-evolving-war-dynamics-amid-prolonged-selling-200694192",
-   "ms": 1798092240000,
-   "time": "12/24 14:04"
   }
  ]
 }
