@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-24 17:14 SGT",
+ "updated": "2026-12-25 00:38 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3655.8,
- "priceTime": "2026-12-24 17:00 SGT",
+ "price": 3634,
+ "priceTime": "2026-12-25 00:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3625.6,
-  "high": 3661.4,
+  "high": 3662.4,
   "low": 3606.5,
-  "changeFromPrevClose": 30.9,
-  "changePct": 0.85,
+  "changeFromPrevClose": 9.2,
+  "changePct": 0.25,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -65,7 +65,7 @@
   "level": "ready",
   "tag": "反弹中 · 大方向向下",
   "title": "大方向向下，现在在反弹（1 小时、15 分钟向上）",
-  "text": "周线、日线、4 小时都向下；1 小时和 15 分钟已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,719.1（差 63.3）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 198.3）、周线收盘站上 4,696.6（差 1,040.9）。",
+  "text": "周线、日线、4 小时都向下；1 小时和 15 分钟已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,719.1（差 85.1）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 220.1）、周线收盘站上 4,696.6（差 1,062.6）。",
   "reasons": [
    {
     "label": "大方向",
@@ -92,7 +92,7 @@
    "text": "1 小时收盘跌破这里，就转回向下"
   },
   {
-   "price": 3606.5,
+   "price": 3630.9,
    "dir": "down",
    "text": "15 分钟收盘跌破这里，就转回向下"
   },
@@ -104,7 +104,7 @@
  ],
  "odds": {
   "dir": -1,
-  "extAtr": 0.4,
+  "extAtr": 0.42,
   "atLeast": 0.25,
   "n": 120,
   "back": 43.3,
@@ -169,49 +169,49 @@
    "name": "4 小时",
    "trend": "向下",
    "since": "2026-12-16 22:00 SGT",
-   "rsi": 56,
-   "atr": 28.51,
-   "ema20": 3620.9,
-   "ema50": 3647.6,
-   "ema200": 3748,
+   "rsi": 53.9,
+   "atr": 27.04,
+   "ema20": 3625.9,
+   "ema50": 3647.7,
+   "ema200": 3746.1,
    "emaOrder": "交错",
    "range": {
     "top": 3719.1,
     "bottom": 3567.7,
-    "positionPct": 53
+    "positionPct": 50
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
     "level": 3613.5,
-    "barsAgo": 13
+    "barsAgo": 15
    },
    "turnsUpAbove": 3719.1,
-   "turnsDownBelow": 3567.7
+   "turnsDownBelow": 3567.9
   },
   {
    "tf": "1H",
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-24 05:00 SGT",
-   "rsi": 69.7,
-   "atr": 12.37,
-   "ema20": 3627.6,
-   "ema50": 3618.5,
-   "ema200": 3649.7,
+   "rsi": 52.6,
+   "atr": 12.17,
+   "ema20": 3634.8,
+   "ema50": 3624.3,
+   "ema200": 3649.2,
    "emaOrder": "交错",
    "range": {
-    "top": 3661.4,
+    "top": 3662.4,
     "bottom": 3567.9,
-    "positionPct": 94
+    "positionPct": 70
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3613.4,
-    "barsAgo": 11
+    "barsAgo": 18
    },
-   "turnsUpAbove": null,
+   "turnsUpAbove": 3662.4,
    "turnsDownBelow": 3567.9
   },
   {
@@ -219,32 +219,37 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-24 01:45 SGT",
-   "rsi": 65.5,
-   "atr": 5.87,
-   "ema20": 3648.1,
-   "ema50": 3634.5,
-   "ema200": 3617.7,
-   "emaOrder": "多头排列",
+   "rsi": 41.8,
+   "atr": 6.08,
+   "ema20": 3639.8,
+   "ema50": 3639.3,
+   "ema200": 3624.2,
+   "emaOrder": "交错",
    "range": {
-    "top": 3661.4,
+    "top": 3662.4,
     "bottom": 3606.5,
-    "positionPct": 90
+    "positionPct": 49
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向上",
     "level": 3629,
-    "barsAgo": 24
+    "barsAgo": 54
    },
-   "turnsUpAbove": 3661.4,
-   "turnsDownBelow": 3606.5
+   "turnsUpAbove": 3649,
+   "turnsDownBelow": 3630.9
   }
  ],
  "resistance": [
   {
-   "price": 3661.4,
-   "what": "1小时区间顶、1小时近期小高点",
-   "strength": 2
+   "price": 3643.4,
+   "what": "4小时区间中点",
+   "strength": 1
+  },
+  {
+   "price": 3662.4,
+   "what": "1小时前高、1小时区间顶、1小时近期小高点",
+   "strength": 3
   },
   {
    "price": 3719.1,
@@ -260,19 +265,9 @@
    "price": 3787.5,
    "what": "日线区间中点",
    "strength": 1
-  },
-  {
-   "price": 3854.1,
-   "what": "日线前高",
-   "strength": 3
   }
  ],
  "support": [
-  {
-   "price": 3643.4,
-   "what": "4小时区间中点",
-   "strength": 1
-  },
   {
    "price": 3626.2,
    "what": "昨日高点",
@@ -292,6 +287,11 @@
    "price": 3567.9,
    "what": "昨日低点、4小时前低、4小时区间底、4小时等低点（止损密集）、1小时等低点（止损密集）、1小时前低、1小时区间底、4小时近期小低点",
    "strength": 14
+  },
+  {
+   "price": 3426.4,
+   "what": "周线前低、日线前低、周线区间底、日线区间底",
+   "strength": 12
   }
  ],
  "rules": "方向只在周线、日线、4 小时同向时才做；1 小时和 15 分钟也同向才进场；止损 3 倍 1 小时波幅；目标 3R 或跟踪止损。依据见 data/xau-backtest.json。",
