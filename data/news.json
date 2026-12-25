@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-25 09:55 SGT",
+ "updated": "2026-12-25 16:02 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Newmont (NEM) Could Be 63% Overvalued On Gold Price Rebound And Margin Debate",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSWh2T2xlZEU3ckkzbm9nSXVYb0V2TWd6OHdSTFNCeW5ZSTRlM3ZsZWp4NmRSdWdyRXlPeGdFZnBGVTAwTkM3NkNTckd3TkdfZGVFeUlSdjUxS1d5SHBsRGRxZUJKaWxzUklWR1V2YUx1YVJsZFg1S1JCU0J0WjdtUHh5QnZmdUR4TnRjSGlBZGNtOHA4Z0d0M3NIM2Y?oc=5",
+   "ms": 1798182540000,
+   "time": "12/25 15:09"
+  },
+  {
+   "t": "Gold Price Rebound Could Be A Game Changer For Newmont (NEM)",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNazY4Y05yNUM1b2xEanZfcTBKYnlFdzNLMkdWandRM3lDR2ZuM0hfcW1QS2ZkVl9RckhZTVh1LXB6ams4aEhzN251cmVvR1ltNU9rVlRwNm1pMDdaTnRVcS1OcF8tUDhRS0dRTnQ3cXloSm1KZHo1cmFocmp3OUgycUozdFFrb0lkQ0xMaVNJQmdmUnM5NzlkWjNJcVRyNkg4?oc=5",
+   "ms": 1798175460000,
+   "time": "12/25 13:11"
+  },
   {
    "t": "Brent Holds Above $90 as Traders Weigh Iran Risks and Oversupply Fears",
    "src": "Investing.com",
@@ -49,13 +63,6 @@
    "time": "12/25 03:45"
   },
   {
-   "t": "Gold outlook: XAU/USD stays under pressure as the dollar extends its winning streak",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOLUZkY3RtQkFqLWoyb1NqOTlVTGNSVl9jbXJuSzJlaEltV0pYNk42c1RjUU1OTWVYNEF0d1pRUUhpUXBGOE1JNFM3WEphMFhCTUZVaEU1U1ljZVJzMHMtQ01pV1FsbFloYTFOMFVQbHRXR0wtdFZfel9yNjVGTlQyQ2NkdUMzM3gzalM4YjAzcVVhSjc0Z0ZSRUdsT05STzg5YTF4V3JuZ1BCV0p4UEVIcEhiN1ZVNkRuVVB2akw4ZmZIS2NQ?oc=5",
-   "ms": 1798141068000,
-   "time": "12/25 03:37"
-  },
-  {
    "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
@@ -77,6 +84,13 @@
    "time": "12/25 00:54"
   },
   {
+   "t": "Gold heads for third straight weekly loss on Fed rate hike concerns",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZVJ3b3VVNWJoQ1lpdndwaWRlY2czUnhlNUt6VGhfdThfTDBwY0hpakg5MXAxM0l1NDNKN1p6bW9HbFBrVktFU0N4eExMaUVKaUxUWnBNQTEwU3FYb2R5c2N1WXV0WGd3OWhzbHg5ZTFWTzBQdWhGUkRnUHRPUHc2V1NfSmcxQ0ROZ09lSGw2S3laNlhTZWtFLXhFRTlUMm96eUlxUzdrdjFjRXdjSXFXbg?oc=5",
+   "ms": 1798128455000,
+   "time": "12/25 00:07"
+  },
+  {
    "t": "Gold forecast: XAU/USD steadies as the dollar loses some momentum",
    "src": "Forex.com",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONzh2dHljV2VKZkoxdERvOEVUZDVYZU84WmZqeWtzOHNqT2MzLVhoSlFqT2E3amJ6ZTJHZW0tWTg0RG93R3F0WmE1OGZvMTRHZnpaU1dXMk53anVWQ0U2SmE3TzZmbUdRaXVnNl81SlFMRXF0NzM5RjlreVJuQjg3MXhySHpiT1R5andQMlhLVjFrLWRlR3NjckVqbV9LLU1TVnk2bHFHcmNETTY1Z2ZSVw?oc=5",
@@ -96,20 +110,6 @@
    "url": "https://www.mining.com/web/gold-demand-holds-firm-in-india-china-trade-subdued-ahead-of-holidays/",
    "ms": 1798125973000,
    "time": "12/24 23:26"
-  },
-  {
-   "t": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMVlMUHlWc1U1Sk51dFgzdGExWWZfR1ZFMnpacUFHcTNDWVJPVDBHby1VX1dNTHgyYlFJbFlGQnoycmZ1VW9leE5EVV9BS0RVY3R6cXJrb1p4a1U1ajBLcm9YQTNzRHEzNmpiaFo2YlFwOXFGRGdQT211amF4WTRjR0VHazJ5X0xFdXNKNE1QNm1hMERY?oc=5",
-   "ms": 1798125000000,
-   "time": "12/24 23:10"
-  },
-  {
-   "t": "Current price of gold as of December 24, 2026",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15Q2xiZU1femJFT0VncUREVUhKQjJGenZRVDdWbktqRllDdzBJa1NmZ2FTa2VPTjNJcWw3ajAzUTUtckxvckEyREtucTM3dkpOZW1CQTJFTzgzVGdiR1dHY1c2Qy1XaTlmcUpGb3NR?oc=5",
-   "ms": 1798122480000,
-   "time": "12/24 22:28"
   }
  ]
 }
