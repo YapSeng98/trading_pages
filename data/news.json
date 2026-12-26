@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 15:46 SGT",
+ "updated": "2026-12-26 21:12 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -21,11 +21,11 @@
    "time": "12/26 00:13"
   },
   {
-   "t": "A Grandparent’s Guide to Giving Gold: Coins, ETF Shares or Nothing at All",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUkY1akhVQm0zNkMyamFha3lyUUJSQjZxTWVDeHhkMU4tQ1lMRDlUaXBvdnQtd1IzN08wa0VOclZ4TzNVY1ltOFlSYm90am52bnRfVGJCUldLTDB6NjVBQk5tYmFiUmZ3aEZmMTBXOVVYZmNpUVJwTTNtb2pBeVZnNXZrMnh4RFVkWFZUakM1Z1VOSVlQVE1odHNFTnVVTWJ0RjFwV08xOWo?oc=5",
-   "ms": 1798210849000,
-   "time": "12/25 23:00"
+   "t": "Gold to recover in 2027 after savage year-end sell-off, say Wall Street banks",
+   "src": "Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPS2V4aGo2SW9JNWNORkhMcElHS09BdlFqZEhIa3NLSWE5SWcwZDlINXV3c2h4YkJvYVBSTXlHbDQyUkF6U3JrU3pYemlldk10OGlGX1k0UVYzbmo4a2t1cXJyaEo2Z3RNOXk0dUlGR1BJY2c2MU1iRzIyYmVtM1Q5U0d5UlU?oc=5",
+   "ms": 1798207208000,
+   "time": "12/25 22:00"
   },
   {
    "t": "Gold And A Softer Dollar Make These 3 Funds A Stranger Match Than You Think",
@@ -37,9 +37,9 @@
   {
    "t": "Gold Price Forecast: Could Bearish Doji Signal a Gap-Down Opening?",
    "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1RqRDQtYjhUU21QMlZaUEV4bnNqV0FOc3RmT0kyZU0yZ2xfMmJqVUpYZzVJLW5kNXpYeGk2cGM3YmlEcjRwQ2pmYkM5WTJSWVVWd2VMMkl3RXFYdFZOc05sTV9EN3gzY3lmZUZqdENRdXA1RXFydlUwVlhyZkQyRW04dmRRTEh5bmt3N1BKQWZvV1J2ZUpyWUNGd2ZxQ09maUY4UFdJbTc3eVZKZEs0?oc=5",
-   "ms": 1798196803000,
-   "time": "12/25 19:06"
+   "url": "https://www.investing.com/analysis/1-gold-price-forecast-could-bearish-doji-signal-a-gapdown-opening-200694252",
+   "ms": 1798193820000,
+   "time": "12/25 18:17"
   },
   {
    "t": "Gold forecast: XAU/USD undermined by US dollar strength",
@@ -82,6 +82,34 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTUpqX05ZVmFkZ3YyUE5BbWRhbkxPMVRJaHFxVW1hbEt0Zk1lbTk4ZGMxeUlac2IteFo4SlZHei12S2dZREw5SVpBTDVPQ3JnXzVRWWYwTmVpZ0g1d3dSdWhsaTEtWkp1YThacWJldXFfaGVGSnh5QjNCbUtIVmozTnZ1UGZPXzJIY3ROSm85QnVuM01CdGZBcmxYc2RSU1VWeUYwRE9ISklFYW56TF9Ra29nejhRamM?oc=5",
    "ms": 1798142965000,
    "time": "12/25 04:09"
+  },
+  {
+   "t": "Gold Price Forecast: ETF Inflows and Chinese Demand Support Recovery",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-price-forecast-etf-inflows-and-chinese-demand-support-recovery-200694236",
+   "ms": 1798141500000,
+   "time": "12/25 03:45"
+  },
+  {
+   "t": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
+   "ms": 1798138601000,
+   "time": "12/25 02:56"
+  },
+  {
+   "t": "Gold’s Christmas Eve Breakdown Puts the Downside Risk in Focus",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/golds-christmas-eve-breakdown-puts-the-downside-risk-in-focus-200694226",
+   "ms": 1798131240000,
+   "time": "12/25 00:54"
+  },
+  {
+   "t": "Gold heads for third straight weekly loss on Fed rate hike concerns",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZVJ3b3VVNWJoQ1lpdndwaWRlY2czUnhlNUt6VGhfdThfTDBwY0hpakg5MXAxM0l1NDNKN1p6bW9HbFBrVktFU0N4eExMaUVKaUxUWnBNQTEwU3FYb2R5c2N1WXV0WGd3OWhzbHg5ZTFWTzBQdWhGUkRnUHRPUHc2V1NfSmcxQ0ROZ09lSGw2S3laNlhTZWtFLXhFRTlUMm96eUlxUzdrdjFjRXdjSXFXbg?oc=5",
+   "ms": 1798128455000,
+   "time": "12/25 00:07"
   }
  ]
 }
