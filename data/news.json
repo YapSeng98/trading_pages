@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 09:42 SGT",
+ "updated": "2026-12-26 13:58 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,11 @@
  ],
  "items": [
   {
-   "t": "Silver Price Today | Price of Silver Per Ounce | 24 Hour Spot Chart",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8yMEZVZlBMcVNiamZhXy0zc09ncWhlZDByYTFoUnhVWTBZUExUVXdKYzFGNkUzdGg5cG9EUXZUVXJuaVRITHE1bnhtbw?oc=5",
-   "ms": 1798232003000,
-   "time": "12/26 04:53"
+   "t": "Gold Defies a Hawkish Fed as December’s Strongest Window Nears",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYUNrMWRlVWEwT0ZpNkdOb2NFalZIWW5oamFfQ2NhdlpDSUx1amlUU2V0ZGl0VUdfZFd2ZlBXeF9JbmxucG4wS09SV1VFSEtjOVJlWFVKTmctcEVTOHZMWUlhTWNqOWlYclo4QnhkUV9SNkRhVFhmLU1YVUFNRUFMY1RRNTBoQkFTSms2czcyUlNNSHBnaU1jWm5salZlMnJNS2xiczZVV2UxaHVkTFE?oc=5",
+   "ms": 1798254092000,
+   "time": "12/26 11:01"
   },
   {
    "t": "Gold Faces a Challenging Start to 2027 as Inflation and Rate Risks Build",
@@ -70,13 +70,6 @@
    "time": "12/25 15:09"
   },
   {
-   "t": "Gold Price Rebound Could Be A Game Changer For Newmont (NEM)",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNazY4Y05yNUM1b2xEanZfcTBKYnlFdzNLMkdWandRM3lDR2ZuM0hfcW1QS2ZkVl9RckhZTVh1LXB6ams4aEhzN251cmVvR1ltNU9rVlRwNm1pMDdaTnRVcS1OcF8tUDhRS0dRTnQ3cXloSm1KZHo1cmFocmp3OUgycUozdFFrb0lkQ0xMaVNJQmdmUnM5NzlkWjNJcVRyNkg4?oc=5",
-   "ms": 1798175460000,
-   "time": "12/25 13:11"
-  },
-  {
    "t": "Brent Holds Above $90 as Traders Weigh Iran Risks and Oversupply Fears",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/brent-holds-above-90-as-traders-weigh-iran-risks-and-oversupply-fears-200694244",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTUpqX05ZVmFkZ3YyUE5BbWRhbkxPMVRJaHFxVW1hbEt0Zk1lbTk4ZGMxeUlac2IteFo4SlZHei12S2dZREw5SVpBTDVPQ3JnXzVRWWYwTmVpZ0g1d3dSdWhsaTEtWkp1YThacWJldXFfaGVGSnh5QjNCbUtIVmozTnZ1UGZPXzJIY3ROSm85QnVuM01CdGZBcmxYc2RSU1VWeUYwRE9ISklFYW56TF9Ra29nejhRamM?oc=5",
    "ms": 1798142965000,
    "time": "12/25 04:09"
+  },
+  {
+   "t": "Gold Price Forecast: ETF Inflows and Chinese Demand Support Recovery",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-price-forecast-etf-inflows-and-chinese-demand-support-recovery-200694236",
+   "ms": 1798141500000,
+   "time": "12/25 03:45"
   }
  ]
 }
