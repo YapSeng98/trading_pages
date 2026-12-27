@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 13:50 SGT",
+ "updated": "2026-12-27 15:45 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,20 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcVAtVUxTNHlnVVk0d2NDWXV4MHNvZmpJQjEwUjc2azBId1gwdzBBbC13d245a2xKNkplOXI1eW1NbnBpYkVmYkV0by1sLWdZbjk2TkM2MWJjN1dWUG1WVTNuX01nUXoyU1pGTnljSE5ZT2lQbUllcUlNUzlBOF9NSUVaSWttUUZuTC1ETGpaT0ZHY1RQdjEyclhKT3E1Zw?oc=5",
    "ms": 1798326461000,
    "time": "12/27 07:07"
+  },
+  {
+   "t": "Kalgoorlie Gold Mining Ltd (KAL.AX) | Stock Price & Latest News",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5SOEx6eUpMbm11T1Uyd0RwUDdWWTF2cEZRSG9QQjdhVW5qNVBqYVhyaVRXSjZVYkxDcEp6OER4eFh6MUtYajhXQ0Y3ZHhjaHhIVVBXeW9Uai1sNTdlUU0zSGFyRFFqYTdZdXdaZnZB?oc=5",
+   "ms": 1798321827000,
+   "time": "12/27 05:50"
+  },
+  {
+   "t": "Hanking Gold International Ltd (6CH.D) | Stock Price & Latest News",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9sUUg5ZXZHdVppUFNzazZ5LUdYV0wtM1NBUjhTby1XU1ZYS0FBX29GLVBjS1lnNWJ0MUl1WXFJWWhKSHVwYkVsenU2bWZzZVAxc1ljOXc2MTZpTXRKcjdCVmhIR1IwbnU2a280WA?oc=5",
+   "ms": 1798308130000,
+   "time": "12/27 02:02"
   },
   {
    "t": "Gold forecast: XAU/USD steadies as the dollar loses some momentum",
@@ -91,25 +105,11 @@
    "time": "12/25 05:47"
   },
   {
-   "t": "Retail traders see gold as top metal in 2027, Wall Street experts see potential for silver, with platinum and copper under pressure",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMWF5T002emxFRnJ4dlNTT3haVXB5Z3BuQk5LLUVkbFBpYnhET1JsWExKeTdkN3M4LUhPd0xkb2JKX0ZhSEZQTlNQQm9uc1RmRFZ3Mnh1T01yM1U1NENkY1RyZ0FHUjBFRGNoeTZmSlVSeUFrd0ZNVzh5Z09WVWlaNklxbVBITGxhRU0wOTZxbEV1NkZWZlNiM0U1RVpYdDhINmpyU2dFbzBnMkZ1LXZVT2NoSFVJdXpnX3c?oc=5",
-   "ms": 1798146103000,
-   "time": "12/25 05:01"
-  },
-  {
-   "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSE9KWURWTWhld3ZueDVKdkVvTU1nRmJxYnE0U21kcjJNdVpyR1NWVHhreFl4bWlCYjlDQzNpMk9SLW1HTEhGZ0thMmlWbEZ4OFQ3ZExnWXZqcTFPQUQ5SUtvYVB3WHo0UmxxV2pQdW9nOVJHSXBQTHQtOGJjN1pWX0RXVWRnTEIzc0hOdFVUM0lrUDhsQjZ1T1NqX0xibV9jZ0RySFYyYVFIUy1OTnZaMUloeThPWkE1Vll3?oc=5",
-   "ms": 1798144621000,
-   "time": "12/25 04:37"
-  },
-  {
-   "t": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTUpqX05ZVmFkZ3YyUE5BbWRhbkxPMVRJaHFxVW1hbEt0Zk1lbTk4ZGMxeUlac2IteFo4SlZHei12S2dZREw5SVpBTDVPQ3JnXzVRWWYwTmVpZ0g1d3dSdWhsaTEtWkp1YThacWJldXFfaGVGSnh5QjNCbUtIVmozTnZ1UGZPXzJIY3ROSm85QnVuM01CdGZBcmxYc2RSU1VWeUYwRE9ISklFYW56TF9Ra29nejhRamM?oc=5",
-   "ms": 1798142965000,
-   "time": "12/25 04:09"
+   "t": "Gold Royalty Corp. (GROY.Z) | Stock Price & Latest News",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE12LVBNbWsteDV5NDV3ajZndTNEYWtNVlR5Q3FYU3VMWWRpVnJGcVg4ODBzeUVOLXRSdVJJdm1FQS1oMG9KdEVTN3R1ZFppR0wzRThfY3l4eVBqWHdWUFBrLVByVnFtZG9ha0xv?oc=5",
+   "ms": 1798148706000,
+   "time": "12/25 05:45"
   }
  ]
 }
