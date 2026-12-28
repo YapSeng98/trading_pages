@@ -1,11 +1,95 @@
 {
- "updated": "2026-12-28 06:20 SGT",
+ "updated": "2026-12-28 13:58 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Prices Rise As Dollar Rally Stalls, Fed Rate Hike Outlook Limits Gains By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTFBvSEx4QnVfcm9xclV5SUJfbldqWndTWk5UcURyV3hPMTZUTW5VUGw0OUZMY3hBdXlDYnNxMXJHN0NFTXQ3ZlVULUQzc0p0WThtUUFUMjZHVTlaeEJOOXJvRVhDb1ExOXdFSUdaZ3lJNjNtYUtMTU0zMGQ3YV9GcDE1N3FDSnNUZEgxdTEtS1Vkb1BLMW91M2tIWndueHVqNW9WbklTTGlJbEhLUXBMZDJ1Q09QWHhuZGdqWHBhYWFoNm5zU3BuZw?oc=5",
+   "ms": 1798433822000,
+   "time": "12/28 12:57"
+  },
+  {
+   "t": "$3,600 cracks as Gold sellers return in the final week of 2026",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWEVIX3RabndrUTFXWkZnQmNibG9STzFsVGFNdWRnandhRlhEV0FINThzVGF4SnlhMlE3SmVnNG1Td1dFZjlydG1ObW1IM3NRSjRYM0pUUVVzdmNyejJraEdxSnR6c0RvclJsekhlNmpwSXRyUURETzJkRnNvR0pvZG1IdFppUGRvd1UtX2hkbEJXdFRlX2dCbkpiMDFERlRXXzdYeHc5dnU2UGdv?oc=5",
+   "ms": 1798430389000,
+   "time": "12/28 11:59"
+  },
+  {
+   "t": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
+   "ms": 1798427340000,
+   "time": "12/28 11:09"
+  },
+  {
+   "t": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPemFXODdqM3R3ZmZxcXFkMzhGN0tOcjllaV9ja1FoZW9FcEpMamJPNk5KR1pWOHZpdlMwcEJpbzQwYklKZ2Y1T2djdWdRc3EtRHA1SnFJNUItWlhER1pUeldsNVJ6VC01SVlXR01SX2tmb1U3T3I2cVczQWphOE5GMFJEekF5OU5NYkdmY2hQMGg0aWo5UmRQVGhZYjVXMDE4bldXZG4weTBNY2tyNmQ4b2FR?oc=5",
+   "ms": 1798427051000,
+   "time": "12/28 11:04"
+  },
+  {
+   "t": "US asked Iran for direct talks, says senior Iranian official",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
+   "ms": 1798425720000,
+   "time": "12/28 10:42"
+  },
+  {
+   "t": "Gold’s volatile year wreaks havoc on India’s $100bn bullion loan market",
+   "src": "Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVS1mMzliTXplZGY3T0VEUy1rMHBXbnB6OTVwM2JnaWQ0aHJNMWtRbUhqdDBNWEVNWmFuLUFYWVdheTlxRFdXUGNabmJ5eHNQWjZoUDh3ekxCazU1YUpRQ2dkMDdTSkZBazhmUXNxdkJRVFU4T3lpdU5BdFBNMFJFVEVtbXA?oc=5",
+   "ms": 1798425575000,
+   "time": "12/28 10:39"
+  },
+  {
+   "t": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
+   "ms": 1798425360000,
+   "time": "12/28 10:36"
+  },
+  {
+   "t": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+   "ms": 1798424640000,
+   "time": "12/28 10:24"
+  },
+  {
+   "t": "Gold prices slip as Fed rate hike bets, firm dollar weigh",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWGdLd0Q4SDBjbkJYTDRMRUl0SDA3M3BHSmdndjhIWXNzVWZGUUsxTjNYWmUzN3VMUTl6dTRrNC1jYzNvWHVxaHlWbS1Vcjk3VjlwNzh2OXFlS0daN1lJQVFXS3RleWdsbmhidjl2a01ZVW82WG9FMHF0dW5EQ2JGTjQ4c0RISWhwQmQ4QVFzMWJuR2JNSkFpVVV4U2N6ZUlqa0t2QXRnZHREbk5fTDdMRg?oc=5",
+   "ms": 1798422238000,
+   "time": "12/28 09:43"
+  },
+  {
+   "t": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5",
+   "ms": 1798421330000,
+   "time": "12/28 09:28"
+  },
+  {
+   "t": "Euro moves little as Fed outlook, chip tensions weigh on sentiment",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOTlVOUpscXd4dVp3aFNsMzNPN1V2YXpDNS13WmVhUVVoaDhJV09BSnFOajZMWm9rWjVsR3ZOc3RDOTVPbHlSWGJsR2E4bl9OUE9FNkZxN0ktUGlvb0RlRF8xaDFOSnl0SGo3ekprSlZmeWdGa3FibGtYSUJNZERneTg2bVBId0hOem81bkxPenhPak44dGdKbHRBZVBZMEpJcGFDNGtXRzNtVWk3?oc=5",
+   "ms": 1798419746000,
+   "time": "12/28 09:02"
+  },
+  {
+   "t": "Fort Gold Consolidated Sdn Bhd",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBQbVlKbFBmTFExU0lWUm11dU16VDZiRE1jQ0RsTEp5NXF2S2tBVUt0ZHlsakFUUXlQbE5rYlM0MkxFeDlPWVBxMUV1SDhQNEF6c0pxLV9qd3Y1QlZCMGo0?oc=5",
+   "ms": 1798409456000,
+   "time": "12/28 06:10"
+  },
   {
    "t": "Gold Hit a Record Near $5,600 in January and Has Fallen by About a Third Since. These 2 ETFs Let a Retiree Own a Little Without a Safe",
    "src": "Yahoo Finance",
@@ -17,8 +101,8 @@
    "t": "Gold forecast: XAU/USD undermined by US dollar strength",
    "src": "Forex.com",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRk8yUFhDM0V1Rnd6ck9iYmFSMzMwekNMVkY5Z0Q4dnd0Z3BST0R1UWp5SkN2OWtDYWUtOWpheUQ4ZEU5bW9GWHNjRkhhQTlHYV9DUHVBQ2VIcE9ZUFBQaS1JeUtRZlkzUVd2blR1R2tjN0ZiZEFRa3pETTZtRlU2NEVQdFlMR2oxQWc1MVNGdXZ1eEFDUkRYeGJVQkJFNFJHMjlB?oc=5",
-   "ms": 1798394436000,
-   "time": "12/28 02:00"
+   "ms": 1798405207000,
+   "time": "12/28 05:00"
   },
   {
    "t": "GraniteShares YieldBOOST Gold Miners ETF (NUGY.O) | Stock Price & Latest News",
@@ -26,90 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1USS12bFExRjBTS3JUQ3NXSmxqLWN6N2sydklaUjBTUC1yX3JaQ2Raa2FwS2QxVDZJbG9jSXJialFVNngtNEFsbTcwMVBQT2plV0tEdEZGbXk?oc=5",
    "ms": 1798393657000,
    "time": "12/28 01:47"
-  },
-  {
-   "t": "Why Wall Street’s Gold Prediction Went Wrong in 2026",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQjVZRElFZFVESGRvcGVQZ242eHAyVGtSMjJtZWFEZGtOTExPdUhiLWkwWGtmMzFQU19tNFI2RnBPeGpobFhRZUJfTElOYjlhNm10X0x6c2RCalZVeDNYNlljX0RfS1pBU095RU9obThaTDIwcURpaFlFeWNVZkVicnZVZ3E2dndJc0cxNkdqck5yUnFvZDJqNkxmTTZXT0NVcWVF?oc=5",
-   "ms": 1798373494000,
-   "time": "12/27 20:11"
-  },
-  {
-   "t": "Cora Gold Limited (CORAC.L) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfWENHSkxHSWlSX3lYbnRSMnBscXA0QkkyQnpWZHdVMlpGU1V3TEQwSElqRVNzQ05HYjhveTRSMEZvVGlnMXN6bFF2WjJjVFhWc2FzSHl2RTE4S2RIM211aXgtcmJLRUZ2ZlB2eA?oc=5",
-   "ms": 1798359716000,
-   "time": "12/27 16:21"
-  },
-  {
-   "t": "Banyan Gold Corp (BYAGF.PK) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Qd1hXd0d3YlJqSm1VNzdEdWh2eFlrNWNJRFRrc0lMNVVRR0JleFg0RWxIcFJ2ek16blV0OHBXcFVodzkweU9RR2h3TE5Pdi1sb3NzV3M4LVZFemNhaUMtTVRxcXpLNGx6QmhkMlR3?oc=5",
-   "ms": 1798348037000,
-   "time": "12/27 13:07"
-  },
-  {
-   "t": "His Late Wife Bought Two Kilo Gold Bars With Her Inheritance in 2009 for $56,392. The 71-Year-Old Widower Found Them in Her Safe Deposit Box Worth $235,194, and the Gain From Her Lifetime Will Never B",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYll2NVdCNVFaUEMzSTQxWi1DMXhWbmpvZzBpOTZhTjBDRkkzLVZoTVl0SG5neFBVLXJKcXR3MVhodzVTZUNfMDRwTXY0QnFSWXRxZTBYcWNxM2N4ZVdUOXloSmRYMVZrSklKaEFEa0phemVqSVJRM3I3Z3Zvbk01bWRzeHdKT0ZDVEZ3c3FnYnVVOTlFMC03ajVYRQ?oc=5",
-   "ms": 1798345440000,
-   "time": "12/27 12:24"
-  },
-  {
-   "t": "Hsi-Kuei Huang, Gold Circuit Electronics Ltd: Profile and Biography",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBoWEIxQXBFcG5laWR4RHoyTHNYakdVem5lQ0wydlhQdF9QLXBMeWZPdWNoQmw4a0VEa2FrTk56cW4tTzdIek02LTQxTkxnQkZKYzlzeC1mNHh2emNvYXByVG0xaw?oc=5",
-   "ms": 1798333667000,
-   "time": "12/27 09:07"
-  },
-  {
-   "t": "Hanking Gold International Ltd (6CH.D) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1LdndDVW1nVHRUX2NlMXAtcF9IQ0cxQ1Y5T1Q3dWptc0dVTDBIWkdyV3ktb1B4NjNkTUt3SGxYd0hwbG9KRGRMdUZPTTZjb1B3eFZBTHlfY2c1ajBn?oc=5",
-   "ms": 1798332607000,
-   "time": "12/27 08:50"
-  },
-  {
-   "t": "What Investors Got Wrong About Gold Royalty (GROY) Before The Drop",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcVAtVUxTNHlnVVk0d2NDWXV4MHNvZmpJQjEwUjc2azBId1gwdzBBbC13d245a2xKNkplOXI1eW1NbnBpYkVmYkV0by1sLWdZbjk2TkM2MWJjN1dWUG1WVTNuX01nUXoyU1pGTnljSE5ZT2lQbUllcUlNUzlBOF9NSUVaSWttUUZuTC1ETGpaT0ZHY1RQdjEyclhKT3E1Zw?oc=5",
-   "ms": 1798326461000,
-   "time": "12/27 07:07"
-  },
-  {
-   "t": "Kalgoorlie Gold Mining Ltd (KAL.AX) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sVUl6NHlzb294eXdjeHNjM2JQMllXTlY4ZW1BT2h0RDVaWUlJOHE5VUV2X01NUnlxVnlNaF9wTlJWX0ZleDdWbFAxVmczcGNmMmlKWEU1Y3RKU2doWnhERGpma2FfMzFja1J3?oc=5",
-   "ms": 1798321955000,
-   "time": "12/27 05:52"
-  },
-  {
-   "t": "Lupaka Gold Corp (LPK.V) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBOUnRxaTBmQjhzWjhKQUtjNjZPS0F2YXlWQnp4YlFvaTIteE1YbzB1dVA1Z0NSaWFOWGpCUW9OOFhaa0NQZ1ZoRzEtdGxKZWhxR3YtTE9CZi1fVG9pbVRNM0htRHZGRmpfVnc?oc=5",
-   "ms": 1798318414000,
-   "time": "12/27 04:53"
-  },
-  {
-   "t": "Highway 50 Gold Corp (HGGCF.PK) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SZDE3NXdVQkFvamlKaHdrS0hMVjZaczdWX2JDOUh0MUFwZWZueS1PejdsRUg5LWhLTnlncXppRThtWnQyY2t1endTOGFTNm01WHZfQ1ktQVBkcUIzd0tpUFpsWXVOYnRTZlRDOWxNbTY?oc=5",
-   "ms": 1798317829000,
-   "time": "12/27 04:43"
-  },
-  {
-   "t": "Dakota Gold Corp (DC.N) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42SHJzU1NDeUszem5HZVhoT0p3d2Itc2czRXo4bTlzMTRpaEIyblJ4Zzg2NUtITDFHNFdqWWFHRVBiQjdpUF9mVDhhQWY5VUtYNFJhdXg1dWFLZUVrTlNWNXNFN1gxU0YwNVdr?oc=5",
-   "ms": 1798314398000,
-   "time": "12/27 03:46"
-  },
-  {
-   "t": "Gold Fields Ltd (GFIm.BA) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xVXhuNDFzYjVIaGx0OS1jdTNjc0hMSll5YzBhZzJZQnFzY0U5NkgtZVRYU2wzMFlOOGJYeGJwclRFN2UzckgtbURoc3pWV3o1QTl5anltSzlyU3otWUxSN0NXODR2OWx0RWxrMQ?oc=5",
-   "ms": 1798307764000,
-   "time": "12/27 01:56"
   }
  ]
 }
