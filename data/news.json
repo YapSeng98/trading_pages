@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 13:58 SGT",
+ "updated": "2026-12-28 16:48 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,88 @@
  ],
  "items": [
   {
+   "t": "Firm dollar, Fed rate hike bets keep gold under pressure",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
+   "ms": 1798444025000,
+   "time": "12/28 15:47"
+  },
+  {
+   "t": "Brent futures edge lower as hopes of US-Iran talks offset tanker attacks",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+   "ms": 1798443603000,
+   "time": "12/28 15:40"
+  },
+  {
+   "t": "Goldman Sachs Gold Outlook 2027: It’s 2022 All Over Again",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/goldman-sachs-gold-outlook-2027-its-2022-all-over-again-200694308",
+   "ms": 1798443420000,
+   "time": "12/28 15:37"
+  },
+  {
+   "t": "Gold: Wall Street Banks See a Recovery in 2027 After a Brutal Year-End Selloff",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-wall-street-banks-see-a-recovery-in-2027-after-a-brutal-yearend-selloff-200694305",
+   "ms": 1798443420000,
+   "time": "12/28 15:37"
+  },
+  {
+   "t": "The Gold Update: Gold in a Box with Upside to Unlock",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/the-gold-update-gold-in-a-box-with-upside-to-unlock-200694302",
+   "ms": 1798443420000,
+   "time": "12/28 15:37"
+  },
+  {
+   "t": "Gold remains depressed near $3,600 as Fed hike bets and geopolitical risks boost USD",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTFFpdTZzRkZ4bllUSWEyb25jblRHTWdQbU1Yc1JrTHlLYl95czJTNjBUamd4a19vSUwyazBVczNFTF9PWWtQRjVGbzBPZEFXdUl2OXpLYm5mb2NZMlZoV0pESFNPVkdvN09OejRnUHMxOFZBX2s2dHBDb2hGX0xRbkZfSE40MUxfN0NLeHR0b0ZMeHBTelNZLWRFTElPZy1ReGpVY01od09jS01RbV9JeWkzRFY?oc=5",
+   "ms": 1798443101000,
+   "time": "12/28 15:31"
+  },
+  {
+   "t": "South African rand starts year's final week softer as dollar firms, gold slips",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVpCUXVIczlxVWgySm02XzNtclduNllWcVU4bnMyR09vNVVOdEp4N1d6VnhsbnZaX0dZTGs0aHdBU1FZTFktU3BVN1AwOTdCV3F0M2Q2c20ybkVWVDVOdk5KQmFpeWxBczktNVpsRXVsMjdoZWtHZjZnc2s0WE5Kbml6UlM3VV9jeEw1eklHWDlPQzBVSEt0ODJRODZydDUweDY5S1dBbTZnVVpNWVh3VVcwNGk0YTY3NDcwdzFKMA?oc=5",
+   "ms": 1798440879000,
+   "time": "12/28 14:54"
+  },
+  {
+   "t": "Gold Outlook: Iran Blockade and Fed Rate Risks Cloud the 2027 Recovery",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-outlook-iran-blockade-and-fed-rate-risks-cloud-the-2027-recovery-200694306",
+   "ms": 1798438560000,
+   "time": "12/28 14:16"
+  },
+  {
+   "t": "Gold slips as firm dollar, Fed rate-hike bets weigh",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQY2g1cFRtVXdPblNudTZQMWVfQVc4RjNneF91MVBHRVYwajZZeXJfYzlJRHA1NlZkZ3ZDOGJ1elFnX2xJVllvVGhEaFFPc3puWld2S3FCdHg5eWhhR2NrRW12WVdTNEo3OGticHdNZDlka01QRkNzVlVBS3RtM2dIcy130gGHAUFVX3lxTE9jczhSd3QwX2dQN2JqN3ZsTjBSOEtDaFRKT2VoWk9PdUkyM1hseWFTVjc5VjhxM0IyNnNyVEh2Qm9HTlphSGpudjN5RjhMdV9ZVUNlZS1hQnpNV0M3RXNWMVRFemc1M1daYkppVWVRalQtV2kwSjh5MXdNcWxielpNZG1SeEZ6RQ?oc=5",
+   "ms": 1798437335000,
+   "time": "12/28 13:55"
+  },
+  {
+   "t": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
+   "ms": 1798435860000,
+   "time": "12/28 13:31"
+  },
+  {
    "t": "Gold Prices Rise As Dollar Rally Stalls, Fed Rate Hike Outlook Limits Gains By Kedia Advisory",
    "src": "Investing.com India",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTFBvSEx4QnVfcm9xclV5SUJfbldqWndTWk5UcURyV3hPMTZUTW5VUGw0OUZMY3hBdXlDYnNxMXJHN0NFTXQ3ZlVULUQzc0p0WThtUUFUMjZHVTlaeEJOOXJvRVhDb1ExOXdFSUdaZ3lJNjNtYUtMTU0zMGQ3YV9GcDE1N3FDSnNUZEgxdTEtS1Vkb1BLMW91M2tIWndueHVqNW9WbklTTGlJbEhLUXBMZDJ1Q09QWHhuZGdqWHBhYWFoNm5zU3BuZw?oc=5",
-   "ms": 1798433822000,
+   "ms": 1798433873000,
    "time": "12/28 12:57"
+  },
+  {
+   "t": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
+   "ms": 1798432980000,
+   "time": "12/28 12:43"
   },
   {
    "t": "$3,600 cracks as Gold sellers return in the final week of 2026",
@@ -19,13 +96,6 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWEVIX3RabndrUTFXWkZnQmNibG9STzFsVGFNdWRnandhRlhEV0FINThzVGF4SnlhMlE3SmVnNG1Td1dFZjlydG1ObW1IM3NRSjRYM0pUUVVzdmNyejJraEdxSnR6c0RvclJsekhlNmpwSXRyUURETzJkRnNvR0pvZG1IdFppUGRvd1UtX2hkbEJXdFRlX2dCbkpiMDFERlRXXzdYeHc5dnU2UGdv?oc=5",
    "ms": 1798430389000,
    "time": "12/28 11:59"
-  },
-  {
-   "t": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
-   "ms": 1798427340000,
-   "time": "12/28 11:09"
   },
   {
    "t": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note",
@@ -40,76 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
    "ms": 1798425720000,
    "time": "12/28 10:42"
-  },
-  {
-   "t": "Gold’s volatile year wreaks havoc on India’s $100bn bullion loan market",
-   "src": "Financial Times",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVS1mMzliTXplZGY3T0VEUy1rMHBXbnB6OTVwM2JnaWQ0aHJNMWtRbUhqdDBNWEVNWmFuLUFYWVdheTlxRFdXUGNabmJ5eHNQWjZoUDh3ekxCazU1YUpRQ2dkMDdTSkZBazhmUXNxdkJRVFU4T3lpdU5BdFBNMFJFVEVtbXA?oc=5",
-   "ms": 1798425575000,
-   "time": "12/28 10:39"
-  },
-  {
-   "t": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
-   "ms": 1798425360000,
-   "time": "12/28 10:36"
-  },
-  {
-   "t": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
-   "ms": 1798424640000,
-   "time": "12/28 10:24"
-  },
-  {
-   "t": "Gold prices slip as Fed rate hike bets, firm dollar weigh",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWGdLd0Q4SDBjbkJYTDRMRUl0SDA3M3BHSmdndjhIWXNzVWZGUUsxTjNYWmUzN3VMUTl6dTRrNC1jYzNvWHVxaHlWbS1Vcjk3VjlwNzh2OXFlS0daN1lJQVFXS3RleWdsbmhidjl2a01ZVW82WG9FMHF0dW5EQ2JGTjQ4c0RISWhwQmQ4QVFzMWJuR2JNSkFpVVV4U2N6ZUlqa0t2QXRnZHREbk5fTDdMRg?oc=5",
-   "ms": 1798422238000,
-   "time": "12/28 09:43"
-  },
-  {
-   "t": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5",
-   "ms": 1798421330000,
-   "time": "12/28 09:28"
-  },
-  {
-   "t": "Euro moves little as Fed outlook, chip tensions weigh on sentiment",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOTlVOUpscXd4dVp3aFNsMzNPN1V2YXpDNS13WmVhUVVoaDhJV09BSnFOajZMWm9rWjVsR3ZOc3RDOTVPbHlSWGJsR2E4bl9OUE9FNkZxN0ktUGlvb0RlRF8xaDFOSnl0SGo3ekprSlZmeWdGa3FibGtYSUJNZERneTg2bVBId0hOem81bkxPenhPak44dGdKbHRBZVBZMEpJcGFDNGtXRzNtVWk3?oc=5",
-   "ms": 1798419746000,
-   "time": "12/28 09:02"
-  },
-  {
-   "t": "Fort Gold Consolidated Sdn Bhd",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBQbVlKbFBmTFExU0lWUm11dU16VDZiRE1jQ0RsTEp5NXF2S2tBVUt0ZHlsakFUUXlQbE5rYlM0MkxFeDlPWVBxMUV1SDhQNEF6c0pxLV9qd3Y1QlZCMGo0?oc=5",
-   "ms": 1798409456000,
-   "time": "12/28 06:10"
-  },
-  {
-   "t": "Gold Hit a Record Near $5,600 in January and Has Fallen by About a Third Since. These 2 ETFs Let a Retiree Own a Little Without a Safe",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZTVxSnhCOWw2N3dlX3BiMTloWE9vSlFIVmNUUjA1enBDdkxGM2VyMXp1QzNGZWdpSklBNF9peGtLZHZkMVkzeGVvUFJ5WG9FMDU4TW5tcDcwMUpXNHdIUkNUVzZKYkZrS3lJYlJpeWl3UzJ4SFd1UVZKOUJXWGxQYllQeXdCbDNYQm12Q3QtV00yOWU3OHhJ?oc=5",
-   "ms": 1798407224000,
-   "time": "12/28 05:33"
-  },
-  {
-   "t": "Gold forecast: XAU/USD undermined by US dollar strength",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRk8yUFhDM0V1Rnd6ck9iYmFSMzMwekNMVkY5Z0Q4dnd0Z3BST0R1UWp5SkN2OWtDYWUtOWpheUQ4ZEU5bW9GWHNjRkhhQTlHYV9DUHVBQ2VIcE9ZUFBQaS1JeUtRZlkzUVd2blR1R2tjN0ZiZEFRa3pETTZtRlU2NEVQdFlMR2oxQWc1MVNGdXZ1eEFDUkRYeGJVQkJFNFJHMjlB?oc=5",
-   "ms": 1798405207000,
-   "time": "12/28 05:00"
-  },
-  {
-   "t": "GraniteShares YieldBOOST Gold Miners ETF (NUGY.O) | Stock Price & Latest News",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1USS12bFExRjBTS3JUQ3NXSmxqLWN6N2sydklaUjBTUC1yX3JaQ2Raa2FwS2QxVDZJbG9jSXJialFVNngtNEFsbTcwMVBQT2plV0tEdEZGbXk?oc=5",
-   "ms": 1798393657000,
-   "time": "12/28 01:47"
   }
  ]
 }
