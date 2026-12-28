@@ -1,7 +1,19 @@
 {
- "updated": "2026-12-27 13:50 SGT",
+ "updated": "2026-12-29 00:19 SGT",
  "source": "ForexFactory weekly calendar (this week only); times in Singapore time",
  "events": [
+  {
+   "ms": 1798468200000,
+   "date": "12月28日",
+   "weekday": "周一",
+   "time": "22:30",
+   "allDay": false,
+   "impact": "medium",
+   "title": "President Trump Speaks",
+   "zh": "美国总统 Trump 讲话",
+   "forecast": "",
+   "previous": ""
+  },
   {
    "ms": 1798657200000,
    "date": "12月31日",
