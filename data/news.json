@@ -1,11 +1,53 @@
 {
- "updated": "2026-12-29 15:45 SGT",
+ "updated": "2026-12-29 16:48 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold sticks to intraday gains above $3,600 as Fed hike bets and bullish USD cap upside",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNS1fR3R3NTk3d0NLcHZMZTduNlBDS055YzllQmt6V3hfeGEybHpSMkgzRnJvV1VXUWZoa3NwZFlQb1dZeWpxZDZxWXZWWHh3X2dSNGlNdTVPaGVZcXpWTV9QQTIwNlFqWkJaOXVzTkZVWFE2ZHA1cGpJNnQwS3dlcVMyRTYxbnhtbGpkc1lsaUFJUmI5eU5XSHJvczJRUVd5WHJaQXpSbmtlNjNVMzFDVg?oc=5",
+   "ms": 1798532482000,
+   "time": "12/29 16:21"
+  },
+  {
+   "t": "Oil Prices Rise as Fresh Tanker Attacks Rock the Strait of Hormuz",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/oil-prices-rise-as-fresh-tanker-attacks-rock-the-strait-of-hormuz-200694363",
+   "ms": 1798530240000,
+   "time": "12/29 15:44"
+  },
+  {
+   "t": "Gold Spot/US Dollar tests potential false breakout below 100% arc, potential advance toward 3,680",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNZV9NTFhETlhaR2UxTjlFRnA0MjFHQ3ZaQ3VjZ0JJamJOQjZmUXFnbU9peDJWZVRuWWY5V3hEcDNoUVVsbGVfMzFNSGtzVXcwZFZpWEF2T1Y5dzlqZ0tMS2VYa1Z4ZUoxQWlYb3J5dEdaYTA3Rll2dC1Nam5sR0xJSmNxUTVnbkNIRDlXMXZTUTVTaTBoZlFEZ0tnYm9UZGR6Snp3ZzdBNG1mTGlYMG1xUExoUG9IeU9kV0M1a2NON0dQT0RENHliRnU1TjJuZHl5NXlNY3k5WWhpQQ?oc=5",
+   "ms": 1798530086000,
+   "time": "12/29 15:41"
+  },
+  {
+   "t": "Oil prices rise as Hormuz tanker attacks revive supply concerns",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+   "ms": 1798529250000,
+   "time": "12/29 15:27"
+  },
+  {
+   "t": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
+   "ms": 1798528800000,
+   "time": "12/29 15:20"
+  },
+  {
+   "t": "Gold Climbs Back Above 3,600: Real Shift or Just a Bounce?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-climbs-back-above-3600-real-shift-or-just-a-bounce-200694364",
+   "ms": 1798528140000,
+   "time": "12/29 15:09"
+  },
   {
    "t": "Gold rises on bargain-hunting; Fed minutes in focus",
    "src": "Reuters",
@@ -17,22 +59,8 @@
    "t": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
-   "ms": 1798524180000,
-   "time": "12/29 14:03"
-  },
-  {
-   "t": "Oil prices rise as Hormuz tanker attacks revive supply concern",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
-   "ms": 1798522336000,
-   "time": "12/29 13:32"
-  },
-  {
-   "t": "Gold clings to gains above $3,600; Fed hike bets and bullish USD cap upside",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNS1fR3R3NTk3d0NLcHZMZTduNlBDS055YzllQmt6V3hfeGEybHpSMkgzRnJvV1VXUWZoa3NwZFlQb1dZeWpxZDZxWXZWWHh3X2dSNGlNdTVPaGVZcXpWTV9QQTIwNlFqWkJaOXVzTkZVWFE2ZHA1cGpJNnQwS3dlcVMyRTYxbnhtbGpkc1lsaUFJUmI5eU5XSHJvczJRUVd5WHJaQXpSbmtlNjNVMzFDVg?oc=5",
-   "ms": 1798521352000,
-   "time": "12/29 13:15"
+   "ms": 1798524866000,
+   "time": "12/29 14:14"
   },
   {
    "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
@@ -40,6 +68,13 @@
    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnU2dTNUduLWh4WmxVQy1ndS1jN01abVlCeTNTMnFMbFdmS1d6TnFCekxTZVlXNGtKdnNRN3plT00yZm5LQmh6Rg?oc=5",
    "ms": 1798518840000,
    "time": "12/29 12:34"
+  },
+  {
+   "t": "Gold Poised for a Recovery? VC PMI and Square of 9 Project $3,825",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-poised-for-a-recovery-vc-pmi-and-square-of-9-project-3825-200694352",
+   "ms": 1798518480000,
+   "time": "12/29 12:28"
   },
   {
    "t": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
@@ -56,11 +91,11 @@
    "time": "12/29 11:33"
   },
   {
-   "t": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
-   "ms": 1798510020000,
-   "time": "12/29 10:07"
+   "t": "Gold edges higher amid geopolitical risks, but Fed hike bets cap upside",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOEdNTzdOMW4xWjJmREZQZGRMT3dFaS12NFRtMlM5bFVuTGs3V1NaZDRMOWs2ZENHMXQ4OGJ1TE9LczhFMi04Uk02Rkh0Yk84LUJ3SW8wSDh3Ml8tM2Q5TEF3WlFJMkF1eTdxNkxQREVMcjRiQ3pyY1NSMTd0NTdpdU1YLUJGWVBYclR0a3J4RkpxVkVvME5mdzl3RUQ3Mm45N3RGNWtwYzI4Vmt3WHNoSEtVQlJVNVVkTGVSVUV1V1cycHV1?oc=5",
+   "ms": 1798509081000,
+   "time": "12/29 09:51"
   },
   {
    "t": "Gold could fall to $3,300 before rallying to $5,000 in 2027, silver could hit $80 – MKS PAMP",
@@ -75,41 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSWRHZ3RZdHFZMUhwODRKS05WY0JIc1pIVlZUOHFYX2pWYWVGekhWd0NzOEhHNGpVNHF1OTBVZkdwc0h2RV9NT2Rfa2NQdlAtM2sySFNDejB5V3UxMGlCS3F2U0FLZ3BmQ20tZGdXLWh6N0tqLVc3VGdxeUdSZFV0RXRqTXFfSlNUOElJYWhVTnpodGVrcjZmcXZHdW9TX05kODF1NlBsNzhzcUNCRkY2OHJmQmY?oc=5",
    "ms": 1798495742000,
    "time": "12/29 06:09"
-  },
-  {
-   "t": "Gold's Volatile Year Is Coming to a Close. 5 Things to Know Before Rolling Over a 401(k) Into a Gold IRA",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOakwzcGVQOFhxeHJzZE1qRXlSSHVLeXFMN1FYYmVjWjJtbjNxUHE0X2d2d0FoYzdrdG1SYUY5ZllFUXVteVBBMVBqdzJGOGNEUmp6ZlU0MndHS2Q5OFVqVjZJQW9DYmNYT3ZoVGZVN3VDRGpTU1JIb04wZ0xjajdMY0J3?oc=5",
-   "ms": 1798488300000,
-   "time": "12/29 04:05"
-  },
-  {
-   "t": "Gold slides over 1% as strong dollar, Fed hike bets weigh",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
-   "ms": 1798487146000,
-   "time": "12/29 03:45"
-  },
-  {
-   "t": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
-   "ms": 1798486937000,
-   "time": "12/29 03:42"
-  },
-  {
-   "t": "Gold Prices Slump Amid Increase In Value Of U.S. Dollar",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObDlRM09OLUVXek5CSTBsSGt1bGRNeW5peDRadjJwZlJObTVSZ0ZoUjFFa0UySVNFRFJvRVlqVVcwRUNQd2xpTXFFanFtcnVZZ2dYcFJjWUJYZUZnd2oyY0tieUVNTzJVSndqb3hrMGIweG9lSlFfdHZXM24xSXloNjlxX3BLQQ?oc=5",
-   "ms": 1798483380000,
-   "time": "12/29 02:43"
-  },
-  {
-   "t": "Gold tumbles below $3,600 as Fed bets point to more hikes",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbDN5eWZpLUJmblV3cXJGM281eU1RWTFWTGZKaWhGWF81SHRLYWR5b3lSN1pDMDNLUGZ4TlVDSFVROEkwVHg1ci1aU3ltcGszSjJ5VHA2QlEzYTB2UjBZN0VMZ0x5Z0hnd2MtWGgyY1VuMlhqcmhMX18xa1hHZjZRRk00YVB5YVZnTU1DM3dQUFR3UnVCVF91MmFEMkRtTlJv?oc=5",
-   "ms": 1798482655000,
-   "time": "12/29 02:30"
   }
  ]
 }
