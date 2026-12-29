@@ -1,11 +1,67 @@
 {
- "updated": "2026-12-29 08:45 SGT",
+ "updated": "2026-12-29 15:45 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold rises on bargain-hunting; Fed minutes in focus",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzlOR0lBbU9PZ1ppODd2R3BRalNsU0VkRUtUNDNPYzNFSWhRREVuVlA4YklzZ3l5UEtDQzRCREcta0dmTUhoR21WMlBPSUpKSFo1UHJsTGlQNlJkRW5TRENJT2pKbWljSjltSzBTVnRZcXc5Q3B6Z0tabXdjQlJ6SnY0cVpncjNlQ1d5LVVuVkpleV8xOVhjaDFNTWZXVjBxT3A2cW8wSVU?oc=5",
+   "ms": 1798525744000,
+   "time": "12/29 14:29"
+  },
+  {
+   "t": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5",
+   "ms": 1798524180000,
+   "time": "12/29 14:03"
+  },
+  {
+   "t": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+   "ms": 1798522336000,
+   "time": "12/29 13:32"
+  },
+  {
+   "t": "Gold clings to gains above $3,600; Fed hike bets and bullish USD cap upside",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNS1fR3R3NTk3d0NLcHZMZTduNlBDS055YzllQmt6V3hfeGEybHpSMkgzRnJvV1VXUWZoa3NwZFlQb1dZeWpxZDZxWXZWWHh3X2dSNGlNdTVPaGVZcXpWTV9QQTIwNlFqWkJaOXVzTkZVWFE2ZHA1cGpJNnQwS3dlcVMyRTYxbnhtbGpkc1lsaUFJUmI5eU5XSHJvczJRUVd5WHJaQXpSbmtlNjNVMzFDVg?oc=5",
+   "ms": 1798521352000,
+   "time": "12/29 13:15"
+  },
+  {
+   "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnU2dTNUduLWh4WmxVQy1ndS1jN01abVlCeTNTMnFMbFdmS1d6TnFCekxTZVlXNGtKdnNRN3plT00yZm5LQmh6Rg?oc=5",
+   "ms": 1798518840000,
+   "time": "12/29 12:34"
+  },
+  {
+   "t": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRHg3ck1ibkg1UDRRTzc2bmZDc2Q4ZU9XUXRfVkNhSUZXUEgzemZLcnkwVk9fNUhxNFFaYUttU2FBbFFuc19xMm1aam1uR2lseWxkNnRmcmZwcU94RjBDY2tWUjVQN1FyZXfSAW9BVV95cUxOcWpMSTI5cmZKUWVpQ3p5a0h5M0dUZ3ZaVnRPMnBtaERlSE5GRmNyaUZtMWZfWXRFNkRWOW02aEI3dDYxRnNEelk0ckR2N0Y3eEJsQi1aMkJMclNhc0NHaGVHSjZibnJDbnRPeEUwM2s?oc=5",
+   "ms": 1798516740000,
+   "time": "12/29 11:59"
+  },
+  {
+   "t": "Gold Price Forecast: XAU/USD attracts bids below $3,600, bears still in control",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR3VHMC1zX2U5MmZ5YUw1clY0VFQ1YlpBblFVWDBGaV9SOGcwWDhGMjM3ZThSbldaT25oWU1PMWZjc2ttVmRaR3AzX252Vng3QkczclM1TnRTX3BnNmg0ZXR2YklfRXpkZGowTzlXNG1rWS0xUG9BN3hURzFXRjBBcGdyNWF5THhzckRULVFXUUE1T19vYTd2RlpPNXcxQ3ZtM3RPTWVPYjRISXp1NlBSMGxGQzJZSGxHaUREODBldm8?oc=5",
+   "ms": 1798515218000,
+   "time": "12/29 11:33"
+  },
+  {
+   "t": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
+   "ms": 1798510020000,
+   "time": "12/29 10:07"
+  },
   {
    "t": "Gold could fall to $3,300 before rallying to $5,000 in 2027, silver could hit $80 – MKS PAMP",
    "src": "Kitco",
@@ -19,41 +75,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSWRHZ3RZdHFZMUhwODRKS05WY0JIc1pIVlZUOHFYX2pWYWVGekhWd0NzOEhHNGpVNHF1OTBVZkdwc0h2RV9NT2Rfa2NQdlAtM2sySFNDejB5V3UxMGlCS3F2U0FLZ3BmQ20tZGdXLWh6N0tqLVc3VGdxeUdSZFV0RXRqTXFfSlNUOElJYWhVTnpodGVrcjZmcXZHdW9TX05kODF1NlBsNzhzcUNCRkY2OHJmQmY?oc=5",
    "ms": 1798495742000,
    "time": "12/29 06:09"
-  },
-  {
-   "t": "China’s November net gold imports via Hong Kong fall 17.8% m/m",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMlhkd0k2bEkxRVBNMktSUmJtd0pTNTJqb2M2LTBHbjNCcndyMG5CVWM0cFN4YkhscWVWdTN2SWtXbFNzZW1GVWRxQWxkdlNFdEcyYUFIdG5JZDNDckFVVV9TaDFlREF2dlN5VGlGZ1Nyc0s5blBmREFUOVRDYXJyQlNERjZQQVlGd1FTaFlUd2lSR015eHhpTHpIT0hpR29vS3EzT1VEeFY?oc=5",
-   "ms": 1798495117000,
-   "time": "12/29 05:58"
-  },
-  {
-   "t": "TAG: Türkiye gold reserves",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0zdW1tZDU2eGxmZVhTSDFPbnZYQWpUdVVweFpfTjVNcDB2Z1FGa181bjluQ0JWZHVubXQwZzRaVlZQYzUyVm91SkpnRnFOWHdzZ2FSUmgtemJualRPYVZvdXd3?oc=5",
-   "ms": 1798494600000,
-   "time": "12/29 05:50"
-  },
-  {
-   "t": "TAG: gold-backed ETPs",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1fOThsUjZZLWd4NmZSUW5taDQ4X1BlZzl0cFgzSWFTZ3lCLXhPNkd4U0NaSnFKM0NpX3RtV1JSY2ZZcVQ4eHBhVjV3RTgxYlZWbkROdWgwTUdLd28?oc=5",
-   "ms": 1798494600000,
-   "time": "12/29 05:50"
-  },
-  {
-   "t": "Gold forecast: XAU/USD undermined by US dollar strength",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRk8yUFhDM0V1Rnd6ck9iYmFSMzMwekNMVkY5Z0Q4dnd0Z3BST0R1UWp5SkN2OWtDYWUtOWpheUQ4ZEU5bW9GWHNjRkhhQTlHYV9DUHVBQ2VIcE9ZUFBQaS1JeUtRZlkzUVd2blR1R2tjN0ZiZEFRa3pETTZtRlU2NEVQdFlMR2oxQWc1MVNGdXZ1eEFDUkRYeGJVQkJFNFJHMjlB?oc=5",
-   "ms": 1798493274000,
-   "time": "12/29 05:27"
-  },
-  {
-   "t": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
-   "src": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
-   "ms": 1798488812000,
-   "time": "12/29 04:13"
   },
   {
    "t": "Gold's Volatile Year Is Coming to a Close. 5 Things to Know Before Rolling Over a 401(k) Into a Gold IRA",
@@ -71,7 +92,7 @@
   },
   {
    "t": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
    "ms": 1798486937000,
    "time": "12/29 03:42"
@@ -84,32 +105,11 @@
    "time": "12/29 02:43"
   },
   {
-   "t": "AI narratives for 2027, 10-year yields and gold ignoring Cuba strikes",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYXA4eWVIZ0Y5eUZMLVNvbkczazZOYVhmbFc4ZXZ0bFUta3AtMjExQkRUQTBsZDFqMTJoNFpxRzRzUEZJak1tY0JBaURUVUNSVnRWV3BRaWcyemNsejMxcGdWRzliTFlXX0FNeVplZHM5YWhVWVhoVXZyNDhYck1rMGMySTJqR0Q4WVh4d0VsOG1fVTBINmFJNHctNUJQOHp3Z0h4cVZhVS1TaFNPQmpCX0p3Uk5mUQ?oc=5",
-   "ms": 1798483105000,
-   "time": "12/29 02:38"
-  },
-  {
    "t": "Gold tumbles below $3,600 as Fed bets point to more hikes",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbDN5eWZpLUJmblV3cXJGM281eU1RWTFWTGZKaWhGWF81SHRLYWR5b3lSN1pDMDNLUGZ4TlVDSFVROEkwVHg1ci1aU3ltcGszSjJ5VHA2QlEzYTB2UjBZN0VMZ0x5Z0hnd2MtWGgyY1VuMlhqcmhMX18xa1hHZjZRRk00YVB5YVZnTU1DM3dQUFR3UnVCVF91MmFEMkRtTlJv?oc=5",
    "ms": 1798482655000,
    "time": "12/29 02:30"
-  },
-  {
-   "t": "Why 10-year yields and gold are ignoring the Cuba strikes",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRk1QSTQ0anVlTERKZXVicUMtYWVpdjlya1UyYVBkdml2MVkyQjl2bkVYajhDQ3FVdFRLVG56YXJSNTFTbkExQWVpbDNzbGJuejEyRHd6QXhZaTlfcDd5QnFJMUhwanFZUE9JNmxWMHAxRkNzMVpFMlJ2TVBGZ2ZuZ1ZRbjU0MDEyeDlBWnJieHhpclFoOXk4RkxyTTRSb2NlMXBDc0pyOA?oc=5",
-   "ms": 1798480901000,
-   "time": "12/29 02:01"
-  },
-  {
-   "t": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOWdDcVFDNXA2emN3ampMSEx1Nm9VX3hyR1MxNWFoNllLcTlWMEVlQXI2Mzh6dWE0LTc4ZzhEajVwSmZ2NFV5ZmJYSVBjNXZJaXU5X0EtMzF5YTgxVVRVRTdSYlhQSENWVjk3QmVueVVtUXc0UXBnWjNtN3Q2UDNXTlMwTHppN3BjRmRPSXRibTdTaDFDLVlhckRsMFRpN3J3bHg4SFpqd0dYS3V4UUpWR3dCcGR6bC1U?oc=5",
-   "ms": 1798480058000,
-   "time": "12/29 01:47"
   }
  ]
 }
