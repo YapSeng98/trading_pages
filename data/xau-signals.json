@@ -2,10 +2,10 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1798560000000,
+ "lastChecked": 1798581600000,
  "a3": -1,
  "a5": -1,
- "open": 27,
+ "open": null,
  "nextId": 34,
  "signals": [
   {
@@ -427,7 +427,12 @@
    "risk": 45.72,
    "atr": 15.24,
    "spread": 0.55,
-   "status": "open"
+   "status": "target",
+   "exitTime": "2026-12-30 03:00 SGT",
+   "exitMs": 1798570800000,
+   "exitPrice": 3546.07,
+   "nights": 9,
+   "R": 3
   },
   {
    "id": 28,
@@ -802,16 +807,22 @@
    "time": "2026-12-29 23:00 SGT",
    "type": "skipped",
    "text": "信号 #33（做空）已有纸面持仓，按规则跳过"
+  },
+  {
+   "ms": 1798570800000,
+   "time": "2026-12-30 03:00 SGT",
+   "type": "closed",
+   "text": "做空 #27 到目标，+3.00R"
   }
  ],
  "summary": {
   "signals": 33,
   "taken": 12,
-  "closed": 11,
-  "wins": 5,
-  "totalR": 9,
-  "avgR": 0.82,
-  "open": 1
+  "closed": 12,
+  "wins": 6,
+  "totalR": 12,
+  "avgR": 1,
+  "open": 0
  },
  "changes": [
   {
@@ -2559,7 +2570,7 @@
       "target": null,
       "risk": 39.66,
       "spread": 0.54,
-      "best": 3559.841,
+      "best": 3537.835,
       "day": 20816,
       "status": "open"
      }
@@ -2575,7 +2586,7 @@
    },
    "noW": {
     "name": "不看周线，目标 3R",
-    "open": 9,
+    "open": null,
     "nextId": 10,
     "skipped": 15,
     "prev": -1,
@@ -2753,16 +2764,21 @@
       "spread": 0.55,
       "best": 3683.23,
       "day": 20805,
-      "status": "open"
+      "status": "target",
+      "exitTime": "2026-12-30 03:00 SGT",
+      "exitMs": 1798570800000,
+      "exitPrice": 3546.07,
+      "nights": 9,
+      "R": 3
      }
     ],
     "summary": {
      "taken": 9,
-     "closed": 8,
-     "wins": 4,
-     "totalR": 8,
-     "avgR": 1,
-     "open": 1
+     "closed": 9,
+     "wins": 5,
+     "totalR": 11,
+     "avgR": 1.22,
+     "open": 0
     }
    },
    "noWtrail": {
@@ -2903,7 +2919,7 @@
       "target": null,
       "risk": 39.66,
       "spread": 0.54,
-      "best": 3559.841,
+      "best": 3537.835,
       "day": 20816,
       "status": "open"
      }
