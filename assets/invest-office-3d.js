@@ -96,10 +96,15 @@ function nextOpenDay(m, ms) {      // the next trading day after today, in the m
   for (let i = 0; i < 14; i++) { d = new Date(Date.parse(d + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10); const wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (wd && wd !== 6 && !(m.closed && m.closed[d])) return d; }
   return d;
 }
-function nextChange(id, ms) {      // e.g. "opens Mon 22:30 SGT", from data/invest-markets.json
+function nextChange(id, ms) {      // e.g. "opens Mon 22:30 SGT"; past the holiday list, it says the calendar needs updating
+  const n = nextChangeOf(id, ms);
+  return ms && ms.calendarOld ? [(n ? n[0] + ' · ' : '') + F.CALENDAR_OLD, (n ? n[1] + ' · ' : '') + '假期日历需要更新'] : n;
+}
+function nextChangeOf(id, ms) {    // from data/invest-markets.json
   const m = CAL.markets[id]; if (!m) return null;
   if (m.kind === 'always') return ['24/7', '全天候'];
-  if (m.kind !== 'exchange') return ms.state === 'OPEN' ? ['trading now', '交易中'] : ms.why === 'weekend' ? ['weekend: shut till Monday', '周末休市'] : ['daily break', '每日休市时段'];
+  if (m.kind !== 'exchange') { const last = (lc) => (ms.session ? new Intl.DateTimeFormat(lc, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(ms.session + 'T12:00:00Z')) : '');
+    return ms.state === 'OPEN' ? ['trading now', '交易中'] : ms.why === 'holiday' ? ['closed (holiday) · last price ' + last('en-GB'), '假日休市 · 最后价格 ' + last('zh-CN')] : ms.why === 'weekend' ? ['weekend: shut till Monday', '周末休市'] : ['daily break', '每日休市时段']; }
   const ss = (m.half && m.half[localDate(NOW, m.tz)]) || m.sessions, now = wallMin(NOW, m.tz);
   if (ms.state === 'OPEN') { const end = ss.find((x) => now < hmMin(x[1])); return end ? ['until ' + asSgt(m.tz, end[1], NOW) + ' SGT', '至 ' + asSgt(m.tz, end[1], NOW) + ' SGT'] : null; }
   if (ms.state === 'LUNCH') { const back = ss[1] ? asSgt(m.tz, ss[1][0], NOW) : ''; return ['back at ' + back + ' SGT', back + ' SGT 复市']; }

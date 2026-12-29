@@ -89,7 +89,7 @@ async function run(opt) {
         const bars = await fetchBars(via, r.code, key, now, ctx);
         const rows = []; todo.forEach((row) => bars.forEach((x) => rows.push({ market: row.market, symbol: row.symbol, bar_date: x.d, open: x.o, high: x.h, low: x.l, close: x.c, volume: x.v,
           currency: row.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', source: id, fetched_at: iso(now) })));
-        const ok = rows.filter(core.goodBar); counts.refused += rows.length - ok.length;
+        const ok = rows.filter((x) => core.goodBar(x, cal)); counts.refused += rows.length - ok.length;   // with cal: no gold bar on a closed day
         if (ok.length) await db.query(core.SQL.upsertBars, [JSON.stringify(ok)]);
         counts.bars += ok.length; counts.instruments += todo.length;
       } catch (e) { counts.errors++; }

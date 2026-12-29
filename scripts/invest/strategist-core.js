@@ -42,10 +42,10 @@ function runFor(cal, now) {
 function lastCompleted(cal, market, now) {
   if (market === 'CRYPTO') return new Date(now - DAY).toISOString().slice(0, 10);
   const s = F.marketState(cal, market, now);
-  if (cal.markets[market].kind === 'weekly') return s.state === 'OPEN' ? prevWeekday(s.session) : s.session;
+  // gold: the trading day before the open session, over weekends and its closed days (P3: Mon 28 Dec asked for Fri 25 Dec)
+  if (cal.markets[market].kind === 'weekly') return s.state === 'OPEN' ? prevTrading(cal, market, s.session) : s.session;
   return s.state === 'CLOSED' && s.why === 'after the close' ? s.session : prevTrading(cal, market, s.session);
 }
-function prevWeekday(d) { let t = Date.parse(d + 'T12:00:00Z') - DAY; while ([0, 6].includes(new Date(t).getUTCDay())) t -= DAY; return new Date(t).toISOString().slice(0, 10); }
 function prevTrading(cal, market, d) { const m = cal.markets[market]; let t = Date.parse(d + 'T12:00:00Z') - DAY; for (let i = 0; i < 15; i++) { const x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6 && !(m.closed && m.closed[x])) return x; t -= DAY; } return d; }
 // N sessions after a date, in the market's calendar (crypto: every day; gold and FX: weekdays)
 function sessionsAhead(cal, market) {
@@ -61,7 +61,8 @@ const SQL = {
   watch: `select market, symbol from public.inv_watchlist where to_regclass('public.inv_watchlist') is not null order by market, symbol`,
   prices: 'select market, symbol, price::text as price, prev_close::text as prev_close, currency, unit, as_of, source, delayed_by from public.inv_prices',
   bars: `select bar_date::text as d, open::float8 as o, high::float8 as h, low::float8 as l, close::float8 as c, volume::float8 as v
-         from public.inv_price_daily where market = $1 and symbol = $2 order by bar_date desc limit 400`,
+         from public.inv_price_daily where market = $1 and symbol = $2 and ($1 <> 'GOLD' or extract(isodow from bar_date) < 6)   -- gold: no weekend stub bars
+         order by bar_date desc limit 400`,
   done: 'select market from public.inv_briefs where kind = $1 and session_date = $2::date and run = $3',
   insert: `insert into public.inv_briefs (user_id, market, kind, session_date, run, title, payload, source, model)
            select x.user_id, x.market, x.kind, x.session_date, x.run, x.title, x.payload, 'facts-code', null
@@ -98,7 +99,7 @@ async function run(opt) {
     const syms = bench.map((b) => ({ symbol: b.symbol, name: b.name, benchmark: true })).concat(watch.filter((w) => w.market === market && !bench.some((b) => b.symbol === w.symbol) && !holdings.some((h) => h.market === market && h.symbol === w.symbol)).map((w) => ({ symbol: w.symbol, name: w.symbol, watch: true }))).concat(holdings.filter((h) => h.market === market && !bench.some((b) => b.symbol === h.symbol)).map((h) => ({ symbol: h.symbol, name: h.symbol, holding: h })));
     const need = lastCompleted(cal, market, now), out = [];
     for (const it of syms) {
-      const bars = (await db.query(SQL.bars, [market, it.symbol])).rows.reverse();
+      const bars = await barsOf(db, cal, market, it.symbol);
       const p = prices.get(`${market}/${it.symbol}`) || null, asOf = p ? Date.parse(p.as_of) : null;
       const ctx = p ? F.lineCtx(cal, market, now, { as_of: new Date(asOf).toISOString(), delayed_by: p.delayed_by }) : null;
       const stale = !bars.length || bars[bars.length - 1].d < need;
@@ -155,4 +156,6 @@ async function run(opt) {
   return counts;
 }
 
-module.exports = { run, runFor, openToday, lastCompleted, sessionsAhead, RUNS, SQL };
+// a market's daily bars, oldest first; gold: no weekend (also refused in SQL) or closed-day bar (F.barDayOk)
+async function barsOf(db, cal, market, symbol) { return (await db.query(SQL.bars, [market, symbol])).rows.reverse().filter((b) => F.barDayOk(cal, market, b.d)); }
+module.exports = { run, runFor, openToday, lastCompleted, sessionsAhead, barsOf, RUNS, SQL };

@@ -1,5 +1,5 @@
 {
-  "_about": "Investment Office (invest.html and scripts/invest/sync.js). Market hours, holidays, sources and the owner's working defaults. Public: never put a holding, symbol list, key or account id in this file. Hours and holidays from the Investment Analyst (review/invest-office-data.md §2, checked 2026-12-10); add each year's holidays every December, and Bursa's moon-sighting days when Bursa announces them.",
+  "_about": "Investment Office (invest.html and scripts/invest/sync.js). Market hours, holidays, sources and the owner's working defaults. Public: never put a holding, symbol list, key or account id in this file. Hours and holidays from the Investment Analyst (review/invest-office-data.md §2, checked 2026-12-10); add each year's holidays every December, and Bursa's moon-sighting days when Bursa announces them. holidaysThrough: the last date each exchange's closed/half list covers; after it the page says \"holiday calendar needs updating\" (F.marketState: calendarOld). _holidays: where each year's dates come from (the app ignores keys that start with _).",
   "version": 1,
   "bursaShortNames": {
     "_about": "Bursa short names whose company name starts differently (MAYBANK = Malayan Banking Berhad). Name starts only, never codes: the code comes from the Bursa list (008); two matches give a pick-list. Names whose first word is the short name (MAXIS, CIMB, TENAGA) need no entry.",
@@ -27,15 +27,23 @@
       "name": "US", "kind": "exchange", "tz": "America/New_York", "currency": "USD",
       "sessions": [["09:30", "16:00"]],
       "half": { "2026-12-24": [["09:30", "13:00"]], "2027-11-26": [["09:30", "13:00"]] },
-      "closed": { "2026-12-25": "Christmas", "2027-01-01": "New Year's Day", "2027-01-18": "Martin Luther King Jr. Day" },
+      "closed": { "2026-12-25": "Christmas", "2027-01-01": "New Year's Day", "2027-01-18": "Martin Luther King Jr. Day", "2027-02-15": "Washington's Birthday (Presidents' Day)",
+                  "2027-03-26": "Good Friday", "2027-05-31": "Memorial Day", "2027-06-18": "Juneteenth (observed)", "2027-07-05": "Independence Day (observed)",
+                  "2027-09-06": "Labor Day", "2027-11-25": "Thanksgiving Day", "2027-12-24": "Christmas Day (observed)" },
+      "holidaysThrough": "2027-12-31",
+      "_holidays": "2027: NYSE holidays and trading hours page (nyse.com/markets/hours-calendars, checked 2026-12-24): 10 holidays and one 13:00 early close (Fri 26 Nov). No New Year holiday is observed for Sat 1 Jan 2028, so Fri 31 Dec 2027 is a full day.",
       "source": "SRC_US", "noTradeCheckMin": 60,
       "holdingType": "cash", "shorts": false
     },
     "SG": {
       "name": "Singapore", "kind": "exchange", "tz": "Asia/Singapore", "currency": "SGD",
       "sessions": [["09:00", "12:00"], ["13:00", "17:16"]],
-      "half": { "2026-12-24": [["09:00", "12:16"]], "2026-12-31": [["09:00", "12:16"]] },
-      "closed": { "2026-12-25": "Christmas Day", "2027-01-01": "New Year's Day", "2027-02-08": "Chinese New Year (Monday)" },
+      "half": { "2026-12-24": [["09:00", "12:16"]], "2026-12-31": [["09:00", "12:16"]],
+                "2027-02-05": [["09:00", "12:16"]], "2027-12-24": [["09:00", "12:16"]], "2027-12-31": [["09:00", "12:16"]] },
+      "closed": { "2026-12-25": "Christmas Day", "2027-01-01": "New Year's Day", "2027-02-08": "Chinese New Year (Monday)", "2027-03-10": "Hari Raya Puasa",
+                  "2027-03-26": "Good Friday", "2027-05-17": "Hari Raya Haji", "2027-05-20": "Vesak Day", "2027-08-09": "National Day", "2027-10-28": "Deepavali" },
+      "holidaysThrough": "2027-12-31",
+      "_holidays": "2027 closed days: MOM, public holidays for 2027 (press release 18 Jun 2026, checked 2026-12-24). Chinese New Year (6 Feb), Labour Day (1 May) and Christmas (25 Dec) fall on a Saturday, so no weekday closure; the second day of Chinese New Year falls on Sun 7 Feb, so Mon 8 Feb is the holiday. Half days 5 Feb, 24 Dec and 31 Dec 2027 (eves of Chinese New Year, Christmas and New Year): SGX's usual practice on a trading day, from a secondary source (Syfe help centre, Singapore market holidays) because SGX has not published its 2027 securities calendar yet; confirm when it does. Half-day hours 09:00-12:00, closing routine and trade at close to 12:16 (SGX Regulatory Notice 8.2.1).",
       "source": "SRC_SG",
       "holdingType": "cash", "shorts": false
     },
@@ -43,7 +51,13 @@
       "name": "Malaysia", "kind": "exchange", "tz": "Asia/Kuala_Lumpur", "currency": "MYR",
       "sessions": [["09:00", "12:30"], ["14:30", "17:00"]],
       "half": {},
-      "closed": { "2026-12-25": "Christmas Day" },
+      "closed": { "2026-12-25": "Christmas Day", "2027-01-01": "New Year's Day", "2027-01-22": "Thaipusam", "2027-02-01": "Federal Territory Day",
+                  "2027-02-08": "Chinese New Year (replacement: 2nd day falls on Sun 7 Feb)", "2027-02-24": "Nuzul Al-Quran", "2027-03-10": "Hari Raya Aidilfitri",
+                  "2027-03-11": "Hari Raya Aidilfitri (2nd day)", "2027-05-17": "Hari Raya Haji", "2027-05-20": "Wesak Day", "2027-06-07": "Agong's Birthday",
+                  "2027-06-08": "Awal Muharram (replacement: falls on Sun 6 Jun, and Mon 7 Jun is the Agong's Birthday)", "2027-08-16": "Maulidur Rasul (replacement: falls on Sun 15 Aug)",
+                  "2027-08-31": "National Day", "2027-09-16": "Malaysia Day", "2027-10-28": "Deepavali" },
+      "holidaysThrough": "2027-12-31",
+      "_holidays": "2027: Bursa closes on Kuala Lumpur's public holidays and announces each one shortly before it, so none of 2027 is announced yet. Dates: the official 2027 list for Malaysia, national and state (Cabinet, Constitution and Inter-Governmental Relations Division, Prime Minister's Department), as reproduced by FMM circular GI/15/2026 of 27 Aug 2026, FT Kuala Lumpur column (checked 2026-12-24). The 3 replacement days (8 Feb, 8 Jun, 16 Aug) follow that list's note 1 (a holiday on Sunday moves to the next day, or the day after if that is also a holiday), as Bursa did on 1-2 Jun 2026. Chinese New Year (6 Feb), Labour Day (1 May) and Christmas (25 Dec) fall on a Saturday: no weekday closure. Hari Raya Aidilfitri, Hari Raya Haji and Deepavali are marked subject to change (moon sighting): update them when Bursa announces. Bursa has traded full days on the eves of Chinese New Year and Hari Raya since 2024 (The Star, 26 Jan 2024), so no half days.",
       "source": "SRC_MY",
       "holdingType": "cash", "shorts": false
     },
@@ -51,7 +65,10 @@
     "GOLD": {
       "name": "XAUUSD", "kind": "weekly", "tz": "America/New_York", "currency": "USD",
       "open": ["Sun", "18:00"], "close": ["Fri", "17:00"], "dailyBreak": ["17:00", "18:00"], "dayRoll": "17:00",
-      "source": "SRC_GOLD", "dayNote": "day from 17:00 New York",
+      "closed": { "2026-12-25": "Christmas", "2027-01-01": "New Year's Day", "2027-03-26": "Good Friday", "2027-12-24": "Christmas (observed)" },
+      "holidaysThrough": "2027-12-31",
+      "_holidays": "Gold's closed days by trade date (it rolls at 17:00 New York): shut from the evening that would open it until the next session. CME Globex metals' full closures (no COMEX trading or settlement): Fri 25 Dec 2026, Fri 1 Jan 2027, Good Friday 26 Mar 2027 and Fri 24 Dec 2027 (Christmas observed); Fri 31 Dec 2027 is a full day. From CME Group's own holiday notices, read in Internet Archive copies of 15 Nov and 1 Dec 2026 (cmegroup.com refuses automated reads), confirmed by the Investment Analyst on 2026-12-26. US holidays that are only early halts (MLK, Presidents', Memorial, 5 Jul, Labor, Thanksgiving) keep their session; a price that stops moving is caught by SRC_GOLD.frozenMin.",
+      "source": "SRC_GOLD", "dayNote": "since 08:00 SGT (Mon: since Fri close)",
       "holdingType": "financed", "shorts": false
     },
     "FX": {
@@ -83,7 +100,8 @@
     "SRC_MY":     { "name": "EODHD", "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "{code}.KLSE", "delayMin": 0, "perDay": 20, "budget": "EODHD", "slots": ["20:45", "21:45"], "mode": "eod", "eod": true, "rotate": "day", "addReserve": 2, "_mode": "EODHD's live quote for Bursa is empty on the free plan, so MY is priced from end-of-day data: EODHD updates each exchange 2-3 hours after its close (eodhd.com, historical data API page, checked 2026-12-15); Bursa closes 17:00, so 20:45 SGT, with one retry at 21:45 if the day's bar is not out yet" },
     "SRC_SG":     { "name": "Marketstack (end of day)", "kind": "marketstack", "key": "INV_SRC_MARKETSTACK_KEY", "format": "{code}.XSES", "delayMin": 0, "perMonth": 100, "slots": ["17:40"], "rotate": "month", "tradingDaysOnly": true, "eod": true },
     "SRC_CRYPTO": { "name": "Coinbase", "kind": "coinbase", "format": "{symbol}-{currency}", "delayMin": 0, "every": "run" },
-    "SRC_GOLD":   { "name": "gold-api.com (spot gold)", "kind": "goldapi", "key": null, "format": "XAU", "delayMin": 0, "every": "run", "whileOpen": true, "priceUnit": "oz",
+    "SRC_GOLD":   { "name": "gold-api.com (spot gold)", "kind": "goldapi", "key": null, "format": "XAU", "delayMin": 0, "every": "run", "whileOpen": true, "priceUnit": "oz", "frozenMin": 20,
+                    "_frozenMin": "gold-api.com repeats its last price with a fresh time while the market is shut (25 Dec 2026). A price equal to the stored one never gets a newer time: the job keeps the time it last moved (no data, price unchanged, once that is frozenMin old), and the page shows it as Live only while it moves (invest-live.js).",
                     "bar": { "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "perDay": 20, "budget": "EODHD", "slots": ["08:30"] },
                     "_source": "gold-api.com: free, keyless, commercial use permitted (its terms §9; checked 2026-12-16, review/invest-live-layer.md §3). It has no bars, so EODHD gives one daily bar a day (Tue-Sat 08:30 SGT, after the 17:00 New York roll): the previous close and the charts. That frees one EODHD call a day for MY stocks." },
     "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 },

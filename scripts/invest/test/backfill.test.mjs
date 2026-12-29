@@ -21,6 +21,8 @@ test('BF-1: a year for every holding and benchmark: US via EODHD (SPY.US), FX vi
   const fetchFn = async (u) => {
     urls.push(u.replace(/(api_token|access_key)=[^&]+/, '$1=KEY'));
     const J = (b) => new Response(JSON.stringify(b), { status: 200 });
+    // gold (XAUUSD.FOREX): EODHD's FOREX bars are UTC days, weekend stubs included, over the 380 days asked for (M1b)
+    if (u.includes('eodhd.com/api/eod/XAUUSD.FOREX')) return J(days(380).map((d, i) => ({ date: d, open: 100 + i, high: 102 + i, low: 99 + i, close: 101 + i, volume: 1000 })));
     if (u.includes('eodhd.com/api/eod/')) return J(days(260).map((d, i) => ({ date: d, open: 100 + i, high: 102 + i, low: 99 + i, close: 101 + i, volume: 1000 })));
     if (u.includes('marketstack.com')) return J({ data: days(260).map((d, i) => ({ date: d + 'T00:00:00+0000', open: 3 + i / 100, high: 3.1 + i / 100, low: 2.9 + i / 100, close: 3 + i / 100, volume: 10 })) });
     if (u.includes('/candles')) return J(days(300).map((d, i) => [Date.parse(d) / 1000, 90 + i, 110 + i, 100 + i, 101 + i, 5]));
@@ -34,6 +36,7 @@ test('BF-1: a year for every holding and benchmark: US via EODHD (SPY.US), FX vi
   assert.ok(urls.some((u) => u.includes('frankfurter.dev/v1/') && u.includes('base=USD&symbols=SGD')) && urls.some((u) => u.includes('base=MYR&symbols=SGD')), 'the rates the page needs, from Frankfurter');
   const n = Object.fromEntries((await pg.query(`select market || '/' || symbol as k, count(*)::int as n from public.inv_price_daily group by 1`)).rows.map((r) => [r.k, r.n]));
   for (const k of ['US/SPY', 'US/AAPL', 'MY/MAXIS', 'SG/ES3', 'SG/D05', 'GOLD/XAU', 'CRYPTO/BTC', 'FX/USDSGD', 'FX/MYRSGD']) assert.ok(n[k] >= 250, `${k}: ${n[k]} bars`);
+  assert.equal((await pg.query(`select count(*)::int as n from public.inv_price_daily where market = 'GOLD' and extract(isodow from bar_date) in (6, 7)`)).rows[0].n, 0, 'no weekend gold bar stored (M1b)');
   const fx = (await pg.query(`select open, high, low, close from public.inv_price_daily where market = 'FX' limit 1`)).rows[0];
   assert.ok(fx.open === fx.close && fx.high === fx.close && fx.low === fx.close, 'FX bars are close only');
   const eodhd = (await pg.query(`select calls_count from public.inv_sync_status where source = 'EODHD'`)).rows[0].calls_count;

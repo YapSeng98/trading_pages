@@ -27,7 +27,7 @@ const T = (s) => Date.parse(s);
 const sql = async (q, p) => (await pg.query(q, p || [])).rows;
 
 // The fake price sources. Each answers like the real API (shapes from the providers' docs); `mode` changes them.
-const mode = { finnhub: 'ok', coinbase: 'ok', coinbaseTime: null };
+const mode = { finnhub: 'ok', coinbase: 'ok', coinbaseTime: null, gold: 0 };
 const calls = [];
 async function fakeFetch(url) {
   calls.push(url);
@@ -44,7 +44,8 @@ async function fakeFetch(url) {
     const rows = codes.map((c) => ({ code: c, timestamp: Math.floor(T('2026-12-10T17:00:00+08:00') / 1000), close: Number(q[c][0]), previousClose: Number(q[c][1]) }));
     return j(200, rows.length === 1 ? rows[0] : rows);
   }
-  if (u.host === 'api.gold-api.com') return j(200, { name: 'Gold', price: 4000.0, symbol: 'XAU', updatedAt: new Date(T('2026-12-10T17:00:00+08:00')).toISOString() });   // keyless, US$ per oz
+  // keyless, US$ per oz; a trading market moves between runs (4000.00 first, then +0.25 a call): an unchanged price is a frozen feed (M1b)
+  if (u.host === 'api.gold-api.com') return j(200, { name: 'Gold', price: 4000.0 + 0.25 * mode.gold++, symbol: 'XAU', updatedAt: new Date(T('2026-12-10T17:00:00+08:00')).toISOString() });
   if (u.host === 'api.marketstack.com') {
     const s = u.searchParams.get('symbols'), q = { 'D05.XSES': [42.5, 42.8, 'SGD'], 'C38U.XSES': [1.5, 1.49, 'SGD'], 'OXMU.XSES': [0.155, 0.16, 'USD'], 'ES3.XSES': [4.10, 4.08, 'SGD'] }[s];
     return j(200, { data: [{ symbol: s, open: q[1], high: Math.max(q[0], q[1]) * 1.01, low: Math.min(q[0], q[1]) * 0.99, close: q[0], volume: 1000, date: '2026-12-10T00:00:00+0000', price_currency: q[2] }, { symbol: s, open: q[1], high: q[1] * 1.01, low: q[1] * 0.99, close: q[1], volume: 900, date: '2026-12-09T00:00:00+0000', price_currency: q[2] }] });

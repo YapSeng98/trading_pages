@@ -355,9 +355,12 @@ function barsOf(q, row, cal, now) {
   const s = F.marketState(cal, row.market, now);
   return s.state === 'CLOSED' && s.why === 'after the close' ? [{ d: s.session, ...q.day }] : [];
 }
-function goodBar(b) {
+// cal: data/invest-markets.json, for gold's closed days. Gold trades Sun-Fri and EODHD's FOREX bars are UTC days, so a weekend
+// or closed-day stub (25 Dec) is not a trading day's bar (F.barDayOk).
+function goodBar(b, cal) {
   const v = [b.open, b.high, b.low, b.close].map(Number);
-  return v.every((x) => isFinite(x) && x > 0) && v[2] <= Math.min(v[0], v[3]) && v[1] >= Math.max(v[0], v[3]) && (b.volume == null || Number(b.volume) >= 0) && /^\d{4}-\d\d-\d\d$/.test(b.bar_date);
+  return v.every((x) => isFinite(x) && x > 0) && v[2] <= Math.min(v[0], v[3]) && v[1] >= Math.max(v[0], v[3]) && (b.volume == null || Number(b.volume) >= 0) && /^\d{4}-\d\d-\d\d$/.test(b.bar_date)
+    && F.barDayOk(cal, b.market, b.bar_date);
 }
 
 // ---------------------------------------------------------------- the database (pg or PGlite: query(text, params) -> { rows })
@@ -705,7 +708,8 @@ async function run(opt) {
   const gsrc = cal.sources.SRC_GOLD, gbar = gsrc && gsrc.bar, goldDay = F.priceDate(cal, 'GOLD', iso(now));
   // the base is the bar of the trading day before the price's own trade date, never an older one: until that bar is in
   // (it closes 00:00 UTC; fetched after 08:30 SGT) gold has no previous close, and the page says it waits for today's base
-  const goldBase = prevWeekday(goldDay);
+  let goldBase = prevWeekday(goldDay);
+  while (((cal.markets.GOLD || {}).closed || {})[goldBase]) goldBase = prevWeekday(goldBase);   // after a gold holiday: the day before it
   let goldPrev = null;
   if (gbar && gsrc.kind === 'goldapi') {
     const bkey = gbar.key ? env[gbar.key] || '' : '', bst = statusRows.get('_bar_gold') || status.get('_bar_gold') || {}, w = sgtWall(now);
@@ -783,32 +787,42 @@ async function run(opt) {
         }
       }
       let good = 0;
+      const frozen = new Set(), frozenSince = [];
       for (const q of quotes) {
         const req = reqs.find((r) => r.code === q.code || r.code.toUpperCase() === String(q.code).toUpperCase());
         if (!req) { counts.rejected++; continue; }
         for (const row of req.rows) {
-          const c = check(q, row, stored.get(`${row.market}/${row.symbol}`), now, job);
+          const prev = stored.get(`${row.market}/${row.symbol}`);
+          const c = check(q, row, prev, now, job);
           if (c.bad) { counts.rejected++; continue; }
+          // a feed that repeats its last price with a fresh time (gold-api.com on a holiday): the price never gets a newer
+          // time than when it last moved; once that is frozenMin old, it is no new data (the base may still be filled in)
+          let asOf = q.as_of;
+          if (src.frozenMin && prev && prev.source === id && Number(prev.price) === Number(q.price) && msOf(prev.as_of)) {
+            asOf = Math.min(q.as_of, msOf(prev.as_of));
+            if (now - asOf >= src.frozenMin * MIN) { frozen.add(`${row.market}/${row.symbol}`); frozenSince.push(asOf); }
+          }
           for (const b of barsOf(q, row, cal, now)) barRows.push({ market: row.market, symbol: row.symbol, bar_date: b.d, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v == null ? null : b.v,
             currency: q.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', source: id, fetched_at: iso(now) });
           priceRows.push({ market: row.market, symbol: row.symbol, price: q.price, prev_close: q.prev_close, currency: q.currency,
-            unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', as_of: iso(q.as_of), fetched_at: iso(now), source: id,
+            unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', as_of: iso(asOf), fetched_at: iso(now), source: id,
             delayed_by: src.delayMin || 0, status: c.status });
-          good++;
+          if (!frozen.has(`${row.market}/${row.symbol}`)) good++;
         }
       }
       // every request that ends with no stored price is "no data", whatever the reason (an "NA" quote, a filtered row, a
       // refused check): said in the run and kept as the source's last_error. None priced at all is not "ok".
-      const missing = reqs.filter((r) => !r.rows.some((row) => priceRows.some((x) => x.market === row.market && x.symbol === row.symbol))).length;
+      const missing = reqs.filter((r) => !r.rows.some((row) => priceRows.some((x) => x.market === row.market && x.symbol === row.symbol) && !frozen.has(`${row.market}/${row.symbol}`))).length;
+      const unchanged = frozenSince.length ? ` (price unchanged since ${new Date(Math.min(...frozenSince)).toISOString().slice(0, 16).replace('T', ' ')} UTC)` : '';
       // end of day: a bar from before today's session means the day's data is not out yet; the prices kept are still
       // right (the last close), but the source is not done for the day, so its retry slot runs
       const day = src.mode === 'eod' && market ? (F.marketState(cal, market, now) || {}).session : null;
       const notOut = day ? quotes.filter((q) => q.as_of && new Date(q.as_of + 8 * HOUR).toISOString().slice(0, 10) < day).length : 0;
-      counts.sources[id] = `ok ${good}` + (missing ? `, no data ${missing}` : '') + (notOut ? `, not out yet ${notOut}` : '');
+      counts.sources[id] = `ok ${good}` + (missing ? `, no data ${missing}${unchanged}` : '') + (notOut ? `, not out yet ${notOut}` : '');
       // Marketstack with no bar for a code: the symbol is not covered (on the free plan) or the code is wrong; said plainly
       // Yahoo: its errors say "Yahoo: ...", with the cause when it stopped the batch part way ("Yahoo: HTTP 429, no data 2")
       const noData = src.kind === 'marketstack' ? `no data ${missing}: Marketstack not covered`
-        : src.kind === 'yahoo' ? 'Yahoo: ' + (ctx.stopped ? category(ctx.stopped) + ', ' : '') + `no data ${missing}` : `no data ${missing}`;
+        : src.kind === 'yahoo' ? 'Yahoo: ' + (ctx.stopped ? category(ctx.stopped) + ', ' : '') + `no data ${missing}` : `no data ${missing}` + (unchanged ? ': price unchanged' : '');   // the status keeps 40 characters
       if (notOut && !missing) touch(id, { last_error: `end of day not out yet ${notOut}`, last_error_at: iso(now), fail_count: 0, backoff_until: null });
       else if (!missing) touch(id, { last_ok_at: iso(now), last_error: null, fail_count: 0, backoff_until: null });
       else if (good) touch(id, { last_ok_at: iso(now), last_error: noData, last_error_at: iso(now), fail_count: 0, backoff_until: null });
@@ -847,7 +861,7 @@ async function run(opt) {
       await db.query(`delete from public.inv_price_ticks where ts < $1::timestamptz`, [iso(now - 48 * HOUR)]);
       counts.ticks = writeRows.length;
     }
-    const okBars = barRows.filter(goodBar);
+    const okBars = barRows.filter((b) => goodBar(b, cal));
     counts.barsRejected = barRows.length - okBars.length;
     if (okBars.length) { const r = await db.query(SQL.upsertBars, [JSON.stringify(okBars)]); counts.bars = r.affectedRows ?? r.rowCount ?? okBars.length; }
     touch('_job', { last_ok_at: iso(now), last_error: null, fail_count: 0 });

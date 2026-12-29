@@ -123,3 +123,80 @@ test('ND-5: gold\'s day-change base is the bar of the trading day before the pri
   assert.deepEqual([c2.goldBar, (await row()).prev], ['ok 2', '10.20000000'], 'the trading day before: Tue 15th\'s bar close (10.20 in the made-up answer)');
   assert.deepEqual([core.prevWeekday('2026-12-16'), core.prevWeekday('2026-12-14'), core.prevWeekday('2026-12-19')], ['2026-12-15', '2026-12-11', '2026-12-18'], 'Monday\'s is Friday');
 });
+
+test('ND-6 (M1b): gold on its holidays and with a frozen feed: no call on 25 Dec or 1 Jan; a repeated price never gets a newer time ("no data, price unchanged" once 20 min old); Monday\'s base after the holiday; no weekend bars written or read', async () => {
+  const ST = require(path.join(ROOT, 'scripts', 'invest', 'strategist-core.js'));
+  const w = await world(`('${A}', 'GOLD', 'XAU-G', null, 50, 'g', 100, 'USD')`);
+  let gold = { price: 3636.99, at: null }, eodBars = [];
+  const fetchGold = async (u) => { w.urls.push(u.replace(/(api_token|access_key|token)=[^&]+/, '$1=KEY')); const J = (b) => new Response(JSON.stringify(b), { status: 200 });
+    if (u.includes('api.gold-api.com')) return J({ name: 'Gold', price: gold.price, symbol: 'XAU', updatedAt: new Date(gold.at).toISOString() });
+    if (u.includes('/api/eod/XAUUSD.FOREX')) return J(eodBars);
+    return J([]); };
+  const run = (iso) => { const now = Date.parse(iso); if (gold.at == null || gold.fresh) gold.at = now - 30000; return core.run({ db: w.db, cal: CAL, env: ENV, now, fetch: fetchGold }); };
+  const row = async () => (await w.pg.query(`select price::text as p, prev_close::text as prev, as_of from public.inv_prices where market = 'GOLD' and symbol = 'XAU-G'`)).rows[0];
+  const goldCalls = () => w.urls.filter((u) => u.includes('gold-api')).length;
+  // 1. an open day with a frozen feed (Tue 15 Dec 2026, 14:00 SGT = 01:00 New York): first price stored; 30 min later the
+  //    same price with a fresh time: kept at its first time, "no data (price unchanged)", last_ok_at not moved on
+  gold = { price: 3636.99, at: null, fresh: true };
+  const c1 = await run('2026-12-15T14:00:00+08:00'), first = await row();
+  assert.equal(c1.sources.SRC_GOLD, 'ok 2', 'the first price: XAU-G and the XAU benchmark');
+  const c2 = await run('2026-12-15T14:10:00+08:00'), ok2 = (await status(w, 'SRC_GOLD')).last_ok_at;
+  assert.deepEqual([c2.sources.SRC_GOLD, (await row()).as_of.toISOString()], ['ok 2', first.as_of.toISOString()], '10 min, same price: still ok, but its time stays the first one');
+  const c3 = await run('2026-12-15T14:30:00+08:00'), s3 = await status(w, 'SRC_GOLD');
+  assert.match(c3.sources.SRC_GOLD, /^ok 0, no data 1 \(price unchanged since 2026-12-15 05:59 UTC\)$/, '30 min unchanged: no new data (one gold request, as in ND-2)');
+  assert.equal((await row()).as_of.toISOString(), first.as_of.toISOString(), 'never a newer time for the same price');
+  assert.equal(s3.last_error, 'no data 1: price unchanged', 'the status (40 characters) says why'); assert.equal(String(s3.last_ok_at), String(ok2), 'last_ok_at stays at the 14:10 run');
+  gold.price = 3641.2;
+  const c4 = await run('2026-12-15T14:45:00+08:00');
+  assert.deepEqual([c4.sources.SRC_GOLD, (await row()).p, (await row()).as_of.toISOString()], ['ok 2', '3641.20000000', new Date(Date.parse('2026-12-15T14:45:00+08:00') - 30000).toISOString()], 'it moves again: ok, its new time');
+  // 2. weekend bars: EODHD's UTC-day FOREX bars include a Sunday stub; never written (Tue 22 Dec 08:40, after the bar slot)
+  eodBars = [{ date: '2026-12-18', open: 3600, high: 3620, low: 3590, close: 3610, volume: 900 }, { date: '2026-12-20', open: 3610, high: 3612, low: 3608, close: 3611, volume: 70 },
+    { date: '2026-12-21', open: 3611, high: 3640, low: 3605, close: 3630, volume: 1000 }];
+  gold.price = 3633.1;
+  const c6 = await run('2026-12-22T08:40:00+08:00');
+  const days = async () => (await w.pg.query(`select bar_date::text as d from public.inv_price_daily where market = 'GOLD' order by 1`)).rows.map((r) => r.d);
+  assert.deepEqual([c6.goldBar, await days()], ['ok 3', ['2026-12-18', '2026-12-21']], 'the Sunday 20 Dec stub is not stored');
+  assert.deepEqual([core.goodBar({ market: 'GOLD', bar_date: '2026-12-19', open: 1, high: 1, low: 1, close: 1 }), core.goodBar({ market: 'CRYPTO', bar_date: '2026-12-19', open: 1, high: 1, low: 1, close: 1 })], [false, true], 'gold only: coins trade every day');
+  // 3. holidays: Fri 25 Dec 2026 (10:00 SGT = Thu 21:00 New York, trade date Fri 25; 23:00 SGT = Fri 10:00) and Fri 1 Jan 2027:
+  //    no gold-api call, the stored price untouched
+  const before = await row(), callsBefore = goldCalls();
+  for (const t of ['2026-12-25T10:00:00+08:00', '2026-12-25T23:00:00+08:00', '2027-01-01T10:00:00+08:00']) {
+    const c = await run(t);
+    assert.equal(c.sources.SRC_GOLD, 'market closed', t);
+  }
+  assert.deepEqual([goldCalls() - callsBefore, (await row()).as_of.toISOString()], [0, before.as_of.toISOString()], 'no gold call and no new price on the holidays');
+  // 4. Monday 28 Dec 2026 after the Christmas holiday: the base is Thu 24 Dec's bar (Fri 25 had no session)
+  await w.pg.exec(`insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, currency, unit, source, fetched_at) values ('GOLD', 'XAU', '2026-12-24', 3630, 3650, 3620, 3636.99, 'USD', 'oz', 'SRC_GOLD', '2026-12-25T00:30:00Z')`);
+  gold.price = 3650.5;
+  const c5 = await run('2026-12-28T10:00:00+08:00');
+  assert.deepEqual([c5.sources.SRC_GOLD, (await row()).prev], ['ok 2', '3636.99000000'], 'Mon 28 Dec: the day change is since Thu 24 Dec\'s close');
+  // 5. and never read: a weekend gold bar already stored is left out of the brief's bars (coins keep theirs)
+  await w.pg.exec(`insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, currency, unit, source, fetched_at) values
+    ('GOLD', 'XAU', '2026-12-13', 3500, 3500, 3500, 3500, 'USD', 'oz', 'SRC_GOLD', now()), ('CRYPTO', 'BTC', '2026-12-13', 90000, 90000, 90000, 90000, 'USD', 'unit', 'SRC_CRYPTO', now())`);
+  const read = async (m, s) => (await w.db.query(ST.SQL.bars, [m, s])).rows.map((r) => r.d);
+  assert.deepEqual([(await read('GOLD', 'XAU')).includes('2026-12-13'), (await read('CRYPTO', 'BTC')).includes('2026-12-13')], [false, true], 'the brief reads no Sunday gold bar');
+});
+
+test('ND-7 (M1b follow-up): no gold bar on a gold closed day: the 25 Dec 2026 stub of EODHD\'s UTC-day bars is never written (job, back-fill) or read (the brief)', async () => {
+  const ST = require(path.join(ROOT, 'scripts', 'invest', 'strategist-core.js'));
+  const w = await world(`('${A}', 'GOLD', 'XAU-G', null, 50, 'g', 100, 'USD')`);
+  const fetchGold = async (u) => { w.urls.push(u); const J = (b) => new Response(JSON.stringify(b), { status: 200 });
+    if (u.includes('api.gold-api.com')) return J({ error: 'no price' });
+    if (u.includes('/api/eod/XAUUSD.FOREX')) return J([{ date: '2026-12-23', open: 3600, high: 3640, low: 3590, close: 3630, volume: 1000 },
+      { date: '2026-12-24', open: 3630, high: 3650, low: 3620, close: 3636.99, volume: 600 }, { date: '2026-12-25', open: 3636.99, high: 3637, low: 3636.5, close: 3636.99, volume: 3 }]);
+    return J([]); };
+  // Sat 26 Dec 08:40 SGT: the bar slot (Tue-Sat 08:30) brings 23, 24 and the 25 Dec stub; gold's trade date is Sat 26 (after Fri's
+  // 17:00 roll), so the stub passes the "before today" test: only the closed-day rule keeps it out
+  const c = await core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-26T08:40:00+08:00'), fetch: fetchGold });
+  const days = (await w.pg.query(`select bar_date::text as d from public.inv_price_daily where market = 'GOLD' order by 1`)).rows.map((r) => r.d);
+  assert.deepEqual([c.goldBar, days], ['ok 3', ['2026-12-23', '2026-12-24']], 'the 25 Dec stub is not stored');
+  // the back-fill writes through the same goodBar, with the calendar
+  const bar = (d) => ({ market: 'GOLD', symbol: 'XAU', bar_date: d, open: 1, high: 1, low: 1, close: 1, volume: 1 });
+  assert.deepEqual([core.goodBar(bar('2026-12-25'), CAL), core.goodBar(bar('2026-12-24'), CAL), core.goodBar({ ...bar('2026-12-25'), market: 'CRYPTO' }, CAL)], [false, true, true], 'goodBar: gold\'s closed day no; a gold weekday and a coin\'s 25 Dec yes');
+  assert.match(fs.readFileSync(path.join(ROOT, 'scripts', 'invest', 'backfill.js'), 'utf8'), /rows\.filter\(\(x\) => core\.goodBar\(x, cal\)\)/, 'the back-fill passes its calendar to goodBar');
+  // and never read: a 25 Dec gold bar already stored is left out of the brief's bars (a coin's 25 Dec bar stays)
+  await w.pg.exec(`insert into public.inv_price_daily (market, symbol, bar_date, open, high, low, close, currency, unit, source, fetched_at) values
+    ('GOLD', 'XAU', '2026-12-25', 3636.99, 3637, 3636.5, 3636.99, 'USD', 'oz', 'SRC_GOLD', now()), ('CRYPTO', 'BTC', '2026-12-25', 90000, 90000, 90000, 90000, 'USD', 'unit', 'SRC_CRYPTO', now())`);
+  const gold = (await ST.barsOf(w.db, CAL, 'GOLD', 'XAU')).map((b) => b.d), btc = (await ST.barsOf(w.db, CAL, 'CRYPTO', 'BTC')).map((b) => b.d);
+  assert.deepEqual([gold, btc.includes('2026-12-25')], [['2026-12-23', '2026-12-24'], true], 'the brief reads 23 and 24 Dec for gold, oldest first');
+});

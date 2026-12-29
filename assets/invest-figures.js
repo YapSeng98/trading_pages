@@ -355,8 +355,16 @@
   function sessionsOn(m, date) { return (m.half && m.half[date]) || m.sessions; }
   function lastTradingDay(m, date) { for (var i = 0; i < 15; i++) { if (tradingDay(m, date)) return date; date = addDays(date, -1); } return date; }
 
-  // { state: OPEN | LUNCH | CLOSED, session: the session's date (today's, or the last one), why }
+  // { state: OPEN | LUNCH | CLOSED, session: the session's date (today's, or the last one), why, calendarOld }
+  // calendarOld: true on a market's day after its holidaysThrough (data/invest-markets.json; the exchanges and gold): its
+  // holidays are not listed yet, so the state is from the hours only and the page says CALENDAR_OLD next to it.
+  var CALENDAR_OLD = 'holiday calendar needs updating';
   function marketState(cal, market, nowMs) {
+    var r = stateOf(cal, market, nowMs), m = cal && cal.markets && cal.markets[market];
+    if (m && (m.kind === 'exchange' || m.kind === 'weekly') && m.holidaysThrough && wall(nowMs, m.tz).date > m.holidaysThrough) r.calendarOld = true;
+    return r;
+  }
+  function stateOf(cal, market, nowMs) {
     var m = cal && cal.markets && cal.markets[market];
     if (!m) return { state: 'CLOSED', session: null, why: 'unknown market' };
     if (m.kind === 'always') return { state: 'OPEN', session: new Date(nowMs).toISOString().slice(0, 10), why: '' };
@@ -365,7 +373,9 @@
       var roll = hm(m.dayRoll || '17:00'), tradeDate = w.min >= roll ? addDays(w.date, 1) : w.date;
       var open = hm(m.open[1]), close = hm(m.close[1]);
       var shut = (w.wd === WD[m.close[0]] && w.min >= close) || w.wd === 6 || (w.wd === WD[m.open[0]] && w.min < open);
-      if (shut) return { state: 'CLOSED', session: lastWeekday(addDays(w.date, w.wd === 5 ? 0 : -1)), why: 'weekend' };
+      if (shut) return { state: 'CLOSED', session: lastTradingDay(m, addDays(w.date, w.wd === 5 ? 0 : -1)), why: 'weekend' };
+      // a holiday, listed by trade date (gold): shut from the evening that would open it until the next session
+      if (m.closed && m.closed[tradeDate]) return { state: 'CLOSED', session: lastTradingDay(m, addDays(tradeDate, -1)), why: 'holiday' };
       if (m.dailyBreak && w.min >= hm(m.dailyBreak[0]) && w.min < hm(m.dailyBreak[1])) return { state: 'CLOSED', session: w.date, why: 'daily break' };
       return { state: 'OPEN', session: tradeDate, why: '' };
     }
@@ -379,7 +389,15 @@
     if (w.min < hm(ss[0][0])) return { state: 'CLOSED', session: lastTradingDay(m, addDays(w.date, -1)), why: 'before the open' };
     return { state: 'CLOSED', session: w.date, why: 'after the close' };
   }
-  function lastWeekday(date) { while (weekday(date) === 0 || weekday(date) === 6) date = addDays(date, -1); return date; }
+
+  // A daily bar's date is a trading day of its market: gold's bars (EODHD's FOREX bars are UTC days) never fall on a Saturday,
+  // a Sunday or one of gold's closed days (data/invest-markets.json GOLD.closed); other markets' sources give trading days only.
+  // One rule for the job's and the back-fill's writes, the brief's reads and the charts.
+  function barDayOk(cal, market, date) {
+    if (market !== 'GOLD') return true;
+    var m = cal && cal.markets && cal.markets.GOLD, wd = weekday(String(date).slice(0, 10));
+    return wd !== 0 && wd !== 6 && !(m && m.closed && m.closed[String(date).slice(0, 10)]);
+  }
 
   // The context for line(): the market's state now, the price's own time and its source's delay.
   function lineCtx(cal, market, nowMs, p) {
@@ -406,7 +424,7 @@
     VERSION: VERSION, OZ_G: OZ_G, PNL_LABEL: PNL_LABEL, MARKET_ORDER: MARKET_ORDER, DELAY_GRACE_MIN: DELAY_GRACE_MIN,
     line: line, block: block, blocks: blocks, allocate: allocate, approx: approx, isDelayed: isDelayed,
     fmtPct: fmtPct, fmtMoney: fmtMoney, fmtQty: fmtQty, fmtPrice: fmtPrice, parseNum: parseNum, unitsHint: unitsHint,
-    marketState: marketState, lineCtx: lineCtx, priceDate: priceDate, ratioText: ratioText,
+    marketState: marketState, CALENDAR_OLD: CALENDAR_OLD, barDayOk: barDayOk, lineCtx: lineCtx, priceDate: priceDate, ratioText: ratioText,
     tradeOpen: tradeOpen, tradeClose: tradeClose, tradeTotals: tradeTotals, tradeCheck: tradeCheck, fmtR: fmtR,
     _exact: { D: D, mul: mul, div: div, sub: sub, roundHalfAway: roundHalfAway },
   };

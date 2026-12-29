@@ -149,7 +149,10 @@
       var missing = {}, get = function (path) { return call('/rest/v1/' + path, { token: t }).catch(function (e) { if (e && e.status === 404) missing[path.split('?')[0]] = true; return []; }); };
       return Promise.all([get('inv_price_daily?select=bar_date,open,high,low,close&market=eq.' + q(market) + '&symbol=eq.' + q(symbol) + '&order=bar_date.desc&limit=260'),
         get('inv_price_ticks?select=ts,price&market=eq.' + q(market) + '&symbol=eq.' + q(symbol) + '&ts=gte.' + q(since) + '&order=ts.asc&limit=500')]).then(function (r) { r.noTicks = !!missing.inv_price_ticks; return r; });
-    }).then(function (r) { return { bars: (r[0] || []).slice().reverse(), ticks: r[1] || [], noTicksTable: !!r.noTicks }; });   // 404: 011 not run yet
+    }).then(function (r) {   // 404: 011 not run yet. Gold trades Sun-Fri: a weekend or closed-day bar (a UTC-day feed's stub) is never drawn
+      var bars = (r[0] || []).filter(function (b) { return F.barDayOk(st.cal, market, b.bar_date); });   // gold: no weekend or closed-day bar
+      return { bars: bars.slice().reverse(), ticks: r[1] || [], noTicksTable: !!r.noTicks };
+    });
     seriesCache[k] = { at: Date.now(), p: p }; return p;
   }
   function show3d() {
@@ -167,7 +170,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=14'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=15'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -361,6 +364,8 @@
   function stateBadge(b) {
     var s = b.state.state;
     var label = s + (s === 'CLOSED' && b.state.why === 'holiday' ? ' · holiday' : '');
+    // past the market's holiday list (data/invest-markets.json holidaysThrough): the state is a guess, and says so
+    if (b.state.calendarOld) return h('span', { class: 'badge warn cal-old', text: label + ' · ' + F.CALENDAR_OLD });
     return h('span', { class: 'badge ' + s.toLowerCase(), text: label });
   }
   // trading days between a price's own session and the market's latest one (weekdays; 0 = up to date). MY and SG prices

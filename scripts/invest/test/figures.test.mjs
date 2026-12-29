@@ -165,6 +165,99 @@ test('F-8: market hours: sessions, lunch, half days, holidays, weekends, US summ
   assert.deepEqual([c.state, c.delayMin, F.isDelayed(c)], ['OPEN', 20, true], 'the book\'s MY4 case, from the calendar');
 });
 
+test('F-8b: the 2027 calendar: holidays and early closes for US (NYSE), SG (MOM + SGX half days) and MY (Kuala Lumpur list); after it, "holiday calendar needs updating"', () => {
+  const s = (m, t) => { const r = F.marketState(CAL, m, Date.parse(t)); return r.state + (r.why ? ' ' + r.why : '') + ' ' + r.session; };
+  // the lists themselves, so a review checks one place (sources: data/invest-markets.json _holidays, and the handoff)
+  const y27 = (o) => Object.keys(o || {}).filter((d) => d.startsWith('2027-')).sort();
+  const M = CAL.markets;
+  assert.deepEqual(y27(M.US.closed), ['2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24'], 'NYSE 2027: 10 holidays');
+  assert.deepEqual(y27(M.US.half), ['2027-11-26'], 'NYSE 2027: one 13:00 early close');
+  assert.deepEqual(y27(M.SG.closed), ['2027-01-01', '2027-02-08', '2027-03-10', '2027-03-26', '2027-05-17', '2027-05-20', '2027-08-09', '2027-10-28'], 'MOM 2027 on weekdays (6 Feb, 1 May, 25 Dec are Saturdays)');
+  assert.deepEqual(y27(M.SG.half), ['2027-02-05', '2027-12-24', '2027-12-31'], 'SGX half days: the eves of Chinese New Year, Christmas and New Year');
+  assert.deepEqual(y27(M.MY.closed), ['2027-01-01', '2027-01-22', '2027-02-01', '2027-02-08', '2027-02-24', '2027-03-10', '2027-03-11', '2027-05-17', '2027-05-20', '2027-06-07', '2027-06-08', '2027-08-16', '2027-08-31', '2027-09-16', '2027-10-28'], 'Kuala Lumpur 2027 on weekdays, replacement days in');
+  assert.deepEqual(y27(M.MY.half), [], 'Bursa trades full days on festive eves (since 2024)');
+  for (const m of ['US', 'SG', 'MY']) {
+    assert.equal(M[m].holidaysThrough, '2027-12-31', m + ' covers 2027');
+    for (const d of y27(M[m].closed)) {
+      const wd = new Date(d + 'T12:00:00Z').getUTCDay();
+      assert.ok(wd >= 1 && wd <= 5, `${m} ${d} is a weekday`);
+      const r = F.marketState(CAL, m, Date.parse(m === 'US' ? d + 'T16:00:00Z' : d + 'T10:00:00+08:00'));   // US: 11:00 EST / 12:00 EDT
+      assert.deepEqual([r.state, r.why, r.calendarOld], ['CLOSED', 'holiday', undefined], `${m} ${d} (${M[m].closed[d]})`);
+    }
+  }
+  // MY (10:00 SGT = MYT): the session is the last trading day before, worked by hand
+  assert.equal(s('MY', '2027-01-01T10:00:00+08:00'), 'CLOSED holiday 2026-12-31', 'Fri 1 Jan, New Year\'s Day: last session Thu 31 Dec');
+  assert.equal(s('MY', '2027-01-22T10:00:00+08:00'), 'CLOSED holiday 2027-01-21', 'Fri 22 Jan, Thaipusam');
+  assert.equal(s('MY', '2027-02-01T10:00:00+08:00'), 'CLOSED holiday 2027-01-29', 'Mon 1 Feb, Federal Territory Day: last session Fri 29 Jan');
+  assert.equal(s('MY', '2027-02-08T10:00:00+08:00'), 'CLOSED holiday 2027-02-05', 'Mon 8 Feb: Chinese New Year\'s second day falls on Sun 7 Feb');
+  assert.equal(s('MY', '2027-03-11T10:00:00+08:00'), 'CLOSED holiday 2027-03-09', 'Hari Raya Aidilfitri, 2 days (Wed 10, Thu 11 Mar)');
+  assert.equal(s('MY', '2027-06-08T10:00:00+08:00'), 'CLOSED holiday 2027-06-04', 'Tue 8 Jun, Awal Muharram moved past the Agong\'s Birthday (Mon 7 Jun)');
+  assert.equal(s('MY', '2027-08-16T10:00:00+08:00'), 'CLOSED holiday 2027-08-13', 'Mon 16 Aug: Maulidur Rasul falls on Sun 15 Aug');
+  assert.equal(s('MY', '2027-01-21T10:00:00+08:00'), 'OPEN 2027-01-21', 'a normal Thursday');
+  assert.equal(s('MY', '2027-02-05T16:30:00+08:00'), 'OPEN 2027-02-05', 'the eve of Chinese New Year is a full day on Bursa');
+  // US (SGT = New York + 13 h in winter, + 12 h in summer)
+  assert.equal(s('US', '2027-02-15T23:00:00+08:00'), 'CLOSED holiday 2027-02-12', 'Mon 15 Feb 10:00 EST, Presidents\' Day: last session Fri 12 Feb');
+  assert.equal(s('US', '2027-03-26T22:00:00+08:00'), 'CLOSED holiday 2027-03-25', 'Good Friday 10:00 EDT');
+  assert.equal(s('US', '2027-07-05T22:00:00+08:00'), 'CLOSED holiday 2027-07-02', 'Independence Day observed Mon 5 Jul');
+  assert.equal(s('US', '2027-07-03T03:30:00+08:00'), 'OPEN 2027-07-02', 'Fri 2 Jul 15:30 EDT: no early close in 2027');
+  assert.equal(s('US', '2027-11-25T23:00:00+08:00'), 'CLOSED holiday 2027-11-24', 'Thanksgiving');
+  assert.equal(s('US', '2027-11-27T01:30:00+08:00'), 'OPEN half day 2027-11-26', 'Fri 26 Nov 12:30 EST: the early close is 13:00');
+  assert.equal(s('US', '2027-11-27T02:30:00+08:00'), 'CLOSED after the close 2027-11-26', '13:30 EST: closed early');
+  assert.equal(s('US', '2027-12-24T23:00:00+08:00'), 'CLOSED holiday 2027-12-23', 'Christmas observed Fri 24 Dec');
+  assert.equal(s('US', '2027-12-31T23:00:00+08:00'), 'OPEN 2027-12-31', 'Fri 31 Dec: a full day (no holiday for Sat 1 Jan 2028)');
+  // SG
+  assert.equal(s('SG', '2027-03-10T10:00:00+08:00'), 'CLOSED holiday 2027-03-09', 'Hari Raya Puasa');
+  assert.equal(s('SG', '2027-10-28T10:00:00+08:00'), 'CLOSED holiday 2027-10-27', 'Deepavali');
+  assert.equal(s('SG', '2027-02-05T12:10:00+08:00'), 'OPEN half day 2027-02-05', 'eve of Chinese New Year: trade at close to 12:16');
+  assert.equal(s('SG', '2027-02-05T12:16:00+08:00'), 'CLOSED after the close 2027-02-05');
+  assert.equal(s('SG', '2027-02-05T14:00:00+08:00'), 'CLOSED after the close 2027-02-05', 'no afternoon session on a half day');
+  assert.equal(s('SG', '2027-12-24T12:20:00+08:00'), 'CLOSED after the close 2027-12-24', 'Christmas Eve half day');
+  assert.equal(s('SG', '2027-12-31T14:00:00+08:00'), 'CLOSED after the close 2027-12-31', 'New Year\'s Eve half day');
+  assert.equal(s('SG', '2027-12-30T14:00:00+08:00'), 'OPEN 2027-12-30', 'a normal Thursday afternoon');
+  // after the list: the state is a weekday-hours guess and says so; the market's own date decides
+  assert.equal(F.CALENDAR_OLD, 'holiday calendar needs updating');
+  const st = (m, t) => { const r = F.marketState(CAL, m, Date.parse(t)); return [r.state, r.calendarOld]; };
+  assert.deepEqual(st('MY', '2028-01-04T10:00:00+08:00'), ['OPEN', true], 'Tue 4 Jan 2028: not "OPEN" alone');
+  assert.deepEqual(st('SG', '2028-01-03T10:00:00+08:00'), ['OPEN', true]);
+  assert.deepEqual(st('US', '2028-01-04T23:00:00+08:00'), ['OPEN', true]);
+  assert.deepEqual(st('MY', '2027-12-31T23:59:00+08:00'), ['CLOSED', undefined], 'the last listed day');
+  assert.deepEqual(st('MY', '2028-01-01T00:00:00+08:00'), ['CLOSED', true], 'the first day after it (a Saturday)');
+  assert.deepEqual(st('US', '2028-01-01T10:00:00+08:00'), ['CLOSED', undefined], 'still Fri 31 Dec 2027 in New York');
+  assert.deepEqual(st('CRYPTO', '2028-01-04T10:00:00+08:00'), ['OPEN', undefined], 'crypto has no holidays');
+  assert.deepEqual(st('GOLD', '2028-01-04T10:00:00+08:00'), ['OPEN', true], 'gold\'s holiday list ends in 2027 too (M1b)');
+  assert.deepEqual(st('FX', '2028-01-04T10:00:00+08:00'), ['OPEN', undefined], 'FX has no holiday list');
+  const bare = JSON.parse(JSON.stringify(CAL)); delete bare.markets.MY.holidaysThrough;
+  assert.equal(F.marketState(bare, 'MY', Date.parse('2028-01-04T10:00:00+08:00')).calendarOld, undefined, 'no holidaysThrough: as before');
+});
+
+test('F-8c: gold\'s closed days (CME Globex metals, by trade date: 17:00 New York rolls the day): 25 Dec 2026, 1 Jan, 26 Mar and 24 Dec 2027 shut from the evening before; the weekend after a holiday names the last real session', () => {
+  const s = (t) => { const r = F.marketState(CAL, 'GOLD', Date.parse(t)); return r.state + (r.why ? ' ' + r.why : '') + ' ' + r.session; };
+  assert.deepEqual(Object.keys(CAL.markets.GOLD.closed).sort(), ['2026-12-25', '2027-01-01', '2027-03-26', '2027-12-24'], 'the list');
+  // Christmas 2026 (SGT = New York + 13 h in winter)
+  assert.equal(s('2026-12-24T23:00:00+08:00'), 'OPEN 2026-12-24', 'Thu 24 Dec 10:00 New York: trading');
+  assert.equal(s('2026-12-25T06:30:00+08:00'), 'CLOSED holiday 2026-12-24', 'Thu 17:30 New York: the break before a holiday trade date');
+  assert.equal(s('2026-12-25T07:30:00+08:00'), 'CLOSED holiday 2026-12-24', 'Thu 18:30 New York would open Fri 25 Dec: shut; the last price is Thu 24 Dec\'s');
+  assert.equal(s('2026-12-25T23:00:00+08:00'), 'CLOSED holiday 2026-12-24', 'Fri 25 Dec 10:00 New York (the Analyst\'s frozen 3,636.99)');
+  assert.equal(s('2026-12-26T10:00:00+08:00'), 'CLOSED weekend 2026-12-24', 'Fri 21:00 New York: the weekend, its last session Thu 24 Dec (not the holiday)');
+  assert.equal(s('2026-12-28T07:30:00+08:00'), 'OPEN 2026-12-28', 'Sun 27 Dec 18:30 New York: open again, trade date Mon 28');
+  // New Year 2027
+  assert.equal(s('2026-12-31T23:00:00+08:00'), 'OPEN 2026-12-31', 'Thu 31 Dec 10:00 New York: a normal day');
+  assert.equal(s('2027-01-01T07:30:00+08:00'), 'CLOSED holiday 2026-12-31', 'Thu 18:30 New York would open Fri 1 Jan: shut');
+  assert.equal(s('2027-01-01T10:00:00+08:00'), 'CLOSED holiday 2026-12-31', 'Fri 1 Jan 10:00 SGT');
+  assert.equal(s('2027-01-01T23:00:00+08:00'), 'CLOSED holiday 2026-12-31', 'Fri 1 Jan 10:00 New York');
+  assert.equal(s('2027-01-04T07:30:00+08:00'), 'OPEN 2027-01-04', 'Sun 3 Jan 18:30 New York');
+  // Good Friday (summer time: + 12 h) and Christmas 2027 (observed Fri 24 Dec)
+  assert.equal(s('2027-03-26T22:00:00+08:00'), 'CLOSED holiday 2027-03-25', 'Good Friday 10:00 New York');
+  assert.equal(s('2027-03-25T22:00:00+08:00'), 'OPEN 2027-03-25', 'Thu 25 Mar trades to its regular close');
+  assert.equal(s('2027-12-24T23:00:00+08:00'), 'CLOSED holiday 2027-12-23', 'Fri 24 Dec 2027');
+  assert.equal(s('2027-12-31T23:00:00+08:00'), 'OPEN 2027-12-31', 'New Year\'s Eve 2027 trades');
+  assert.equal(s('2027-01-18T23:00:00+08:00'), 'OPEN 2027-01-18', 'MLK Day: an early halt on CME, not a closed day (the frozen-feed rule covers the halt)');
+  assert.equal(F.marketState(CAL, 'FX', Date.parse('2026-12-25T23:00:00+08:00')).state, 'OPEN', 'FX keeps no holiday list (reference rates)');  // its daily bars: never on a weekend or a closed day (a UTC-day feed's stub); other markets' sources give trading days only
+  assert.deepEqual(['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2027-01-01', '2027-03-26', '2027-12-24', '2027-12-31'].map((d) => F.barDayOk(CAL, 'GOLD', d)),
+    [true, false, false, false, false, false, false, true], 'gold bars: Thu 24 Dec yes; 25 Dec (closed), the weekend, 1 Jan, Good Friday, 24 Dec 2027 no; 31 Dec 2027 yes');
+  assert.deepEqual([F.barDayOk(CAL, 'CRYPTO', '2026-12-25'), F.barDayOk(CAL, 'US', '2026-12-25'), F.barDayOk(null, 'GOLD', '2026-12-25'), F.barDayOk(null, 'GOLD', '2026-12-26')], [true, true, true, false], 'other markets untouched; with no calendar, gold\'s weekends still go');
+});
+
 // ---------------------------------------------------------------- 100,000 seeded random books (FM rule 7)
 function sfc32(a, b, c, d) {
   return () => { a |= 0; b |= 0; c |= 0; d |= 0; const t = (((a + b) | 0) + d) | 0; d = (d + 1) | 0; a = b ^ (b >>> 9); b = (c + (c << 3)) | 0; c = (c << 21) | (c >>> 11); c = (c + t) | 0; return (t >>> 0) / 4294967296; };

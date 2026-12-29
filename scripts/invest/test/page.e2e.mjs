@@ -203,6 +203,24 @@ test('P-brief: the Strategist popup in fake mode: the oldest new item first; Mar
   assert.match(await js(`document.getElementById('brief-panel').textContent`), /US 22:30 analysis missed\./);
 });
 
+test('P-calendar: 2027 holidays on the page (Fri 1 Jan: MY and SG "CLOSED · holiday"); after the holiday list (Tue 4 Jan 2028) the badge says the calendar needs updating, never a bare OPEN (390 px)', async () => {
+  const from = events.length;
+  await js(`localStorage.clear()`).catch(() => {});
+  await open(390, `?fake=1&show=2d&now=${encodeURIComponent('2027-01-01T10:00:00+08:00')}`);
+  let b = await js(BLOCK_TEXT);
+  assert.deepEqual([b['MY/MYR'].state, b['SG/SGD'].state, b['US/USD'].state, b['CRYPTO/USD'].state, b['GOLD/USD'].state], ['CLOSED · holiday', 'CLOSED · holiday', 'CLOSED', 'OPEN', 'CLOSED · holiday'],
+    'New Year\'s Day in Kuala Lumpur and Singapore; US: Thu 31 Dec 21:00 EST; gold (M1b): CME shut for the 1 Jan trade date, never "OPEN" with a frozen price');
+  await open(390, `?fake=1&show=2d&now=${encodeURIComponent('2028-01-04T10:00:00+08:00')}`);
+  b = await js(BLOCK_TEXT);
+  assert.deepEqual([b['MY/MYR'].state, b['SG/SGD'].state, b['SG/USD'].state, b['US/USD'].state, b['CRYPTO/USD'].state],
+    ['OPEN · holiday calendar needs updating', 'OPEN · holiday calendar needs updating', 'OPEN · holiday calendar needs updating', 'CLOSED · holiday calendar needs updating', 'OPEN'], 'Mon 3 Jan 21:00 EST for the US');
+  const fit = await js(`(() => { const e = document.querySelector('.blk[data-key="MY/MYR"] .badge'), r = e.getBoundingClientRect(), c = e.closest('.blk').getBoundingClientRect();
+    return { warn: e.classList.contains('warn'), inside: r.left >= c.left && r.right <= c.right, sw: document.documentElement.scrollWidth, iw: innerWidth }; })()`);
+  assert.deepEqual([fit.warn, fit.inside, fit.sw <= fit.iw], [true, true, true], 'amber, inside its card, no sideways scrolling at 390 px: ' + JSON.stringify(fit));
+  const bad = events.slice(from).filter((e) => (e.method === 'Runtime.exceptionThrown') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error') || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error'));
+  assert.deepEqual(bad.map((e) => JSON.stringify(e.params).slice(0, 200)), [], 'no errors');
+});
+
 test('P-cloud: signed out, with the publishable key in the config the page offers sign-in only, and calls no one', async () => {
   // Since go-live (2026-12-15) assets/invest-config.js holds the project's publishable key (P-build checks it is one, never a
   // secret), so the page goes straight to sign-in; the key form only shows with an empty config.

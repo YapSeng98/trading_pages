@@ -6,8 +6,10 @@
      second); while the socket is down, its REST ticker (data-api.binance.vision) every 30 s. Binance quotes in USDT:
      shown as US$ with the note "USDT ≈ US$".
    - gold: api.gold-api.com/price/XAU once a minute (US$ per troy oz), only while gold trades.
-   A live price replaces the stored one only while it is fresh (coins 2 min, gold 3 min); otherwise the page shows the
-   job's stored price with its age, as before. The previous close stays the job's, so the day change keeps its basis.
+   A live price replaces the stored one only while it is fresh (coins 2 min, gold 3 min) and, for gold, while it moves:
+   gold-api.com repeats its last price with a fresh time when the market is shut (25 Dec 2026), so a gold price that
+   hasn't changed for SRC_GOLD.frozenMin (20 min), or that equals a stored price already that old, is not Live; the page
+   shows the job's stored price with its age, as before. The previous close stays the job's, so the day change keeps its basis.
    Light: one socket, repaints at most once a second, nothing while the tab is hidden (the socket closes, timers stop).
    No DOM is built here; the page asks overlay() for its price rows and label() for the words.
    Usage: const live = InvestLive.create({ cal, onChange }); live.follow([{ market, symbol }, ...]); rows = live.overlay(prices) */
@@ -46,7 +48,8 @@
     var now = opt.now || function () { return Date.now(); };
     var T = { set: opt.setTimeout || function (f, ms) { return setTimeout(f, ms); }, clear: opt.clearTimeout || function (h) { clearTimeout(h); } };   // never as T's methods: browsers refuse that
     var cal = opt.cal || null, F = opt.figures || g.InvestFigures || null;
-    var ticks = {};                       // 'CRYPTO/BTCUSDT' or 'GOLD/XAU' -> { price (text), at (ms), src }
+    var GOLD_FROZEN = ((cal && cal.sources && cal.sources.SRC_GOLD && Number(cal.sources.SRC_GOLD.frozenMin)) || 20) * 60000;
+    var ticks = {};                       // 'CRYPTO/BTCUSDT' or 'GOLD/XAU' -> { price (text), at (ms), src, moved (ms: when the price last changed) }
     var opens = {}, openAsk = {};         // 'BTCUSDT' -> { open (text), day (UTC date) }: the live day change's base, from Binance itself
     var coins = [], gold = false, ws = null, wsAt = 0, wsBack = 0, wsTimer = null, pollTimer = null, goldTimer = null, paintTimer = null, lastPaint = 0;
     var stopped = false, hidden = false;
@@ -60,8 +63,8 @@
     function tick(key, price, at, src) {
       var p = priceText(price); if (!p || !num(p)) return;
       var old = ticks[key];
-      if (old && old.price === p) { var was = old.at; old.at = at; if (at - was >= 15000 || at - lastPaint >= 15000) changed(); return; }   // same price: kept fresh, the label's time every 15 s
-      ticks[key] = { price: p, at: at, src: src }; changed();
+      if (old && old.price === p) { var was = old.at; old.at = at; if (at - was >= 15000 || at - lastPaint >= 15000) changed(); return; }   // same price: kept fresh (not moved), the label's time every 15 s
+      ticks[key] = { price: p, at: at, src: src, moved: at }; changed();
     }
 
     // ---------------------------------------------------------------- coins: one socket, REST while it is down
@@ -171,7 +174,7 @@
     };
 
     function keyOf(market, symbol) { return market === 'CRYPTO' ? (pairOf(symbol) ? 'CRYPTO/' + pairOf(symbol) : null) : market === 'GOLD' ? 'GOLD/XAU' : null; }
-    function fresh(x, market, t) { return t - x.at <= (market === 'GOLD' ? GOLD_FRESH : COIN_FRESH) && (market !== 'GOLD' || goldOpen()); }
+    function fresh(x, market, t) { return t - x.at <= (market === 'GOLD' ? GOLD_FRESH : COIN_FRESH) && (market !== 'GOLD' || (goldOpen() && t - x.moved < GOLD_FROZEN)); }
     function live(p, t) {
       if (!p || (p.market !== 'CRYPTO' && p.market !== 'GOLD')) return null;
       if (p.market === 'CRYPTO' && coins.indexOf(pairOf(p.symbol)) < 0) return null;
@@ -180,6 +183,8 @@
       if (p.currency && p.currency !== 'USD') return null;
       var k = keyOf(p.market, p.symbol), x = k && ticks[k];
       if (!x || !fresh(x, p.market, t)) return null;
+      // gold: the same price the job stored, and the job's time for it (when it last moved) already frozenMin old: not live
+      if (p.market === 'GOLD' && p.price != null && p.as_of && Number(p.price) === Number(x.price) && t - Date.parse(p.as_of) >= GOLD_FROZEN) return null;
       var r = {}; for (var f in p) r[f] = p[f];
       r.price = x.price; r.as_of = new Date(x.at).toISOString(); r.delayed_by = 0; r.status = 'ok';
       r.live = true; r.live_source = NAMES[x.src]; r.stored = { price: p.price, as_of: p.as_of, source: p.source, prev_close: p.prev_close };
@@ -205,8 +210,10 @@
   }
 
   // The day change's base in words, for any price row (live or stored): "since 08:00 SGT (Binance daily open)", "vs Tue 15 Dec
-  // close", "vs Tue 15 Dec close (00:00 UTC bar)" for gold, "vs Tue 15 Dec reference rate" for FX; or "waiting for today's base".
-  // cal: data/invest-markets.json; F: InvestFigures. The base date is the trading day before the price's own date.
+  // close", "vs Tue 15 Dec reference rate" for FX; gold: "since 08:00 SGT" (its base is the close of the bar of the trading day
+  // before, a UTC day: 00:00 UTC = 08:00 SGT), and after a weekend or a gold holiday "since Fri 18 Dec close" (that bar ends after
+  // the market shut); or "waiting for today's base". cal: data/invest-markets.json; F: InvestFigures. The base date is the
+  // trading day before the price's own date.
   function baseWords(row, cal, F, lang) {
     var zh = lang === 'zh';
     if (!row || !row.as_of) return '';
@@ -215,9 +222,9 @@
     if (m === 'CRYPTO') return row.live ? (zh ? '自 08:00 SGT（币安日开盘）' : 'since 08:00 SGT (Binance daily open)') : (zh ? '自 08:00 SGT（Coinbase 日开盘）' : 'since 08:00 SGT (Coinbase daily open)');
     var d = F && cal ? F.priceDate(cal, m, row.as_of) : null; if (!d) return '';
     var t = Date.parse(d + 'T12:00:00Z') - 864e5;
-    for (var i = 0; i < 15; i++) { var x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6 && !(m !== 'GOLD' && m !== 'FX' && mk && mk.closed && mk.closed[x])) break; t -= 864e5; }
+    for (var i = 0; i < 15; i++) { var x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6 && !(m !== 'FX' && mk && mk.closed && mk.closed[x])) break; t -= 864e5; }
     var day = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(t));
-    if (m === 'GOLD') return zh ? '对比 ' + day + ' 收盘（00:00 UTC 日线）' : 'vs ' + day + ' close (00:00 UTC bar)';
+    if (m === 'GOLD') return Date.parse(d + 'T12:00:00Z') - t === 864e5 ? (zh ? '自 08:00 SGT' : 'since 08:00 SGT') : (zh ? '自 ' + day + ' 收盘' : 'since ' + day + ' close');
     if (m === 'FX') return zh ? '对比 ' + day + ' 参考汇率' : 'vs ' + day + ' reference rate';
     return zh ? '对比 ' + day + ' 收盘' : 'vs ' + day + ' close';
   }

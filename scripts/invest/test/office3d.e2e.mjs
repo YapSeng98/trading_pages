@@ -617,3 +617,25 @@ test('O-yourprice: a zone priced only by the owner\'s own price says "Your price
     await js(`localStorage.clear()`).catch(() => {});
   }
 });
+
+test('O-calendar: Fri 1 Jan 2027 is a holiday on 1F (MY, SG); after the holiday list (Tue 4 Jan 2028) the zone, its card and the trend wall say the calendar needs updating', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const from = events.length;
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent('2027-01-01T10:00:00+08:00')}` });
+  assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.MY)`, 30000), '3D started');
+  const z = await js(`(() => { const Z = window.__io.OFFICE.zones; return ['MY', 'SG', 'US'].map((k) => [Z[k].ms.state, Z[k].ms.why, Z[k].ms.calendarOld || false]); })()`);
+  assert.deepEqual(z, [['CLOSED', 'holiday', false], ['CLOSED', 'holiday', false], ['CLOSED', 'after the close', false]], 'New Year\'s Day in Kuala Lumpur and Singapore; US: Thu 31 Dec 21:00 EST');
+  assert.deepEqual(await js(`(() => { const g = window.__io.OFFICE.zones.GOLD; return [g.ms.state, g.ms.why, g.next[0], g.next[1]]; })()`), ['CLOSED', 'holiday', 'closed (holiday) · last price Thu 31 Dec', '假日休市 · 最后价格 ' + new Intl.DateTimeFormat('zh-CN', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date('2026-12-31T12:00:00Z'))], 'gold (M1b): closed for the 1 Jan trade date, its last price Thu 31 Dec');
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent('2028-01-04T10:00:00+08:00')}` });
+  assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.MY)`, 30000), '3D started');
+  const n = await js(`(() => { const Z = window.__io.OFFICE.zones, T = window.__io.OFFICE.trends; return { MY: [Z.MY.ms.state, Z.MY.next[0], Z.MY.next[1]], US: [Z.US.ms.state, Z.US.next[0]], CRYPTO: Z.CRYPTO.next[0],
+    trends: T.filter((t) => t.mk === 'MY' || t.mk === 'SG').map((t) => t.next && t.next[0]) }; })()`);
+  assert.deepEqual(n.MY, ['OPEN', 'until 12:30 SGT · holiday calendar needs updating', '至 12:30 SGT · 假期日历需要更新'], 'MY: open by the hours only, and it says so');
+  assert.deepEqual(n.US, ['CLOSED', 'opens Tue 22:30 SGT · holiday calendar needs updating'], 'US: Mon 3 Jan 21:00 EST');
+  assert.equal(n.CRYPTO, '24/7', 'crypto has no holiday list');
+  assert.ok(n.trends.length && n.trends.every((x) => /· holiday calendar needs updating$/.test(x)), 'the SG/MY trend walls: ' + JSON.stringify(n.trends));
+  await js(`window.__io.openCard('block', 'MY')`); await until(`/holiday calendar needs updating/.test(document.getElementById('cardB').textContent)`);
+  assert.match(await js(`document.getElementById('cardB').textContent`), /until 12:30 SGT · holiday calendar needs updating/, 'the MY card');
+  const bad = errors(from);
+  assert.deepEqual(bad, [], 'no errors');
+});

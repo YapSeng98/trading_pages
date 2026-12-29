@@ -70,7 +70,7 @@ test('LV-2: a live tick replaces the stored price for display: value and PnL fro
   const l = F.line({ symbol: 'BTC', market: 'CRYPTO', currency: 'USD', shares: '0.12345678', avg_cost: '60000', unit: 'unit' }, btc, { state: 'OPEN' });
   assert.deepEqual([l.value, l.pnl, l.dayChg], [1199055, 458314, 94117], 'value 11,990.55, PnL 4,583.14, day +941.17 against Binance\'s open (0.12345678 x 89,500 = 11,049.38)');
   assert.equal(L.baseWords(btc, CAL, F), 'since 08:00 SGT (Binance daily open)');
-  assert.deepEqual([gold.prev_close, L.baseWords(gold, CAL, F)], ['3980.00', 'vs Tue 15 Dec close (00:00 UTC bar)'], 'gold: the stored base belongs to the same trade date (Wed 16th), so it is kept, and says which bar');
+  assert.deepEqual([gold.prev_close, L.baseWords(gold, CAL, F)], ['3980.00', 'since 08:00 SGT'], 'gold: the stored base belongs to the same trade date (Wed 16th), so it is kept: Tue 15th\'s UTC bar closed at 08:00 SGT Wed');
   assert.equal(L.label(btc), 'Live · 14:00:00 SGT · Binance (USDT ≈ US$)');
   assert.equal(L.label(btc, 'zh'), '实时 · 14:00:00 SGT · Binance (USDT ≈ US$)');
   assert.equal(L.label(aapl), null, 'a stored price keeps the page\'s own words');
@@ -166,4 +166,44 @@ test('LV-7: after the day turns, a base from the day before is never used: "wait
   assert.equal(L.baseWords({ market: 'US', symbol: 'AAPL', as_of: '2026-12-15T21:00:00Z', prev_close: '229.00' }, CAL, F), 'vs Mon 14 Dec close', 'stocks: the session before the price\'s own');
   assert.equal(L.baseWords({ market: 'FX', symbol: 'USDSGD', as_of: '2026-12-14T15:00:00Z', prev_close: '1.35' }, CAL, F), 'vs Fri 11 Dec reference rate', 'Monday\'s rate against Friday\'s');
   w.live.stop();
+});
+
+test('LV-8 (M1b): gold is never "Live" on its holidays (25 Dec, 1 Jan) or while its price is frozen: gold-api.com repeats a price with a fresh time; the day change says "since 08:00 SGT", or "since <day> close" after a weekend or holiday', async () => {
+  const frozenAt = (t0) => (u) => (u.includes('gold-api') ? { price: 3636.99, updatedAt: new Date(t0).toISOString() } : null);
+  // holidays: no gold call, the stored price stays (the Analyst's 25 Dec case, and 1 Jan)
+  for (const day of ['2026-12-25T14:00:00+08:00', '2027-01-01T10:00:00+08:00']) {
+    const t = Date.parse(day), h = world(t, { fetch: (u) => frozenAt(h.t)(u) });
+    h.live.follow(HOLD); await h.advance(180000);
+    assert.equal(h.urls.filter(([, u]) => u.includes('gold-api')).length, 0, day + ': no gold call on a gold holiday');
+    assert.equal(h.live.overlay(STORED).find((r) => r.market === 'GOLD'), STORED[1], day + ': the stored price, not Live');
+    assert.equal(h.live.state().gold, 'closed', day);
+    h.live.stop();
+  }
+  // an open day, but the feed is frozen: Live while it is new, then the stored price once it hasn't moved for 20 min
+  const f = world(OPEN, { fetch: (u) => frozenAt(f.t)(u) });
+  f.live.follow(HOLD); await f.advance(61000);
+  assert.equal(f.live.overlay(STORED).find((r) => r.market === 'GOLD').live, true, 'a new price is Live at first');
+  await f.advance(20 * 60000);
+  assert.equal(f.live.overlay(STORED).find((r) => r.market === 'GOLD'), STORED[1], '20 min without a move: not Live, the stored price and its age');
+  f.live.stop();
+  // first load: the live price equals the stored one, and the job kept the time it last moved (30 min ago): not Live at once
+  const same = [STORED[0], { ...STORED[1], price: '3636.99', as_of: new Date(OPEN - 30 * 60000).toISOString() }, STORED[2]];
+  const g = world(OPEN, { fetch: (u) => frozenAt(g.t)(u) });
+  g.live.follow(HOLD); await g.advance(61000);
+  assert.equal(g.live.overlay(same).find((r) => r.market === 'GOLD'), same[1], 'the same price the job stored 30 min ago: not Live');
+  g.live.stop();
+  // a moving price stays Live
+  let k = 0; const m = world(OPEN, { fetch: (u) => (u.includes('gold-api') ? { price: 4012.5 + (k++) / 10, updatedAt: new Date(m.t).toISOString() } : null) });
+  m.live.follow(HOLD); await m.advance(25 * 60000);
+  assert.equal(m.live.overlay(STORED).find((r) => r.market === 'GOLD').live, true, 'moving: Live after 25 min');
+  m.live.stop();
+  // the day change's words (a UTC-day bar: 00:00 UTC = 08:00 SGT; Monday's base is Friday's, after a holiday the day before it)
+  const gw = (asOf, lang) => L.baseWords({ market: 'GOLD', symbol: 'XAU', as_of: asOf, prev_close: '3990.00' }, CAL, F, lang);
+  assert.equal(gw('2026-12-15T05:00:00Z'), 'since 08:00 SGT', 'Tue 15 Dec (base Mon 14)');
+  assert.equal(gw('2026-12-14T05:00:00Z'), 'since Fri 11 Dec close', 'Mon 14 Dec: since Friday\'s close');
+  assert.equal(gw('2026-12-28T05:00:00Z'), 'since Thu 24 Dec close', 'Mon 28 Dec: Fri 25 Dec was a gold holiday');
+  assert.equal(gw('2027-01-04T05:00:00Z'), 'since Thu 31 Dec close', 'Mon 4 Jan 2027: after New Year\'s Day');
+  assert.equal(gw('2026-12-15T05:00:00Z', 'zh'), '自 08:00 SGT');
+  assert.match(gw('2026-12-28T05:00:00Z', 'zh'), /^自 .*24.* 收盘$/);
+  assert.equal(CAL.markets.GOLD.dayNote, 'since 08:00 SGT (Mon: since Fri close)', 'the config\'s note says the same');
 });

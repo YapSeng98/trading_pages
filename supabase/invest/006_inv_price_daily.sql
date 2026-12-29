@@ -20,7 +20,8 @@ end $$;
 create table if not exists public.inv_price_daily (
   market     text not null,
   symbol     text not null,                    -- holdings' symbols plus the benchmarks (SPY, ES3, KLCI, XAU, BTC, ETH)
-  bar_date   date not null,                    -- the session date: exchange close (US, SG, MY), 17:00 New York (gold),
+  bar_date   date not null,                    -- the session date: exchange close (US, SG, MY); a UTC day (gold: EODHD's
+                                               -- FOREX bars end 00:00 UTC = 08:00 SGT; no weekend or closed-day bar, F.barDayOk);
                                                -- 00:00 UTC (crypto)
   open       numeric(24, 8) not null,
   high       numeric(24, 8) not null,
