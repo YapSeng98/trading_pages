@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-31 00:59 SGT",
+ "updated": "2026-12-31 01:37 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Price faces 17% annual loss as Fed minutes come into focus",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
+   "ms": 1798651998000,
+   "time": "12/31 01:33"
+  },
+  {
+   "t": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQem5nYm9Oa0hjbWI1UmRzbktGZlBJUGdfenMtUEdFbXN2TUVtcGFLeXBlRjdPX1NlVEVKN0hXVXg1MDctR2hOeTM5elMteGZPYzBuTUZKSjIxNDdJbTRpN2xwUjk1bmtUNmpkNFZ4X3NYOFdrWU5EZW1yOWxiczVrYVZRQkIxbDV0T05pczNBZjlQVFZrSGR6Mjd5SGJwZkNUdEctZzZaX096RDFnN2dhUlIyaE5ES2M?oc=5",
+   "ms": 1798649377000,
+   "time": "12/31 00:49"
+  },
   {
    "t": "Gold slips to fresh monthly low ahead of Fed meeting minutes",
    "src": "FXStreet",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZzJ3c29HTnVEUHcyVUMzbEJ4R1o3aXpnZGNDbHdxRUZmQVF3OTBYTFcxMTU5Slp6RnU1eXo3bGRYTDJZTEs3WUZyMEJ2OGRfMnJZOFJGWl9tYmFMVklaOW5VSHRTTGlRTjRYVFNnR0hleEJhOUhMWWEtYTFVRXdENFRMc0N6aGZJTTkzNkFyVF9YOTI0Ni1zY1lUczYtTTdsNjJ0dk9OZXFEMzN2b3ZOd0xR?oc=5",
    "ms": 1798625347000,
    "time": "12/30 18:09"
-  },
-  {
-   "t": "Gold Prices Mixed Ahead Of Fed Minutes",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yQVRIOHRKWkZDUUNScTBIWXotUU9KdDlNV2xHT1JRR2JWN00zcDNaZnQ3azVseFd1NzlxVTlwa1BDVk9jT1RqRXAwdnBaOHNTSmt5ZWdZSGZmNGZ5T3FYaXVjUU1VVDROQVdrcVlOYVVNRlZuRGc?oc=5",
-   "ms": 1798624620000,
-   "time": "12/30 17:57"
-  },
-  {
-   "t": "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWi1BdzJBZXEzd2pEa2syWmFxZlFWS3dnMXJHR01rQW1lOVlMRktaT1hmczd3empZN0s1VlVaWjZodjVXY2tpc2l6LWh2eUE2WHVSSklZNjRhUUtaamhxaFdPVndITWNxUW9mYXZyYmdEU3Y5YVZQRXh1VC1ycUMxeURnTlNOenpMNE5OdXRUWUlxQmxZblkzMEpaQ1JXTHdJa1I5cnljTENXMTA0LXc?oc=5",
-   "ms": 1798621535000,
-   "time": "12/30 17:05"
   }
  ]
 }
