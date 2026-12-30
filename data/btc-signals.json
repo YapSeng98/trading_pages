@@ -2,7 +2,7 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔（比特币，成本：点差万分之 3、多空隔夜利息年化 15%）",
  "since": "2026-10-23 19:30 SGT",
  "sinceMs": 1792755000000,
- "lastChecked": 1798658100000,
+ "lastChecked": 1798670700000,
  "a3": -1,
  "a5": 0,
  "open": 19,
@@ -700,17 +700,6 @@
   "open": 1
  },
  "changes": [
-  {
-   "ms": 1794384000000,
-   "time": "2026-11-11 16:00 SGT",
-   "tf": "1H",
-   "from": "bearish",
-   "to": "bullish",
-   "price": 74089.27,
-   "level": 74055.71,
-   "a3": -1,
-   "a5": 0
-  },
   {
    "ms": 1794407400000,
    "time": "2026-11-11 22:30 SGT",
@@ -2349,6 +2338,17 @@
    "level": 48547.11,
    "a3": -1,
    "a5": 0
+  },
+  {
+   "ms": 1798668900000,
+   "time": "2026-12-31 06:15 SGT",
+   "tf": "15M",
+   "from": "bearish",
+   "to": "bullish",
+   "price": 49756,
+   "level": 49249.99,
+   "a3": -1,
+   "a5": 0
   }
  ],
  "trends": {
@@ -2356,7 +2356,7 @@
   "D": "bearish",
   "4H": "bearish",
   "1H": "bullish",
-  "15M": "bearish"
+  "15M": "bullish"
  },
  "shadow": {
   "since": "2026-11-07 01:15 SGT",
@@ -2364,7 +2364,7 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": 11,
+    "open": null,
     "nextId": 12,
     "skipped": 18,
     "prev": 0,
@@ -2582,16 +2582,21 @@
       "spread": 14.58,
       "best": 47690.92,
       "day": 20817,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-31 06:15 SGT",
+      "exitMs": 1798668900000,
+      "exitPrice": 49769.15,
+      "nights": 2,
+      "R": -1.03
      }
     ],
     "summary": {
      "taken": 11,
-     "closed": 10,
+     "closed": 11,
      "wins": 3,
-     "totalR": 9.11,
-     "avgR": 0.91,
-     "open": 1
+     "totalR": 8.08,
+     "avgR": 0.73,
+     "open": 0
     }
    },
    "noW": {
@@ -2788,7 +2793,7 @@
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": 12,
+    "open": null,
     "nextId": 13,
     "skipped": 18,
     "prev": 0,
@@ -3026,16 +3031,21 @@
       "spread": 14.58,
       "best": 47690.92,
       "day": 20817,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-31 06:15 SGT",
+      "exitMs": 1798668900000,
+      "exitPrice": 49769.15,
+      "nights": 2,
+      "R": -1.03
      }
     ],
     "summary": {
      "taken": 12,
-     "closed": 11,
+     "closed": 12,
      "wins": 4,
-     "totalR": 9.23,
-     "avgR": 0.84,
-     "open": 1
+     "totalR": 8.2,
+     "avgR": 0.68,
+     "open": 0
     }
    }
   }
