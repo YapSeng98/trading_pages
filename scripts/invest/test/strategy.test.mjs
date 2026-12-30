@@ -71,7 +71,8 @@ test('ST-3: long signals only by default on every market; shorts, if the owner t
   const down = series(240, -0.002), BD = 'No trade: breakdown below the 20-day low; long signals only.';
   for (const [m, sy, x] of [['GOLD', 'XAU', { holdingType: 'cash' }], ['CRYPTO', 'ETH', {}], ['US', 'SPY', { benchmark: true }], ['SG', 'ES3', {}]]) {
     const r = S.analyse(inst(m, sy, down, x), NOW, true);
-    assert.deepEqual([r.signal, r.noTrade, r.lines[6]], [null, 5, BD], m);
+    // gold, every brief: trend facts only (signals review W2, 2026-12-28); the others say the breakdown is not a long signal
+    assert.deepEqual([r.signal, r.noTrade, r.lines[6]], m === 'GOLD' ? [null, 4, SR.GOLD_LINE] : [null, 5, BD], m);
     assert.ok(!S.history(r.I, m).some((h) => h.dir === 'SHORT'), 'no short in the signal history: ' + m);
   }
   const c = S.analyse(inst('CRYPTO', 'ETH', down, { shorts: true }), NOW, true);
@@ -109,9 +110,10 @@ test('ST-5: the no-trade order: data not current, too few bars, an open signal, 
   assert.equal(S.analyse(inst('GOLD', 'XAU', base.slice(0, 150)), NOW, true).lines[6], 'No trade: needs 220 bars, has 150.');
   const b = base.concat([]), C = b[b.length - 1].c;
   b.push({ d: nextDate(b), o: C, h: C * 1.001, l: C * 0.999, c: C, v: 1000 });                 // filled, still open next day
-  assert.match(S.analyse(inst('GOLD', 'XAU', b), NOW, true).lines[6], /^No trade: signal from \d{4}-\d\d-\d\d still open\.$/);
+  // a Signal market (ETH, cash); gold now says its trend-facts line every brief and a Watch market its own words (W2, W3)
+  assert.match(S.analyse(inst('CRYPTO', 'ETH', b), NOW, true).lines[6], /^No trade: signal from \d{4}-\d\d-\d\d still open\.$/);
   const flat = series(240, 0, 0.005).map((x, i) => ({ ...x, c: x.o * (1 + (i % 2 ? 0.001 : -0.001)) }));
-  assert.match(S.analyse(inst('GOLD', 'XAU', flat), NOW, true).lines[6], /^No trade: (no setup; a long needs a close above [\d,.]+|S1 .*|S3 .*)\.$/);
+  assert.match(S.analyse(inst('CRYPTO', 'ETH', flat), NOW, true).lines[6], /^No trade: (no setup; a long needs a close above [\d,.]+|S1 .*|S3 .*)\.$/);
   const sig = (m, s, c, a3) => ({ market: m, symbol: s, confidence: c, rank3: a3 });
   const r = S.rank([sig('SG', 'ES3', 'low', -1), sig('GOLD', 'XAU', 'medium', 0.39), sig('CRYPTO', 'ETH', 'high', 0.29), sig('CRYPTO', 'BTC', 'medium', 0.70)]);
   assert.deepEqual(r.top.map((x) => x.symbol), ['ETH', 'BTC', 'XAU']); assert.deepEqual(r.also.map((x) => x.symbol), ['ES3']);
@@ -232,6 +234,48 @@ test('ST-11: the brief scans all 7 SIGNAL coins (not only what is held); an old 
   rows.filter((r) => r.kind === 'signal').forEach((r) => assert.equal(r.payload.tested_long ? r.payload.tested_long.n : 'none', r.payload.symbol === 'BTC' ? 'none' : 274, 'fix B: the 7 coins carry the long-only record; BTC never'));
   assert.match(JSON.stringify(brief.instruments.find((i) => i.symbol === 'XRP').lines), /data not current/);
   assert.deepEqual(core.runFor(CAL, Date.parse('2026-12-25T09:10:00+08:00')), { run: 'weekend', opened: null }, 'Christmas (a Friday, SG and MY shut): the coins\' run still comes');
-  assert.equal(core.runFor(CAL, Date.parse('2026-12-24T09:10:00+08:00')).run, 'asia_open', 'a normal weekday: the Asia run');
+  assert.equal(core.runFor(CAL, Date.parse('2026-12-24T09:26:00+08:00')).run, 'asia_open', 'a normal weekday: the Asia run (from 09:25: data fix 4)');
   void c; void A;
+});
+
+test('DF-4 (data fix 4): the Asia opening brief waits until SG and MY can both have today\'s first prices (open + delay + 10 min: 09:25), and runs until 90 min after the open', () => {
+  const r = (iso) => { const d = core.runFor(CAL, Date.parse(iso)); return d ? d.run : null; };
+  // C2 (Strategist 2026-12-30): 90 min from the due start, so to 10:55
+  assert.deepEqual(['09:14', '09:20', '09:24', '09:25', '10:30', '10:31', '10:55', '10:56'].map((t) => r('2026-12-23T' + t + ':00+08:00')), [null, null, null, 'asia_open', 'asia_open', 'asia_open', 'asia_open', null]);
+  // a day only MY trades (an SG holiday): MY's own 09:25; a day only SG trades: SG's 09:20
+  assert.equal(r('2026-12-25T09:30:00+08:00'), 'weekend', 'Christmas: both shut, the coins\' run');
+});
+
+test('DF-C1 (Strategist 2026-12-30, C1): a brief at 09:26 that only has MY\'s price from the last session names that day and says today\'s first price is not in yet; no warning, no block; SG\'s fresh price reads as before', async () => {
+  const { pg, db } = await makeDb(); await seedStrategist(pg);
+  // Fri's last price from Yahoo (near-live, MY ~15 min); NOW is Mon 14 Dec. SG keeps its seeded price of today, 09:25
+  await pg.query(`update public.inv_prices set as_of = '2026-12-11T16:57:00+08:00', delayed_by = 15, source = 'SRC_YAHOO' where market = 'MY'`);
+  const now = Date.parse('2026-12-14T09:26:00+08:00');
+  await pg.exec('set role inv_brief_writer');
+  let c; try { c = await core.run({ db, cal: CAL, now }); } finally { await pg.exec('reset role'); }
+  assert.equal(c.run, 'asia_open');
+  const pay = async (m) => (await pg.query(`select payload from public.inv_briefs where kind = 'brief' and market = $1`, [m])).rows[0].payload;
+  const my = JSON.stringify(await pay('MY')), sg = JSON.stringify(await pay('SG'));
+  assert.ok(/Data: [\d.,]+ at Fri 11 Dec 16:57 SGT \(today's first price not in yet; /.test(my), 'MY names Friday and says not in yet: ' + my.slice(0, 600));
+  assert.ok(!/min old/.test(my) && !/Warning: the price is DELAYED/.test(my) && !/data not current/.test(my), 'no "min old", no warning, no block');
+  assert.ok(/Data: [\d.,]+ at 9:25 SGT \(1 min old; /.test(sg) && !/not in yet/.test(sg), 'SG\'s own fresh price: as before: ' + sg.slice(0, 400));
+  assert.ok(/Yahoo · unofficial, delayed ~15 min\)/.test(my), 'the source and its delay stay on the line');
+});
+test('DF-C1b (CR 2026-12-30 M1): the day named is the price\'s own SGT day: US (Mon 28 Dec\'s New York close = Tue 29 Dec 05:00 SGT) at the US brief, and gold (a 05:50 SGT price before the Monday 07:00 reopen) at the Asia brief', async () => {
+  const run = async (sql, now) => { const { pg, db } = await makeDb(); await seedStrategist(pg); await pg.query(sql);
+    await pg.exec('set role inv_brief_writer'); try { await core.run({ db, cal: CAL, now: Date.parse(now) }); } finally { await pg.exec('reset role'); }
+    return pg; };
+  const line = async (pg, m) => (JSON.stringify((await pg.query(`select payload from public.inv_briefs where kind = 'brief' and market = $1`, [m])).rows[0]?.payload || null).match(/Data: [^"]*/g) || []);
+  const us = await run(`insert into public.inv_prices (market, symbol, price, prev_close, currency, unit, as_of, source, delayed_by) values ('US', 'SPY', 595.2, 590.1, 'USD', 'unit', '2026-12-29T05:00:00+08:00', 'SRC_US', 15) on conflict (market, symbol) do update set price = excluded.price, as_of = excluded.as_of, source = excluded.source, delayed_by = excluded.delayed_by`, '2026-12-29T22:36:00+08:00');
+  const u = (await line(us, 'US')).find((x) => /595\.20/.test(x)) || '';
+  assert.ok(/^Data: 595\.20 at Tue 29 Dec 5:00 SGT \(today's first price not in yet; /.test(u), 'US: the SGT day, never "Mon 28 Dec 5:00 SGT": ' + u);
+  const gold = await run(`update public.inv_prices set as_of = '2026-12-14T05:50:00+08:00' where market = 'GOLD'`, '2026-12-14T09:26:00+08:00');
+  const g = (await line(gold, 'GOLD'))[0] || '';
+  assert.ok(/^Data: [\d.,]+ at Mon 14 Dec 5:50 SGT \(today's first price not in yet; /.test(g), 'gold: the SGT day, never "Fri 11 Dec 5:50 SGT": ' + g);
+});
+
+test('DF-9b (data fix 9b): the brief\'s "already started" guard counts only dispatched brief runs, never the workflow\'s own timer runs', () => {
+  const sh = fs.readFileSync(path.join(ROOT, 'scripts', 'invest', 'next.sh'), 'utf8');
+  const line = sh.split('\n').find((l) => l.includes('--workflow invest-strategist.yml') && l.includes('gh run list'));
+  assert.ok(line && line.includes('--event workflow_dispatch'), line);
 });

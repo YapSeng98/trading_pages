@@ -20,6 +20,7 @@ async function js(e) { const r = await send('Runtime.evaluate', { expression: e,
 async function until(e, ms = 8000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await js(e).catch(() => false)) return true; await sleep(50); } return false; }
 const click = (sel) => js(`(() => { const e = ${sel}; if (!e) throw new Error('no element: ' + ${JSON.stringify(sel)}); e.click(); return true; })()`);
 const type = (sel, v) => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+const choose = (sel, v) => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
 const btnText = (scope, text) => `[...document.querySelectorAll('${scope} button')].find((b) => b.textContent.trim() === ${JSON.stringify(text)})`;
 async function open(width) {
   await send('Emulation.setDeviceMetricsOverride', { width, height: width < 500 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 500 });
@@ -54,18 +55,44 @@ test('R2-1: Signals: ETH (a spot coin long) is SIGNAL with its plan; BTC is WATC
   assert.match(await js(`document.querySelector('.tr-sheet').textContent`), /No trade levels: this direction has no proven edge/);
   assert.ok(!/Entry zone/.test(await js(`document.querySelector('.tr-sheet').textContent`)), 'a WATCH shows no plan');
   await click(btnText('.tr-sheet', 'Close'));
+  await js(`localStorage.removeItem('inv.account'); localStorage.removeItem('inv.accountCur')`);
   await click(`document.querySelectorAll('#sig .tr-open')[0]`);
   const s = await js(`document.querySelector('.tr-sheet').textContent`);
   assert.ok(/Entry zone175\.20 – 176\.86/.test(s) && /Stop \(SL\)172\.70/.test(s) && /Target 1 \(2R\)182\.68/.test(s) && /Win|win/.test(s) && /High win rate ≠ profit/.test(s), s.slice(0, 400));
   assert.ok(await until(`!!document.querySelector('.tr-sheet .tr-chart svg')`), 'its chart: our daily closes');
   await type('#tr-acct', '10000');
-  assert.equal(await js(`document.querySelector('#tr-acct').parentNode.querySelector('#tr-riskmode').value`), 'shared', 'shared by default (the owner confirms)');
-  assert.match(await js(`[...document.querySelectorAll('.tr-sheet p.tr-note')].map((p) => p.textContent).join(' | ')`), /Risk 1%: loss at SL = 100\.00 → size 30\.0300 ETH/, 'fix C: the signal\'s own risk (1%) and its distance to the stop');
+  assert.equal(await js(`document.querySelector('#tr-acct').closest('.tr-stack').querySelector('#tr-riskmode').value`), 'shared', 'shared by default (the owner confirms)');
+  assert.equal(await js(`document.querySelector('.tr-sheet .tr-size').textContent`), 'Which currency is this account size in? Pick S$, US$ or RM: the size waits for it (never assumed US$).', 'M3: no currency yet, no size');
+  await choose('#tr-acctcur', 'USD');
+  assert.match(await js(`[...document.querySelectorAll('.tr-sheet p.tr-note')].map((p) => p.textContent).join(' | ')`), /Risk 1%: loss at SL = US\$100\.00 → size 30\.0300 ETH/, 'fix C: the signal\'s own risk (1%) and its distance to the stop; US$ picked');
   assert.match(await js(`document.querySelector('.tr-sheet').textContent`), /Levels not pre-filled: No live price now/, 'no live price: no levels, and why');
   await click(btnText('.tr-sheet', 'Add a trade (no levels)'));
   assert.ok(await until(`/Add a trade/.test((document.querySelector('.tr-sheet h2') || {}).textContent || '')`));
   assert.deepEqual(await js(`['tf-market', 'tf-symbol', 'tf-dir', 'tf-entry', 'tf-sl', 'tf-tp'].map((i) => document.getElementById(i).value)`), ['CRYPTO', 'ETH', 'long', '', '', ''], 'the instrument and direction only: never the original levels');
   await click(btnText('.tr-sheet', 'Cancel'));
+  assert.deepEqual(errors(), []);
+});
+
+test('R2-5: M3 sizer currency: a number stored before the currency was asked is never read as US$; RM is picked once and kept; RM100,000 at MYRSGD 0.3000 and USDSGD 1.3000 -> 69.3000 ETH; no rate -> no size, and which rate', async () => {
+  await open(1366);
+  await js(`localStorage.setItem('inv.account', '100000'); localStorage.removeItem('inv.accountCur'); localStorage.setItem('inv.coinRisk', 'shared')`);
+  const size = () => js(`document.querySelector('.tr-sheet .tr-size').textContent`);
+  await click(`document.querySelectorAll('#sig .tr-open')[0]`);   // ETH, the one SIGNAL
+  assert.deepEqual(await js(`[document.querySelector('#tr-acct').value, document.querySelector('#tr-acctcur').value]`), ['100000', ''], 'the stored number is kept; no currency yet');
+  assert.equal(await size(), 'Which currency is this account size in? Pick S$, US$ or RM: the size waits for it (never assumed US$).', 'asked (before M3 it was read as US$: 300.3003 ETH)');
+  await choose('#tr-acctcur', 'MYR');
+  assert.equal(await size(), 'No MYRSGD rate yet: the size needs it to convert the account to US$.', 'RM with no rate on the page: no size, and which rate');
+  await click(btnText('.tr-sheet', 'Close'));
+  await js(`window.__h.D.prices.push({ market: 'FX', symbol: 'USDSGD', price: '1.3000', currency: 'SGD', as_of: '2026-12-16T01:00:00Z' }, { market: 'FX', symbol: 'MYRSGD', price: '0.3000', currency: 'SGD', as_of: '2026-12-16T01:00:00Z' })`);
+  await click(`document.querySelectorAll('#sig .tr-open')[0]`);
+  assert.deepEqual(await js(`[document.querySelector('#tr-acctcur').value, [...document.querySelectorAll('#tr-acctcur option')].map((o) => o.value).join(',')]`), ['MYR', 'SGD,USD,MYR'], 'asked once: kept on this device, no blank choice after');
+  // RM100,000 x 1% = RM1,000.00 x 0.3 / 1.3 = US$230.7692..; / 3.33 (176.03 - 172.70) = 69.30007.. -> 69.3000 ETH (69.3 x 3.33 = 230.769, under
+  // the budget; 69.3001 x 3.33 = 230.7693 is over); loss US$230.769 -> 230.77 = RM 999.999 -> RM 1,000.00, within the RM1,000.00 budget
+  assert.equal(await size(), 'Risk 1%: loss at SL = US$230.77 (≈ RM 1,000.00 at MYRSGD 0.3000, USDSGD 1.3000) → size 69.3000 ETH');
+  const lay = await js(`(() => { const r = document.querySelector('#tr-acctcur').getBoundingClientRect(), a = document.querySelector('#tr-acct').getBoundingClientRect(); return [Math.round(r.height), Math.abs(r.top - a.top) < 2]; })()`);
+  assert.deepEqual(lay, [44, true], 'the currency picker: 44 px tall, on the amount\'s line');
+  await click(btnText('.tr-sheet', 'Close'));
+  await js(`localStorage.removeItem('inv.account'); localStorage.removeItem('inv.accountCur')`);
   assert.deepEqual(errors(), []);
 });
 

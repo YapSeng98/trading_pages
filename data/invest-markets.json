@@ -105,8 +105,8 @@
                     "bar": { "kind": "eodhd", "key": "INV_SRC_EODHD_KEY", "format": "XAUUSD.FOREX", "perDay": 20, "budget": "EODHD", "slots": ["08:30"] },
                     "_source": "gold-api.com: free, keyless, commercial use permitted (its terms §9; checked 2026-12-16, review/invest-live-layer.md §3). It has no bars, so EODHD gives one daily bar a day (Tue-Sat 08:30 SGT, after the 17:00 New York roll): the previous close and the charts. That frees one EODHD call a day for MY stocks." },
     "SRC_FX":     { "name": "Frankfurter", "kind": "frankfurter", "format": "{symbol}", "delayMin": 0, "everyHours": 6 },
-    "SRC_YAHOO":  { "name": "Yahoo · ~15–20 min delay · unofficial", "label": "Yahoo · ~15–20 min delay · unofficial", "kind": "yahoo", "key": null, "markets": ["SG", "MY"], "formats": { "SG": "{code}.SI", "MY": "{code}.KL" },
-                    "delayMin": 20, "whileOpen": true, "gapMs": 3000, "maxPerRun": 25, "hosts": ["query1.finance.yahoo.com", "query2.finance.yahoo.com"], "userAgent": "Mozilla/5.0",
+    "SRC_YAHOO":  { "name": "Yahoo · unofficial", "label": "Yahoo · ~15 min delay · unofficial", "labels": { "SG": "Yahoo · ~10 min delay · unofficial", "MY": "Yahoo · ~15 min delay · unofficial" }, "kind": "yahoo", "key": null, "markets": ["SG", "MY"], "formats": { "SG": "{code}.SI", "MY": "{code}.KL" },
+                    "delayMin": 15, "delayByMarket": { "SG": 10, "MY": 15 }, "whileOpen": true, "gapMs": 3000, "maxPerRun": 25, "hosts": ["query1.finance.yahoo.com", "query2.finance.yahoo.com"], "userAgent": "Mozilla/5.0",
                     "_source": "Yahoo Finance chart API v8 (keyless, unofficial, may break; the owner accepted this on 17 Dec), as scripts/update_quotes.py reads it: SG and MY near-live, every run while each market is open, in its lunch break and once after its close. One request per code, 3 s apart, at most 25 a run (oldest price first). SRC_SG (Marketstack) and SRC_MY (EODHD's evening close) stay as the fallback; a newer price is never overwritten." }
   },
   "job": {

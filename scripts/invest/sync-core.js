@@ -102,6 +102,33 @@ function requestsFor(sourceId, src, cal, holdings, approxCurrency, now, only) {
   return src.maxTickers ? list.slice(0, src.maxTickers) : list;   // MY and SG rotate instead (rotateRequests)
 }
 
+// ---------------------------------------------------------------- the public run notice (design §4.2, T2)
+// The repository is public, so anyone can read a run's notices and log. Every word comes only from benchmark rows, which
+// each run asks for whatever is held (`benchmark: true` above; a holding of the same symbol counts as that benchmark), so
+// the line never tells what the owner holds: no counts, no symbols. Only markets whose benchmark is asked every run:
+// US (SPY, Finnhub), SG (ES3, Yahoo), Crypto (BTC, ETH and the scan coins, Coinbase), Gold (XAU, gold-api). MY and FX
+// join once each has a benchmark priced every run. A market is told by its main source: the one whose `markets` list
+// has it (Yahoo for SG), else markets[m].source, so SG's 17:40 Marketstack call never changes SG's word.
+const NOTICE_MARKETS = [['US', 'US'], ['SG', 'SG'], ['CRYPTO', 'Crypto'], ['GOLD', 'Gold']];
+function noticeSource(cal, market) {
+  return Object.keys(cal.sources).find((id) => !id.startsWith('_') && (cal.sources[id].markets || []).includes(market)) || (cal.markets[market] || {}).source;
+}
+// a benchmark that was not asked for this run: the reason, in the notice's words (no "budget", no "partial")
+const NOT_ASKED = { 'backing off': 'backing off', 'market closed': 'closed', 'not a trading day': 'closed', closed: 'closed', 'not due': 'not due', 'no key': 'no key' };
+// t: { due, priced, frozen, error, why } for one market. ok only when every due benchmark row was priced.
+function marketWord(t) {
+  if (!t) return 'not due';
+  if (t.due) return t.priced >= t.due ? 'ok' : t.error ? 'error' : 'no data' + (t.frozen ? ' (price unchanged)' : '');
+  return NOT_ASKED[t.why] || 'not due';
+}
+// { level: 'notice' | 'warning', words }: a warning when a listed market's benchmark was due and got no data
+function notice(c) {
+  const words = NOTICE_MARKETS.map(([m, label]) => [label, marketWord((c.markets || {})[m])]);
+  const parts = words.map(([label, w]) => `${label} ${w}`);
+  if (c.newestMin != null) parts.push(`newest ${c.newestMin} min`);
+  return { level: words.some(([, w]) => /^(no data|error|no key)/.test(w)) ? 'warning' : 'notice', words: parts.join(' · ') };
+}
+
 // ---------------------------------------------------------------- the sources (each returns quotes; throws SourceError)
 // A quote: { code, price, prev_close, as_of (ms), currency }. Numbers stay text where the source gives text.
 const num = (v) => (v == null || v === '' || v === 'NA' || !isFinite(Number(v)) ? null : String(v));
@@ -223,8 +250,8 @@ const SOURCES = {
         catch (e) { err = e; if (e.http === 404) break; }
       }
       if (err && err.http !== 404) { if (!out.length) throw err; ctx.stopped = err; break; }
-      const tz = ((ctx.cal.markets || {})[r.rows[0].market] || {}).tz || SGT;
-      const q = err ? null : yahooQuote(j, tz);
+      const mk = (ctx.cal.markets || {})[r.rows[0].market] || {}, tz = mk.tz || SGT;
+      const q = err ? null : yahooQuote(j, tz, (d) => prevSession(mk, d));
       if (!q) { ctx.noData++; continue; }
       out.push({ code: r.code, ...q, currency: q.currency || r.rows[0].currency });
     }
@@ -235,16 +262,21 @@ const SOURCES = {
 const dayIn = (tz, ms) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
 // Yahoo's numbers carry float noise (4.846000194549561): 6 decimals, as text
 const r6 = (v) => (num(v) == null ? null : String(Number(Number(v).toFixed(6))));
-function yahooQuote(j, tz) {
+// Data fix 2 (2026-12-29): the previous close is the previous trading day's own close or none. When Yahoo has no bar for that
+// day (ES3 on Mon 21 Dec), the close before it is never used: the page said "vs Mon 21 Dec close" over Friday's base
+// (+1.35% instead of +0.33%). prevDay(day): the market's trading day before `day` (its calendar: weekends and closed days).
+function yahooQuote(j, tz, prevDay) {
   const res = j && j.chart && Array.isArray(j.chart.result) ? j.chart.result[0] : null, m = res && res.meta;
   const at = m ? Number(m.regularMarketTime) * 1000 : NaN;
   if (!m || !r6(m.regularMarketPrice) || !(at > 0)) return null;
-  const day = dayIn(tz, at), ts = Array.isArray(res.timestamp) ? res.timestamp : [];
+  const day = dayIn(tz, at), ts = Array.isArray(res.timestamp) ? res.timestamp : [], want = prevDay ? prevDay(day) : null;
   const close = (((res.indicators || {}).quote || [])[0] || {}).close || [];
   let prev = null, prevT = 0;
-  ts.forEach((t, i) => { if (r6(close[i]) && Number(close[i]) > 0 && Number(t) > prevT && dayIn(tz, Number(t) * 1000) < day) { prev = r6(close[i]); prevT = Number(t); } });
+  ts.forEach((t, i) => { const d = dayIn(tz, Number(t) * 1000); if (r6(close[i]) && Number(close[i]) > 0 && Number(t) > prevT && d < day && (!want || d === want)) { prev = r6(close[i]); prevT = Number(t); } });
   return { price: r6(m.regularMarketPrice), prev_close: prev, as_of: at, currency: /^[A-Z]{3}$/.test(String(m.currency || '')) ? String(m.currency) : null };
 }
+// An exchange's trading day before a date: weekends and its closed days skipped (data/invest-markets.json closed).
+function prevSession(m, date) { let t = Date.parse(date + 'T12:00:00Z') - DAY; for (let i = 0; i < 15; i++) { const x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6 && !((m && m.closed) || {})[x]) return x; t -= DAY; } return null; }
 
 // ---------------------------------------------------------------- is a source due this run?
 function due(sourceId, src, cal, status, now) {
@@ -272,7 +304,7 @@ function due(sourceId, src, cal, status, now) {
     if (ms.why === 'after the close') {
       const closeMin = Math.max(...((cal.markets[market].half || {})[ms.session] || cal.markets[market].sessions).map((s) => hm(s[1])));
       const close = closeTimeMs(cal, market, ms.session, closeMin);
-      return close && lastOk < close + ((src.delayMin || 0) + 5) * MIN ? '' : 'not due';
+      return close && lastOk < close + (F.srcDelayMin(src, market) + 5) * MIN ? '' : 'not due';
     }
     return 'market closed';
   }
@@ -287,7 +319,7 @@ function settleOf(src, cal, market, now) {
   if (ms.state === 'OPEN') return { open: true, session: ms.session };
   if (ms.state !== 'LUNCH' && ms.why !== 'after the close') return { at: 0 };
   const ends = ((m.half || {})[ms.session] || m.sessions || []).map((s) => closeTimeMs(cal, market, ms.session, hm(s[1]))).filter((t) => t && t <= now);
-  return ends.length ? { at: Math.max(...ends) + ((src.delayMin || 0) + 5) * MIN, session: ms.session } : { at: 0 };
+  return ends.length ? { at: Math.max(...ends) + (F.srcDelayMin(src, market) + 5) * MIN, session: ms.session } : { at: 0 };
 }
 const msOf = (v) => (v ? Date.parse(v instanceof Date ? v.toISOString() : v) : 0);
 // A stored price is final for that break: fetched at or after it settled, or the session's close from an end-of-day source.
@@ -353,7 +385,10 @@ function barsOf(q, row, cal, now) {
   if (q.bars) return q.bars;
   if (!q.day) return [];
   const s = F.marketState(cal, row.market, now);
-  return s.state === 'CLOSED' && s.why === 'after the close' ? [{ d: s.session, ...q.day }] : [];
+  // P8 (signals review F9): only a quote of that session itself; after a closure the calendar doesn't know, a stale quote
+  // would be stored as a duplicate bar for the new day
+  const qd = q.as_of != null ? F.priceDate(cal, row.market, new Date(Number(q.as_of) || Date.parse(q.as_of)).toISOString()) : null;
+  return s.state === 'CLOSED' && s.why === 'after the close' && qd === s.session ? [{ d: s.session, ...q.day }] : [];
 }
 // cal: data/invest-markets.json, for gold's closed days. Gold trades Sun-Fri and EODHD's FOREX bars are UTC days, so a weekend
 // or closed-day stub (25 Dec) is not a trading day's bar (F.barDayOk).
@@ -435,7 +470,7 @@ function snapshotsDue(cal, holdings, now) {
 // A market a source for several markets prices near-live (Yahoo: SG and MY): its day's snapshot waits for that source's
 // after-close run (the close + its delay + 5 min), so it holds the day's close, never a delayed mid-session trade.
 function settleMs(cal, market, session) {
-  const waits = Object.values(cal.sources || {}).filter((x) => x && Array.isArray(x.markets) && x.markets.includes(market)).map((x) => ((x.delayMin || 0) + 5) * MIN);
+  const waits = Object.values(cal.sources || {}).filter((x) => x && Array.isArray(x.markets) && x.markets.includes(market)).map((x) => (F.srcDelayMin(x, market) + 5) * MIN);
   if (!waits.length) return 0;
   const m = cal.markets[market], ss = (m.half || {})[session] || m.sessions;
   return closeTimeMs(cal, market, session, Math.max(...ss.map((x) => hm(x[1])))) + Math.max(...waits);
@@ -595,7 +630,7 @@ async function run(opt) {
   const fetchFn = opt.fetch || fetch;
   // the polite pause between one source's requests (Yahoo: src.gapMs); a stand-in fetch (the tests) has no server to spare
   const sleep = opt.sleep || (opt.fetch ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)));
-  const counts = { written: 0, keptNewer: 0, rejected: 0, snapshots: 0, bars: 0, barsRejected: 0, sources: {} };
+  const counts = { written: 0, keptNewer: 0, rejected: 0, snapshots: 0, bars: 0, barsRejected: 0, sources: {}, markets: {} };
 
   const owner = (await db.query(SQL.owner)).rows[0];
   if (!owner) { log('No owner set yet (004 not run): nothing to do.'); await heartbeat(db, now, 'no owner'); return counts; }
@@ -711,10 +746,17 @@ async function run(opt) {
   let goldBase = prevWeekday(goldDay);
   while (((cal.markets.GOLD || {}).closed || {})[goldBase]) goldBase = prevWeekday(goldBase);   // after a gold holiday: the day before it
   let goldPrev = null;
+  // the base bar already stored (an earlier run, the back-fill)? Then no call is needed today
+  const storedBase = async () => { try { const g = (await db.query(`select close::text as c from public.inv_price_daily where market = 'GOLD' and symbol = 'XAU' and bar_date = $1::date`, [goldBase])).rows[0]; return g ? num(g.c) : null; } catch (e) { return null; } };
   if (gbar && gsrc.kind === 'goldapi') {
     const bkey = gbar.key ? env[gbar.key] || '' : '', bst = statusRows.get('_bar_gold') || status.get('_bar_gold') || {}, w = sgtWall(now);
     const ms = (v) => (v ? Date.parse(v instanceof Date ? v.toISOString() : v) : 0), slot = sgtSlotMs(w.date, gbar.slots[0]), lastTry = Math.max(ms(bst.last_ok_at), ms(bst.last_error_at));
-    if (bkey && goldBarDay(now) && now >= slot && lastTry < slot) {                 // once a day: a failed try waits for tomorrow's slot
+    // Data fix 9 (2026-12-29): EODHD publishes the day's FOREX bar 2-3 h after 00:00 UTC, often after the 08:30 slot. The slot
+    // counts as done only once goldBase's bar is in; until then it is tried again, at most every retryMin (60), until
+    // retryUntil (12:00 SGT): 1-3 more calls a day, inside the EODHD budget.
+    const retryUntil = gbar.retryUntil || '12:00', retryMin = Number(gbar.retryMin) || 60;
+    const retry = lastTry >= slot && w.min < hm(retryUntil) && now - lastTry >= retryMin * MIN && !(await storedBase());
+    if (bkey && goldBarDay(now) && now >= slot && (lastTry < slot || retry)) {
       const share = Number(job.budgetShare) || 0.9, bb = budgetLeft(gbar.budget, gbar, statusRows.has(gbar.budget) ? statusRows : status, now, share);
       const r = bb.left >= 1 ? await reserve(db, gbar.budget, 1, gbar, share, now) : 'refused';
       if (r === 'refused') counts.goldBar = 'budget';
@@ -728,45 +770,76 @@ async function run(opt) {
         const bars = ((q[0] && q[0].bars) || []).filter((x) => num(x.c) && x.d < goldDay);
         for (const x of bars) barRows.push({ market: 'GOLD', symbol: 'XAU', bar_date: x.d, open: x.o, high: x.h, low: x.l, close: x.c, volume: x.v == null ? null : x.v,
           currency: 'USD', unit: 'oz', source: 'SRC_GOLD', fetched_at: iso(now) });
-        if (bars.length) { const b = bars.filter((x) => x.d === goldBase)[0]; goldPrev = b ? num(b.c) : null; counts.goldBar = `ok ${bars.length}`; touch('_bar_gold', { last_ok_at: iso(now), last_error: null }); }
+        const b = bars.filter((x) => x.d === goldBase)[0];
+        if (b) { goldPrev = num(b.c); counts.goldBar = `ok ${bars.length}`; touch('_bar_gold', { last_ok_at: iso(now), last_error: null }); }
+        else if (bars.length) { counts.goldBar = `partial: ${bars.length} bars, no ${goldBase} bar yet`; /* CR S2: never a leading "ok" without the base bar */ touch('_bar_gold', { last_error: `no ${goldBase} bar yet`, last_error_at: iso(now) }); }   // fix 9: tried again later
         else { if (!counts.goldBar) counts.goldBar = 'no data'; touch('_bar_gold', { last_error: counts.goldBar === 'no data' ? 'no data 1' : counts.goldBar, last_error_at: iso(now) }); }
       }
     }
-    if (!goldPrev) {
-      try { const g = (await db.query(`select close::text as c from public.inv_price_daily where market = 'GOLD' and symbol = 'XAU' and bar_date = $1::date`, [goldBase])).rows[0]; goldPrev = g ? num(g.c) : null; }
-      catch (e) { goldPrev = null; }
-    }
+    if (!goldPrev) goldPrev = await storedBase();
   }
+
+  // the notice's tally (T2): benchmark rows of the listed markets, each told by its market's main source
+  const BENCH = new Set(NOTICE_MARKETS.flatMap(([m]) => ((calRun.benchmarks || {})[m] || []).map((b) => `${m}/${b.symbol}`)));
+  const isBench = (x) => !!x.benchmark || BENCH.has(`${x.market}/${x.symbol}`);
+  const benchOf = (id, reqs) => reqs.flatMap((r) => r.rows).filter((x) => isBench(x) && NOTICE_MARKETS.some(([m]) => m === x.market) && noticeSource(cal, x.market) === id);
+  const tally = (x) => (counts.markets[x.market] ||= { due: 0, priced: 0, frozen: 0, error: false, why: null });
+  const notAsked = (rows, why) => { for (const x of rows) { const t = tally(x); if (!t.why) t.why = why; } };
+  const dueUnpriced = (rows) => { for (const x of rows) tally(x).due++; };
 
   for (const [id, src] of Object.entries(cal.sources)) {
     if (id.startsWith('_')) continue;
     let reqs = requestsFor(id, src, calRun, priced, approxCurrency, now);
     if (!reqs.length) { counts.sources[id] = 'nothing held'; continue; }
     const why = due(id, src, cal, status, now);
-    if (why) { counts.sources[id] = why; continue; }
+    if (why) { counts.sources[id] = why; notAsked(benchOf(id, reqs), why); continue; }
     if (src.markets) {
-      // a source for several markets (Yahoo): only the rows that need it this run (needsFetch); the oldest prices first, at
-      // most maxPerRun (the rest come in the next runs)
+      // a source for several markets (Yahoo): only the rows that need it this run (needsFetch); benchmarks first (so a
+      // long holdings list never pushes one out, T2), then the oldest prices, at most maxPerRun (the rest come next runs)
+      const all = benchOf(id, reqs);
       const age = (r) => Math.min(...r.rows.map((x) => { const p = stored.get(`${x.market}/${x.symbol}`); return p && p.as_of ? msOf(p.as_of) : 0; }));
-      reqs = reqs.filter((r) => r.rows.some((x) => needsFetch(src, cal, now, stored, x))).sort((x, y) => age(x) - age(y)).slice(0, src.maxPerRun || Infinity);
+      const bench = (r) => (r.rows.some(isBench) ? 1 : 0);
+      reqs = reqs.filter((r) => r.rows.some((x) => needsFetch(src, cal, now, stored, x))).sort((x, y) => bench(y) - bench(x) || age(x) - age(y)).slice(0, src.maxPerRun || Infinity);
+      for (const x of all) {
+        if (reqs.some((r) => r.rows.includes(x))) continue;
+        if (needsFetch(src, cal, now, stored, x)) dueUnpriced([x]);
+        else { const st = settleOf(src, cal, x.market, now); notAsked([x], st.open || st.at > 0 ? 'not due' : 'closed'); }
+      }
       if (!reqs.length) { counts.sources[id] = 'not due'; continue; }
     }
+    const benchDue = benchOf(id, reqs);
     const key = src.key ? env[src.key] : '';
-    if (src.key && !key) { counts.sources[id] = 'no key'; touch(id, { last_error_at: iso(now), last_error: 'no key' }); continue; }
+    if (src.key && !key) { counts.sources[id] = 'no key'; notAsked(benchDue, 'no key'); touch(id, { last_error_at: iso(now), last_error: 'no key' }); continue; }
     const budgetId = src.budget || id;
     const b = budgetLeft(budgetId, src, statusRows.has(budgetId) ? statusRows : status, now, Number(job.budgetShare) || 0.9);
     if (src.rotate) {
       const value = new Map(holdings.map((h) => { const p = stored.get(`${h.market}/${h.symbol}`); return [`${h.market}/${h.symbol}`, p ? Number(h.shares) * Number(p.price) : Number(h.shares) * Number(h.avg_cost || 0)]; }));
       const rot = rotateRequests(id, src, reqs, { cal, now, stored, value, b, status: new Map([...status, ...statusRows]) });
       reqs = rot.reqs; (counts.rotation = counts.rotation || {})[id] = rot.note;
+      dueUnpriced(benchDue.filter((x) => !reqs.some((r) => r.rows.includes(x))));   // due, left for a later run: no data
       if (!reqs.length) { counts.sources[id] = 'budget'; continue; }
     }
-    const needed = reqs.length * (src.kind === 'coinbase' ? 2 : 1);
-    if (b.left < needed) { counts.sources[id] = 'budget'; continue; }
+    let needed = reqs.length * (src.kind === 'coinbase' ? 2 : 1);
+    // Short of budget (Finnhub: 54 calls a run): the benchmarks go first and the list is trimmed to what is left, instead of
+    // the whole source being skipped (CR 2026-12-28: 54+ US holdings left SPY unasked, so the public line said "US no data",
+    // a holdings-count signal). The others go oldest stored price first (none stored: first), as Yahoo's batch does, so the
+    // ones left out this run keep their stored prices and are the first asked in the next run (CR 2026-12-29: the same 53
+    // were asked every run and the rest never).
+    const per = src.kind === 'coinbase' ? 2 : 1;
+    if (!src.rotate && b.left < needed && b.left >= per) {
+      const age = (r) => Math.min(...r.rows.map((x) => { const p = stored.get(`${x.market}/${x.symbol}`); return p && p.as_of ? msOf(p.as_of) : 0; }));
+      const isB = (r) => r.rows.some((x) => x.benchmark), ordered = reqs.filter(isB).concat(reqs.filter((r) => !isB(r)).sort((x, y) => age(x) - age(y)));
+      reqs = ordered.slice(0, Math.floor(b.left / per));
+      dueUnpriced(benchOf(id, ordered.slice(reqs.length)));   // a benchmark that still didn't fit: due, no data
+      (counts.trimmed = counts.trimmed || {})[id] = ordered.length - reqs.length;
+      needed = reqs.length * per;
+    }
+    const sent = benchOf(id, reqs);
+    if (b.left < needed) { counts.sources[id] = 'budget'; dueUnpriced(sent); continue; }
     // Reserve the calls in the database before making them (009: inv_take_calls, against the same 90% caps), so this
     // run and inv-price-now together never pass a free limit. Before 009 is run: the old count at the end, as before.
     const share = Number(job.budgetShare) || 0.9, rsv = await reserve(db, budgetId, needed, src, share, now);
-    if (rsv === 'refused') { counts.sources[id] = 'budget'; continue; }
+    if (rsv === 'refused') { counts.sources[id] = 'budget'; dueUnpriced(sent); continue; }
     const market = Object.keys(cal.markets).find((m) => cal.markets[m].source === id);
     const ctx = { fetch: fetchFn, job, now, calls: 0, noData: 0, goldPrev, sleep, cal };
     try {
@@ -806,7 +879,7 @@ async function run(opt) {
             currency: q.currency, unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', source: id, fetched_at: iso(now) });
           priceRows.push({ market: row.market, symbol: row.symbol, price: q.price, prev_close: q.prev_close, currency: q.currency,
             unit: src.priceUnit || (row.unit === 'g' ? 'oz' : row.unit) || 'unit', as_of: iso(asOf), fetched_at: iso(now), source: id,
-            delayed_by: src.delayMin || 0, status: c.status });
+            delayed_by: F.srcDelayMin(src, row.market), status: c.status });
           if (!frozen.has(`${row.market}/${row.symbol}`)) good++;
         }
       }
@@ -819,6 +892,12 @@ async function run(opt) {
       const day = src.mode === 'eod' && market ? (F.marketState(cal, market, now) || {}).session : null;
       const notOut = day ? quotes.filter((q) => q.as_of && new Date(q.as_of + 8 * HOUR).toISOString().slice(0, 10) < day).length : 0;
       counts.sources[id] = `ok ${good}` + (missing ? `, no data ${missing}${unchanged}` : '') + (notOut ? `, not out yet ${notOut}` : '');
+      for (const x of sent) {
+        const t = tally(x), k = `${x.market}/${x.symbol}`;
+        t.due++;
+        if (frozen.has(k)) t.frozen++;
+        else if (priceRows.some((p) => p.source === id && p.market === x.market && p.symbol === x.symbol)) t.priced++;
+      }
       // Marketstack with no bar for a code: the symbol is not covered (on the free plan) or the code is wrong; said plainly
       // Yahoo: its errors say "Yahoo: ...", with the cause when it stopped the batch part way ("Yahoo: HTTP 429, no data 2")
       const noData = src.kind === 'marketstack' ? `no data ${missing}: Marketstack not covered`
@@ -828,6 +907,7 @@ async function run(opt) {
       else if (good) touch(id, { last_ok_at: iso(now), last_error: noData, last_error_at: iso(now), fail_count: 0, backoff_until: null });
       else touch(id, { last_error: noData, last_error_at: iso(now), fail_count: ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1, backoff_until: null });
     } catch (e) {
+      for (const x of sent) { const t = tally(x); t.due++; t.error = true; }
       const cat = (src.kind === 'yahoo' ? 'Yahoo: ' : '') + category(e);
       const fails = ((statusRows.get(id) || status.get(id) || {}).fail_count || 0) + 1;
       const wait = Math.min((job.backoffBaseMin || 5) * 2 ** (fails - 1), job.backoffMaxMin || 120) * MIN;
@@ -900,7 +980,15 @@ async function run(opt) {
     if (rows.length) { const r = await db.query(SQL.insertSnapshots, [JSON.stringify(rows)]); counts.snapshots = r.affectedRows ?? r.rowCount ?? rows.length; }
   }
 
-  log(summary(counts));
+  // the notice's age: the newest benchmark price (stored, or written this run), never a holding's
+  let newestAt = 0;
+  for (const k of BENCH) { const p = stored.get(k); if (p && p.as_of) newestAt = Math.max(newestAt, msOf(p.as_of)); }
+  for (const p of priceRows) if (BENCH.has(`${p.market}/${p.symbol}`)) newestAt = Math.max(newestAt, Date.parse(p.as_of));
+  counts.newestMin = newestAt ? Math.max(0, Math.floor((now - newestAt) / MIN)) : null;
+  // the log line and the run's notice say the same words; the per-source detail stays in inv_sync_status (owner only)
+  counts.notice = notice(counts);
+  log(counts.notice.words);
+  log(`::${counts.notice.level} title=Prices::${counts.notice.words}`);
   return counts;
 }
 const STATUS_COLS = ['source', 'last_ok_at', 'last_error_at', 'last_error', 'fail_count', 'backoff_until', 'calls_day', 'calls_count', 'month_start', 'month_count', 'updated_at'];
@@ -914,10 +1002,8 @@ function statusOut(s) {
 async function heartbeat(db, now, note) {
   await db.query(SQL.upsertStatus, [JSON.stringify([statusOut({ source: '_job', last_ok_at: iso(now), last_error: note || null, updated_at: iso(now) })])]);
 }
-// Counts only: source ids (SRC_US ...) are not symbols.
-function summary(c) {
-  const parts = Object.entries(c.sources).map(([k, v]) => `${k} ${v}`);
-  return `prices written ${c.written}, older kept ${c.keptNewer}, rejected ${c.rejected}, daily bars ${c.bars || 0}${c.barsRejected ? ' (' + c.barsRejected + ' refused)' : ''}, snapshots ${c.snapshots}; ${parts.join('; ')}`;
-}
+// The run's public line: the notice's benchmark words only (T2). Before, it listed per-source counts and lines such as
+// "SRC_FX nothing held", which any GitHub account could read.
+function summary(c) { return notice(c).words; }
 
-module.exports = { prevWeekday, run, due, dueMarkets, needsFetch, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, barsOf, goodBar, getJson, reserve, SQL, SOURCES };
+module.exports = { prevWeekday, yahooQuote, prevSession, run, due, dueMarkets, needsFetch, budgetLeft, requestsFor, check, category, snapshotsDue, buildSnapshots, summary, notice, barsOf, goodBar, getJson, reserve, SQL, SOURCES };

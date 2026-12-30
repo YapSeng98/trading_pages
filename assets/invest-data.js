@@ -62,13 +62,15 @@
     markSeen: function (id) { var s = []; try { s = JSON.parse(ls(SEENKEY) || '[]'); } catch (e) { s = []; } if (s.indexOf(id) < 0) s.push(id); ls(SEENKEY, JSON.stringify(s)); },
   };
   function compute(cal, d, t) {
-    var priceOf = {};
-    d.prices.forEach(function (p) { priceOf[p.market + '/' + p.symbol] = p; });
+    var priceOf = {}, newest = {}, fetchedAt = {};   // per market: the newest price time, and the job's latest fetch (CR M1)
+    d.prices.forEach(function (p) { priceOf[p.market + '/' + p.symbol] = p; var t = Date.parse(p.as_of), f = Date.parse(p.fetched_at);
+      if (isFinite(t) && p.source !== 'YOUR' && t > (newest[p.market] || 0)) newest[p.market] = t;
+      if (isFinite(f) && p.source !== 'YOUR' && f > (fetchedAt[p.market] || 0)) fetchedAt[p.market] = f; });
     var groups = {};
     d.holdings.forEach(function (hd) {
       var p0 = priceOf[hd.market + '/' + hd.symbol] || null;
       var p = p0 ? Object.assign({}, p0, { price_date: F.priceDate(cal, hd.market, p0.as_of) }) : null;
-      var c = F.lineCtx(cal, hd.market, t, p);
+      var c = F.lineCtx(cal, hd.market, t, p, newest[hd.market], fetchedAt[hd.market]);
       var item = { h: hd, p: p, c: c, l: F.line(hd, p, c) };
       var k = hd.market + '/' + hd.currency;
       (groups[k] = groups[k] || []).push(item);
@@ -80,6 +82,7 @@
     var blocks = keys.map(function (k) {
       var items = groups[k], b = F.block(items.map(function (x) { return x.l; }), { oneDay: true });   // the totals: one price date's day change
       b.key = k; b.items = items; b.state = F.marketState(cal, items[0].h.market, t);
+      b.inToday = F.inToday ? F.inToday(cal, items[0].h.market, t, b.dayDate) : false;   // rule A: the block's day change counts in ≈ Today
       return b;
     });
     var fx = d.prices.filter(function (p) { return p.market === 'FX'; });

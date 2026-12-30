@@ -71,12 +71,13 @@ test('Y-1: SG and MY priced from Yahoo during the session: {code}.SI and {code}.
   const s = sources();
   const { c, logs } = await runAt(w, DAY + 'T14:40:00+08:00', s);
   const p = await prices(w.pg), at = T(DAY + 'T14:20:00+08:00');
-  assert.deepEqual(p['SG/C38U'], { price: '2.31', prev: '2.28', currency: 'SGD', source: 'SRC_YAHOO', delay: 20, at: new Date(at).toISOString() }, 'SG: Yahoo C38U.SI, the previous close is the 14 Dec bar (float noise rounded)');
-  assert.deepEqual(p['MY/MAYBANK'], { price: '10.36', prev: '10.3', currency: 'MYR', source: 'SRC_YAHOO', delay: 20, at: new Date(at).toISOString() }, 'MY: Yahoo 1155.KL (the Bursa number)');
-  assert.deepEqual(p['SG/ES3'], { price: '4.773', prev: '4.846', currency: 'SGD', source: 'SRC_YAHOO', delay: 20, at: new Date(at).toISOString() }, 'the STI card (ES3) too; a null bar is skipped');
+  assert.deepEqual(p['SG/C38U'], { price: '2.31', prev: '2.28', currency: 'SGD', source: 'SRC_YAHOO', delay: 10, at: new Date(at).toISOString() }, 'SG: Yahoo C38U.SI, the previous close is the 14 Dec bar (float noise rounded)');
+  assert.deepEqual(p['MY/MAYBANK'], { price: '10.36', prev: '10.3', currency: 'MYR', source: 'SRC_YAHOO', delay: 15, at: new Date(at).toISOString() }, 'MY: Yahoo 1155.KL (the Bursa number)');
+  assert.deepEqual(p['SG/ES3'], { price: '4.773', prev: '4.846', currency: 'SGD', source: 'SRC_YAHOO', delay: 10, at: new Date(at).toISOString() }, 'the STI card (ES3) too; a null bar is skipped');
   assert.equal(p['SG/ZZZ9'], undefined, 'a code Yahoo does not know: no price, no guess');
   const ys = s.log.urls.filter((u) => u.includes('yahoo'));
-  assert.deepEqual(ys, ['C38U.SI', 'ZZZ9.SI', 'ES3.SI', '1155.KL'].map((x) => `https://query1.finance.yahoo.com/v8/finance/chart/${x}?range=5d&interval=1d`), 'one keyless v8 chart request per code, no key in the URL');
+  // the benchmark (ES3) first, so a long holdings list never pushes it out of the 25 (design §4.2, T2), then the oldest prices
+  assert.deepEqual(ys, ['ES3.SI', 'C38U.SI', 'ZZZ9.SI', '1155.KL'].map((x) => `https://query1.finance.yahoo.com/v8/finance/chart/${x}?range=5d&interval=1d`), 'one keyless v8 chart request per code, no key in the URL');
   assert.ok(s.log.ua.every((x) => x === 'Mozilla/5.0'), 'a normal User-Agent');
   assert.deepEqual(s.log.sleeps, [3000, 3000, 3000], 'a polite 3 s between requests, none before the first');
   assert.ok(!s.log.urls.some((u) => /marketstack|1155\.KLSE/.test(u)), 'the fallback sources keep their own slots (SG 17:40, MY 20:45)');
@@ -84,7 +85,8 @@ test('Y-1: SG and MY priced from Yahoo during the session: {code}.SI and {code}.
   const st = await statusOf(w.pg, 'SRC_YAHOO');
   assert.ok(st.last_ok_at, 'Yahoo ok');
   assert.equal(st.last_error, 'Yahoo: no data 1', 'the one unknown code is said plainly');
-  assert.equal(CAL.sources.SRC_YAHOO.name, 'Yahoo · ~15–20 min delay · unofficial', 'the page and the brief show the source by this name');
+  assert.deepEqual([CAL.sources.SRC_YAHOO.name, CAL.sources.SRC_YAHOO.labels.SG, CAL.sources.SRC_YAHOO.labels.MY], ['Yahoo · unofficial', 'Yahoo · ~10 min delay · unofficial', 'Yahoo · ~15 min delay · unofficial'],
+    'the source\'s name claims no delay; its words per market do: SG ~10 min, MY ~15 min (data fix 6, measured 28-29 Dec)');
   for (const x of NEVER) assert.ok(!logs.join(' ').includes(x) && !String(st.last_error).includes(x), 'nothing private in the log or the error: ' + x);
 });
 
@@ -226,4 +228,14 @@ test('Y-QA: each market\'s Yahoo answer is empty, "NA" or unknown: the run says 
   assert.ok(!st.last_ok_at, 'never marked ok');
   const p = await prices(w.pg);
   assert.ok(!Object.values(p).some((r) => r.source === 'SRC_YAHOO'), 'no Yahoo price invented');
+});
+
+test('DF-2 (data fix 2): the previous close is the previous trading day\'s own close or none: with no bar for Mon 21 Dec, ES3 on Tue 22 Dec has no base (never Friday\'s)', () => {
+  const SG = CAL.markets.SG, tz = SG.tz, prev = (d) => core.prevSession(SG, d);
+  const ts = (d) => Math.floor(Date.parse(d + 'T09:00:00Z') / 1000);
+  const chart = (rows, at) => ({ chart: { result: [{ meta: { regularMarketPrice: 4.80, regularMarketTime: Math.floor(Date.parse(at) / 1000), currency: 'SGD' }, timestamp: rows.map((r) => ts(r[0])), indicators: { quote: [{ close: rows.map((r) => r[1]) }] } }] } });
+  const tue = '2026-12-22T03:00:00Z';
+  assert.equal(core.yahooQuote(chart([['2026-12-18', 4.75], ['2026-12-21', null], ['2026-12-22', null]], tue), tz, prev).prev_close, null, 'Monday\'s bar is missing: no base, not Friday\'s 4.75');
+  assert.equal(core.yahooQuote(chart([['2026-12-18', 4.75], ['2026-12-21', 4.79], ['2026-12-22', null]], tue), tz, prev).prev_close, '4.79', 'Monday\'s close when it is there');
+  assert.equal(core.prevSession(SG, '2026-12-28'), '2026-12-24', 'Mon 28 Dec: the trading day before is Thu 24 Dec (25 Dec closed, the weekend)');
 });

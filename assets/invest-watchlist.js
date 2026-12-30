@@ -12,6 +12,9 @@
   'use strict';
   var MK = { US: ['US', '美股'], SG: ['SG', '新加坡'], MY: ['MY', '马股'], CRYPTO: ['Crypto', '加密'], GOLD: ['XAUUSD', 'XAUUSD'], FX: ['Forex', '外汇'] };
   var CUR = { US: 'USD', SG: 'SGD', MY: 'MYR', CRYPTO: 'USD', GOLD: 'USD', FX: null };
+  // a source's words for one market (the figures module's rule: Yahoo says ~10 min for SG, ~15 min for MY; data fix 6)
+  var F = typeof module === 'object' && module.exports ? require('./invest-figures.js') : root.InvestFigures;
+  var srcWords = function (src, m) { return F && F.srcLabel ? F.srcLabel(src, m) : src.label || src.name; };
   var PER_DAY = { MY: 14, SG: 4 };       // the free plans' pace (sync-core.js rotation; invest-app.js planLine)
   var SYM = /^[A-Z0-9][A-Z0-9./_-]{0,19}$/;
   // what search offers besides the owner's own symbols: names only, no prices
@@ -56,7 +59,7 @@
     var out = [];
     ['MY', 'SG'].forEach(function (m) {
       var n = list.filter(function (x) { return x.market === m; }).length; if (!n) return;
-      var S = (cal && cal.sources) || {}, fb = S[((cal && cal.markets) || {})[m] ? cal.markets[m].source : ''] || {}, live = liveSource(cal, m), name = live && (live.label || live.name);
+      var S = (cal && cal.sources) || {}, fb = S[((cal && cal.markets) || {})[m] ? cal.markets[m].source : ''] || {}, live = liveSource(cal, m), name = live && srcWords(live, m);
       var every = Math.ceil(n / PER_DAY[m]), slot = fb.mode === 'eod' && fb.slots ? fb.slots[0] : '';
       var when = slot ? tr(' (the close, about ' + slot + ' SGT)', '（收盘价，约新加坡时间 ' + slot + '）') : fb.eod ? tr(' (end of day)', '（收盘数据）') : '';
       var plan = tr(every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days', every <= 1 ? '每个交易日更新' : '每 ' + every + ' 个交易日更新一次');
@@ -89,7 +92,7 @@
     if (!s) return '';
     var when = s.slots ? tr('at ' + s.slots.join(' and ') + ' SGT', s.slots.join('、') + ' SGT') : s.every === 'run' ? tr('every price run (30 min) while it trades', '交易时段每次价格任务（30 分钟）') : s.everyHours ? tr('every ' + s.everyHours + ' h', '每 ' + s.everyHours + ' 小时') : '';
     var live = liveSource(cal, m);
-    return (live ? (live.label || live.name) + ' · ' + tr('every price run (30 min) while it trades; if it fails, ', '交易时段每次价格任务（30 分钟）；若失败，') : '') + String(s.name || id) + ' · ' + when;
+    return (live ? srcWords(live, m) + ' · ' + tr('every price run (30 min) while it trades; if it fails, ', '交易时段每次价格任务（30 分钟）；若失败，') : '') + String(s.name || id) + ' · ' + when;
   }
 
   // ---------------------------------------------------------------- the screen

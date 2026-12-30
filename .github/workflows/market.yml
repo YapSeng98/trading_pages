@@ -36,9 +36,8 @@ on:
     branches: [main]
     paths: ["scripts/update_calendar.py", "scripts/update_news.py", "scripts/update_gold.js", "scripts/xau_track.js", "scripts/update_btc.js", "scripts/update_drivers.py", "scripts/keep_going.sh", "assets/xau-*.js", "assets/btc-feed.js", "data/refresh-request.txt", ".github/workflows/market.yml"]
 
-permissions:
-  contents: write
-  actions: write      # the last step starts the next run and, when overdue, the stock-quotes job
+# Nothing by default; each job gets only what it uses (design §3.2, R2).
+permissions: {}
 
 jobs:
   # A run started by the previous run waits here. The "tick" environment has a wait timer, so no machine is used while
@@ -46,6 +45,8 @@ jobs:
   wait:
     if: github.event_name == 'workflow_dispatch' && inputs.chain == 'yes'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     environment: tick
     steps:
       - run: echo "The wait is over."
@@ -54,16 +55,19 @@ jobs:
     needs: wait
     if: ${{ !cancelled() && (needs.wait.result == 'success' || needs.wait.result == 'skipped') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commits the data files
+      actions: write    # the last step starts the next run and the overdue stock quotes, and cancels stuck runs (scripts/keep_going.sh)
     timeout-minutes: 10
     # one at a time; held only while the scripts run, not while a started run waits for its timer
     concurrency:
       group: market
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (node24)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0 (node24)
         with:
-          node-version: 20
+          node-version: 24
       # The daily refresh writes the time into data/refresh-request.txt and waits for a "Market facts" commit.
       # Whichever run comes next answers it: fresh files are forced on a push, and whenever the request is not older
       # than the gold file (so a run that was already queued answers it too).

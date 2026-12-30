@@ -132,7 +132,8 @@ function build() {
           qty: F.fmtQty(h.shares) + (h.unit === 'g' ? ' g' : h.unit === 'oz' ? ' oz' : ''), avg: h.avg_cost ? F.fmtPrice(h.avg_cost, id) : '—',
           last: p ? F.fmtPrice(p.price, id) : '—', lastN: p ? Number(p.price) : null, prevN: p && p.prev_close ? Number(p.prev_close) : null,
           dayPct: l.prevV > 0 ? F.fmtPct({ num: l.dayChg, den: l.prevV }) : null, dayC: l.dayChg, pnlC: l.pnl, pnlPct: l.pnlPct ? F.fmtPct(l.pnlPct) : null,
-          valC: l.value, costC: l.cost, weight: w[h.symbol + '|' + (h.account || '')] || null, delayed: l.flags.delayed,
+          valC: l.value, costC: l.cost, weight: w[h.symbol + '|' + (h.account || '')] || null, delayed: l.flags.delayed, bigMove: !!l.flags.bigMove,
+          split: l.reason === 'split?' ? F.splitWords(l.flags.splitRatio, p && p.price, p && p.prev_close) : null,
           asOf: p && p.as_of ? Date.parse(p.as_of) : null, source: p ? p.source : null, delayMin: p ? p.delayed_by : null,
           pdate: l.flags.date, inDay: l.dayChg != null && (!b.dayDate || l.flags.date === b.dayDate), dayDate: b.dayDate || null,
           why: l.reason === 'no price' && src.whyNoPrice ? src.whyNoPrice(h) : null,
@@ -258,7 +259,8 @@ function otherDays(list) {
 
 /* ================================================================ renderer, camera, light (AI Office app.js:108-190) */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); LIFE.renderer = renderer;
+// Screen anti-aliasing on a phone only: a laptop draws into the glow target, where it would be wasted (perf-3d-live §6 fix 4)
+const renderer = new THREE.WebGLRenderer({ antialias: PHONE, powerPreference: 'high-performance' }); LIFE.renderer = renderer;
 // the pixel ratio is capped by total pixels as well, so a 2440-px DPR-2 screen draws about what a 1366 x 768 laptop does
 const MAXPIX = 1366 * 768 * 1.5 * 1.5, prFor = (q) => Math.max(0.5, Math.min(devicePixelRatio, q, Math.sqrt(MAXPIX / Math.max(1, innerWidth * innerHeight))));
 renderer.setPixelRatio(prFor(PHONE ? 1 : 1.5));
@@ -284,12 +286,14 @@ controls.minPolarAngle = 0.26; controls.maxPolarAngle = 1.396; controls.screenSp
 controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
 controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x1c2030, 0.75));
-const sun = new THREE.DirectionalLight(0xf3f6ff, 2.1); sun.castShadow = !PHONE; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun);
+const sun = new THREE.DirectionalLight(0xf3f6ff, 2.1); sun.castShadow = !PHONE; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun);
 const rim = new THREE.DirectionalLight(0x7f9cff, 0.7); rim.position.set(-40, 24, -36); scene.add(rim);
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: PHONE ? 0 : 4 }));
-composer.setSize(innerWidth, innerHeight);
-const renderPass = new RenderPass(scene, camera); composer.addPass(renderPass);
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 1.0); composer.addPass(bloom); composer.addPass(new OutputPass());
+// The glow is a laptop's only (design §9), on a target with no multisampling: 4x cost about half of every frame
+// (perf-3d-live §6 fixes 1 and 4). A phone, and a laptop that has stepped down, render straight to the screen.
+const composer = PHONE ? null : new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 0 }));
+let renderPass = null;
+if (composer) { composer.setSize(innerWidth, innerHeight); renderPass = new RenderPass(scene, camera); composer.addPass(renderPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 1.0)); composer.addPass(new OutputPass()); }
 { const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55; }
 const glow = (hex, k = 1.6, extra = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), toneMapped: false, ...extra });
 const M = {
@@ -430,8 +434,17 @@ function drawBlock(b) {
     const yy = y + 40 + rowH / 2 + i * rowH, idx = z.rows.indexOf(r); if (i % 2 === 0) { c.fillStyle = 'rgba(125,211,252,.05)'; c.fillRect(32, yy - rowH / 2 + 2, W - 64, rowH - 4); }
     b.rects.push({ x: 32, y: yy - rowH / 2, w: W - 64, h: rowH, row: idx });
     const cell = (k, text, col, w) => { const def = COLS.find((x) => x[0] === k); c.textAlign = def[2] === 'l' ? 'left' : 'right'; c.fillStyle = col || INK; let px = fs; Fnt(c, px, w || 600); const room = def[3]; while (c.measureText(text).width > room && px > 28) { px -= 2; Fnt(c, px, w || 600); } c.fillText(clip(c, text, room), def[1], yy); };
-    cell('sym', r.sym + (r.other ? ' · ' + r.cur : ''), INK, 800); cell('qty', r.qty, DIM);
-    if (r.st !== 'OK') { c.textAlign = 'right'; c.fillStyle = AMBER; Fnt(c, Math.min(fs, 36), 700); c.fillText(r.st === 'WATCH' ? tr('Watch only · not counted', '仅关注 · 不计入') : tr('Left out: ', '未计入：') + r.reason + (r.last !== '—' ? '' : ''), 2008, yy); if (r.last !== '—') cell('last', r.last); return; }
+    const symT = r.sym + (r.other ? ' · ' + r.cur : '');
+    if (r.bigMove) {
+      // counted, but moved over 20% since the last close: "⚠ Big move" after the symbol, in amber (code review should-fix a)
+      const def = COLS[0], mark = tr('⚠ Big move', '⚠ 大幅变动'), mpx = () => Math.min(px, 30);
+      let px = fs; const fits = () => { Fnt(c, px, 800); const a = c.measureText(symT).width; Fnt(c, mpx(), 700); return a + 12 + c.measureText(mark).width <= def[3]; };
+      while (!fits() && px > 28) px -= 2;
+      Fnt(c, px, 800); c.textAlign = 'left'; c.fillStyle = INK; const st = clip(c, symT, def[3]), sw = c.measureText(st).width; c.fillText(st, def[1], yy);
+      Fnt(c, mpx(), 700); c.fillStyle = AMBER; c.fillText(clip(c, mark, Math.max(40, def[3] - sw - 12)), def[1] + sw + 12, yy);
+    } else cell('sym', symT, INK, 800);
+    cell('qty', r.qty, DIM);
+    if (r.st !== 'OK') { c.textAlign = 'right'; c.fillStyle = AMBER; Fnt(c, Math.min(fs, 36), 700); c.fillText(r.st === 'WATCH' ? tr('Watch only · not counted', '仅关注 · 不计入') : tr('Left out: ', '未计入：') + (r.split ? tr(r.split.en, r.split.zh) : r.reason), 2008, yy); if (r.last !== '—') cell('last', r.last); return; }
     cell('avg', r.avg, DIM); cell('last', r.last + (r.delayed ? ' ⚠' : ''));
     cell('dayPct', r.dayPct ? arrowP(r.dayPct) + r.dayPct : '—', r.dayPct ? (r.dayPct.charAt(0) === '-' ? DNC : UPC) : DIM);
     cell('dayC', r.dayC == null ? '—' : money(r.dayC, r.cur, true), r.dayC == null ? DIM : nz(r.dayC) ? DNC : UPC);
@@ -915,7 +928,77 @@ function drawTicker() {
   while (x < W - 200) for (const it of items) { Fnt(c, 34, 800); c.fillStyle = INK; c.fillText(it[0], x, 33); x += c.measureText(it[0]).width + 14; Fnt(c, 34, 600); c.fillStyle = DIM; c.fillText(it[1], x, 33); x += c.measureText(it[1]).width + 14; c.fillStyle = it[2] < 0 ? DNC : UPC; const d = arw(it[2]) + pctN(it[2]); c.fillText(d, x, 33); x += c.measureText(d).width + 60; if (x > W - 200) break; }
   ticker.tex.needsUpdate = true;
 }
-function redrawAll() { boards.forEach((b) => ({ block: drawBlock, trend: drawTrend, hub: drawHub, clock: drawClock, strat: drawStrategy, signals: drawSignals })[b.kind](b)); monitors.forEach(drawMonitor); signs.forEach(drawSign); if (ticker) drawTicker(); }
+// Boards are repainted only when what they show changed (perf-3d-live §6 fix 3). Each painter first runs against a
+// recorder: it keeps every drawing call and style the painter gives, measures text on a 1-pixel scratch canvas, and
+// paints nothing. Only a board whose record differs from its last one is painted and sent to the graphics chip again.
+// A record is exact (every text, colour, position and gradient stop), so a board never shows an old figure.
+const RECG = (() => { const c = document.createElement('canvas'); c.width = c.height = 1; return c.getContext('2d'); })();
+const PAINTS = new Set(['fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'fill', 'stroke', 'drawImage', 'putImageData']);
+function recordPaint(real, run) {
+  const log = []; let n = 0;
+  RECG.canvas.width = 1;            // a fresh state: fonts, transforms and the save stack
+  const keep = (x) => (x && typeof x === 'object' ? (x.__rec || JSON.stringify(x)) : String(x));
+  const ctx = new Proxy(RECG, {
+    get(t, k) {
+      if (k === 'canvas') return real.canvas;
+      const v = t[k];
+      if (typeof v !== 'function') return v;
+      if (k === 'measureText' || k === 'getTransform' || k === 'getLineDash' || k === 'isPointInPath' || k === 'isPointInStroke') return v.bind(t);
+      if (/^create(Linear|Radial|Conic)Gradient$/.test(k)) return (...a) => { const id = 'G' + (n++); log.push(id + k + a.join(',')); return { __rec: id, addColorStop: (o, col) => log.push(id + '+' + o + ' ' + col) }; };
+      return (...a) => { log.push(k + '(' + a.map(keep).join(',') + ')'); if (!PAINTS.has(k)) v.apply(t, a); };
+    },
+    set(t, k, v) { log.push(k + '=' + keep(v)); if (!(v && v.__rec)) t[k] = v; return true; },
+  });
+  run(ctx);
+  return log.join('\u0001');
+}
+// o: the board (its last record is kept on it); tx: the { g, tex } its painter draws into and marks for upload.
+const NOTEX = { needsUpdate: false };
+// A phone sends at most about 2 MP of repainted canvas to the graphics chip per frame: in WebKit a whole round of changed
+// boards (6 textures with the monitor atlas) in one frame still froze it ~52 ms; spread over 2-3 frames it doesn't.
+const UPLOAD_PX = PHONE ? 2e6 : Infinity, uploads = [];
+const texPx = (t) => (t && t.image ? (t.image.width || 0) * (t.image.height || 0) : 0);
+function repaint(o, tx, paint, force) {
+  const g = tx.g, tex = tx.tex; let sig;
+  try { sig = recordPaint(g, (rec) => { tx.g = rec; tx.tex = NOTEX; paint(); }); } finally { tx.g = g; tx.tex = tex; }
+  if (!force && sig === o.__sig) return 0;
+  o.__sig = sig;
+  if (UPLOAD_PX === Infinity) { paint(); return 1; }
+  tx.tex = { set needsUpdate(v) { if (v && uploads.indexOf(tex) < 0) uploads.push(tex); } };     // queued, sent by frame()
+  try { paint(); } finally { tx.tex = tex; }
+  return 1;
+}
+function sendUploads() {     // in frame(), before drawing: the queued textures, up to UPLOAD_PX (always at least one)
+  let px = 0;
+  while (uploads.length && (px === 0 || px + texPx(uploads[0]) <= UPLOAD_PX)) { const t = uploads.shift(); px += texPx(t); t.needsUpdate = true; }
+  if (uploads.length) wantFrame = true;
+}
+const PAINTER = { block: drawBlock, trend: drawTrend, hub: drawHub, clock: drawClock, strat: drawStrategy, signals: drawSignals };
+function repaintBoard(b) { if (repaint(b, b.tex, () => PAINTER[b.kind](b))) redraw(); }
+let boardsPainted = 0;
+function redrawAll(force) {
+  let n = 0;
+  boards.forEach((b) => { n += repaint(b, b.tex, () => PAINTER[b.kind](b), force); });
+  monitors.forEach((m) => { n += repaint(m, MON.atlas, () => drawMonitor(m), force); });     // one atlas: only changed tiles repaint
+  signs.forEach((s) => { n += repaint(s, s.tex, () => drawSign(s), force); });
+  if (ticker) n += repaint(ticker, ticker, drawTicker, force);
+  boardsAt = performance.now(); boardsPainted += n; if (n) redraw();
+  return n;
+}
+// A data update: the boards follow at most every 15 s, and never during a drag (fix 3). The top bar and an open
+// panel keep following every update (5 s).
+const BOARD_MS = 15000; let boardsAt = -1e9, boardsDue = false, boardsT = 0;
+function boardsSoon() {
+  boardsDue = true; if (boardsT) return;
+  const go = () => {
+    boardsT = 0; if (!boardsDue || paused) return;      // paused (the 2D view): resume() asks again
+    const wait = boardsAt + BOARD_MS - performance.now();
+    if (dragging || wait > 0) { boardsT = setTimeout(go, Math.max(250, wait)); return; }
+    boardsDue = false; redrawAll();
+  };
+  go();
+}
+LIFE.undo.push(() => { clearTimeout(boardsT); boardsT = 0; });
 
 /* ================================================================ camera moves (AI Office app.js:1328-1390, plus a turn for wall close-ups) */
 const bounds = { x0: -80, x1: 80, z0: -60, z1: 60, y0: -1, y1: 30 };
@@ -952,7 +1035,9 @@ function goView(name, instant) {
   if (!instant) { flyTo(f.target, f.zoom, off); return; }
   controls.target.copy(f.target); camera.position.copy(f.target).add(off); camera.lookAt(f.target); camera.zoom = f.zoom; camera.updateProjectionMatrix(); tween = null; kick();
 }
-controls.addEventListener('start', () => { userMoved = true; tween = null; kick(); });
+controls.addEventListener('start', () => { userMoved = true; dragging = true; tween = null; kick(); });
+// the drag is over: a quality step that waited for it, and boards that waited for it, go now (fixes 3 and 7)
+controls.addEventListener('end', () => { dragging = false; if (boardsDue) boardsSoon(); kick(); });
 controls.addEventListener('change', kick);
 
 /* ================================================================ free camera: trackpad pan, keys, walk mode (AI Office app.js:1391-1505) */
@@ -984,7 +1069,7 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => { keys.clear(); looking = false; });
 function stepKeys(dt) { if (!keys.size) return; const px = 700 * dt, h = (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0), v = (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0); if (h || v) panBy(h * px, v * px); }
 function setWalk(on) {
-  if (on === walking || !sceneReady) return; walking = on; keys.clear(); looking = false; cam = on ? fpCam : camera; renderPass.camera = cam; controls.enabled = !on;
+  if (on === walking || !sceneReady) return; walking = on; keys.clear(); looking = false; cam = on ? fpCam : camera; if (renderPass) renderPass.camera = cam; controls.enabled = !on;
   document.body.classList.toggle('walking', on); const b = $('bWalk'); if (b) b.setAttribute('aria-pressed', String(on));
   if (on) { tween = null; holo.hover(null); const p = walkStart(); fpYaw = 0; fpPitch = -0.1; fpCam.position.set(p[0], p[1], p[2]); fpCam.aspect = aspect(); fpCam.updateProjectionMatrix(); }
   kick();
@@ -1091,7 +1176,7 @@ function blockNode(id, hx) {
 }
 function holdingNode(id, row) {
   const z = OFFICE.zones[id], r = z.rows[row], d = el('div'), t = el('h2', null, r.sym); t.id = 'cardT';
-  ap(d, ap(el('div', 'zh'), t, badgeNode(r.delayed ? 'DELAYED' : z.ms.state)), el('p', 'meta', tr(MKT[id].name[0], MKT[id].name[1]) + ' · ' + r.cur + (r.st !== 'OK' ? ' · ' + (r.st === 'WATCH' ? tr('watch only, not counted', '仅关注，不计入') : tr('left out: ', '未计入：') + (r.why || r.reason)) : '')));
+  ap(d, ap(el('div', 'zh'), t, badgeNode(r.delayed ? 'DELAYED' : z.ms.state)), el('p', 'meta', tr(MKT[id].name[0], MKT[id].name[1]) + ' · ' + r.cur + (r.st !== 'OK' ? ' · ' + (r.st === 'WATCH' ? tr('watch only, not counted', '仅关注，不计入') : tr('left out: ', '未计入：') + (r.why || (r.split ? tr(r.split.en, r.split.zh) : r.reason))) : '') + (r.bigMove ? tr(' · ⚠ Big move: moved over 20% since the last close, counted: check it', ' · ⚠ 大幅变动：较上次收盘变动超过 20%，已计入：请核对') : '')));
   ap(d, el('h3', 'sec', tr('Position', '持仓')), ap(el('dl', 'tot'), kv(tr('Shares', '数量'), r.qty), kv(tr('Average cost', '平均成本'), r.avg), kv(tr('Cost', '成本'), money(r.costC, r.cur)), kv(tr('Weight in block', '板块占比'), r.weight ? r.weight + '%' : '—')));
   ap(d, el('h3', 'sec', tr('Price and PnL', '价格与盈亏')), ap(el('dl', 'tot'), kv(tr('Last price', '最新价'), r.last), kv(tr('Value', '市值'), money(r.valC, r.cur)), kv(tr('Day', '当日') + (r.dayC != null && !r.inDay && r.pdate ? ' · ' + dayL(r.pdate) : ''), r.dayC == null ? '—' : arrowC(r.dayC) + money(r.dayC, r.cur, true) + (r.dayPct ? ' (' + r.dayPct + ')' : ''), ud(r.dayC)), kv(tr('Total PnL', '总盈亏'), r.pnlC == null ? '—' : arrowC(r.pnlC) + money(r.pnlC, r.cur, true) + (r.pnlPct ? ' (' + r.pnlPct + ')' : ''), ud(r.pnlC))));
   if (r.dayC != null && !r.inDay) d.appendChild(el('p', 'meta dayout', tr('Priced ' + (r.pdate ? dayL(r.pdate) : 'with no date') + ', not in this day\'s change (' + dayL(r.dayDate) + ').', '价格日期 ' + (r.pdate ? dayL(r.pdate) : '未知') + '，不计入当日盈亏（' + dayL(r.dayDate) + '）。')));
@@ -1114,7 +1199,7 @@ function holdingNode(id, row) {
 // A holding card's source line, in the source's own words from data/invest-markets.json (Yahoo: its label), never its id;
 // an end-of-day source says "end of day · <day>".
 function sourceLine(r) {
-  const S = (CAL.sources || {})[r.source] || {}, name = String(S.label || S.name || r.source || '');
+  const S = (CAL.sources || {})[r.source] || {}, name = String((S.label ? F.srcLabel(S, r.market) : S.name) || r.source || '');   // Yahoo: ~10 min SG, ~15 min MY (data fix 6)
   if (S.eod) return tr('Source: ', '来源：') + name.replace(/ \(.*\)$/, '') + tr(' · end of day · ', ' · 收盘数据 · ') + sgt(r.asOf, true).replace(/,? \d\d:\d\d$/, '');
   return tr('Source: ', '来源：') + name + tr(' · as at ', ' · 截至 ') + sgt(r.asOf, true) + ' SGT' + (r.delayed ? tr(' · delayed', ' · 延迟') : r.delayMin && !S.label ? tr(' · source delay ', ' · 来源延迟 ') + r.delayMin + tr(' min', ' 分钟') : '');
 }
@@ -1150,10 +1235,10 @@ function loadSeries(t) {
     const ticks = ((r && r.ticks) || []).map((x) => ({ t: Date.parse(x.ts), c: +x.price })).filter((x) => x.c > 0).sort((a, b) => a.t - b.t);
     SERIES.set(k, { bars, ticks, sample: false, at: NOW, noTicksTable: !!(r && r.noTicksTable) });
     if (k === 'CRYPTO/BTC' && DECOR && DECOR.setSeries) try { DECOR.setSeries(bars.slice(-72), { name: 'BTC/USD' }); } catch (e) { /* décor only */ }   // the plaza's market screen: one named, real stored series
-    OFFICE.trends.filter((x) => x.key && x.key.join('/') === k).forEach((x) => { realWall(x); const b = boards.find((q) => q.kind === 'trend' && q.id === x.id); if (b) drawTrend(b); });
-    if (card && card.kind === 'trend') { const x = OFFICE.trends.find((q) => q.id === card.id); if (x && x.key && x.key.join('/') === k) openCard('trend', card.id); }
-    else if (card && card.kind === 'holding' && card.id.split(':')[0] === t.key[0]) openCard('holding', card.id);
-    kick();
+    OFFICE.trends.filter((x) => x.key && x.key.join('/') === k).forEach((x) => { realWall(x); const b = boards.find((q) => q.kind === 'trend' && q.id === x.id); if (b) repaintBoard(b); });
+    if (card && card.kind === 'trend') { const x = OFFICE.trends.find((q) => q.id === card.id); if (x && x.key && x.key.join('/') === k) refreshCard(); }
+    else if (card && card.kind === 'holding' && card.id.split(':')[0] === t.key[0]) refreshCard();
+    redraw();      // new chart data is not a touch (fix 2)
   }, () => { SERIES.set(k, { bars: null, ticks: null, at: NOW }); });
 }
 function realWall(t) {        // the wall's 30-day chart from real bars, once they exist
@@ -1306,10 +1391,25 @@ function clockNode() {
   CLOCKS.forEach((k) => { const ms = F.marketState(CAL, k.id, NOW), n = nextChange(k.id, ms); ap(d, ap(el('div', 'zh'), el('strong', null, tr((k.label || MKT[k.id].short)[0], (k.label || MKT[k.id].short)[1]) + ' · ' + tr(k.city[0], k.city[1])), badgeNode(ms.state), el('span', 'meta', n ? tr(n[0], n[1]) : ''))); });
   return d;
 }
+function cardNode(kind, id) {
+  if (kind === 'block') return blockNode(id, 'h2'); if (kind === 'holding') { const i = id.lastIndexOf(':'); return holdingNode(id.slice(0, i), Number(id.slice(i + 1))); }
+  return kind === 'trend' ? trendNode(id) : kind === 'strat' ? strategyNode() : kind === 'hub' ? hubNode() : clockNode();
+}
+// An open panel follows new figures, but is rebuilt only when they changed, and a refresh never re-plays its sound (fix 8).
+// An open panel is rebuilt only when its own markup changed. The markup is taken as built, before any chart is added: charts
+// come in a timeout (holdingNode, trendNode), so comparing with the panel on screen, chart included, rebuilt a holding panel
+// on every update (CR 2026-12-30 S2). A rebuild puts the focus back on the same control.
+const FOCUSABLE = 'button, a[href], input, select, textarea, [tabindex]';
+function refreshCard() {
+  if (!card) return; const b = $('cardB'), n = cardNode(card.kind, card.id), sig = n.outerHTML;
+  if (sig === b.__sig) return;
+  const f = document.activeElement, fx = f && b.contains(f) ? [...b.querySelectorAll(FOCUSABLE)].indexOf(f) : -1;
+  b.textContent = ''; b.appendChild(n); b.__sig = sig;
+  if (fx >= 0) { const t = b.querySelectorAll(FOCUSABLE)[fx]; if (t) t.focus({ preventScroll: true }); }
+}
 function openCard(kind, id, from) {
   card = { kind, id }; if (from) opener = from; const b = $('cardB'); b.textContent = '';
-  if (kind === 'block') b.appendChild(blockNode(id, 'h2')); else if (kind === 'holding') { const i = id.lastIndexOf(':'); b.appendChild(holdingNode(id.slice(0, i), Number(id.slice(i + 1)))); }
-  else if (kind === 'trend') b.appendChild(trendNode(id)); else if (kind === 'strat') b.appendChild(strategyNode()); else if (kind === 'hub') b.appendChild(hubNode()); else b.appendChild(clockNode());
+  const n = cardNode(kind, id); b.__sig = n.outerHTML; b.appendChild(n);
   $('card').hidden = false; document.body.classList.add('card'); $('cardX').setAttribute('aria-label', tr('Close', '关闭')); applyViewOffset(); cue(); if (from) $('cardX').focus({ preventScroll: true }); kick();
 }
 function closeCard() { if (!card) return; card = null; $('card').hidden = true; document.body.classList.remove('card'); applyViewOffset(); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); opener = null; kick(); }
@@ -1351,14 +1451,22 @@ function renderFlat() {
 }
 function setFlat(on) { if (on) { closeCard(); opt.on2D(null); } }      // the 2D view is the page's own (invest.html)
 $('bFlat').addEventListener('click', () => setFlat(!flat));
-$('bLang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; renderChrome(); redrawAll(); for (const b of bots.values()) retag(b); if (card) openCard(card.kind, card.id); if (flat) renderFlat(); kick(); });
+$('bLang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; renderChrome(); boardsDue = false; redrawAll(); for (const b of bots.values()) retag(b); if (card) openCard(card.kind, card.id); if (flat) renderFlat(); kick(); });
 const snd = { on: false, ctx: null };
 function cue() { if (!snd.on || !snd.ctx) return; const t = snd.ctx.currentTime + 0.01; [880, 1320].forEach((f, i) => { const o = snd.ctx.createOscillator(), g = snd.ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * 0.09); g.gain.exponentialRampToValueAtTime(0.05, t + i * 0.09 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.4); o.connect(g); g.connect(snd.ctx.destination); o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.45); }); }
 $('bSnd').addEventListener('click', () => { snd.on = !snd.on; if (snd.on && !snd.ctx) snd.ctx = new (window.AudioContext || window.webkitAudioContext)(); const b = $('bSnd'); b.classList.toggle('on', snd.on); b.setAttribute('aria-pressed', String(snd.on)); b.setAttribute('aria-label', tr('Sound: ', '声音：') + (snd.on ? tr('on', '开') : tr('off', '关'))); cue(); });
 function tickClock() { $('clock').textContent = sgt(opt.fake && qs.get('now') ? NOW : Date.now()) + ' SGT'; }
 
 /* ================================================================ the frame loop (AI Office app.js:1964-2030) with R8's idle rule */
-const QUALITY = [1.5, 1.25, 1]; let quality = PHONE ? 2 : 0, lastFrame = 0, lastInput = performance.now(), raf = 0, slow = 0, seen = 0, settleUntil = performance.now() + 3000, fpsNow = 0, fpsN = 0, fpsT = 0, frameN = 0, last = 0;
+// Quality steps. A laptop drops its glow first (the cheapest change to the look), then the pixel ratio; a phone has one
+// step. A step is taken only after a drag has ended: resizing the targets mid-drag froze it 110-130 ms (perf-3d-live §6
+// fix 7). ?nostep=1 freezes the steps, so speed comparisons draw at the same resolution.
+const LEVELS = PHONE ? [{ glow: false, pr: 1 }] : [{ glow: true, pr: 1.5 }, { glow: false, pr: 1.5 }, { glow: false, pr: 1.25 }, { glow: false, pr: 1 }];
+const NOSTEP = qs.get('nostep') === '1';
+// Ambient motion (robots, lift, ticker) runs this long after a real touch; a data update is never a touch (fix 2).
+const LIFE_MS = 20000;
+let stepDue = false, dragging = false, wantFrame = false, forceSlow = false;
+let quality = 0, lastFrame = 0, lastInput = performance.now(), raf = 0, slow = 0, seen = 0, settleUntil = performance.now() + 3000, fpsNow = 0, fpsN = 0, fpsT = 0, frameN = 0, last = 0;
 const stats = { draws: [1e9, 0], tris: [1e9, 0] }; let fpsEl = null; renderer.info.autoReset = false;
 if (DEBUG) { fpsEl = el('div', 'fps-chip'); document.body.appendChild(fpsEl); }
 let offer2D = false;
@@ -1366,36 +1474,43 @@ function offerFlat() {      // R7: a slow device is offered the 2D view, with th
   offer2D = true; const m = $('msg'), b = el('button', 'act', tr('Use the 2D view', '使用 2D 视图')); b.type = 'button'; b.addEventListener('click', () => { m.hidden = true; setFlat(true); });
   m.textContent = tr('This device is drawing slowly. The 2D view has the same figures. ', '此设备绘制较慢。2D 视图的数字相同。'); m.appendChild(b); m.hidden = false;
 }
-function setQuality(i) { quality = i; const pr = prFor(QUALITY[i]); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); composer.setPixelRatio(pr); settleUntil = performance.now() + 2000; slow = seen = 0; }
-if (PHONE) setQuality(2);
-function kick() { lastInput = performance.now(); wake(); }
+function setQuality(i) {
+  const was = LEVELS[quality]; quality = i;
+  if (LEVELS[i].pr !== was.pr) { const pr = prFor(LEVELS[i].pr); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); if (composer) composer.setPixelRatio(pr); }
+  settleUntil = performance.now() + 2000; slow = seen = 0; redraw();
+}
+function kick() { lastInput = performance.now(); wake(); }      // the person acted: draw at full rate, and let the office live a while
+function redraw() { wantFrame = true; wake(); }                   // something on screen changed: one frame, and not a touch
 function wake() { if (!raf && !flat && !paused && !document.hidden && sceneReady) raf = requestAnimationFrame(frame); }
 const again = () => { if (!raf && !paused) raf = requestAnimationFrame(frame); };
 const clock = new THREE.Clock();
 function frame(now) {
   raf = 0; if (flat || paused || document.hidden) return;
-  const busy = !!tween || walking || keys.size > 0 || now - lastInput < 1600, lifeOn = !STILL && !PHONE && now - lastInput < 120000;
-  if (!busy && !lifeOn) { return; }                                   // R8: nothing moves, nothing is drawn
-  if (now - lastFrame < (busy ? 15 : 32)) { again(); return; }   // 60 fps when used, 30 when only life moves
+  const busy = !!tween || walking || keys.size > 0 || now - lastInput < 1600, lifeOn = !STILL && !PHONE && now - lastInput < LIFE_MS;
+  if (!busy && !lifeOn && !wantFrame) { return; }                    // R8: nothing moves, nothing is drawn
+  if ((busy || lifeOn) && now - lastFrame < (busy ? 15 : 32)) { again(); return; }   // 60 fps when used, 30 when only life moves
+  wantFrame = false;
   const dtMs = now - lastFrame; lastFrame = now;
-  if (now > settleUntil && busy) { seen++; if (dtMs > 22) slow++; if (seen >= 90) { if (slow > 60 && quality < QUALITY.length - 1) setQuality(quality + 1); slow = seen = 0; } }
+  if (now > settleUntil && busy && !NOSTEP) { seen++; if (dtMs > 22 || forceSlow) slow++; if (seen >= 90) { if (slow > 60 && quality < LEVELS.length - 1) stepDue = true; slow = seen = 0; } }
+  if (stepDue && !dragging && !tween && keys.size === 0) { stepDue = false; setQuality(quality + 1); }   // never mid-drag (fix 7)
   const t = clock.getElapsedTime(), step = Math.min(0.1, t - last); last = t; frameN++;
-  if (renderer.shadowMap.enabled && (frameN % 2 === 0 || frameN < 4)) renderer.shadowMap.needsUpdate = true;
+  if (renderer.shadowMap.enabled && frameN < 4) renderer.shadowMap.needsUpdate = true;     // drawn once at the start (fix 5)
+  if (uploads.length) sendUploads();
   if (!STILL) { life.update(step, t); terrace.update(step, t); if (ticker) ticker.tex.offset.x = (ticker.tex.offset.x + step * 0.02) % 1; }
   stepTween();
   if (walking) stepWalk(step); else { stepKeys(step); if (controls.update()) lastInput = Math.max(lastInput, now - 1400); clampTarget(); }
   document.body.classList.toggle('zoomed-out', camera.zoom < (VIEWS.overview.zoom || 1) * 1.25);
   kit.sync(); holo.place();
-  renderer.info.reset(); composer.render(); labels.render(scene, cam);
+  renderer.info.reset(); if (composer && LEVELS[quality].glow) composer.render(); else renderer.render(scene, cam); labels.render(scene, cam);
   const calls = renderer.info.render.calls, tris = renderer.info.render.triangles; stats.draws = [Math.min(stats.draws[0], calls), Math.max(stats.draws[1], calls)]; stats.tris = [Math.min(stats.tris[0], tris), Math.max(stats.tris[1], tris)];
-  fpsN++; if (now - fpsT >= 1000) { fpsNow = Math.round(fpsN * 1000 / (now - fpsT)); fpsN = 0; fpsT = now; if (busy && fpsNow < 20 && quality === QUALITY.length - 1 && !offer2D) offerFlat(); if (fpsEl) fpsEl.textContent = fpsNow + ' fps · ' + stats.draws[0] + '-' + stats.draws[1] + ' draws · ' + Math.round(stats.tris[1] / 1000) + 'k tris · q' + (quality + 1); }
+  fpsN++; if (now - fpsT >= 1000) { fpsNow = Math.round(fpsN * 1000 / (now - fpsT)); fpsN = 0; fpsT = now; if (busy && fpsNow < 20 && quality === LEVELS.length - 1 && !offer2D) offerFlat(); if (fpsEl) fpsEl.textContent = fpsNow + ' fps · ' + stats.draws[0] + '-' + stats.draws[1] + ' draws · ' + Math.round(stats.tris[1] / 1000) + 'k tris · q' + (quality + 1); }
   again();
 }
-{ const vis = () => { if (!document.hidden) kick(); }; document.addEventListener('visibilitychange', vis); LIFE.undo.push(() => document.removeEventListener('visibilitychange', vis)); }
+{ const vis = () => { if (!document.hidden) redraw(); }; document.addEventListener('visibilitychange', vis); LIFE.undo.push(() => document.removeEventListener('visibilitychange', vis)); }
 addEventListener('resize', () => {
   const a = aspect(); fpCam.aspect = a; fpCam.updateProjectionMatrix(); Object.assign(camera, { left: -VIEW * a / 2, right: VIEW * a / 2, top: VIEW / 2, bottom: -VIEW / 2 });
-  const pr = prFor(QUALITY[quality]); renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-  applyViewOffset(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight); if (!userMoved && sceneReady) goView(activeView, true); kick();
+  const pr = prFor(LEVELS[quality].pr); renderer.setPixelRatio(pr); if (composer) composer.setPixelRatio(pr);
+  applyViewOffset(); renderer.setSize(innerWidth, innerHeight); if (composer) composer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight); if (!userMoved && sceneReady) goView(activeView, true); redraw();
 });
 
 /* ================================================================ start */
@@ -1403,6 +1518,9 @@ buildOffice();
 { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(EDGES.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(EDGES.col, 3));
   scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, toneMapped: false, transparent: true, opacity: 0.85 }))); }
 scene.traverse((o) => { if (o.isInstancedMesh && o.count === 0) o.visible = false; });
+// The shadow map is drawn once at the start (fix 5), so nothing that moves may cast a shadow into it: the lift, the props and
+// the bag keep their contact blobs (the robots already cast none).
+scene.traverse((o) => { if (o.castShadow) for (let p = o; p; p = p.parent) if (p.userData.live) { o.castShadow = false; break; } });
 if (PHONE) scene.traverse((o) => { const t = o.isMesh && o.material.map; if (t && t.image && t.image.width === 256 && t.image.height === 32) o.visible = false; });   // the bridges' running light: a laptop extra (R8 phone budget)
 redrawAll();
 const baked = K.bakeStatic(scene, { shadows: renderer.shadowMap.enabled });   // no shadows on a phone: fewer batches
@@ -1414,15 +1532,17 @@ const c0 = qs.get('card'); if (c0) { const i = c0.indexOf(':'), k = c0.slice(0, 
 if (qs.get('walk') === '1') setWalk(true);
 kick();
 OFFICE.trends.forEach((t) => loadSeries(t));      // the cards' and walls' real history, signed in (practice mode: SAMPLE)
-window.__io = { slicePeriod, seriesOf, get decor() { return DECOR && DECOR.report; }, get walk() { return WALKG; }, get frames() { return frameN; }, get view() { return activeView; }, fpPos() { return fpCam.position.toArray().map((x) => +x.toFixed(2)); }, renderer, scene, camera, controls, VIEWS, goView, life, lift, bots, OFFICE, stats, baked, openCard, setWalk, get fps() { return fpsNow; }, get quality() { return quality; }, get raf() { return raf; },
+window.__io = { slicePeriod, seriesOf, update, get decor() { return DECOR && DECOR.report; }, get walk() { return WALKG; }, get frames() { return frameN; }, get view() { return activeView; }, fpPos() { return fpCam.position.toArray().map((x) => +x.toFixed(2)); }, renderer, scene, camera, controls, VIEWS, goView, life, lift, bots, OFFICE, stats, baked, openCard, setWalk, get fps() { return fpsNow; }, get quality() { return quality; }, get raf() { return raf; }, get levels() { return LEVELS; }, get stepDue() { return stepDue; },
+  get boardsPainted() { return boardsPainted; }, get dragging() { return dragging; }, set forceSlow(v) { forceSlow = !!v; }, get composer() { return composer; },
   advance(sec) { for (let i = 0; i < sec * 30; i++) { life.update(1 / 30, i / 30); terrace.update(1 / 30, i / 30); } kick(); } };
-function update() { build(); OFFICE.trends.forEach((t) => { realWall(t); loadSeries(t); }); redrawAll(); renderChrome(); if (card) openCard(card.kind, card.id); kick(); }
+// New figures (every 5 s with a live coin or gold): the top bar and an open panel now, the boards within 15 s; one frame, not a touch (fixes 2, 3, 8)
+function update() { build(); OFFICE.trends.forEach((t) => { realWall(t); loadSeries(t); }); renderChrome(); refreshCard(); boardsSoon(); redraw(); }
 return {
   update,
   pause() { paused = true; closeCard(); holo.hide(true); if (raf) { cancelAnimationFrame(raf); raf = 0; } },
-  resume() { paused = false; kick(); },
+  resume() { paused = false; if (boardsDue) boardsSoon(); redraw(); },
   openDesk() { if (VIEWS.strat) goView('strat'); openCard('strat', 'strat'); kick(); },
-  alert(n) { stratAlert = n > 0; document.body.classList.toggle('strat-alert', stratAlert); const b = bots.get('strategist'); if (b) retag(b); kick(); },
+  alert(n) { stratAlert = n > 0; document.body.classList.toggle('strat-alert', stratAlert); const b = bots.get('strategist'); if (b) retag(b); redraw(); },
 };
 }
 

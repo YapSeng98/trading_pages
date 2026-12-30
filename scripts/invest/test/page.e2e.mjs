@@ -98,7 +98,8 @@ for (const width of [390, 1366]) {
     // MY (the book's B-MY + TENAGA without a price): 16,310.00 / 15,400.00 / +910.00 (+5.91%) / day +10.00 (+0.06%)
     assert.deepEqual([b['MY/MYR'].value, b['MY/MYR'].cost, b['MY/MYR'].pnl, b['MY/MYR'].day], ['RM 16,310.00', 'RM 15,400.00', '+RM 910.00 (+5.91%)', '+RM 10.00 (+0.06%)']);
     assert.equal(b['MY/MYR'].state, 'OPEN');
-    assert.equal(b['MY/MYR'].delayed, 2, 'Bursa open 15:30, prices from 12:30: 180 min > 20 + 20');
+    // Bursa open 15:30, prices from 12:30 (before lunch): their age counts from the 14:30 reopen (data fix 5), 60 min > 20 + 20
+    assert.equal(b['MY/MYR'].delayed, 2, 'Bursa open 15:30, prices from 12:30: 60 min after the 14:30 reopen > 20 + 20');
     assert.equal(b['MY/MYR'].notes, '1 holding left out (cost RM 1,350.00): no price. Includes 2 delayed prices.');
     assert.equal(b['MY/MYR'].pnlLabel, 'price PnL (excl. dividends)');
     // SG SGD: 11,500.00 / 11,200.00 / +300.00 (+2.68%) / day -40.00 of 11,540.00 (-0.35%); end-of-day prices while open: DELAYED
@@ -479,7 +480,7 @@ test('P-plan: many MY stocks: the free plan\'s pace in one line, and an older cl
     assert.ok(await until(`!!document.querySelector('.blk[data-key="MY/MYR"]')`), 'the MY block');
     assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /Free plan: 20 MY stocks → each updates every 2 trading days \(the close, about 20:45 SGT\)\./);
     // 17 Dec: the near-live source is named by its own label from data/invest-markets.json, EODHD as its fallback
-    assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /Yahoo · ~15–20 min delay · unofficial: every price run \(30 min\) while it trades\. If it fails, EODHD · Free plan: 20 MY stocks/);
+    assert.match(await js(`document.querySelector('.blk[data-key="MY/MYR"] .notes').textContent`), /Yahoo · ~15 min delay · unofficial: every price run \(30 min\) while it trades\. If it fails, EODHD · Free plan: 20 MY stocks/);
     assert.match(await js(`document.querySelector('.ln[data-symbol="S00"]').textContent`), /last close \w{3} \d{1,2} \w{3} · \d trading days old/, 'an older close says how old it is');
     // the reviewer's nit: a typed symbol with a comma or brackets never reaches the filter; a clean one is trimmed and upper-cased
     const type = (v) => js(`(() => { const e = document.getElementById('f-symbol'); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('change')); })()`);
@@ -516,7 +517,7 @@ test('P-yahoo: a 2D row names its real source and time: Yahoo by its label ("as 
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
     assert.ok(await until(`!!document.querySelector('.ln[data-symbol="C38U"]') && !!document.querySelector('.ln[data-symbol="MAXIS"]')`), 'both rows');
     const sg = await js(`document.querySelector('.ln[data-symbol="C38U"]').textContent`), my = await js(`document.querySelector('.ln[data-symbol="MAXIS"]').textContent`);
-    assert.match(sg, /Yahoo · ~15–20 min delay · unofficial · as of (\w{3} \d{1,2} \w{3}, )?\d\d:\d\d SGT/, 'the Yahoo row: ' + sg);
+    assert.match(sg, /Yahoo · ~10 min delay · unofficial · as of (\w{3} \d{1,2} \w{3}, )?\d\d:\d\d SGT/, 'the Yahoo row: ' + sg);
     assert.ok(!/last close|SRC_YAHOO/.test(sg), 'never "last close" or the id: ' + sg);
     assert.match(my, /last close \w{3} \d{1,2} \w{3}/, 'the end-of-day row: ' + my);
   } finally {
@@ -553,6 +554,47 @@ test('P-days: a block\'s day change is one price date\'s: dated, the row priced 
     assert.deepEqual([my.day, my.value], ['+RM 50.00 (+1.23%)', 'RM 5,450.00']);
     assert.match(my.dayLabel, new RegExp('^Day change \\(' + lab(d0) + ', vs \\w{3} \\d{1,2} \\w{3} close\\)$'), 'dated, and its base');
     assert.ok(my.notes.includes('1 holding priced ' + lab(d1) + ' (TENAGA), not in this day\'s change.'), my.notes);
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('P-bigmove (figures 1.2.0, R6 v2): on the real page a +25% move is counted with "Big move: check"; a 1:2 split-like price is left out with its ratio in words (signed in, 1366 px)', async () => {
+  const d0 = new Date(Date.now() - 36e5).toISOString(), from = events.length;
+  const stub = `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    const h = (id, symbol, shares, avg) => ({ id, market: 'US', symbol, quote_code: null, shares, unit: 'unit', avg_cost: avg, currency: 'USD', account: '', note: null });
+    const p = (symbol, price, prev) => ({ market: 'US', symbol, price, prev_close: prev, currency: 'USD', unit: 'unit', as_of: '${d0}', source: 'SRC_US', delayed_by: 0, status: 'ok' });
+    const H = [h('h1', 'XYZ', '100', '50'), h('h2', 'SPL', '100', '50'), h('h3', 'FRAC', '10', '100')];
+    const P = [p('XYZ', '75.00', '60.00'), p('SPL', '30.30', '60.00'), p('FRAC', '101.00', '100.00')];
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }`;
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: stub }, session);
+  try {
+    await js(`localStorage.clear()`).catch(() => {});
+    await open(1366, `?fake=1&show=2d&now=${encodeURIComponent(NOW)}`);
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` }, session);
+    assert.ok(await until(`!!document.querySelector('.blk[data-key="US/USD"] .ln[data-symbol="SPL"]')`), 'the US block');
+    const us = (await js(BLOCK_TEXT))['US/USD'];
+    // XYZ 100 x 75.00 = 7,500.00 (cost 5,000.00) + FRAC 10 x 101.00 = 1,010.00 (cost 1,000.00) = 8,510.00 / 6,000.00 / +2,510.00 (+41.83%);
+    // day +1,500.00 + 10.00 = +1,510.00 of 6,000.00 + 1,000.00 = +21.57%. SPL (30.30 vs 60.00 = 0.505: 1:2) is out, cost 5,000.00.
+    assert.deepEqual([us.value, us.cost, us.pnl, us.day], ['US$8,510.00', 'US$6,000.00', '+US$2,510.00 (+41.83%)', '+US$1,510.00 (+21.57%)']);
+    assert.deepEqual(us.rows, ['FRAC:OK', 'SPL:LEFT_OUT', 'XYZ:OK']);
+    assert.ok(us.notes.includes('1 holding left out (cost US$5,000.00): the price moved like a share split or consolidation since the last close: check the shares and cost.'), us.notes);
+    assert.ok(us.notes.includes('1 holding moved over 20% since the last close and is counted: check it (Big move).'), us.notes);
+    const row = await js(`(() => { const t = (s) => { const e = document.querySelector(s); return e ? e.textContent : null; };
+      return { big: t('.ln[data-symbol="XYZ"] .badge.bigmove'), bigOthers: document.querySelectorAll('.badge.bigmove').length, split: t('.ln[data-symbol="SPL"] .notes'), splitRight: t('.ln[data-symbol="SPL"] .right') }; })()`);
+    assert.deepEqual(row, { big: 'Big move: check', bigOthers: 1, split: 'the price moved like a 1:2 or 2:1 share split or consolidation since the last close: check the shares and cost',
+      splitRight: 'left outcost US$5,000.00' });
+    const bad = events.slice(from).filter((e) => (e.method === 'Runtime.exceptionThrown') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error') || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error'));
+    assert.deepEqual(bad.map((e) => JSON.stringify(e.params).slice(0, 200)), [], 'no page errors');
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }, session);
     await js(`localStorage.clear()`).catch(() => {});

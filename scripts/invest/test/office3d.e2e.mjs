@@ -193,7 +193,8 @@ test('O-figures: the 1F rows and detail cards show the Accountant\'s book, from 
   await js('localStorage.clear()').catch(() => {});
   await open(1366);
   const z = await js(`(() => { const o = {}; const Z = window.__io.OFFICE.zones; Object.keys(Z).forEach((k) => { const b = Z[k].home; o[k] = { status: Z[k].status, cur: b && b.currency, value: b && b.value, cost: b && b.cost, pnl: b && b.pnl, day: b && b.dayChange, rows: Z[k].rows.map((r) => [r.sym, r.st, r.valC, r.pnlC, r.cur]) }; }); return o; })()`);
-  // MY = B-MY: 16,310.00 / 15,400.00 / +910.00 / day +10.00; DELAYED (Bursa open 15:30, prices from 12:30); TENAGA left out
+  // MY = B-MY: 16,310.00 / 15,400.00 / +910.00 / day +10.00; DELAYED (Bursa open 15:30, prices from 12:30: 60 min after the
+  // 14:30 reopen > 20 + 20, data fix 5); TENAGA left out
   assert.deepEqual([z.MY.value, z.MY.cost, z.MY.pnl, z.MY.day, z.MY.status], [1631000, 1540000, 91000, 1000, 'DELAYED']);
   assert.deepEqual(z.MY.rows.map((r) => r.slice(0, 4)), [['MAYBANK', 'OK', 1036000, 56000], ['YTLREIT', 'OK', 595000, 35000], ['TENAGA', 'LEFT_OUT', null, null]]);
   assert.deepEqual([z.SG.cur, z.SG.value, z.SG.pnl], ['SGD', 1150000, 30000], 'SG: the SGD block');
@@ -479,6 +480,52 @@ test('O-days: the zone\'s Day PnL is one price date\'s: dated; the row priced an
   }
 });
 
+test('O-split: on the 3D wall a big move is marked "⚠ Big move" and a left-out split row says in plain words which way and how far (code review should-fix a, R6 v3)', async () => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const d0 = new Date(Date.now() - 36e5).toISOString();
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (localStorage.getItem('test.stub') === '1') { const real = window.fetch.bind(window);
+    const drawn = window.__drawn = []; const ft = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { drawn.push(String(t)); return ft.call(this, t, ...a); };
+    const J = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } });
+    const h = (id, symbol, shares, cost) => ({ id, market: 'US', symbol, quote_code: symbol, shares, unit: 'unit', avg_cost: cost, currency: 'USD', account: '', note: null });
+    const H = [h('h1', 'AMZ', '10', '90'), h('h2', 'NVDA', '10', '100'), h('h3', 'XYZ', '100', '50')];
+    const p = (symbol, price, prev, status) => ({ market: 'US', symbol, price, prev_close: prev, currency: 'USD', unit: 'unit', as_of: '${d0}', source: 'SRC_US', delayed_by: 0, status });
+    const P = [p('AMZ', '5.00', '100.00', 'ok'), p('NVDA', '130.00', '100.00', 'ok'), p('XYZ', '30.00', null, 'suspect')];
+    window.fetch = (u, o) => { u = String(u); if (!u.startsWith('https://tbbvzidayjbcbqsxsvog.supabase.co/')) return real(u, o);
+      if (u.includes('/inv_owner')) return Promise.resolve(J([{ user_id: 'u-test' }]));
+      if (u.includes('/inv_holdings')) return Promise.resolve(J(H));
+      if (u.includes('/inv_prices')) return Promise.resolve(J(P));
+      if (u.includes('/inv_sync_status')) return Promise.resolve(J([{ source: '_job', last_ok_at: new Date().toISOString() }]));
+      return Promise.resolve(J([])); }; }` });
+  try {
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?fake=1&show=2d` });
+    assert.ok(await until(`document.readyState === 'complete'`));
+    await js(`localStorage.clear(); localStorage.setItem('inv.cloud.key', 'sb_publishable_test_only'); localStorage.setItem('test.stub', '1'); localStorage.setItem('inv.practice.copy.v1', 'done');
+      localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 't', refresh_token: 'r', expires_at: 4102444800, user: { id: 'u-test' } }))`);
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=3d` });
+    assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.US && window.__io.OFFICE.zones.US.rows.length === 3)`, 30000), '3D started with the three US rows');
+    const rows = await js(`window.__io.OFFICE.zones.US.rows.map((r) => [r.sym, r.st, !!r.bigMove, r.split ? r.split.en : null]).sort()`);
+    assert.deepEqual(rows, [['AMZ', 'LEFT_OUT', false, 'about 1/20 of the last close (split?)'], ['NVDA', 'OK', true, null], ['XYZ', 'LEFT_OUT', false, 'price marked suspect by the price job (split?)']], JSON.stringify(rows));
+    assert.ok(await until(`window.__drawn.includes('Left out: about 1/20 of the last close (split?)') && window.__drawn.includes('Left out: price marked suspect by the price job (split?)') && window.__drawn.includes('⚠ Big move')`),
+      'the wall draws the plain words and the mark: ' + JSON.stringify(await js(`window.__drawn.filter((t) => /Left out|Big move|split/.test(t)).slice(0, 8)`)));
+    assert.ok(!(await js(`window.__drawn.includes('Left out: split?')`)), 'never the raw "Left out: split?"');
+    const i = await js(`window.__io.OFFICE.zones.US.rows.findIndex((r) => r.sym === 'NVDA')`);
+    await js(`window.__io.openCard('holding', 'US:${i}')`); await until(`/NVDA/.test(document.getElementById('cardB').textContent)`);
+    assert.ok((await js(`document.getElementById('cardB').textContent`)).includes('⚠ Big move'), 'the card says it too');
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await js(`localStorage.clear()`).catch(() => {});
+  }
+});
+
+test('O-key: the page asks for the 3D module as invest-office-3d.js?v=17 (M1 ships v=15, M2-M3 v=16; the 3D lag fix pack changes the file again, so a browser must not keep the old one)', async () => {
+  await js('localStorage.clear()').catch(() => {});
+  const from = events.length;
+  await open(1366);
+  const asked = events.slice(from).filter((e) => e.method === 'Network.requestWillBeSent' && /\/invest-office-3d\.js(\?|$)/.test(e.params.request.url)).map((e) => e.params.request.url.replace(/^.*\//, ''));
+  assert.deepEqual([...new Set(asked)], ['invest-office-3d.js?v=17'], JSON.stringify(asked));
+});
+
 test('O-nodecor: a décor that fails to load, or throws, still gives the full 3D office (no 2D fallback), with one quiet note', async () => {
   await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
   const url = `http://127.0.0.1:${port}/invest.html?fake=1&show=3d&now=${encodeURIComponent(NOW)}`;
@@ -580,7 +627,7 @@ test('O-source: a holding card names its real source from data/invest-markets.js
     assert.ok(await until(`!!(window.__io && window.__io.frames > 0 && window.__io.OFFICE.zones.SG && window.__io.OFFICE.zones.SG.rows.length && window.__io.OFFICE.zones.MY.rows.length)`, 30000));
     await js(`window.__io.openCard('holding', 'SG:0')`); await until(`/C38U/.test(document.getElementById('cardB').textContent)`);
     const sg = await js(`document.getElementById('cardB').textContent`);
-    assert.ok(/Source: Yahoo · ~15–20 min delay · unofficial · as at \w{3} \d{1,2} \w{3},? \d\d:\d\d SGT/.test(sg) && !sg.includes('SRC_YAHOO'), 'the Yahoo card: ' + sg.slice(0, 400));
+    assert.ok(/Source: Yahoo · ~10 min delay · unofficial · as at \w{3} \d{1,2} \w{3},? \d\d:\d\d SGT/.test(sg) && !sg.includes('SRC_YAHOO'), 'the Yahoo card: ' + sg.slice(0, 400));
     await js(`window.__io.openCard('holding', 'MY:0')`); await until(`/MAXIS/.test(document.getElementById('cardB').textContent)`);
     const my = await js(`document.getElementById('cardB').textContent`);
     assert.ok(my.includes('Source: EODHD · end of day · ' + lab) && !my.includes('SRC_MY'), 'the end-of-day card: ' + my.slice(0, 400));

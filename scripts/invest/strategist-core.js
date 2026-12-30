@@ -25,13 +25,28 @@ function openToday(cal, market, now) {
   for (let back = 0; back <= 24 * 60; back++) { const t = now - back * MIN, w = wall(t, m.tz); if (w.date === s.session && w.min === hm(open)) return t; if (w.date < s.session) break; }
   return null;
 }
+const dayName = (date) => { const d = new Date(Date.parse(date + 'T12:00:00Z')); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()]; };   // 'Fri 11 Dec'
 function wall(ms, tz) { const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)).forEach((x) => { p[x.type] = x.value; }); return { date: `${p.year}-${p.month}-${p.day}`, min: (Number(p.hour) % 24) * 60 + Number(p.minute) }; }
-// Which run is due now: an open within the last 90 minutes (SG or MY for Asia, US), else the weekend run (Sat and Sun from 09:05 SGT)
+// A market's near-live delay (minutes): its fastest non-end-of-day source that serves it (Yahoo: SG 10, MY 15).
+function liveDelay(cal, market) {
+  const ds = Object.values(cal.sources || {}).filter((x) => x && !x.eod && Array.isArray(x.markets) && x.markets.includes(market)).map((x) => F.srcDelayMin(x, market));
+  return ds.length ? Math.min(...ds) : 0;
+}
+// Which run is due now: an open within the last 90 minutes (US; for Asia 90 minutes from the due start), else the weekend run (Sat and Sun from 09:05 SGT).
+// asia_open waits until every Asian market trading today can have its first prices of the day: its open + its delay + 10 min
+// (data fix 4: briefs at 09:13-09:14 on 22-24 Dec read MY's previous session, so every MY instrument was "data not current").
 function runFor(cal, now) {
   for (const [run, r] of Object.entries(RUNS)) {
     if (!r.anchor) continue;
-    const anchors = run === 'asia_open' ? ['SG', 'MY'] : [r.anchor];
-    for (const a of anchors) { const t = openToday(cal, a, now); if (t && now >= t + 5 * MIN && now <= t + WINDOW_MIN * MIN) return { run, opened: t }; }
+    if (run === 'asia_open') {
+      const opens = ['SG', 'MY'].map((a) => ({ a, t: openToday(cal, a, now) })).filter((x) => x.t);
+      if (!opens.length) continue;
+      const first = Math.min(...opens.map((x) => x.t)), from = Math.max(...opens.map((x) => x.t + (liveDelay(cal, x.a) + 10) * MIN));
+      if (now >= from && now <= from + WINDOW_MIN * MIN) return { run, opened: first };   // C2 (Strategist 2026-12-30): 90 min from the due start (09:25-10:55)
+      continue;
+    }
+    const t = openToday(cal, r.anchor, now);
+    if (t && now >= t + 5 * MIN && now <= t + WINDOW_MIN * MIN) return { run, opened: t };
   }
   const w = sgtWall(now);
   const asiaShut = ['SG', 'MY'].every((m) => !openToday(cal, m, now));
@@ -103,7 +118,13 @@ async function run(opt) {
       const p = prices.get(`${market}/${it.symbol}`) || null, asOf = p ? Date.parse(p.as_of) : null;
       const ctx = p ? F.lineCtx(cal, market, now, { as_of: new Date(asOf).toISOString(), delayed_by: p.delayed_by }) : null;
       const stale = !bars.length || bars[bars.length - 1].d < need;
-      const data = p ? { last: Number(p.price), asOf, timeSgt: sgt(asOf), source: (cal.sources[p.source] || {}).name || p.source, delayMin: p.delayed_by, delay: (cal.sources[p.source] || {}).eod ? 'end of day' : `delayed ~${p.delayed_by} min`,
+      // C1 (Strategist 2026-12-30): a market trading today whose price is from an earlier session names that day and says
+      // today's first price is not in yet (fix 5 leaves it un-DELAYED just after the open; it must never read as today's)
+      const st = ctx && (ctx.state === 'OPEN' || ctx.state === 'LUNCH') && cal.markets[market].kind !== 'always' ? F.marketState(cal, market, now).session : null;
+      // the day named is the price's own SGT day, the clock the line shows (CR 2026-12-30 M1: the market's trading day read one day
+      // early for US and gold, e.g. Mon 28 Dec's New York close is Tue 29 Dec 05:00 SGT)
+      const pd = p && st ? F.priceDate(cal, market, p.as_of) : null, before = pd && pd < st ? dayName(sgtWall(asOf).date) : '';
+      const data = p ? { last: Number(p.price), asOf, timeSgt: sgt(asOf), before, eod: !!(cal.sources[p.source] || {}).eod, source: (cal.sources[p.source] || {}).name || p.source, delayMin: p.delayed_by, delay: (cal.sources[p.source] || {}).eod ? 'end of day' : `delayed ~${p.delayed_by} min`,
         state: stale ? 'STALE' : ctx && F.isDelayed(ctx) ? 'DELAYED' : '' } : stale ? { last: bars.length ? bars[bars.length - 1].c : null, asOf: bars.length ? Date.parse(bars[bars.length - 1].d + 'T12:00:00Z') : now, timeSgt: bars.length ? bars[bars.length - 1].d + ' (last bar)' : '', source: 'no price row', delayMin: 0, delay: '', state: 'STALE' } : null;   // fix A: old bars, no price row: never a new signal
       // gold and crypto at the US run: no newly completed bar since the Asia run, so lines 5-7 only and no new signal
       const newBar = !(due.run === 'us_open' && (market === 'GOLD' || market === 'CRYPTO'));

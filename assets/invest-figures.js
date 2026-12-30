@@ -9,9 +9,19 @@
    - R3 avg_cost is per the holding's unit, buying fees included.
    - R4 Day change = round(qty x last) - round(qty x previous close). A previous value of 0 is a value, not missing.
    - R5 No price: left out, never valued at cost. DELAYED: market OPEN and the price older than its delay + 20 min.
-   - R6 A US/SG/MY price more than 20% away from the previous close: left out, "check holding" (a split or bonus issue).
+   - R6 v3 (Accountant, 2026-12-26; replaces R6 v2): a US/SG/MY price the job marked 'suspect' is left out, "split?",
+        with or without a previous close. With a previous close, m = min(price/prev, prev/price) is split-like when
+        m <= 17/100 (about 5.9x either way: 7:1, 20:1, 50:1, 1:100 ...) or m is within 3/100 of 1/2, 1/3, 2/3, 1/4 or 1/5:
+        left out, "split?", flags.splitRatio = the nearest of 2/3 and 1/N (N >= 2), an exact tie showing the larger.
+        Any other move over 20% stays in every total with flags.bigMove ("Big move: check").
    - R7 Allocation in a block: tenths by largest remainder, adding to 100.0; ties: larger value, then symbol A-Z.
    - R8 Percent: 2 dp, half away from zero, sign shown, never "-0.00%". PnL is "price PnL (excl. dividends)".
+   Across markets (Accountant, 2026-12-24), approx():
+   - A  ≈ Today: a block counts only when inToday() (its day date is the market's latest session, and that session is
+        open, crypto, or ended on today's SGT date). Day = sum of round(day change x rate); base = sum of round(previous
+        value x rate) of the same blocks; none -> null ("—"), never 0.
+   - B  ≈ unrealised = ≈ value - ≈ cost (each block converted once, never the PnL on its own); % on ≈ cost.
+   - S1 riskSize(): the sizer in the account's own currency (S$, US$, RM) at the shown rates, exact; no currency, no size.
    No DOM, no network. Plain text out; the page sets it with textContent. */
 (function (root, factory) {
   var F = factory();
@@ -20,10 +30,13 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '1.1.0';   // 1.1.0: a block's day change counts only the lines on its latest price date (oneDay; page and snapshots)
+  var VERSION = '1.2.0';   // 1.2.0: R6 v3 (split-like out, big moves in), ≈ Today, ≈ unrealised, riskSize. 1.1.0: oneDay
   var OZ_G = '31.1034768';                       // grams in a troy ounce, exact
   var PNL_LABEL = 'price PnL (excl. dividends)';
-  var CHECK_MARKETS = { US: 1, SG: 1, MY: 1 };   // R6 applies to stocks
+  var CHECK_MARKETS = { US: 1, SG: 1, MY: 1 };   // R6 v3 applies to stocks
+  var SPLIT_RATIOS = [[1n, 2n], [1n, 3n], [2n, 3n], [1n, 4n], [1n, 5n]];   // R6 v3 windows (1/10 is inside the catch-all)
+  var SPLIT_ALL = { n: 17n, d: 100n };            // R6 v3 catch-all: m <= 17/100 is split-like
+  var SPLIT_TOL = { n: 3n, d: 100n };              // within 3/100 of a ratio, inclusive
   var DELAY_GRACE_MIN = 20;                      // R5: DELAYED when older than the source's delay + 20 min
   var MARKET_ORDER = ['US', 'SG', 'MY', 'CRYPTO', 'GOLD', 'FX'];
   var SYMBOLS = { USD: 'US$', SGD: 'S$', MYR: 'RM' };   // never a bare "$" (Analyst §3)
@@ -61,6 +74,10 @@
   // ---------------------------------------------------------------- one holding
   // h: { symbol, market, currency, shares, avg_cost, unit, account }   (numbers as text)
   // p: { price, prev_close, currency, unit, as_of, delayed_by, status, price_date } or null
+  // A source's delay (minutes) and its words, for one market: Yahoo serves SG (~10 min) and MY (~15 min), measured 28-29 Dec
+  // 2026 (data fix 6). delayByMarket / labels win over the source's own delayMin / label.
+  function srcDelayMin(src, market) { return src && src.delayByMarket && src.delayByMarket[market] != null ? Number(src.delayByMarket[market]) || 0 : Number(src && src.delayMin) || 0; }
+  function srcLabel(src, market) { return src ? (src.labels && src.labels[market]) || src.label || src.name || '' : ''; }
   // c: { state: OPEN | LUNCH | CLOSED, now, as_of, delayMin }            (lineCtx() builds it from the calendar)
   function line(h, p, c) {
     h = h || {}; c = c || {};
@@ -68,7 +85,8 @@
     var res = function (o) {
       var r = { status: o.status, reason: o.reason || null, symbol: base.symbol, market: base.market, currency: base.currency,
         unit: base.unit, account: base.account, value: null, cost: null, pnl: null, pnlPct: null, prevV: null, dayChg: null,
-        flags: { delayed: false, suspect: !!(p && p.status === 'suspect'), closed: c.state !== 'OPEN', date: p && p.price_date ? String(p.price_date) : null } };
+        flags: { delayed: false, suspect: !!(p && p.status === 'suspect'), closed: c.state !== 'OPEN', date: p && p.price_date ? String(p.price_date) : null,
+          bigMove: false, splitRatio: null } };
       for (var k in o) if (k !== 'flags') r[k] = o[k];
       if (o.flags) for (var f in o.flags) r.flags[f] = o.flags[f];
       return r;
@@ -87,22 +105,67 @@
     }
     var price = D(p.price), prev = isBlank(p.prev_close) ? null : D(p.prev_close);
     if (price.n <= 0n || (prev && prev.n <= 0n)) return res({ status: 'LEFT_OUT', reason: 'bad price', cost: cost });
-    if (CHECK_MARKETS[h.market] && prev) {
+    var big = false;
+    if (CHECK_MARKETS[h.market] && (prev || p.status === 'suspect')) {
+      // R6 v3: the job's 'suspect' is left out with or without a previous close (code review must-fix 1); with one, a
+      // split-like move is left out with its ratio; any other move over 20% is counted, flagged
+      var ratio = prev ? splitRatio(price, prev) : null;
+      if (ratio || p.status === 'suspect') return res({ status: 'LEFT_OUT', reason: 'split?', cost: cost, flags: { splitRatio: ratio } });
       var diff = sub(price, prev);                 // |last - prev| > 20% of prev  <=>  5|diff| > prev
-      if (5n * abs(diff.n) * prev.d > prev.n * diff.d) return res({ status: 'LEFT_OUT', reason: 'check holding', cost: cost });
+      big = 5n * abs(diff.n) * prev.d > prev.n * diff.d;
     }
     var value = toCents(mul(q, price)), prevV = prev ? toCents(mul(q, prev)) : null;
     var pnl = value - cost;
     return res({ status: 'OK', value: value, cost: cost, pnl: pnl, pnlPct: cost > 0 ? { num: pnl, den: cost } : null,
-      prevV: prevV, dayChg: prevV != null ? value - prevV : null, flags: { delayed: isDelayed(c) } });
+      prevV: prevV, dayChg: prevV != null ? value - prevV : null, flags: { delayed: isDelayed(c), quiet: isQuiet(c), bigMove: big } });
+  }
+  // R6 v3: m = min(price / prev, prev / price). Split-like when m <= 17/100, or m is within 3/100 (inclusive) of 1/2, 1/3,
+  // 2/3, 1/4 or 1/5; else null. The ratio shown is the nearest of 2/3 and 1/N (N >= 2) by exact distance, an exact tie
+  // showing the larger (0.225 -> '1/4'; 0.221 -> '1/5'; 0.05 -> '1/20'; 0.1428 -> '1/7').
+  function splitRatio(price, prev) {
+    var m = div(price, prev);
+    if (m.n > m.d) m = div(prev, price);
+    var like = m.n * SPLIT_ALL.d <= SPLIT_ALL.n * m.d;
+    for (var i = 0; !like && i < SPLIT_RATIOS.length; i++) {
+      var w = SPLIT_RATIOS[i], d = sub(m, { n: w[0], d: w[1] });
+      if (abs(d.n) * SPLIT_TOL.d <= SPLIT_TOL.n * d.d) like = true;
+    }
+    if (!like) return null;
+    // the nearest 1/N lies at N = floor(1/m) or floor(1/m) + 1 (N >= 2); with 2/3, the three candidates
+    var k = m.d / m.n, cands = [[2n, 3n], [1n, k + 1n < 2n ? 2n : k + 1n]];
+    if (k >= 2n) cands.push([1n, k]);
+    var best = null, bn = 0n, bd = 1n;
+    cands.forEach(function (c) {
+      var num = abs(m.n * c[1] - c[0] * m.d), den = m.d * c[1];   // |m - a/b| = num / den, den > 0
+      var nearer = !best || num * bd < bn * den, tie = best && num * bd === bn * den;
+      if (nearer || (tie && c[0] * best[1] > best[0] * c[1])) { best = c; bn = num; bd = den; }
+    });
+    return best[0] + '/' + best[1];
   }
 
-  // R5: OPEN and older than delay + 20 min, from the source's own time. An unknown time while open counts as delayed.
+  // R5: OPEN and older than delay + 20 min. An unknown time while open counts as delayed.
+  // Data fix 5 (2026-12-29; the Accountant's R5 on 2026-12-30): the age is measured from the later of the source's own time and
+  // the last open or reopen (c.reopen), as the feed's S7 rule does (now − max(newest, last reopen)): no trade happens in a
+  // break, so just after 09:00 or 14:30 the price is the last trade before it, not a late feed. The delay is allowed once,
+  // in the limit (delay + 20), never also in the age. And a quiet name (no trade while its market's feed is fresh: c.newest, the newest price in that market, is not
+  // delayed) is not DELAYED: it has had no trade since its time (isQuiet; the page says "no trade since HH:MM").
+  function ageFrom(c, at) { return Math.max(at, Number(c.reopen) || 0); }
+  function tooOld(c, at, now) { return (now - ageFrom(c, at)) / 60000 > (Number(c.delayMin) || 0) + DELAY_GRACE_MIN; }
   function isDelayed(c) {
     if (!c || c.state !== 'OPEN') return false;
     var now = typeof c.now === 'number' ? c.now : Date.parse(c.now), at = typeof c.as_of === 'number' ? c.as_of : Date.parse(c.as_of);
     if (!isFinite(at) || !isFinite(now)) return true;
-    return (now - at) / 60000 > (Number(c.delayMin) || 0) + DELAY_GRACE_MIN;
+    return tooOld(c, at, now) && !isQuiet(c);
+  }
+  // quiet only when the job fetched this row in its latest run for the market (fetched_at within RUN_SLACK of that run) and the
+  // source's own time is older: a row the run skipped (the 25-a-run trim) or failed, or one with no fetched_at, stays DELAYED
+  // (CR 2026-12-30 M1: "not fetched" must never read "no trade since").
+  var RUN_SLACK_MS = 5 * 60000;
+  function fetchedThisRun(c) { return !!(c.fetched && c.newestFetch && c.fetched >= c.newestFetch - RUN_SLACK_MS); }
+  function isQuiet(c) {
+    if (!c || c.state !== 'OPEN' || !c.newest || !fetchedThisRun(c)) return false;
+    var now = typeof c.now === 'number' ? c.now : Date.parse(c.now), at = typeof c.as_of === 'number' ? c.as_of : Date.parse(c.as_of), nw = Number(c.newest);
+    return isFinite(at) && isFinite(now) && nw > at && tooOld(c, at, now) && !tooOld(c, nw, now);
   }
 
   // ---------------------------------------------------------------- one block: one market + currency
@@ -138,6 +201,7 @@
       leftOut: { count: out.length, cost: sum(out, 'cost'), reasons: reasons },
       delayedCount: ok.filter(function (l) { return l.flags && l.flags.delayed; }).length,
       suspectCount: ok.filter(function (l) { return l.flags && l.flags.suspect; }).length,
+      bigMoveCount: ok.filter(function (l) { return l.flags && l.flags.bigMove; }).length,
       count: ok.length, watchCount: watch,
     };
   }
@@ -168,23 +232,44 @@
   }
 
   // ---------------------------------------------------------------- an approximate total in one currency
-  // Only for views across markets (owner's default: S$). Each block value x the FX row's rate, rounded to cents;
-  // a block with no rate is listed as missing, never guessed. rates: inv_prices rows of market FX (symbol USDSGD,
-  // currency SGD). Shares across blocks use the same largest-remainder rule.
+  // Only for views across markets (owner's default: S$). Each block figure x the FX row's rate, rounded to cents once
+  // (exact, half away from zero: a direct pair multiplies, an inverse pair divides); a block with no rate is listed as
+  // missing and is in no figure, never guessed. rates: inv_prices rows of market FX (symbol USDSGD, currency SGD).
+  // Shares across blocks use the same largest-remainder rule.
+  //   B: ≈ value and ≈ cost of the same blocks; ≈ unrealised = ≈ value - ≈ cost (derived); % on ≈ cost.
+  //   A: ≈ Today from the blocks with b.inToday (see inToday()) and a day change: day, base and %; none -> null.
   function approx(blockList, rates, target) {
     var parts = [], missing = [];
     (blockList || []).forEach(function (b) {
-      if (b.currency === target) { parts.push({ market: b.market, currency: b.currency, value: b.value, approx: b.value, pair: null, rate: null, as_of: null, source: null }); return; }
-      var direct = findRate(rates, b.currency + target), inverse = direct ? null : findRate(rates, target + b.currency);
-      if (!direct && !inverse) { missing.push({ market: b.market, currency: b.currency, value: b.value }); return; }
-      var v = { n: BigInt(b.value), d: 1n };
-      var a = direct ? Number(roundHalfAway(mul(v, D(direct.price)), 0)) : Number(roundHalfAway(div(v, D(inverse.price)), 0));
-      var r = direct || inverse;
-      parts.push({ market: b.market, currency: b.currency, value: b.value, approx: a, pair: r.symbol, rate: String(r.price), as_of: r.as_of || null, source: r.source || null });
+      var conv = convFn(b.currency, rates, target);
+      if (!conv) { missing.push({ market: b.market, currency: b.currency, value: b.value }); return; }
+      var today = !!b.inToday && b.dayChange != null;
+      parts.push({ market: b.market, currency: b.currency, value: b.value, approx: conv.cents(b.value), cost: conv.cents(b.cost || 0),
+        inToday: today, day: today ? conv.cents(b.dayChange) : null, dayBase: today ? conv.cents(b.prevValue || 0) : null,
+        pair: conv.pair, rate: conv.rate, as_of: conv.as_of, source: conv.source });
     });
-    var total = parts.reduce(function (s, x) { return s + x.approx; }, 0);
+    var sum = function (f) { return parts.reduce(function (s, x) { return s + (x[f] == null ? 0 : x[f]); }, 0); };
+    var total = sum('approx'), cost = sum('cost'), pnl = total - cost;
+    var counted = parts.filter(function (x) { return x.inToday; }), day = counted.length ? sum('day') : null, dayBase = counted.length ? sum('dayBase') : null;
     var shares = allocate(parts.map(function (x) { return { symbol: x.market + '/' + x.currency, value: x.approx }; }));
-    return { currency: target, total: total, parts: parts, missing: missing, shares: shares };
+    return { currency: target, total: total, cost: cost, pnl: pnl, pnlPct: cost > 0 ? { num: pnl, den: cost } : null,
+      day: day, dayBase: dayBase, dayReturn: counted.length && dayBase > 0 ? { num: day, den: dayBase } : null, todayCount: counted.length,
+      parts: parts, missing: missing, shares: shares, label: APPROX_LABEL };
+  }
+  var APPROX_LABEL = "at today's rates; currency moves not included";
+  // cents in `from` -> cents in `to` at the FX rows, or null when no rate (same currency: as is)
+  function convFn(from, rates, to) {
+    if (from === to) return { pair: null, rate: null, as_of: null, source: null, cents: function (c) { return c == null ? null : Number(c); } };
+    // a rate must read as a number above 0 (code review should-fix b): a row priced 0 or unreadable is no rate
+    var dRow = findRate(rates, from + to), dv = posRate(dRow), iRow = dv ? null : findRate(rates, to + from), iv = dv ? null : posRate(iRow);
+    var direct = !!dv, r = dv ? dRow : iv ? iRow : null, R = dv || iv;
+    if (!r) return null;
+    return { pair: r.symbol, rate: String(r.price), as_of: r.as_of || null, source: r.source || null,
+      cents: function (c) { if (c == null) return null; var v = { n: BigInt(c), d: 1n }; return Number(roundHalfAway(direct ? mul(v, R) : div(v, R), 0)); } };
+  }
+  function posRate(row) {
+    if (!row) return null;
+    try { var v = D(row.price); return v.n > 0n ? v : null; } catch (e) { return null; }
   }
   function findRate(rates, pair) {
     var hit = null;
@@ -400,9 +485,19 @@
   }
 
   // The context for line(): the market's state now, the price's own time and its source's delay.
-  function lineCtx(cal, market, nowMs, p) {
-    var s = marketState(cal, market, nowMs);
-    return { state: s.state, now: nowMs, as_of: p ? p.as_of : null, delayMin: p ? Number(p.delayed_by) || 0 : 0, session: s.session, why: s.why };
+  // newest (optional): the newest price time in this market (ms), so a quiet name is told from a late feed (data fix 5).
+  // newest: the market's newest price time; newestFetch: when the job last fetched any of that market's prices (its latest
+  // run). p.fetched_at: when the job last fetched this row (CR 2026-12-30 M1: only then can an old as_of mean "no trade").
+  function lineCtx(cal, market, nowMs, p, newest, newestFetch) {
+    var s = marketState(cal, market, nowMs), f = p && p.fetched_at ? Date.parse(p.fetched_at) : 0;
+    return { state: s.state, now: nowMs, as_of: p ? p.as_of : null, delayMin: p ? Number(p.delayed_by) || 0 : 0, session: s.session, why: s.why,
+      reopen: s.state === 'OPEN' ? lastOpen(cal, market, nowMs, s.session) : 0, newest: newest || 0, fetched: isFinite(f) ? f : 0, newestFetch: newestFetch || 0 };
+  }
+  // When an exchange's current trading part began (09:00, or 13:00 after lunch), in ms; 0 for crypto, gold and FX.
+  function lastOpen(cal, market, nowMs, session) {
+    var m = cal && cal.markets && cal.markets[market];
+    if (!m || m.kind !== 'exchange' || !session) return 0;
+    return sessionsOn(m, session).map(function (pt) { return zonedMs(session, pt[0], m.tz); }).filter(function (t) { return t <= nowMs; }).reduce(function (a, b) { return Math.max(a, b); }, 0);
   }
   // The date a price belongs to, in its market's own day (US: New York; SG, MY: local; crypto: UTC; gold, FX: the
   // New York 17:00 roll).
@@ -413,6 +508,77 @@
     var w = wall(t, m.tz);
     return m.kind === 'weekly' && w.min >= hm(m.dayRoll || '17:00') ? addDays(w.date, 1) : w.date;
   }
+  // A: does a block's day change count in the cross-market "Today" (Accountant, 2026-12-24)? Only when its day date is the
+  // market's latest session and that session is open (or at lunch), or the market is crypto (since 08:00 SGT), or the
+  // session ended on today's SGT date (a US Wed session ends Thu morning SGT: it counts on Thu; SG's Thu session does not
+  // count on Fri, Sat or Sun).
+  function inToday(cal, market, nowMs, dayDate) {
+    var m = cal && cal.markets && cal.markets[market];
+    if (!m || !dayDate) return false;
+    var s = marketState(cal, market, nowMs);
+    if (dayDate !== s.session) return false;
+    if (m.kind === 'always' || s.state === 'OPEN' || s.state === 'LUNCH') return true;
+    var endHm = m.kind === 'weekly' ? (s.why === 'daily break' ? m.dailyBreak[0] : m.close[1]) : sessionsOn(m, s.session).slice(-1)[0][1];
+    return sgtDay(zonedMs(s.session, endHm, m.tz)) === sgtDay(nowMs);
+  }
+  // a wall time (date + "HH:MM") in a time zone -> UTC ms
+  function zonedMs(date, hhmm, tz) {
+    var want = Date.parse(date + 'T' + hhmm + ':00Z'), g = want;
+    for (var i = 0; i < 3; i++) { var w = wall(g, tz); g += want - (Date.parse(w.date + 'T00:00:00Z') + w.min * 60000); }
+    return g;
+  }
+
+  // S1: the risk sizer (Accountant's M3 ruling, 2026-12-24). o: { account (text, "10,000.00" ok), accountCur (SGD | USD |
+  // MYR, null when a number was stored before the currency was asked), riskPct (capped at 2; missing -> 1), share (same-day
+  // signals sharing it), perUnit (1R per unit, quote currency), quoteCur, step (the trading step), rates (FX rows) }.
+  // Budget = account x pct / (100 x share), in the account currency; in the quote currency at the shown rates via S$
+  // (x rate(account->S$) / rate(quote->S$)); size = floor(budget / perUnit / step) x step, so the loss never exceeds it.
+  // Exact decimals; each amount rounded once to cents for display. No currency, rate or amount -> { error }, never US$.
+  function riskSize(o) {
+    o = o || {};
+    if (!o.accountCur) return { error: 'currency' };
+    var acct; try { acct = D(String(o.account == null ? '' : o.account).trim().replace(/,/g, '')); } catch (e) { return { error: 'account' }; }
+    if (acct.n <= 0n) return { error: 'account' };
+    var per, st; try { per = D(o.perUnit); st = D(o.step == null ? '0.0001' : o.step); } catch (e) { return { error: 'risk' }; }
+    if (per.n <= 0n || st.n <= 0n) return { error: 'risk' };
+    var k = { n: 1n, d: 1n }, pairs = [];
+    if (o.accountCur !== o.quoteCur) {
+      var ra = toSgd(o.accountCur, o.rates), rq = toSgd(o.quoteCur, o.rates);
+      if (!ra.rate) return { error: 'no rate', pair: ra.pair };
+      if (!rq.rate) return { error: 'no rate', pair: rq.pair };
+      k = div(ra.rate, rq.rate); pairs = [ra, rq].filter(function (x) { return x.row; }).map(function (x) { return { pair: x.row.symbol, rate: String(x.row.price), as_of: x.row.as_of || null }; });
+    }
+    var rp = Number(o.riskPct), pct, share = BigInt(Math.max(1, Math.floor(Number(o.share) || 1)));
+    try { pct = !(rp > 0) ? D('1') : rp > 2 ? D('2') : D(o.riskPct); } catch (e) { return { error: 'risk' }; }   // "1e0": not exact decimal text
+    var budget = div(mul(acct, pct), { n: 100n * share, d: 1n }), bq = mul(budget, k);
+    var units = (bq.n * per.d * st.d) / (bq.d * per.n * st.n), size = mul({ n: units, d: 1n }, st), loss = mul(size, per);
+    var dp = st.d.toString().length - 1;
+    return { budget: toCents(budget), budgetQuote: toCents(bq), size: fixed(size, dp), loss: toCents(loss), lossAcct: toCents(div(loss, k)),
+      pct: fixed(pct, dpOf(fixed(pct, 4).replace(/0+$/, ''))), each: fixed(div(pct, { n: share, d: 1n }), 2), share: Number(share),
+      accountCur: o.accountCur, quoteCur: o.quoteCur, rates: pairs };
+  }
+  // a currency's rate to S$ from the FX rows (direct XXXSGD, or 1 / SGDXXX); S$ is 1
+  function toSgd(cur, rates) {
+    if (cur === 'SGD') return { rate: { n: 1n, d: 1n }, row: null, pair: null };
+    var r = findRate(rates, cur + 'SGD'), rv = posRate(r);   // a rate above 0 only (code review should-fix b)
+    if (rv) return { rate: rv, row: r, pair: r.symbol };
+    var inv = findRate(rates, 'SGD' + cur), iv = posRate(inv);
+    if (iv) return { rate: div({ n: 1n, d: 1n }, iv), row: inv, pair: inv.symbol };
+    return { rate: null, row: null, pair: cur + 'SGD' };
+  }
+
+  // Plain words for a left-out 'split?' row (code review should-fix a, 2026-12-26): which way and about how far the price
+  // moved. '1/20' with the price under the last close -> 'about 1/20 of the last close (split?)'; over it -> 'about 20x
+  // the last close (split?)'; no ratio (the job's 'suspect') -> 'price marked suspect by the price job (split?)'. { en, zh }
+  function splitWords(ratio, price, prev) {
+    if (!ratio) return { en: 'price marked suspect by the price job (split?)', zh: '价格被价格任务标记为可疑（拆股？）' };
+    var ab = String(ratio).split('/'), up = false;
+    try { up = !isBlank(prev) && !isBlank(price) && sub(D(price), D(prev)).n > 0n; } catch (e) { up = false; }
+    if (!up) return { en: 'about ' + ratio + ' of the last close (split?)', zh: '约为上次收盘价的 ' + ratio + '（拆股？）' };
+    var x = fixed(div(D(ab[1]), D(ab[0])), 2).replace(/0+$/, '').replace(/\.$/, '');
+    return { en: 'about ' + x + '× the last close (split?)', zh: '约为上次收盘价的 ' + x + ' 倍（拆股？）' };
+  }
+
   // A ratio as fixed decimal text for the database (snapshots' day_return), rounded half away from zero.
   function ratioText(r, dp) {
     if (r == null) return null;
@@ -421,10 +587,11 @@
   }
 
   return {
-    VERSION: VERSION, OZ_G: OZ_G, PNL_LABEL: PNL_LABEL, MARKET_ORDER: MARKET_ORDER, DELAY_GRACE_MIN: DELAY_GRACE_MIN,
+    VERSION: VERSION, isQuiet: isQuiet, srcDelayMin: srcDelayMin, srcLabel: srcLabel, OZ_G: OZ_G, PNL_LABEL: PNL_LABEL, MARKET_ORDER: MARKET_ORDER, DELAY_GRACE_MIN: DELAY_GRACE_MIN,
     line: line, block: block, blocks: blocks, allocate: allocate, approx: approx, isDelayed: isDelayed,
     fmtPct: fmtPct, fmtMoney: fmtMoney, fmtQty: fmtQty, fmtPrice: fmtPrice, parseNum: parseNum, unitsHint: unitsHint,
     marketState: marketState, CALENDAR_OLD: CALENDAR_OLD, barDayOk: barDayOk, lineCtx: lineCtx, priceDate: priceDate, ratioText: ratioText,
+    inToday: inToday, riskSize: riskSize, splitRatio: function (price, prev) { return splitRatio(D(price), D(prev)); }, splitWords: splitWords, APPROX_LABEL: APPROX_LABEL,
     tradeOpen: tradeOpen, tradeClose: tradeClose, tradeTotals: tradeTotals, tradeCheck: tradeCheck, fmtR: fmtR,
     _exact: { D: D, mul: mul, div: div, sub: sub, roundHalfAway: roundHalfAway },
   };

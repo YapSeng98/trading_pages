@@ -13,8 +13,8 @@ on:
     branches: [main]
     paths: ["scripts/update_quotes.py", ".github/workflows/quotes.yml", "data/refresh-request.txt"]   # the last one: the daily refresh asking for fresh data
 
-permissions:
-  contents: write
+# Nothing by default; each job gets only what it uses (design §3.2, R2).
+permissions: {}
 
 concurrency:
   group: quotes
@@ -23,9 +23,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commits the quote files
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (node24)
       - name: Fetch quotes
         run: python3 scripts/update_quotes.py
       - name: Commit if the data changed

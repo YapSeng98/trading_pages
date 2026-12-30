@@ -34,7 +34,7 @@ export async function makeDb() {
   return { pg, db };
 }
 // The Strategist's test world for Mon 14 Dec 2026, 09:10 SGT (Asia open): bars end at the last completed sessions.
-export const NOW = Date.parse('2026-12-14T09:10:00+08:00');
+export const NOW = Date.parse('2026-12-14T09:30:00+08:00');   // the Asia brief is due from 09:25 (open + MY's 15 min + 10; data fix 4)
 export async function seedStrategist(pg) {
   await pg.exec(`insert into public.inv_holdings (user_id, market, symbol, quote_code, shares, unit, avg_cost, currency) values
     ('${A}', 'MY', 'MAYBANK', '1155', 1000, 'unit', 9.80, 'MYR'), ('${A}', 'SG', 'D05', null, 200, 'unit', 38.00, 'SGD'), ('${A}', 'CRYPTO', 'BTC', null, 0.12345678, 'unit', 60000, 'USD');`);

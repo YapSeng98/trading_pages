@@ -207,3 +207,12 @@ test('LV-8 (M1b): gold is never "Live" on its holidays (25 Dec, 1 Jan) or while 
   assert.match(gw('2026-12-28T05:00:00Z', 'zh'), /^自 .*24.* 收盘$/);
   assert.equal(CAL.markets.GOLD.dayNote, 'since 08:00 SGT (Mon: since Fri close)', 'the config\'s note says the same');
 });
+
+test('DF-3 (data fix 3): FX\'s base is the ECB rate of the TARGET day before: 28 Dec -> Thu 24 Dec (not the 25 Dec holiday), 4 Jan -> Thu 31 Dec, 30 Mar 2027 -> Thu 25 Mar (Good Friday, Easter Monday)', () => {
+  const fx = (as_of) => L.baseWords({ market: 'FX', symbol: 'USDSGD', as_of, prev_close: '1.3000' }, CAL, F);
+  assert.equal(fx('2026-12-28T15:00:00Z'), 'vs Thu 24 Dec reference rate');
+  assert.equal(fx('2027-01-04T15:00:00Z'), 'vs Thu 31 Dec reference rate');
+  assert.equal(fx('2027-03-30T14:00:00Z'), 'vs Thu 25 Mar reference rate');
+  assert.equal(fx('2026-12-23T15:00:00Z'), 'vs Tue 22 Dec reference rate', 'an ordinary weekday is unchanged');
+  assert.equal(L.baseWords({ market: 'FX', symbol: 'USDSGD', as_of: '2026-12-28T15:00:00Z', prev_close: '1.3000' }, CAL, F, 'zh'), '对比 12月24日周四 参考汇率'.replace('12月24日周四', new Intl.DateTimeFormat('zh-CN', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date('2026-12-24T12:00:00Z'))));
+});

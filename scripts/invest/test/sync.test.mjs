@@ -132,7 +132,22 @@ test('J-2: the daily snapshots after each close use the page\'s figures, block b
   // SG SGD: 8,500.00 + 3,000.00 = 11,500.00; cost 11,200.00; previous 8,560.00 + 2,980.00 = 11,540.00; day -40.00
   assert.deepEqual([rows[1].v, rows[1].c, rows[1].p, rows[1].pv, rows[1].dc], [1150000, 1120000, 30000, 1154000, -4000]);
   assert.deepEqual([rows[2].v, rows[2].c, rows[2].p], [155000, 200000, -45000], 'OXMU in its own USD block');
-  assert.equal(my.ver, '1.1.0');
+  assert.equal(my.ver, '1.2.0');
+});
+
+test('J-snap (figures 1.2.0, R6 v2): in the day\'s snapshot a +25% US move is counted (Big move); a 1:2 split-like price is left out as "split?", its cost listed', () => {
+  const hold = (symbol, shares, avg) => ({ market: 'US', symbol, shares, avg_cost: avg, currency: 'USD', unit: 'unit', account: '' });
+  const at = '2026-12-10T21:00:00Z', fetched = '2026-12-10T22:00:00Z';   // 16:00 New York: Thu 10 Dec's close, fetched an hour later
+  const px = (symbol, price, prev) => ({ market: 'US', symbol, price, prev_close: prev, currency: 'USD', unit: 'unit', as_of: at, fetched_at: fetched, source: 'SRC_US', delayed_by: 0, status: 'ok' });
+  const rows = core.buildSnapshots(CAL, A, [hold('XYZ', '100', '50.00'), hold('SPL', '100', '50.00'), hold('FRAC', '10', '100.00')],
+    [px('XYZ', '75.00', '60.00'), px('SPL', '30.30', '60.00'), px('FRAC', '101.00', '100.00')], [{ market: 'US', date: '2026-12-10' }], new Set(), T('2026-12-11T06:00:00+08:00'));
+  assert.equal(rows.length, 1);
+  const r = rows[0];
+  // XYZ 100 x 75.00 = 7,500.00 + FRAC 10 x 101.00 = 1,010.00 = 8,510.00; cost 5,000.00 + 1,000.00 = 6,000.00; previous 6,000.00 + 1,000.00;
+  // day +1,500.00 + 10.00 = +1,510.00 of 7,000.00 = 0.215714285714 (12 dp); SPL left out (cost 5,000.00), not in value or cost
+  assert.deepEqual([r.value_minor, r.cost_minor, r.pnl_minor, r.prev_value_minor, r.day_change_minor, r.day_return, r.holdings_count, r.left_out_count, r.figures_version],
+    [851000, 600000, 251000, 700000, 151000, '0.215714285714', 3, 1, '1.2.0']);
+  assert.deepEqual(r.lines.map((l) => [l.symbol, l.status, l.reason, l.value, l.cost]), [['XYZ', 'OK', null, 750000, 500000], ['SPL', 'LEFT_OUT', 'split?', null, 500000], ['FRAC', 'OK', null, 101000, 100000]]);
 });
 
 test('J-3: the next run fetches only what is due; nothing is counted twice; an older quote never replaces a newer one', async () => {

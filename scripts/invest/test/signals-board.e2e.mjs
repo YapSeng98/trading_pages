@@ -206,13 +206,16 @@ for (const width of [1366, 390]) {
     assert.deepEqual(errors(from), [], 'SB-7: no page errors');
   });
 }
-test('SB-8 (CR 2026-12-30 M1): every changed script gets a new cache key, so a normal reload never mixes the old 3D module or app with the new signals file', () => {
+test('SB-8 (CR 2026-12-30 M1): every changed script gets a new cache key, past the released Signals hotfix\'s (app 18, signals 7, the 3D module 16), so a normal reload never mixes old and new files', () => {
   const html = fs.readFileSync(path.join(ROOT, 'invest.html'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'assets', 'invest-app.js'), 'utf8');
   const key = (src, re) => Number((src.match(re) || [])[1] || 0);
-  // origin/main de78d826: invest-app.js?v=17, invest-signals.js?v=6, the 3D module ?v=15
-  assert.ok(key(html, /assets\/invest-app\.js\?v=(\d+)/) >= 18, 'invest-app.js changed: its key moves past 17');
-  assert.ok(key(html, /assets\/invest-signals\.js\?v=(\d+)/) >= 7, 'invest-signals.js changed: its key moves past 6');
-  assert.ok(key(app, /import\('\.\/invest-office-3d\.js\?v=(\d+)'\)/) >= 16, 'the 3D module changed: its key moves past 15');
+  // the Signals hotfix (released first): invest-app.js?v=18, invest-signals.js?v=7, the 3D module ?v=16; the RC moves past them
+  const mod = key(app, /import\('\.\/invest-office-3d\.js\?v=(\d+)'\)/) || key(app, /OFFICE_MODULE = '\.\/invest-office-3d\.js\?v=(\d+)'/);
+  assert.ok(key(html, /assets\/invest-app\.js\?v=(\d+)/) > 18, 'invest-app.js: past 18');
+  assert.ok(key(html, /assets\/invest-signals\.js\?v=(\d+)/) > 7, 'invest-signals.js: past 7');
+  assert.ok(mod > 16, 'the 3D module: past 16');
+  // the other scripts this release changes, each past origin/main de78d826's key
+  for (const [f, was] of [['invest-figures', 4], ['invest-data', 2], ['invest-live', 2], ['invest-watchlist', 3], ['invest-trading.css', 4]]) assert.ok(key(html, new RegExp('assets/' + f.replace('.', '\\.') + '(?:\\.js)?\\?v=(\\d+)')) > was, f + ': past ' + was);
 });
 test('SB-7: practice mode (?fake=1) keeps its sample footer and sample label (practice stays labelled)', async () => {
   const { strat } = await open3d(1366, { fake: true });

@@ -101,7 +101,7 @@
         return Promise.all([
           get('inv_owner?select=user_id'),
           get('inv_holdings?select=id,market,symbol,quote_code,shares::text,unit,avg_cost::text,currency,account,note&order=market,symbol,account'),
-          get('inv_prices?select=market,symbol,price::text,prev_close::text,currency,unit,as_of,source,delayed_by,status'),
+          get('inv_prices?select=market,symbol,price::text,prev_close::text,currency,unit,as_of,fetched_at,source,delayed_by,status'),   // fetched_at: CR M1 (quiet vs not fetched)
           get('inv_sync_status?select=source,last_ok_at,last_error,last_error_at,backoff_until'),
           get('inv_briefs?select=id,market,kind,session_date,run,title,payload,created_at,seen_at&order=created_at.desc&limit=40').catch(function () { return []; }),
           get('inv_symbol_status?select=market,symbol,state,code,reason,checked_at').catch(function () { return []; })]).then(function (r) {   // 008: MY names without a Bursa number
@@ -128,15 +128,29 @@
   // the same data as this 2D view; signed out there is no 3D. ?show=2d|3d forces one; the last choice is remembered.
   var VIEWKEY = 'inv.view', office = null, officeLoading = null;
   // The 3D scene's classic scripts, in order (they share one THREE); the engine module comes after them.
-  var SCENE_SCRIPTS = ['three.r180.js', 'three-addons-v4.r180.js', 'kit.js', 'charts.js', 'invest-decor.js'];      // v4, and the décor (statues and fill)
+  // three.js and its add-ons as minified copies of the same r180 files (2.0 MB -> 0.7 MB; tools in assets/office/LICENSES.md).
+  var SCENE_SCRIPTS = ['three.r180.min.js', 'three-addons-v4.r180.min.js', 'kit.js', 'charts.js', 'invest-decor.js'];      // v4, and the décor (statues and fill)
+  var OFFICE_MODULE = './invest-office-3d.js?v=17', OFFICE_CSS = 'assets/invest-office.css?v=6';
+  var sceneSrc = function (src) { return 'assets/office/' + src + '?v=7'; };
+  // All five are fetched at once and run in order (async = false), not one after another: the first 3D frame on a phone on
+  // slow 4G came 2.4 s sooner (perf-3d-live §6 fix 6).
   function loadScripts(list) {
-    return list.reduce(function (p, src) {
+    return Promise.all(list.map(function (src) {
       // the décor is optional: if it can't load, the office opens without it (never the 2D fallback)
-      return p.then(function () { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'assets/office/' + src + '?v=7'; sc.onload = res; sc.onerror = function () { if (src === 'invest-decor.js') res(); else rej(new Error('script')); }; document.head.appendChild(sc); }); });
-    }, Promise.resolve());
+      return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = sceneSrc(src); sc.async = false; sc.onload = res; sc.onerror = function () { if (src === 'invest-decor.js') res(); else rej(new Error('script')); }; document.head.appendChild(sc); });
+    }));
+  }
+  // When 3D is the chosen view, its files start downloading at once, before the sign-in data comes back. The engine module
+  // reads window.THREE when it runs, so it is only fetched here (modulepreload) and imported after the scripts have run.
+  function preload3d() {
+    if (preload3d.done || !window.document.head) return; preload3d.done = true;
+    SCENE_SCRIPTS.forEach(function (src) { document.head.appendChild(h('link', { rel: 'preload', as: 'script', href: sceneSrc(src) })); });
+    document.head.appendChild(h('link', { rel: 'modulepreload', href: 'assets/invest-office-3d.js?v=17' }));
+    document.head.appendChild(h('link', { rel: 'preload', as: 'style', href: OFFICE_CSS }));
   }
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   st.view = Q.get('show') === '2d' || Q.get('show') === '3d' ? Q.get('show') : ls(VIEWKEY) === '2d' ? '2d' : '3d';
+  if (st.view === '3d' && webgl()) preload3d();
   function setView(v, why) { st.view = v; ls(VIEWKEY, v); if (why) st.note = why; render(); if (v === '2d') window.scrollTo(0, 0); }
   function officeData() { return { cal: st.cal, data: withLive(st.data), now: now(), briefs: (st.data && st.data.briefs) || [], series: FAKE ? null : series, whyNoPrice: FAKE ? null : noPriceWhy }; }
   // A card's history: the last 260 daily bars (006) and the last 36 hours of the job's samples (011, when run). Owner-only,
@@ -157,9 +171,12 @@
   }
   function show3d() {
     document.body.classList.add('o3d');
+    // Already showing (the 2-minute refresh, a live repaint): new figures only. resume() is for coming back from 2D; it is
+    // not a touch any more, but the office need not wake for a refresh (perf-3d-live §6 fix 2).
+    if (office && !$('office3d').hidden) { office.update(); return; }
     if (office) { $('o3d-css').disabled = false; $('office3d').hidden = false; office.resume(); office.update(); return; }
     if (officeLoading) return;
-    var css = h('link', { rel: 'stylesheet', href: 'assets/invest-office.css?v=6', id: 'o3d-css' });
+    var css = h('link', { rel: 'stylesheet', href: OFFICE_CSS, id: 'o3d-css' });
     var cssReady = new Promise(function (res) { css.addEventListener('load', res); css.addEventListener('error', res); });
     document.head.appendChild(css);
     var host = h('div', { id: 'office3d' }); document.body.appendChild(host);
@@ -170,7 +187,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=16'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import(OFFICE_MODULE); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',
@@ -333,6 +350,16 @@
       var last = job && job.last_ok_at ? Date.parse(job.last_ok_at) : 0;
       if (!last) b.appendChild(h('div', { id: 'job-stopped', text: 'PRICE JOB NOT RUN YET: prices appear after its first run.' }));
       else if (now() - last > limit) b.appendChild(h('div', { id: 'job-stopped', text: 'PRICE JOB STOPPED: the last price run was at ' + sgt(last, true) + ' SGT. The figures use the last prices it wrote.' }));
+      else if (window.InvestFeed && !FAKE) {
+        // S7 (design §3.4): the job runs, but a held market's source has stalled or is down: one line each (assets/invest-feed.js).
+        // Not in practice mode: its made-up prices have no source to be down.
+        var held = (st.data.holdings || []).map(function (x) { return x.market; });
+        // FX too, when the ≈ S$ total converts at a stored rate: a rate that stopped coming gets its line (CR 2026-12-28)
+        try { var fxc = compute().cross; if (fxc && fxc.parts.some(function (q) { return !!q.pair; })) held.push('FX'); } catch (e) { /* no line */ }
+        window.InvestFeed.lines(st.cal, held, st.data.prices, st.data.sync, now()).forEach(function (l) {
+          b.appendChild(h('div', { class: 'feed-line feed-' + l.state, 'data-market': l.market, text: l.text }));
+        });
+      }
     }
     if (st.note) { b.appendChild(h('div', { class: 'fake', id: 'note', text: st.note })); st.note = ''; }   // shown once
     b.hidden = !b.firstChild;
@@ -387,7 +414,7 @@
     // free plan as its fallback
     var live = Object.keys(S).map(function (id) { return S[id]; }).filter(function (x) { return x && !x.eod && (x.markets || []).indexOf(market) >= 0; })[0];
     var when = fb.mode === 'eod' && fb.slots ? ' (the close, about ' + fb.slots[0] + ' SGT).' : ' (end of day).';
-    return (live ? (live.label || live.name) + ': every price run (30 min) while it trades' + (live.maxPerRun && count > live.maxPerRun ? ', up to ' + live.maxPerRun + ' a run' : '') + '. If it fails, ' + (fb.name || 'the end-of-day source') + ' · ' : '') +
+    return (live ? F.srcLabel(live, market) + ': every price run (30 min) while it trades' + (live.maxPerRun && count > live.maxPerRun ? ', up to ' + live.maxPerRun + ' a run' : '') + '. If it fails, ' + (fb.name || 'the end-of-day source') + ' · ' : '') +
       'Free plan: ' + count + ' ' + market + ' stock' + (count > 1 ? 's' : '') + ' → ' + (every <= 1 ? 'each updates every trading day' : 'each updates every ' + every + ' trading days') + when;
   }
   function blockCard(b) {
@@ -424,12 +451,14 @@
     });
     var notes = [];
     if (waitNote) notes.push(waitNote);
-    if (b.leftOut.count) notes.push(b.leftOut.count + ' holding' + (b.leftOut.count > 1 ? 's' : '') + ' left out (cost ' + F.fmtMoney(b.leftOut.cost, cur) + '): ' + Object.keys(b.leftOut.reasons).map(reasonWords).join('; ') + '.');
+    if (b.leftOut.count) notes.push(b.leftOut.count + ' holding' + (b.leftOut.count > 1 ? 's' : '') + ' left out (cost ' + F.fmtMoney(b.leftOut.cost, cur) + '): ' + Object.keys(b.leftOut.reasons).map(function (r) { return reasonWords(r); }).join('; ') + '.');
     var mine = b.items.filter(function (x) { return x.p && x.p.yours && x.l.status === 'OK'; }).map(function (x) { return x.h.symbol; });
     if (mine.length) notes.push('Includes your price for ' + mine.join(', ') + ' (saved on this device, not from a source).');
     if (b.delayedCount) notes.push('Includes ' + b.delayedCount + ' delayed price' + (b.delayedCount > 1 ? 's' : '') + '.');
     if (dateNote) notes.push(dateNote);
     if (b.suspectCount) notes.push(b.suspectCount + ' price' + (b.suspectCount > 1 ? 's' : '') + ' marked suspect by the price job.');
+    // R6 v2 (figures 1.2.0): a move over 20% that is not split-like is counted, and the owner is asked to check it
+    if (b.bigMoveCount) notes.push(b.bigMoveCount + (b.bigMoveCount > 1 ? ' holdings moved over 20% since the last close and are counted: check them (Big move).' : ' holding moved over 20% since the last close and is counted: check it (Big move).'));
     if (!FAKE && (market === 'MY' || market === 'SG')) { var nSym = {}; ((st.data && st.data.holdings) || []).forEach(function (x) { if (x.market === market) nSym[x.symbol] = 1; }); var pl = planLine(market, Object.keys(nSym).length); if (pl) notes.push(pl); }
     var lines = h('div', { class: 'lines' });
     b.items.slice().sort(function (x, y) { return (x.l.status === 'WATCH') - (y.l.status === 'WATCH') || (x.h.symbol < y.h.symbol ? -1 : 1); })
@@ -446,7 +475,12 @@
     return s && s.name ? s.name : id;
   }
   function fig(k, v, cls, color, wide) { return h('div', { class: 'fig ' + cls + (wide ? ' wide' : '') }, [h('div', { class: 'k', text: k }), h('div', { class: 'v ' + (color || ''), text: v })]); }
-  function reasonWords(r) {
+  // ratio: the line's flags.splitRatio ('1/2'), for the row's own note; the block's list names the reason only
+  function reasonWords(r, ratio) {
+    if (r === 'split?') {
+      if (ratio) { var ab = ratio.split('/'); return 'the price moved like a ' + ab[0] + ':' + ab[1] + ' or ' + ab[1] + ':' + ab[0] + ' share split or consolidation since the last close: check the shares and cost'; }
+      return ratio === null ? 'the price job marked this price suspect (a split or bonus issue?): check the shares and cost' : 'the price moved like a share split or consolidation since the last close: check the shares and cost';
+    }
     return r === 'no price' ? 'no price' : r === 'currency mismatch' ? "the price is in another currency than the holding's" :
       r === 'check holding' ? 'the price moved over 20% since the last close (a split or bonus issue?): check the holding' : r === 'unit' ? 'the price is in another unit' : r;
   }
@@ -550,12 +584,14 @@
     var behind = earlier ? sessionsBehind(hd.market, p.price_date) : 0;
     // a source with its own label (Yahoo: its delay, unofficial) is named with the price's time, never "last close"; an
     // end-of-day source's price is the last close (data/invest-markets.json)
-    var lab = p && st.cal && st.cal.sources && (st.cal.sources[p.source] || {}).label, old = behind > 1 ? ' · ' + behind + ' trading days old' : '';
+    var lab = p && st.cal && st.cal.sources && (st.cal.sources[p.source] || {}).label ? F.srcLabel(st.cal.sources[p.source], hd.market) : '', old = behind > 1 ? ' · ' + behind + ' trading days old' : '';
     var when = p && p.yours ? yourWords(p) : p && p.live && window.InvestLive ? window.InvestLive.label(p) : p && p.as_of ? (lab ? lab + ' · as of ' + atWords(Date.parse(p.as_of)) + ' SGT' + old
       : l.flags.closed || earlier ? 'last close ' + dayLabel(p.price_date) + old : 'as of ' + sgt(Date.parse(p.as_of)) + ' SGT') : '';
     var badges = [];
     if (l.flags.delayed) badges.push(h('span', { class: 'badge delayed', text: 'DELAYED' }));
+    else if (l.flags.quiet && p && p.as_of) badges.push(h('span', { class: 'badge quiet', text: 'no trade since ' + sgt(Date.parse(p.as_of)) }));   // data fix 5
     if (l.flags.suspect) badges.push(h('span', { class: 'badge warn', text: 'SUSPECT' }));
+    if (l.flags.bigMove) badges.push(h('span', { class: 'badge warn bigmove', text: 'Big move: check', title: 'Moved over 20% since the last close and counted in the totals: check the holding' }));
     var right;
     if (l.status === 'OK') right = [h('div', { text: F.fmtMoney(l.value, cur) }), h('div', { class: signCls(l.pnl), text: F.fmtMoney(l.pnl, cur, { sign: true }) + (l.pnlPct ? ' (' + F.fmtPct(l.pnlPct) + ')' : '') })];
     else if (l.status === 'WATCH') right = [h('div', { class: 'muted', text: 'not in totals' })];
@@ -575,7 +611,7 @@
       h('div', {}, [h('div', { class: 'sym', text: hd.symbol + (hd.account ? ' · ' + hd.account : '') }),
         h('div', { class: 'meta', text: F.fmtQty(hd.shares) + unit + (hd.avg_cost != null && hd.avg_cost !== '' ? ' at ' + F.fmtPrice(hd.avg_cost, hd.market) + ' avg' : '') }),
         h('div', { class: 'meta' }, [priceTxt ? priceTxt + (when ? ' · ' + when : '') + ' ' : (l.reason === 'no price' ? (FAKE ? reasonWords('no price') : noPriceWhy(hd)) : '')].concat(badges)),
-        l.status === 'LEFT_OUT' && l.reason !== 'no price' ? h('div', { class: 'notes', text: reasonWords(l.reason) }) : null,
+        l.status === 'LEFT_OUT' && l.reason !== 'no price' ? h('div', { class: 'notes', text: reasonWords(l.reason, l.reason === 'split?' ? l.flags.splitRatio : undefined) }) : null,
         autoNote(hd), st.yourOpen === hd.id ? yourForm(hd) : null]),
       h('div', { class: 'right' }, right), acts]);
   }

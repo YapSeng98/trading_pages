@@ -127,3 +127,74 @@ test('live mode, the owner signed in, crypto prices only (no gold, no holdings y
   assert.ok(started, 'the 3D office started (window.__io drawing) with the live data');
   assert.equal(await js(`!!document.querySelector('#office3d canvas')`), true);
 });
+
+// S7 (design §3.4): the job runs, but SG's source has delivered nothing for days. The real page (live mode, the owner signed
+// in, the backend answered in the page) says so in one line under the top bar, with Yahoo's error and the fallback's state.
+// SG's newest price is 10 days old, so its last completed session has no price at any time of day: "down".
+test('S7 on the real page: a held market whose source is down gets its line (reason words, fallback, what the figures use)', async () => {
+  const now = Date.now(), old = new Date(now - 10 * 864e5).toISOString();
+  const R2 = {
+    inv_owner: [{ user_id: OWNER }], inv_briefs: [],
+    inv_holdings: [{ id: 'h1', market: 'SG', symbol: 'C38U', quote_code: 'C38U', shares: '100', unit: 'unit', avg_cost: '2.10', currency: 'SGD', account: '', note: null }],
+    inv_prices: [{ market: 'SG', symbol: 'C38U', price: '2.31', prev_close: '2.28', currency: 'SGD', unit: 'unit', as_of: old, source: 'SRC_YAHOO', delayed_by: 20, status: 'ok' }],
+    inv_sync_status: [{ source: '_job', last_ok_at: new Date(now - 5 * 60e3).toISOString(), last_error: null, last_error_at: null, backoff_until: null },
+      { source: 'SRC_YAHOO', last_ok_at: old, last_error: 'Yahoo: HTTP 429', last_error_at: new Date(now - 30 * 60e3).toISOString(), backoff_until: null }],
+  };
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    const R = ${JSON.stringify(R2)};
+    localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 'qa', refresh_token: 'qa', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: '${OWNER}', email: '' } }));
+    if (!(window.INVEST_CLOUD && window.INVEST_CLOUD.key)) localStorage.setItem('inv.cloud.key', 'sb_publishable_qa_test_only');
+    const real = window.fetch.bind(window);
+    window.fetch = (u, o) => { const s = String(u), m = s.match(/\\/rest\\/v1\\/([a-z_]+)/);
+      if (m) return Promise.resolve(new Response(JSON.stringify(R[m[1]] || []), { status: 200, headers: { 'content-type': 'application/json' } }));
+      if (/\\/auth\\/v1\\//.test(s)) return Promise.resolve(new Response('{"message":"test: not served"}', { status: 404 }));
+      return real(u, o); };
+  })();` });
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  const from = events.length;
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` });
+  assert.ok(await until(`!!document.querySelector('#banner .feed-line')`, 20000), 'the line is shown');
+  const line = await js(`(() => { const l = document.querySelector('#banner .feed-line'); return { text: l.textContent, market: l.dataset.market, cls: l.className, w: l.getBoundingClientRect().right <= innerWidth + 0.5 }; })()`);
+  assert.equal(line.market, 'SG');
+  assert.match(line.text, /^SG prices down: no price for (Mon|Tue|Wed|Thu|Fri) \d{1,2} [A-Z][a-z]{2}'s session · Yahoo not answering \(HTTP 429\) since .+ · fallback: Marketstack \(end of day\) not run yet · figures use the last prices$/);
+  assert.equal(await js(`!!document.querySelector('#job-stopped')`), false, 'the job itself is running: no job banner');
+  assert.ok(line.w, 'the line fits a 390 px phone');
+  const thrown = events.slice(from).filter((e) => e.method === 'Runtime.exceptionThrown');
+  assert.equal(thrown.length, 0, 'no exception');
+});
+
+// CR 2026-12-28 (S7 should-fix): the page passed only the held markets to the feed lines, so the FX "down" line could never
+// show. When the ≈ S$ total converts at a stored rate (a US$ holding beside an S$ one) and no new ECB rate has come for
+// 2 ECB days, the line says so. The real page, live mode, the owner signed in, the backend answered in the page.
+test('S7 on the real page: the ≈ S$ total uses a rate that stopped coming: the FX "down" line shows', async () => {
+  const now = Date.now(), fresh = new Date(now - 10 * 60e3).toISOString(), old = new Date(now - 7 * 864e5).toISOString();
+  const R3 = {
+    inv_owner: [{ user_id: OWNER }], inv_briefs: [],
+    inv_holdings: [{ id: 'h1', market: 'CRYPTO', symbol: 'BTC', quote_code: null, shares: '0.1', unit: 'unit', avg_cost: '60000', currency: 'USD', account: '', note: null },
+      { id: 'h2', market: 'SG', symbol: 'C38U', quote_code: 'C38U', shares: '100', unit: 'unit', avg_cost: '2.10', currency: 'SGD', account: '', note: null }],
+    inv_prices: [{ market: 'CRYPTO', symbol: 'BTC', price: '90000', prev_close: '89000', currency: 'USD', unit: 'unit', as_of: fresh, source: 'SRC_CRYPTO', delayed_by: 0, status: 'ok' },
+      { market: 'SG', symbol: 'C38U', price: '2.31', prev_close: '2.28', currency: 'SGD', unit: 'unit', as_of: fresh, source: 'SRC_YAHOO', delayed_by: 20, status: 'ok' },
+      { market: 'FX', symbol: 'USDSGD', price: '1.3000', prev_close: '1.3010', currency: 'SGD', unit: 'unit', as_of: old, source: 'SRC_FX', delayed_by: 0, status: 'ok' }],
+    inv_sync_status: [{ source: '_job', last_ok_at: new Date(now - 5 * 60e3).toISOString(), last_error: null, last_error_at: null, backoff_until: null },
+      { source: 'SRC_FX', last_ok_at: old, last_error: 'no data', last_error_at: new Date(now - 30 * 60e3).toISOString(), backoff_until: null }],
+  };
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    const R = ${JSON.stringify(R3)};
+    localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 'qa', refresh_token: 'qa', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: '${OWNER}', email: '' } }));
+    if (!(window.INVEST_CLOUD && window.INVEST_CLOUD.key)) localStorage.setItem('inv.cloud.key', 'sb_publishable_qa_test_only');
+    const real = window.fetch.bind(window);
+    window.fetch = (u, o) => { const s = String(u), m = s.match(/\\/rest\\/v1\\/([a-z_]+)/);
+      if (m) return Promise.resolve(new Response(JSON.stringify(R[m[1]] || []), { status: 200, headers: { 'content-type': 'application/json' } }));
+      if (/\\/auth\\/v1\\//.test(s)) return Promise.resolve(new Response('{"message":"test: not served"}', { status: 404 }));
+      return real(u, o); };
+  })();` });
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  const from = events.length;
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/invest.html?show=2d` });
+  assert.ok(await until(`!!document.querySelector('#cross') || !!document.querySelector('#banner .feed-line')`, 20000), 'the page drew');
+  assert.ok(await until(`!!document.querySelector('#banner .feed-line[data-market="FX"]')`, 8000), 'the FX line is shown');
+  const line = await js(`document.querySelector('#banner .feed-line[data-market="FX"]').textContent`);
+  assert.match(line, /^FX rates down: no new ECB rate since (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} [A-Z][a-z]{2} · .* · ≈ S\$ totals use the last rate$/, line);
+  const thrown = events.slice(from).filter((e) => e.method === 'Runtime.exceptionThrown');
+  assert.equal(thrown.length, 0, 'no exception');
+});

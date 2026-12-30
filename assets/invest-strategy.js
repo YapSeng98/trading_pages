@@ -10,6 +10,23 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var NEED = 220, N_TIME = { S2: 40, S1: 20, S3: 20 };
+  // P1 (signals review F1): the bars are raw closes (back-fill and Finnhub), so a share split or consolidation inside the
+  // window reads as a crash or a breakout. The figures module's own split test (R6 v3, F.splitRatio) finds it. Stocks only
+  // (US, SG, MY), as R6 v3 itself (CR 2026-12-29 T1): coins and gold never split, and their real ±50% days (DOGE 2021-04-16,
+  // XRP, SOL) are moves the tested S2 rule must see.
+  var FIG = (function () { try { return typeof module === 'object' && module.exports ? require('./invest-figures.js') : (typeof self !== 'undefined' ? self.InvestFigures : null); } catch (e) { return null; } })();
+  var SPLIT_MARKETS = { US: 1, SG: 1, MY: 1 };
+  function splitJump(bars, from, market) {
+    if (!FIG || !FIG.splitRatio || !SPLIT_MARKETS[market]) return null;
+    for (var k = Math.max(1, from); k < bars.length; k++) {
+      var r = null; try { r = FIG.splitRatio(String(bars[k].c), String(bars[k - 1].c)); } catch (e) { r = null; }
+      if (r) return { d: bars[k].d, ratio: r };
+    }
+    return null;
+  }
+  // P2 (signals review F2): Watch markets and gold never get trade-like words (W1–W4, W6, exactly as written there)
+  var WATCH_NONE = 'No signal: this market is Watch only (S2 has no proven edge here). Breakout level to watch: a close above ';
+  var ADD_NO_SIGNAL = 'If you add, use your own plan and a stop (this market has no tested signal)';
   var LABELS = ['For your own decisions; not financial advice. Markets can move against any signal.',
     'Rule-based brief made by code (no AI). Nothing trades automatically: you decide and place any order.'];
   var SHORT_NOTE = 'only if your platform allows shorting';
@@ -174,9 +191,18 @@
     // inst: { market, symbol, name, bars, benchmark, data: { last, asOf (ms), source, delayMin, state: '' | 'DELAYED' | 'STALE' }, sessionsAhead(date, n) }
     function analyse(inst, now, newBar) {
       var bars = inst.bars || [], n = bars.length, out = { market: inst.market, symbol: inst.symbol, lines: [], signal: null, alsoSeen: [] };
-      var dataLine = inst.data ? 'Data: ' + fmt(inst.data.last) + ' at ' + (inst.data.timeSgt || '') + ' (' + Math.max(0, Math.round((now - inst.data.asOf) / 60000)) + ' min old; ' + inst.data.source + ', ' + inst.data.delay + ').' + (inst.data.state === 'DELAYED' ? ' Warning: the price is DELAYED.' : inst.data.state === 'STALE' ? ' Warning: the last bar is STALE.' : '') : 'Data: no price yet.';
+      // data.before (C1): the price is from that earlier session's day; from a near-live source, today's first price is not in yet
+      // (an end-of-day source has no price of today until after the close: it keeps its age)
+      var notYet = inst.data && inst.data.before && !inst.data.eod;
+      var dataLine = inst.data ? 'Data: ' + fmt(inst.data.last) + ' at ' + (inst.data.before ? inst.data.before + ' ' : '') + (inst.data.timeSgt || '') + ' (' + (notYet ? 'today\'s first price not in yet' : Math.max(0, Math.round((now - inst.data.asOf) / 60000)) + ' min old') + '; ' + inst.data.source + ', ' + inst.data.delay + ').' + (inst.data.state === 'DELAYED' ? ' Warning: the price is DELAYED.' : inst.data.state === 'STALE' ? ' Warning: the last bar is STALE.' : '') : 'Data: no price yet.';
       var stale = inst.data && (inst.data.state === 'DELAYED' || inst.data.state === 'STALE');   // no-trade 1 wins, whatever the bar count
       if (n < 60) { out.trend = 'not enough data'; out.lines = [(inst.name || inst.symbol) + ': not enough data.', dataLine, stale ? 'No trade: data not current.' : 'No trade: needs ' + NEED + ' bars, has ' + n + '.']; out.noTrade = stale ? 1 : 2; return out; }
+      var name0 = inst.name || inst.symbol, sp = splitJump(bars, n - NEED, inst.market);
+      if (sp) {   // P1: no trend view, no Watch or Signal, until the bars are adjusted
+        out.trend = 'split in the bars'; out.split = sp; out.isSignal = false; out.noTrade = 8;
+        out.lines = [name0 + ': No trend view: the daily closes jump like a share split or consolidation on ' + sp.d + ' (about ' + sp.ratio + '); the bars are not adjusted yet.', dataLine, 'No signal: no trend view until the bars are adjusted.'];
+        return out;
+      }
       var I = ind(bars), i = n - 1, C = I.c[i], A = I.atr[i], tr = trendAt(I, i), vb = volBand(I, i), lv = levels(I, i), name = inst.name || inst.symbol;
       out.trend = tr; out.rsi = r1(I.rsi[i]); out.rsiBand = rsiBand(I.rsi[i]); out.volBand = vb.band; out.levels = lv; out.atr = A; out.close = C; out.barDate = bars[i].d; out.sma = [I.s20[i], I.s50[i], I.s200[i]];
       var dev = I.s200[i] != null ? (C - I.s200[i]) / A : null;
@@ -194,15 +220,18 @@
       if (rsiBand(I.rsi[p]) !== rsiBand(I.rsi[i])) ev.push('RSI ' + rsiBand(I.rsi[p]) + ' -> ' + rsiBand(I.rsi[i]));
       [[I.s50, '50-day'], [I.s200, '200-day']].forEach(function (x) { if (x[0][p] != null && (I.c[p] - x[0][p]) * (C - x[0][i]) < 0) ev.push('closed ' + (C > x[0][i] ? 'above' : 'below') + ' the ' + x[1]); });
       if (I.h[i] > hh(I, i - 20, i - 1)) ev.push('new 20-day high'); if (I.l[i] < ll(I, i - 20, i - 1)) ev.push('new 20-day low');
-      hist.forEach(function (s) { if (s.state === 'open' || s.exitDate === bars[i].d) ev.push(s.dir + ' ' + inst.symbol + ' (S2) from ' + s.date + ': ' + s.status); });
+      hist.forEach(function (s) {
+        if (s.state !== 'open' && s.exitDate !== bars[i].d) return;
+        ev.push(isSignal ? s.dir + ' ' + inst.symbol + ' (S2) from ' + s.date + ': ' + s.status : 'Watch breakout from ' + s.date + ': ' + (s.state === 'open' ? 'still running' : 'ended'));   // W4: no prices
+      });
       var L5 = 'Since the last brief (' + bars[p].d + '): ' + pct(C / I.c[p] - 1, 2) + '; ' + (ev.length ? ev.join('; ') : 'unchanged') + '.';
       // line 7: a new S2 signal today, else the first matching no-trade reason
       var t = s2At(I, i, inst.market, set.shorts), todays = hist.filter(function (s) { return s.i === i; })[0], open = hist.filter(function (s) { return s.state === 'open' && s.i < i; })[0];
       var L7, nt = null;
       if (stale) nt = [1, 'data not current'];
       else if (n < NEED) nt = [2, 'needs ' + NEED + ' bars, has ' + n];
+      else if (grp === 'gold') { nt = [4, null]; L7 = GOLD_LINE; }                                 // W2: gold, every brief (the us_open one too, no new bar): trend facts only
       else if (newBar === false) nt = [0, 'no new completed bar since the last brief; signals come with the next bar'];
-      else if (todays && grp === 'gold') { nt = [4, null]; L7 = GOLD_LINE; }                     // gold, cash or financed: trend facts only
       else if (todays && !(isSignal && todays.dir === 'LONG')) { nt = [4, null]; L7 = watchLine(todays.dir, grp, set); }   // Watch
       else if (todays) {
         var tested = TESTED[grp] || null, g = grade0, gradeWhy = tested ? 'tested on ' + tested.group + ': ' + tested.n + ' trades' : 'untested on ' + inst.market + '; S2 had an edge on other markets';
@@ -222,11 +251,13 @@
       } else if (t && !t.allowed) nt = [5, 'breakdown below the 20-day low; long signals only'];
       else if (s1At(I, i) || s3At(I, i)) { var su = s1At(I, i) ? 'S1' : 'S3', ne = NO_EDGE[su][grp]; nt = [4, su + ' ' + (su === 'S1' ? 'pullback to the 20-day' : 'RSI turn') + ' seen, but no edge in testing (' + (ne ? ne[0] + ', ' + (ne[1] >= 0 ? '+' : '') + ne[1] + 'R' : 'not tested on this market') + ')']; }
       else if (hist.some(function (x) { return x.i === i - 1 && /missed/.test(x.status); })) nt = [6, 'price past the entry zone; don\'t chase'];
+      else if (open && !isSignal) { nt = [7, null]; L7 = 'No signal: a Watch breakout from ' + open.date + ' is still running (no trade levels).'; }   // W3
       else if (open) nt = [7, 'signal from ' + open.date + ' still open'];
+      else if (!isSignal) { nt = [3, null]; L7 = WATCH_NONE + fmt(hh(I, i - 19, i)) + '.'; }   // W1
       else nt = [3, 'no setup; a long needs a close above ' + fmt(hh(I, i - 19, i))];
       if (nt) { out.noTrade = nt[0]; if (nt[1]) L7 = 'No trade: ' + nt[1] + '.'; }
       out.lines = [L1, L2, L3, L4, L5, dataLine, L7];
-      out.history = hist; out.I = I;
+      out.history = hist; out.I = I; out.isSignal = isSignal;
       return out;
     }
     // At most 3 signals: by grade, the 3R average, market, symbol; the rest are "also seen"
@@ -267,10 +298,11 @@
     // ---------------------------------------------------------------- §6 holdings options (never orders)
     function holding(res, pnlPct) {
       var own = 'Your position: ' + (pnlPct || '-') + ' against your average cost. Trend is one input; for an income holding, the dividend and your plan matter more.';
+      if (res && res.split) return { state: 'none', options: [], text: 'No trend view: the daily closes jump like a share split on ' + res.split.d + '; the bars are not adjusted yet.', own: own };   // P1
       if (!res || !res.I || (res.I.c.length < NEED) || res.stale) return { state: 'none', options: [], text: 'No trend view: ' + (!res || !res.I ? 'no price' : res.stale ? 'data not current' : 'needs ' + NEED + ' bars, has ' + res.I.c.length) + '.', own: own };
       var I = res.I, i = I.c.length - 1, d20 = (I.c[i] - I.s20[i]) / I.atr[i], up = /uptrend/.test(res.trend), down = /downtrend/.test(res.trend);
       if (up && (res.rsi >= 70 || d20 >= 3)) return { state: 'stretched', options: ['Hold', 'Trim part, if it\'s large for you'], text: 'Up but stretched (RSI ' + res.rsi + '). Strong trends can stay stretched; trimming early can miss gains.', own: own };
-      if (up) return { state: 'up', options: ['Hold', 'Add only on an S2 signal, with its stop'], text: 'Trend up. A close below the 50-day ' + fmt(I.s50[i]) + ' would weaken it.', own: own };
+      if (up) return { state: 'up', options: ['Hold', res.isSignal ? 'Add only on an S2 signal, with its stop' : ADD_NO_SIGNAL], text: 'Trend up. A close below the 50-day ' + fmt(I.s50[i]) + ' would weaken it.', own: own };
       if (down) return { state: 'down', options: ['Hold if your reason still stands', 'Trim to cut risk', 'Don\'t add'], text: 'Trend down. Downtrends can last; a close above the 50-day ' + fmt(I.s50[i]) + ' is the first sign of a turn.', own: own };
       return { state: 'mixed', options: ['Hold and watch', 'Don\'t add yet'], text: 'No clear trend. Support ' + fmt(res.levels.S1) + '; a close below the 200-day ' + fmt(I.s200[i]) + ' turns it down.', own: own };
     }

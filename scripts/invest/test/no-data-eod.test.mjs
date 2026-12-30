@@ -200,3 +200,33 @@ test('ND-7 (M1b follow-up): no gold bar on a gold closed day: the 25 Dec 2026 st
   const gold = (await ST.barsOf(w.db, CAL, 'GOLD', 'XAU')).map((b) => b.d), btc = (await ST.barsOf(w.db, CAL, 'CRYPTO', 'BTC')).map((b) => b.d);
   assert.deepEqual([gold, btc.includes('2026-12-25')], [['2026-12-23', '2026-12-24'], true], 'the brief reads 23 and 24 Dec for gold, oldest first');
 });
+
+test('DF-9 (data fix 9): the 08:30 gold bar slot counts as done only once the base bar is in: tried again at most hourly until 12:00 SGT, then no more calls', async () => {
+  // Wed 16 Dec: gold's base is Tue 15th's bar. At 08:40 EODHD has only Mon 14th (its FOREX bar comes 2-3 h after 00:00 UTC)
+  const w = await world(`('${A}', 'GOLD', 'XAU-G', null, 50, 'g', 100, 'USD')`);
+  let bars = [{ date: '2026-12-14', open: 3990, high: 4000, low: 3980, close: 3995, volume: 0 }];
+  const fetchBars = async (u) => {
+    w.urls.push(u.replace(/(api_token|access_key|token)=[^&]+/, '$1=KEY'));
+    const J = (b) => new Response(JSON.stringify(b), { status: 200 });
+    if (u.includes('/api/eod/XAUUSD.FOREX')) return J(bars);
+    if (u.includes('api.gold-api.com')) return J({ name: 'Gold', price: 4010.2, symbol: 'XAU', updatedAt: '2026-12-16T00:40:00Z' });
+    return J([]);
+  };
+  const calls = () => w.urls.filter((u) => u.includes('/api/eod/XAUUSD.FOREX')).length;
+  const prev = async () => (await w.pg.query(`select prev_close::text as prev from public.inv_prices where market = 'GOLD' and symbol = 'XAU-G'`)).rows[0].prev;
+  const at = (hhmm) => core.run({ db: w.db, cal: CAL, env: ENV, now: Date.parse('2026-12-16T' + hhmm + ':00+08:00'), fetch: fetchBars });
+  let c = await at('08:40');
+  assert.deepEqual([calls(), c.goldBar, await prev()], [1, 'partial: 1 bars, no 2026-12-15 bar yet', null], '08:40: Monday only, so no base yet, and the slot is not done');
+  c = await at('09:10');
+  assert.equal(calls(), 1, '09:10: under an hour since the last try: no call');
+  bars = bars.concat([{ date: '2026-12-15', open: 3995, high: 4040, low: 3990, close: 4030, volume: 0 }]);
+  c = await at('09:45');
+  assert.deepEqual([calls(), c.goldBar, await prev()], [2, 'ok 2', '4030.00000000'], '09:45: tried again, Tuesday\'s bar is in: the base');
+  c = await at('10:50');
+  assert.equal(calls(), 2, 'once the base is in, no more calls that day');
+  // another day, the bar never comes: tries at 08:40, 09:45, 10:50, 11:55, and none after 12:00
+  const w2 = await world(`('${A}', 'GOLD', 'XAU-G', null, 50, 'g', 100, 'USD')`);
+  w.urls.length = 0; bars = [{ date: '2026-12-14', open: 3990, high: 4000, low: 3980, close: 3995, volume: 0 }];
+  for (const t of ['08:40', '09:45', '10:50', '11:55', '12:30', '13:40']) await core.run({ db: w2.db, cal: CAL, env: ENV, now: Date.parse('2026-12-16T' + t + ':00+08:00'), fetch: fetchBars });
+  assert.equal(calls(), 4, 'at most 4 calls (the slot and 3 tries) and none after 12:00');
+});

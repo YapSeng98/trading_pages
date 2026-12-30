@@ -196,20 +196,31 @@
         if (lc) ap(body, el('h3', null, tr('Live check', '实时检查')), el('p', 'tr-l5 live-' + lc.state, (lc.px ? F.fmtPrice(String(lc.px), r.market) + ' (' + tr('live', '实时') + ') · ' : '') + tr(lc.words[0], lc.words[1])),
           lc.levels ? el('p', 'tr-note', (lc.open != null ? tr('At the 08:00 open (the tested fill): stop ', '按 08:00 开盘价（测试的成交价）：止损 ') : tr('At today\'s price: stop ', '按当前价：止损 ')) + dp(lc.levels.sl) + ' · T1 ' + dp(lc.levels.tp1) + ' · T2 ' + dp(lc.levels.tp2) + tr(' (the levels move with the fill, as tested)', '（价位随成交价移动，与测试一致）')) : null);
         var acct = el('input'); acct.type = 'text'; acct.setAttribute('inputmode', 'decimal'); acct.id = 'tr-acct'; acct.value = localStore('inv.account') || '';
-        var out = el('p', 'tr-note'), lab = el('label', null, tr('Account size (kept on this device only)', '账户规模（只保存在本设备）')); lab.htmlFor = 'tr-acct';
+        // M3 (Accountant, 2026-12-24): the account's own currency, asked once and kept; a number stored before this has
+        // none, so the size waits for the pick: never read as US$
+        var cur = el('select'); cur.id = 'tr-acctcur'; cur.setAttribute('aria-label', tr('Account currency', '账户货币'));
+        var saved = localStore('inv.accountCur'); if (!ACCT_CUR.some(function (c) { return c[0] === saved; })) saved = '';
+        if (!saved) { var o0 = el('option', null, tr('Currency?', '货币？')); o0.value = ''; cur.appendChild(o0); }
+        ACCT_CUR.forEach(function (c) { var o = el('option', null, c[1]); o.value = c[0]; cur.appendChild(o); }); cur.value = saved;
+        var out = el('p', 'tr-note tr-size'), lab = el('label', null, tr('Account size (kept on this device only)', '账户规模（只保存在本设备）')); lab.htmlFor = 'tr-acct';
         var calc = function () {
           // fix C: the signal's own risk (risk_pct, risk_per_unit), not a hard-coded 1%; D: same-day coin signals share it
-          var a = Number(acct.value), e = Number(r.plan.entry), sl = Number(r.plan.sl); localStore('inv.account', acct.value);
-          var per = Number(p.risk_per_unit) > 0 ? Number(p.risk_per_unit) : Math.abs(e - sl);
+          localStore('inv.account', acct.value);
+          // 1R per unit as exact text (176.03 - 172.70 = 3.33, never the float 3.3299999999999983); none -> riskSize says so
+          var X = F._exact, per = null;
+          try { if (Number(p.risk_per_unit) > 0) per = Number(p.risk_per_unit); else { var dist = X.sub(X.D(String(r.plan.entry)), X.D(String(r.plan.sl))); per = { n: dist.n < 0n ? -dist.n : dist.n, d: dist.d }; } } catch (e) { per = null; }
           var day = function (x) { return x && x.brief ? String(x.brief.created_at).slice(0, 10) : ''; }, k = (localStore('inv.coinRisk') || 'shared') === 'shared' ? rows.filter(function (x) { return x.level === 'SIGNAL' && day(x) === day(r); }).length || 1 : 1;
-          var z = sizeFor(a, p.risk_pct, per, r.symbol, k);
-          out.textContent = z ? tr('Risk ', '风险 ') + z.pct + '%' + (k > 1 ? tr(' shared by ' + k + ' coin signals today → ' + z.each.toFixed(2) + '% each', '，今日 ' + k + ' 个币信号共用 → 每个 ' + z.each.toFixed(2) + '%') : '') + tr(': loss at SL = ', '：止损亏损 = ') + z.loss.toFixed(2) + tr(' → size ', ' → 数量 ') + z.size + ' ' + r.symbol : tr('Type the account size to see the size for this risk.', '输入账户规模，计算此风险的数量。');
+          var z = String(acct.value || '').trim() ? F.riskSize({ account: acct.value, accountCur: cur.value || null, riskPct: p.risk_pct, share: k, perUnit: per, quoteCur: 'USD',
+            step: stepOf(r.symbol), rates: (ctx.data.prices || []).filter(function (x) { return x.market === 'FX'; }) }) : null;
+          out.textContent = sizeWords(z, k, r.symbol, F, tr);
         };
-        acct.addEventListener('input', calc); calc();
+        acct.addEventListener('input', calc);
+        cur.addEventListener('change', function () { if (cur.value) { localStore('inv.accountCur', cur.value); var blank = cur.querySelector('option[value=""]'); if (blank) cur.removeChild(blank); } calc(); });
+        calc();
         var mode = el('select'); mode.id = 'tr-riskmode'; [['shared', tr('Same-day coin signals share one risk (recommended)', '同日币信号共用一份风险（推荐）')], ['each', tr('Each signal its own risk', '每个信号各自风险')]].forEach(function (o) { var x = el('option', null, o[1]); x.value = o[0]; mode.appendChild(x); });
         mode.value = localStore('inv.coinRisk') || 'shared'; mode.setAttribute('aria-label', tr('How same-day coin signals share the risk', '同日币信号如何分配风险'));
         mode.addEventListener('change', function () { localStore('inv.coinRisk', mode.value); calc(); });
-        ap(body, el('h3', null, tr('Risk', '风险')), lab, acct, mode, out);
+        ap(body, el('h3', null, tr('Risk', '风险')), lab, ap(el('div', 'tr-acctrow'), acct, cur), mode, out);
       } else if (r.brief) ap(body, el('p', 'tr-note', tr('No trade levels: this direction has no proven edge (see the track record).', '无交易价位：此方向没有经过验证的优势（见历史记录）。')));
       var t = p.tested, L = r.level === 'SIGNAL' ? p.tested_long : null;   // the long-only record: SIGNAL rows only
       ap(body, el('h3', null, tr('Track record', '历史记录')), L && L.n ? el('p', null, L.group + ' · n ' + L.n + ' · ' + tr('2R: win ', '2R：胜率 ') + dash(L.win2, '%') + ', avg ' + dash(L.avg2, 'R') + ' · ' + tr('3R: win ', '3R：胜率 ') + dash(L.win3, '%') + ', avg ' + dash(L.avg3, 'R') + ' (' + L.source + ')') : null, L && L.n ? null : el('p', null, t && t.n ? (t.group || '—') + ' · ' + (t.from || '—') + '–' + (t.to || '—') + ' · n ' + t.n + ' · ' + tr('2R: win ', '2R：胜率 ') + dash(t.hit2, '%') + ', avg ' + dash(t.avg2, 'R') + ' · ' + tr('3R: win ', '3R：胜率 ') + dash(t.hit3, '%') + ', avg ' + dash(t.avg3, 'R') : tr('Not tested yet (one year of bars on disk).', '尚未测试（仅有一年数据）。')),
@@ -250,8 +261,23 @@
     draw();
   }
   function dash(v, unit) { return v == null || v === '' || !isFinite(Number(v)) ? '—' : v + unit; }   // a missing figure: "—", never "undefined"
-  // The size for a signal: risk_pct capped at 2% on the page (the database allows 5%), shared by k same-day coin signals, and the
-  // size rounded DOWN to the coin's trading step, so the loss at the stop never exceeds the chosen risk. null without inputs.
+  // The sizer's words (M3): the figures come from InvestFigures.riskSize (exact, in the account's currency); every error says
+  // what is missing, never a size from a guess. The coins' plans are in USDT, read as US$ (USDT ≈ US$).
+  var ACCT_CUR = [['SGD', 'S$'], ['USD', 'US$'], ['MYR', 'RM']];
+  function sizeWords(z, k, symbol, F, tr) {
+    if (!z) return tr('Type the account size and pick its currency to see the size for this risk.', '输入账户规模并选择货币，计算此风险的数量。');
+    if (z.error === 'currency') return tr('Which currency is this account size in? Pick S$, US$ or RM: the size waits for it (never assumed US$).', '这个账户规模是什么货币？请选择 S$、US$ 或 RM：选好后才计算数量（不会默认 US$）。');
+    if (z.error === 'no rate') return tr('No ' + z.pair + ' rate yet: the size needs it to convert the account to US$.', '尚无 ' + z.pair + ' 汇率：需要它把账户换算成 US$ 才能计算数量。');
+    if (z.error === 'account') return tr('Type the account size as a number, e.g. 10,000.00.', '请输入数字形式的账户规模，例如 10,000.00。');
+    if (z.error) return tr('No stop distance for this signal: no size.', '此信号没有止损距离：无法计算数量。');
+    var conv = z.accountCur !== z.quoteCur ? ' (≈ ' + F.fmtMoney(z.lossAcct, z.accountCur) + tr(' at ', '，汇率 ') + z.rates.map(function (x) { return x.pair + ' ' + F.fmtPrice(x.rate, 'FX'); }).join(', ') + ')' : '';
+    return tr('Risk ', '风险 ') + z.pct + '%' + (k > 1 ? tr(' shared by ' + k + ' coin signals today → ' + z.each + '% each', '，今日 ' + k + ' 个币信号共用 → 每个 ' + z.each + '%') : '') +
+      tr(': loss at SL = ', '：止损亏损 = ') + F.fmtMoney(z.loss, z.quoteCur) + conv + tr(' → size ', ' → 数量 ') + z.size + ' ' + symbol;
+  }
+  function stepOf(symbol) { return STEP[String(symbol || '').toUpperCase().replace(/[-/ ]?USDT?$/, '')] || 0.0001; }
+  // The old US$-only size (before M3): kept as the reference for the tests' US$ regression check; the panel uses riskSize.
+  // risk_pct capped at 2% on the page (the database allows 5%), shared by k same-day coin signals, and the size rounded
+  // DOWN to the coin's trading step, so the loss at the stop never exceeds the chosen risk. null without inputs.
   var STEP = { BTC: 0.00001, ETH: 0.0001, BNB: 0.001, LTC: 0.001, SOL: 0.001, XRP: 0.1, ADA: 0.1, DOGE: 1 };
   function sizeFor(account, riskPct, perUnit, symbol, k) {
     var a = Number(account), per = Number(perUnit); if (!(a > 0) || !(per > 0)) return null;
@@ -262,5 +288,5 @@
     return { pct: pct, each: each, budget: budget, size: size.toFixed(dp), loss: size * per };
   }
   function localStore(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
-  return { render: render, board: board, levelOf: levelOf, statLine: statLine, counts: counts, drawWall: drawWall, noSignal: noSignal, wrapText: wrapText, sizeFor: sizeFor, liveCheck: liveCheck, prefillFor: prefillFor, COINS7: COINS7 };
+  return { render: render, board: board, levelOf: levelOf, statLine: statLine, counts: counts, drawWall: drawWall, noSignal: noSignal, wrapText: wrapText, sizeFor: sizeFor, sizeWords: sizeWords, stepOf: stepOf, liveCheck: liveCheck, prefillFor: prefillFor, COINS7: COINS7 };
 });

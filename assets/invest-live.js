@@ -14,10 +14,12 @@
    No DOM is built here; the page asks overlay() for its price rows and label() for the words.
    Usage: const live = InvestLive.create({ cal, onChange }); live.follow([{ market, symbol }, ...]); rows = live.overlay(prices) */
 (function (root, factory) {
-  var L = factory();
+  // the ECB's TARGET calendar comes from invest-feed.js (loaded before this file on the page), for FX's base day
+  var Feed = typeof module === 'object' && module.exports ? require('./invest-feed.js') : root.InvestFeed;
+  var L = factory(Feed);
   if (typeof module === 'object' && module.exports) module.exports = L;
   else root.InvestLive = L;
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (Feed) {
   'use strict';
 
   var WS_URL = 'wss://data-stream.binance.vision/stream?streams=';
@@ -222,7 +224,10 @@
     if (m === 'CRYPTO') return row.live ? (zh ? '自 08:00 SGT（币安日开盘）' : 'since 08:00 SGT (Binance daily open)') : (zh ? '自 08:00 SGT（Coinbase 日开盘）' : 'since 08:00 SGT (Coinbase daily open)');
     var d = F && cal ? F.priceDate(cal, m, row.as_of) : null; if (!d) return '';
     var t = Date.parse(d + 'T12:00:00Z') - 864e5;
-    for (var i = 0; i < 15; i++) { var x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6 && !(m !== 'FX' && mk && mk.closed && mk.closed[x])) break; t -= 864e5; }
+    // FX: the reference rate before is the ECB's previous TARGET day, so after 25-26 Dec or 1 Jan it is 24 Dec or 31 Dec, never
+    // the holiday itself (data investigation 2026-12-28, fix 3: "vs Fri 25 Dec reference rate" on 28 Dec was wrong)
+    var fxDay = function (x, wd) { return Feed && Feed.targetDay ? Feed.targetDay(x) : wd !== 0 && wd !== 6; };
+    for (var i = 0; i < 15; i++) { var x = new Date(t).toISOString().slice(0, 10), wd = new Date(t).getUTCDay(); if (m === 'FX' ? fxDay(x, wd) : wd !== 0 && wd !== 6 && !(mk && mk.closed && mk.closed[x])) break; t -= 864e5; }
     var day = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(t));
     if (m === 'GOLD') return Date.parse(d + 'T12:00:00Z') - t === 864e5 ? (zh ? '自 08:00 SGT' : 'since 08:00 SGT') : (zh ? '自 ' + day + ' 收盘' : 'since ' + day + ' close');
     if (m === 'FX') return zh ? '对比 ' + day + ' 参考汇率' : 'vs ' + day + ' reference rate';

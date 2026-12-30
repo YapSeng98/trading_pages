@@ -46,7 +46,8 @@
 .tr-stack { display: grid; gap: 8px; }
 .tr-f { display: grid; gap: 4px; }
 .tr-f label { font-size: 13px; color: var(--muted); }
-.tr-f input, .tr-f select, #tr-acct { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); padding: 0 10px; font-size: 16px; width: 100%; }
+.tr-f input, .tr-f select, #tr-acct, #tr-acctcur { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); padding: 0 10px; font-size: 16px; width: 100%; }
+.tr-acctrow { display: flex; gap: 8px; } .tr-acctrow #tr-acct { flex: 1 1 auto; min-width: 0; } .tr-acctrow #tr-acctcur { flex: 0 0 auto; width: auto; min-width: 96px; }
 .tr-f small { color: var(--muted); font-size: 12px; }
 .tr-errs { color: var(--amber); font-size: 14px; margin: 0; padding-left: 18px; }
 .tr-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 55; }   /* over the new-signal alert (50), under the practice banner (60) */
