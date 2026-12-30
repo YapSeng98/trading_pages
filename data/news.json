@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 18:21 SGT",
+ "updated": "2026-12-30 18:35 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,13 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZzJ3c29HTnVEUHcyVUMzbEJ4R1o3aXpnZGNDbHdxRUZmQVF3OTBYTFcxMTU5Slp6RnU1eXo3bGRYTDJZTEs3WUZyMEJ2OGRfMnJZOFJGWl9tYmFMVklaOW5VSHRTTGlRTjRYVFNnR0hleEJhOUhMWWEtYTFVRXdENFRMc0N6aGZJTTkzNkFyVF9YOTI0Ni1zY1lUczYtTTdsNjJ0dk9OZXFEMzN2b3ZOd0xR?oc=5",
    "ms": 1798625274000,
    "time": "12/30 18:07"
+  },
+  {
+   "t": "Gold Prices Mixed Ahead Of Fed Minutes",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yQVRIOHRKWkZDUUNScTBIWXotUU9KdDlNV2xHT1JRR2JWN00zcDNaZnQ3azVseFd1NzlxVTlwa1BDVk9jT1RqRXAwdnBaOHNTSmt5ZWdZSGZmNGZ5T3FYaXVjUU1VVDROQVdrcVlOYVVNRlZuRGc?oc=5",
+   "ms": 1798624620000,
+   "time": "12/30 17:57"
   },
   {
    "t": "Gold gains on bargain hunting, but firm dollar limits upside",
@@ -77,13 +84,6 @@
    "time": "12/30 14:08"
   },
   {
-   "t": "Gold: Is Rally Time Near, or Here?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-is-rally-time-near-or-here-200694415",
-   "ms": 1798608960000,
-   "time": "12/30 13:36"
-  },
-  {
    "t": "Gold Price Forecast: XAU/USD sees a profit-taking pullback ahead of FOMC Minutes",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUjV1RjFZZkNMM2x3M21UNFQycFpmZWMxYTZUTzFMUXJBMGdCWlVMUkRoNURwckpUVTdRTmRUN0J2UmdnenFxVGY2aWtQMzhlLXVSa0xUeldCNFZyUVZHdHc3ZE1LNXFIT0RTTGs4aXpIT1pieTFSTzJNRHFlTkI2ZlJObXY1NWhIeWZtdEJWTUtNT2tOOEN2eVVtNzBhemQ4QTFpTEhSb0RLdmRpdGhrcVk1bk1nU1dOcXpZUjhpYlhHYl9q?oc=5",
@@ -98,18 +98,18 @@
    "time": "12/30 10:42"
   },
   {
+   "t": "United States Dollar Index softens below 107.00, Fed Minutes in focus",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNXFOWFFWcVF4XzZVS2NDeDNtd0NPamZaanNGaE1KRWR4MnNfQUNyM2lsOGNnZ1JEbGQyUUw1ajZKYkZ1TGZOU3ZHa3JSemZ4MHY5MHhvclZZNzMtY09YSUlaTDlSU2hSOXlwcDVHWkpYak5TUnhBS05KTjNRdG9oSkt4OEpSc3BjNDVsUlNidDdrcmhWMzJZUGdfV3J1ZVgyTmpzMnMtOTk3XzlZOTM4?oc=5",
+   "ms": 1798597988000,
+   "time": "12/30 10:33"
+  },
+  {
    "t": "Gold edges higher after two-session slide; Fed minutes in focus",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQalFTNi1NTDExeU9kNXBSUXN3cnNUdVJsZW5meWwwOTloQlNZX1lfQkxJUHFWZ0lxWVNjVU90X05ZZVh3U0cyZUZIekZCUE9wY3Q1ZVA2MXF4YksxQUZpelByQzF4OWt6c0V6WVhod0ZNaXgya3RQTXBrZmxoOWJTTjZ3ZG9EQ0hfdDNudzdnN182OENGLVJiQVJoR0xPRWJTM2lTZW1TQVUzeTlhOUxaT1VscWRvN2V0MXBNMUJ2Szh2SDctX0E?oc=5",
    "ms": 1798596837000,
    "time": "12/30 10:13"
-  },
-  {
-   "t": "Gold, silver prices today: Why bullion is under pressure ahead of US Fed minutes",
-   "src": "CNBC TV18",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNT1hQSjd6djVkQlJyWnRHbzlSOUVBUzdZZi0yWVRFZFV6T05Cd2psbFNxV3RzNktGTURwVVNnX2NPaUFWNzdOWk80ZDVWWVVLT29jUlRLbFVaLUNBSUtPb0ViT3BZU2RlS0FGVVhQdm1VVVdlTW1sdVJBd2ozNEFJZWVtZGJsNkVoZ1phN2k0RXpyM21zdk5haVdOTXZNYS1IQTM5TFM1ekZ3ZE43VmFkaVpLTnhiUDVJQk9Jb1otenJvRGto0gHKAUFVX3lxTE9MVzlkSUNvbTJqR0ZQM1RFdHc4VWNLMWF1MVNlVEhYQnZhaDBHSGxaY0VDQ2pfNERaZUZVc0ZfMHZUNGJxaVZfNjdWUnBvZ2p5WEZJaGQtSjZNTGs0c3JRQ3VUTWhzSC1UaGlNV2o0XzFoTGVzODlXbVJKYi1OQTJ6VUoxdmZnS1dYSnhzUENlcHZOdEhWYll1N3lJLUJJQXBZNWlWaC1ZdUJIWk1YN3ZXTDVQRERJUUk0Y3Q0Y0taNkh4UXJCaFdEWnc?oc=5",
-   "ms": 1798596077000,
-   "time": "12/30 10:01"
   }
  ]
 }
