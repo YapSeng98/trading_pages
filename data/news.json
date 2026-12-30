@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 20:25 SGT",
+ "updated": "2026-12-30 20:38 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,20 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHY4SlB0U3I5WEdfeGI2T3FfaVFOdF9YM2RhUVY2bnFrRlowUnA1RHVFemRZS3QwU1ZHLVg4THRoTFFwaFhQcEVZb3dNMEtzMWlVd1VmbHlfeThTRTBHN3ltd0loc2h5d0g4cVF2RTVON0RxX3ZLanQycHZFYXlLZVJuamZFY3F4eS1VOVIzbFhMTUVrbVFQN0JHOWR6UlhDeGc?oc=5",
    "ms": 1798632545000,
    "time": "12/30 20:09"
+  },
+  {
+   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
+   "ms": 1798630928000,
+   "time": "12/30 19:42"
+  },
+  {
+   "t": "Gold steadies as firm dollar limits upside",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+   "ms": 1798630145000,
+   "time": "12/30 19:29"
   },
   {
    "t": "Gold struggles near monthly lows ahead of Fed meeting minutes",
@@ -33,13 +47,6 @@
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yQVRIOHRKWkZDUUNScTBIWXotUU9KdDlNV2xHT1JRR2JWN00zcDNaZnQ3azVseFd1NzlxVTlwa1BDVk9jT1RqRXAwdnBaOHNTSmt5ZWdZSGZmNGZ5T3FYaXVjUU1VVDROQVdrcVlOYVVNRlZuRGc?oc=5",
    "ms": 1798624620000,
    "time": "12/30 17:57"
-  },
-  {
-   "t": "Gold gains on bargain hunting, but firm dollar limits upside",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
-   "ms": 1798624040000,
-   "time": "12/30 17:47"
   },
   {
    "t": "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
@@ -70,13 +77,6 @@
    "time": "12/30 15:57"
   },
   {
-   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
-   "ms": 1798614600000,
-   "time": "12/30 15:10"
-  },
-  {
    "t": "Forex Today: US Dollar Index holds near 22-month high ahead of FOMC Minutes",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU0ZLY1hQcWt0UmdOdmNTWHNMdzNQNkx5RFRFcDN5Y29SUWprRmN6dUVZeWVPZUNjSjBneDUySUh4ZlNNQlI3MXJjNmMxWjRYNWJFanA3U2ZKeFN3VUctNEU1ZFczVWlQV0tqRnY2NzVkWkFxbFBQUjZaR2EwcUhMRndKQW1XT2xoMGloSFgzRjlMblNFMlV5WUZlTnU5MzFIR1lKeE00b3gzMzBrSVMtcWhaVk45Z09U?oc=5",
@@ -98,18 +98,18 @@
    "time": "12/30 14:08"
   },
   {
+   "t": "Euro languishes near March 2025 lows as USD bulls retain control ahead of FOMC Minutes",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOThaMVpzNHpEdGhWTTdxaUNmTEpyNkp5RER2aFdRNDFYYzlLTGtTSUdSaS1OVXRyamlHSng2RWgwX2s1WHJHOHAwdGNnY3ZwY000SDU3WWpzUy1GWEw1V1dOMk02ZDV6cHo3VDlJN1JMTzhhSUlfUnN2YUdCdkdlVmFVRWp2MXFDXzVRWlEzWU1lUkRmc3BSR2MtV2N6X0NOR3ZqZXg0bUMxS1gwRlNfaUhHYUpLRGxRakhCcVpjazNCLVZRLWhTWQ?oc=5",
+   "ms": 1798607768000,
+   "time": "12/30 13:16"
+  },
+  {
    "t": "Gold Price Forecast: XAU/USD sees a profit-taking pullback ahead of FOMC Minutes",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUjV1RjFZZkNMM2x3M21UNFQycFpmZWMxYTZUTzFMUXJBMGdCWlVMUkRoNURwckpUVTdRTmRUN0J2UmdnenFxVGY2aWtQMzhlLXVSa0xUeldCNFZyUVZHdHc3ZE1LNXFIT0RTTGs4aXpIT1pieTFSTzJNRHFlTkI2ZlJObXY1NWhIeWZtdEJWTUtNT2tOOEN2eVVtNzBhemQ4QTFpTEhSb0RLdmRpdGhrcVk1bk1nU1dOcXpZUjhpYlhHYl9q?oc=5",
    "ms": 1798598758000,
    "time": "12/30 10:45"
-  },
-  {
-   "t": "Gold edges higher after two-session slide; Fed minutes in focus",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQalFTNi1NTDExeU9kNXBSUXN3cnNUdVJsZW5meWwwOTloQlNZX1lfQkxJUHFWZ0lxWVNjVU90X05ZZVh3U0cyZUZIekZCUE9wY3Q1ZVA2MXF4YksxQUZpelByQzF4OWt6c0V6WVhod0ZNaXgya3RQTXBrZmxoOWJTTjZ3ZG9EQ0hfdDNudzdnN182OENGLVJiQVJoR0xPRWJTM2lTZW1TQVUzeTlhOUxaT1VscWRvN2V0MXBNMUJ2Szh2SDctX0E?oc=5",
-   "ms": 1798596837000,
-   "time": "12/30 10:13"
   }
  ]
 }
