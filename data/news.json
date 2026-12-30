@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-31 07:12 SGT",
+ "updated": "2026-12-31 07:26 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold falls to more than one-month low below $3,550 on hawkish Fed Minutes",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOODd3UzlMVVVXU003dzVjSEtlRDZzalE0YjZzQkE3a3E2SFNYc3Jsd1RhSEhIaHNTWVJLZXFuMHBNWFJmcGdVWTJPRE5ramtwdGhhZThKRXduaDU5cFc2U3RXRjBxSjlSMG45dHM1RFl2UkN3SWwzZmZZeGs5dkJkQkR6MU80Q0tjWXBpeEowOXlUQWxWUThLMTZRTTBhZ1lOYVhNZUVfX0I0RWVsckRFazd6VEVLZw?oc=5",
+   "ms": 1798672513000,
+   "time": "12/31 07:15"
+  },
+  {
+   "t": "World shares stay down after hawkish Fed minutes, oil drops",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
+   "ms": 1798668296000,
+   "time": "12/31 06:04"
+  },
   {
    "t": "World Gold Council Expects Gold Prices to Hold Steady in 2027. Here's How Investors Can Own Gold in an IRA",
    "src": "Fortune",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNFV4bmM0YnN2REtTSVlNM1kzdlBUTUMxUG01Zk5WemhoWUhKeWg3RUp3VUdWbEQ0YTJNZ0RtZ2ZtbWJOYnUwN2kxc25TSGJqOGU4SUJwR3NfWHBtRTJ1TnJySVVCb0VWanZYTmpQRUVQNHJkczZPaGhYSFlRSTRDQmFMMzEyd3l2SHVtWTFuYnlYdG16XzFOc2twWTdJZEpJQmxr?oc=5",
    "ms": 1798646715000,
    "time": "12/31 00:05"
-  },
-  {
-   "t": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOVdQSzVxUHFZS2pUQjJHYTg5YTBGVEY2cnJzX3lCTWN2ZGNKZmRIZEszeTg5MWVYU2w2OHROcEFEV1YwYVk5Xy1DMkhKZFNuTFk4YUo3X3BZUV92X0FhaWJfTXhmSnpDMjk4WEFYRDVyb29uc1RNajBxVGZuY2xTWTJ0UmhKVVRubXlRTTdEQXFPemc4dEV0UzFOS3JnR0FtM3RJdzV5QzNxQlROdTUwWTIta05FRFZpYlE?oc=5",
-   "ms": 1798646432000,
-   "time": "12/31 00:00"
-  },
-  {
-   "t": "Gold price nears one-month low as dollar firms ahead of Fed minutes",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-nears-one-month-low-as-dollar-firms-ahead-of-fed-minutes/",
-   "ms": 1798646261000,
-   "time": "12/30 23:57"
   }
  ]
 }
