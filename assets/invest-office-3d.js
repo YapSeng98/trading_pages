@@ -382,6 +382,8 @@ function contactShadow(w, d, opacity = 0.5) { const m = new THREE.Mesh(new THREE
 /* ================================================================ canvas drawing (the boards and monitors) */
 const Fnt = (c, px, w) => { c.font = (w || 600) + ' ' + px + 'px ' + FONT; };
 function fitText(c, text, maxW, px, w, min) { Fnt(c, px, w); while (c.measureText(text).width > maxW && px > min) { px -= 2; Fnt(c, px, w); } }
+// text over at most n lines of maxW (InvestSignals.wrapText: at spaces, or anywhere for 中文; "…" only when text is left over)
+function wrapLines(c, text, maxW, n) { return window.InvestSignals && window.InvestSignals.wrapText ? window.InvestSignals.wrapText(c, text, maxW, n) : [clip(c, text, maxW)]; }
 function clip(c, text, maxW) { text = String(text); if (c.measureText(text).width <= maxW) return text; while (text.length > 1 && c.measureText(text + '…').width > maxW) text = text.slice(0, -1); return text + '…'; }
 function holoBg(c, W, H, accent) {
   const g = c.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, '#0A1E3A'); g.addColorStop(1, '#080C24'); c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -525,11 +527,20 @@ function briefFrom(rows) {      // the newest brief per market, today's signals,
   const briefs = sorted.filter((r) => r.kind === 'brief' && r.market !== 'ALL' && !seen.has(r.market) && seen.add(r.market));
   if (!rows.length) return { trend: [], signals: [], news: [['No brief yet: it comes at each market open.', '还没有简报：每个市场开市时生成。']], pattern: [['No pattern yet', '还没有形态'], ['', '']], empty: true };
   const pat = sorted.find((r) => r.kind === 'brief' && r.market === 'ALL'), SG = (x) => (window.InvestData && window.InvestData.showGold ? window.InvestData.showGold(x) : x);   // gold reads XAUUSD
+  // each market's lead instrument: the first with a trend from data (KLCI has no data code, ES3 no bars yet: never "not enough data" for ever);
+  // its name only when it isn't the market's own label ("XAUUSD: XAUUSD …" read twice)
+  const trendOf = (r) => { const ins = r.payload.instruments || [], i = ins.find((x) => x && x.trend && x.trend !== 'not enough data');
+    if (!i) { const s0 = SG((ins[0] && ins[0].symbol) || ''); return ins.length ? [(s0 ? s0 + ': ' : '') + 'no daily data yet', (s0 ? s0 + '：' : '') + '还没有日线数据'] : [SG(r.title), SG(r.title)]; }   // CR S2: name the index ("KLCI: …"), not "no MY data at all"
+    const sym = SG(i.symbol || ''), t = (sym && sym !== MKT[r.market].short[0] ? sym + ': ' : '') + SG(i.trend); return [t, t]; };
+  const NEWS_NONE = ['Headlines: not available yet', '要闻：暂未提供'];
   return {
-    trend: briefs.filter((r) => MKT[r.market]).map((r) => { const i = (r.payload.instruments || [])[0] || {}; const t = SG((i.symbol ? i.symbol + ': ' : '') + (i.trend || r.title)); return [r.market, [t, t]]; }),
+    at: sorted.length ? Date.parse(sorted[0].created_at) : null,
+    trend: briefs.filter((r) => MKT[r.market]).map((r) => [r.market, trendOf(r)]),
     signals: sorted.filter((r) => r.kind === 'signal').slice(0, 3).map((r) => { const p = r.payload; return { m: p.market || r.market, s: SG(p.symbol), dir: p.direction === 'LONG' ? 'up' : 'down', entry: num(p.entry), stop: num(p.stop), target: num(p.target), risk: p.risk_pct + '%', conf: p.confidence }; }),
-    news: ((briefs[0] && briefs[0].payload.news) || []).slice(0, 3).map((t) => [t, t]),
-    pattern: pat ? [[SG(pat.payload.pattern), SG(pat.payload.pattern)], [pat.payload.reliability, pat.payload.reliability]] : [['No pattern yet', '还没有形态'], ['', '']],
+    // the job has no news feed yet: its placeholder line becomes "Headlines: not available yet" (the events-calendar note stays)
+    news: (() => { const rest = ((briefs[0] && briefs[0].payload.news) || []).map(String).filter((t) => !/^News: not in the free version/.test(t));
+      return (rest.every((t) => /^Events calendar:/.test(t)) ? [NEWS_NONE] : []).concat(rest.map((t) => [t, t])).slice(0, 3); })(),
+    pattern: pat ? (() => { const t = SG(String(pat.payload.pattern || '').replace(/^Pattern of the day:\s*/, '')); return [[t, t], [pat.payload.reliability, pat.payload.reliability]]; })() : [['No pattern yet', '还没有形态'], ['', '']],
   };
 }
 // the Signals wall: the same rows and order as the 2D board (assets/invest-signals.js), with the live overlay's prices;
@@ -537,24 +548,32 @@ function briefFrom(rows) {      // the newest brief per market, today's signals,
 function drawSignals(b) {
   const S = window.InvestSignals; if (!S) return;
   const d = opt.data().data || {}, rows = S.board({ holdings: d.holdings || [], watch: d.watch || [], prices: d.prices || [], briefs: opt.data().briefs || [] }, NOW);
-  S.drawWall(b.tex.g, 2048, b.tex.h, rows, { lang, empty: opt.fake ? tr('PRACTICE: no practice signal today', '练习：今日无练习信号') : null });
+  S.drawWall(b.tex.g, 2048, b.tex.h, rows, { lang, briefs: (opt.data().briefs || []).length, empty: opt.fake ? tr('PRACTICE: no practice signal today', '练习：今日无练习信号') : null });
   if (opt.fake) { const c = b.tex.g; c.save(); c.fillStyle = AMBER; Fnt(c, 30, 800); c.textAlign = 'right'; c.fillText(tr('PRACTICE', '练习'), 2008, 60); c.restore(); }
   b.tex.tex.needsUpdate = true;
 }
 function drawStrategy(b) {
   BRIEF = briefFrom(opt.data().briefs) || BRIEF;
   const c = b.tex.g, W = 2048, H = b.tex.h; c.save(); holoBg(c, W, H, ZC.STRAT.css); c.textBaseline = 'middle';
-  c.textAlign = 'left'; c.fillStyle = INK; Fnt(c, 62, 800); c.fillText(tr("TODAY'S BRIEF", '今日简报'), 40, 74); Fnt(c, 30, 600); c.fillStyle = DIM; c.fillText(tr('Market Strategist · ', '市场策略师 · ') + sgt(NOW, true), 40, 128); (opt.fake ? sampleTag(c, W - 40, 74, 44) : null);
+  c.textAlign = 'left'; c.fillStyle = INK; Fnt(c, 62, 800); c.fillText(tr("TODAY'S BRIEF", '今日简报'), 40, 74); Fnt(c, 30, 600); c.fillStyle = DIM; c.fillText(tr('Market Strategist · ', '市场策略师 · ') + (opt.fake ? sgt(NOW, true) : BRIEF.at ? tr('Brief · ', '简报 · ') + sgt(BRIEF.at, true) + ' SGT' : tr('no brief yet', '还没有简报')), 40, 128); (opt.fake ? sampleTag(c, W - 40, 74, 44) : null);
   hud(c, 32, 170, 640, 560, ZC.STRAT.css); Fnt(c, 30, 750); c.fillStyle = HOL; c.fillText(tr('Trend per market', '各市场走势'), 56, 210);
-  BRIEF.trend.forEach((k, i) => { const y = 270 + i * 92; Fnt(c, 34, 800); c.fillStyle = MKT[k[0]].css; c.fillText(tr(MKT[k[0]].short[0], MKT[k[0]].short[1]), 56, y); Fnt(c, 28, 600); c.fillStyle = INK; c.fillText(clip(c, tr(k[1][0], k[1][1]), 470), 180, y); });
+  Fnt(c, 34, 800); const vx = Math.max(180, 56 + 24 + Math.max(0, ...BRIEF.trend.map((k) => c.measureText(tr(MKT[k[0]].short[0], MKT[k[0]].short[1])).width)));   // never under the label (XAUUSD is the widest)
+  BRIEF.trend.forEach((k, i) => { const y = 270 + i * 92; Fnt(c, 34, 800); c.fillStyle = MKT[k[0]].css; c.fillText(tr(MKT[k[0]].short[0], MKT[k[0]].short[1]), 56, y); Fnt(c, 28, 600); c.fillStyle = INK; c.fillText(clip(c, tr(k[1][0], k[1][1]), 648 - vx), vx, y); });
   hud(c, 696, 170, 1320, 560, ZC.STRAT.css); Fnt(c, 30, 750); c.fillStyle = HOL; c.textAlign = 'left'; c.fillText(tr('Signals · direction, entry, stop, target, risk, confidence', '信号 · 方向、入场、止损、目标、风险、信心'), 720, 210);
   const hx = [720, 900, 1170, 1350, 1530, 1720, 1990]; Fnt(c, 26, 700); c.fillStyle = DIM; [tr('Market', '市场'), tr('Direction', '方向'), tr('Entry', '入场'), tr('Stop', '止损'), tr('Target', '目标'), tr('Risk', '风险'), tr('Conf.', '信心')].forEach((x, i) => { c.textAlign = i < 2 ? 'left' : 'right'; c.fillText(x, hx[i] + (i >= 2 ? 120 : 0) - (i === 6 ? 120 : 0), 262); });
+  if (!BRIEF.signals.length && !opt.fake && window.InvestSignals && window.InvestSignals.noSignal) {
+    if (BRIEF === NO_BRIEF || BRIEF.empty) { Fnt(c, 28, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('No brief yet.', '还没有简报。'), hx[0], 322); }
+    else { let y = 318; window.InvestSignals.noSignal(lang).forEach((m) => { c.textAlign = 'left'; Fnt(c, 28, 800); c.fillStyle = (MKT[m.market] || {}).css || INK; c.fillText(m.name, hx[0], y);
+      Fnt(c, 25, 600); c.fillStyle = INK; const ls = wrapLines(c, m.text, 1990 - 870, 2); ls.forEach((l, j) => c.fillText(l, 870, y + j * 32)); y += Math.max(1, ls.length) * 32 + 20; }); }
+  }
   BRIEF.signals.forEach((s, i) => { const y = 322 + i * 78, col = s.dir === 'up' ? UPC : s.dir === 'down' ? DNC : DIM; c.textAlign = 'left'; Fnt(c, 30, 800); c.fillStyle = INK; c.fillText(s.s, hx[0], y); Fnt(c, 30, 700); c.fillStyle = col; c.fillText((s.dir === 'up' ? '▲ ' : s.dir === 'down' ? '▼ ' : '■ ') + dirWord(s.dir), hx[1], y);
     Fnt(c, 30, 600); c.fillStyle = INK; c.textAlign = 'right'; [s.entry, s.stop, s.target, tr(s.risk, { Low: '低', Medium: '中', High: '高' }[s.risk] || s.risk)].forEach((v, j) => c.fillText(v, hx[2 + j] + 120, y)); c.fillText((typeof s.conf === 'number' ? s.conf + '%' : tr(s.conf, { high: '高', medium: '中', low: '低' }[s.conf] || s.conf)), hx[6], y); });
-  hud(c, 32, 756, 1000, H - 836, ZC.STRAT.css); Fnt(c, 30, 750); c.fillStyle = HOL; c.textAlign = 'left'; c.fillText(tr('Key headlines', '要闻'), 56, 796); BRIEF.news.forEach((n, i) => { Fnt(c, 30, 600); c.fillStyle = INK; c.fillText('• ' + clip(c, tr(n[0], n[1]), 900), 56, 852 + i * 56); });
-  hud(c, 1056, 756, 960, H - 836, ZC.STRAT.css); Fnt(c, 30, 750); c.fillStyle = HOL; c.fillText(tr('Chart pattern of the day', '今日图表形态'), 1080, 796); Fnt(c, 34, 800); c.fillStyle = INK; c.fillText(tr(BRIEF.pattern[0][0], BRIEF.pattern[0][1]), 1080, 852);
-  { const xs = 1080, ys = 900, w = 900, h = 110; c.strokeStyle = HOL; c.lineWidth = 4; c.beginPath(); [[0, 1], [0.15, 0.3], [0.3, 0.85], [0.45, 0.3], [0.6, 0.65], [0.75, 0.3], [0.86, 0.5], [1, 0.05]].forEach((p, i) => { const X = xs + p[0] * w, Y = ys + p[1] * h; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); c.setLineDash([10, 8]); c.strokeStyle = AMBER; c.beginPath(); c.moveTo(xs, ys + 0.3 * h); c.lineTo(xs + w * 0.8, ys + 0.3 * h); c.stroke(); c.setLineDash([]); }
-  Fnt(c, 26, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(tr('Made-up examples to show the layout. Not advice, and not a live analysis.', '版面示例，内容虚构。不构成建议，也不是实时分析。'), 40, H - 40);
+  hud(c, 32, 756, 1000, H - 836, ZC.STRAT.css); Fnt(c, 30, 750); c.fillStyle = HOL; c.textAlign = 'left'; c.fillText(tr('Key headlines', '要闻'), 56, 796); { let y = 852; Fnt(c, 30, 600); c.fillStyle = INK; BRIEF.news.forEach((n) => { wrapLines(c, '• ' + tr(n[0], n[1]), 940, 2).forEach((l) => { c.fillText(l, 56, y); y += 40; }); y += 14; }); }
+  hud(c, 1056, 756, 960, H - 836, ZC.STRAT.css); Fnt(c, 30, 750); c.fillStyle = HOL; c.fillText(tr('Chart pattern of the day', '今日图表形态'), 1080, 796); Fnt(c, 34, 800); c.fillStyle = INK; const pl = wrapLines(c, tr(BRIEF.pattern[0][0], BRIEF.pattern[0][1]), 900, 2); pl.forEach((l, j) => c.fillText(l, 1080, 852 + j * 44));
+  if (!opt.fake && BRIEF.pattern[1][0]) { Fnt(c, 24, 600); c.fillStyle = DIM; wrapLines(c, tr(BRIEF.pattern[1][0], BRIEF.pattern[1][1]), 900, 3).forEach((l, j) => c.fillText(l, 1080, 852 + pl.length * 44 + 8 + j * 32)); }
+  if (opt.fake) { const xs = 1080, ys = 900, w = 900, h = 110; c.strokeStyle = HOL; c.lineWidth = 4; c.beginPath(); [[0, 1], [0.15, 0.3], [0.3, 0.85], [0.45, 0.3], [0.6, 0.65], [0.75, 0.3], [0.86, 0.5], [1, 0.05]].forEach((p, i) => { const X = xs + p[0] * w, Y = ys + p[1] * h; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); c.setLineDash([10, 8]); c.strokeStyle = AMBER; c.beginPath(); c.moveTo(xs, ys + 0.3 * h); c.lineTo(xs + w * 0.8, ys + 0.3 * h); c.stroke(); c.setLineDash([]); }
+  Fnt(c, 26, 600); c.fillStyle = DIM; c.textAlign = 'left'; c.fillText(opt.fake ? tr('Made-up examples to show the layout. Not advice, and not a live analysis.', '版面示例，内容虚构。不构成建议，也不是实时分析。')
+    : tr('Rule-based brief made by code (no AI). Not advice: you decide.', '规则生成的简报（非 AI）。不构成建议，由你决定。'), 40, H - 40);
   c.restore(); b.tex.tex.needsUpdate = true;
 }
 // monitors: 512 x 320, three per station
@@ -1029,7 +1048,7 @@ function holoData(key) {
   if (kind === 'trend') { const t = OFFICE.trends.find((x) => x.id === id); return { title: tr(t.name[0], t.name[1]), dept: opt.fake ? tr('2F · market trend · sample chart', '2F · 市场走势 · 示例图表') : tr('2F · market trend', '2F · 市场走势'), css: MKT[t.mk].css, status: tr(STATUS[t.status].w[0], STATUS[t.status].w[1]), statusCss: STATUS[t.status].col,
     secs: [{ h: tr('Facts', '事实'), lines: [[tr('Level', '点位'), lvl(t.last) + (t.waiting ? ' · ' + WAITING() : t.real ? '' : tr(' (sample)', '（示例）'))], [tr('Today', '今日'), arw(t.day) + pctN(t.day), t.day < 0 ? 'down' : 'up'], [tr('30 days', '30 天'), arw(t.d30) + pctN(t.d30), t.d30 < 0 ? 'down' : 'up']] }], open: tr('Open the chart', '打开图表') }; }
   const names = { hub: [['Portfolio hub', '投资组合中心'], ZC.HUB.css], clock: [['Market clock', '市场时钟'], ZC.F2.css], strat: [['Strategy desk', '策略台'], ZC.STRAT.css] }, n = names[kind]; if (!n) return null;
-  return { title: tr(n[0][0], n[0][1]), dept: kind === 'strat' ? tr('Sample brief · not advice', '示例简报 · 非建议') : OFFICE.asOf, css: n[1], status: '', statusCss: n[1], secs: [], open: tr('Open', '打开') };
+  return { title: tr(n[0][0], n[0][1]), dept: kind === 'strat' ? (opt.fake ? tr('Sample brief · not advice', '示例简报 · 非建议') : tr('Rule-based brief · not advice', '规则简报 · 非建议')) : OFFICE.asOf, css: n[1], status: '', statusCss: n[1], secs: [], open: tr('Open', '打开') };
 }
 const holo = K.createHolo({ camera: camProxy, pads, dataOf: holoData, onOpen: (key) => { const k = key.slice(0, key.indexOf(':')), id = key.slice(key.indexOf(':') + 1); if (k === 'bot') { const b = bots.get(id); const v = b.zone === 'STRAT' ? 'strat' : b.zone === 'HUB' ? 'hub' : b.trend ? 't:' + b.trend : 'b:' + b.zone; goView(v); } else openCard(k, id); },
   anchorOf: (key) => { const k = key.slice(0, key.indexOf(':')), id = key.slice(key.indexOf(':') + 1); if (k === 'bot') { const b = bots.get(id); return b ? holoAt.copy(b.robot.g.position).setY(b.robot.g.position.y + 2.5) : null; } const b = boards.find((x) => x.kind === k && x.id === id); return b ? holoAt.set(b.x + b.w / 2, b.y + b.bottom + b.h * 0.8, b.z) : null; } });
@@ -1266,6 +1285,10 @@ function strategyNode() {
   ap(d, ap(el('div', 'zh'), h2, opt.fake ? el('span', 'sample', tr('SAMPLE', '示例')) : null), el('p', 'meta', tr('Market Strategist · daily analysis, signals, chart patterns', '市场策略师 · 每日分析、信号、图表形态')));
   ap(d, el('h3', 'sec', tr('Trend per market', '各市场走势'))); BRIEF.trend.forEach((k) => ap(d, ap(el('p'), el('b', null, tr(MKT[k[0]].short[0], MKT[k[0]].short[1]) + ' · '), document.createTextNode(tr(k[1][0], k[1][1])))));
   ap(d, el('h3', 'sec', tr('Signals', '信号')));
+  if (!BRIEF.signals.length && !opt.fake && window.InvestSignals && window.InvestSignals.noSignal) {
+    if (BRIEF === NO_BRIEF || BRIEF.empty) ap(d, el('p', 'meta', tr('No brief yet.', '还没有简报。')));
+    else window.InvestSignals.noSignal(lang).forEach((m) => ap(d, ap(el('p'), el('b', null, m.name + ' · '), document.createTextNode(m.text))));
+  }
   BRIEF.signals.forEach((s) => ap(d, ap(el('div', 'sig'), ap(el('div', 'zh'), el('strong', null, s.s), el('span', s.dir === 'up' ? 'up' : s.dir === 'down' ? 'down' : 'meta', (s.dir === 'up' ? '▲ ' : s.dir === 'down' ? '▼ ' : '■ ') + dirWord(s.dir))),
     ap(el('dl'), el('dt', null, tr('Entry', '入场')), el('dd', null, s.entry), el('dt', null, tr('Stop', '止损')), el('dd', null, s.stop), el('dt', null, tr('Target', '目标')), el('dd', null, s.target), el('dt', null, tr('Risk', '风险')), el('dd', null, tr(s.risk, { Low: '低', Medium: '中', High: '高' }[s.risk] || s.risk)), el('dt', null, tr('Confidence', '信心')), el('dd', null, (typeof s.conf === 'number' ? s.conf + '%' : tr(s.conf, { high: '高', medium: '中', low: '低' }[s.conf] || s.conf)))))));
   ap(d, el('h3', 'sec', tr('Key headlines', '要闻'))); BRIEF.news.forEach((n) => d.appendChild(el('p', null, '• ' + tr(n[0], n[1]))));

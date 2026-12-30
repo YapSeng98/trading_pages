@@ -4,7 +4,7 @@
    holds or watches. The CEO's ruling: only a spot LONG on the 7 tested coins (ETH BNB LTC XRP ADA DOGE SOL) is a SIGNAL,
    with entry, SL and TP; everything else that fires is WATCH, with its analytics and no trade levels (a 'signal' row for
    another market or direction is shown as WATCH and its levels are not shown). Nothing trades: the owner decides.
-   No sample rows on the real page: with no brief yet the board says when the first comes. */
+   No sample rows on the real page: with no brief yet the board says so, and with briefs but no signal, why, per market. */
 (function (root, factory) {
   var S = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = S;
@@ -87,6 +87,28 @@
     return { why: [c.words[0], c.words[1]] };
   }
   function counts(rows) { var c = { SIGNAL: 0, WATCH: 0, quiet: 0 }; rows.forEach(function (r) { c[r.level]++; }); return c; }
+  // No signal today: why, one line per market (the Market Strategist, 2026-12-30). Only a spot coin long can be a Signal
+  // (CEO ruling 15 Dec); the other markets have no tested signal rule, so they are Watch only. No live figure in these words.
+  var NO_SIGNAL = [
+    ['CRYPTO', 'Crypto', '加密', 'No signal today. A signal needs one of the 7 tested coins to close above its 20-day high and its 200-day average.', '今日无信号。需要 7 个测试过的币种之一收盘高于其 20 日高点和 200 日均线。'],
+    ['GOLD', 'XAUUSD', 'XAUUSD', 'No signal: trend facts only. The tested rule fits gold held without leverage: tell us how you hold gold.', '无信号：只列走势事实。测试过的规则适用于不加杠杆持有的黄金：请告诉我们你如何持有黄金。'],
+    ['US', 'US', '美股', 'No signal: no tested signal rule for US stocks yet. Watch only.', '无信号：美股还没有通过测试的信号规则。仅观察。'],
+    ['SG', 'SG', '新股', 'No signal: no tested signal rule yet. The breakout rule lost after costs.', '无信号：还没有通过测试的信号规则。突破规则扣除成本后亏损。'],
+    ['MY', 'MY', '马股', 'No signal: no tested signal rule yet. The breakout rule lost after costs.', '无信号：还没有通过测试的信号规则。突破规则扣除成本后亏损。']];
+  function noSignal(lang) { return NO_SIGNAL.map(function (x) { return { market: x[0], name: lang === 'zh' ? x[2] : x[1], text: lang === 'zh' ? x[4] : x[3] }; }); }
+  var NO_BRIEF = ['No brief yet.', '还没有简报。'];
+
+  // text over at most n lines of maxW px (at spaces, or anywhere for 中文); "…" ends the last line only when text is left
+  function wrapText(g, text, maxW, n) {
+    var out = [], rest = String(text).trim();
+    while (rest && out.length < n) {
+      if (g.measureText(rest).width <= maxW) { out.push(rest); rest = ''; break; }
+      var cut = rest.length; while (cut > 1 && g.measureText(rest.slice(0, cut)).width > maxW) cut--;
+      var sp = rest.lastIndexOf(' ', cut), at = sp > cut / 2 ? sp : cut; out.push(rest.slice(0, at).trim()); rest = rest.slice(at).trim();
+    }
+    if (rest) { var last = out[out.length - 1] + ' ' + rest; while (last.length > 1 && g.measureText(last + '…').width > maxW) last = last.slice(0, -1); out[out.length - 1] = last.trim() + '…'; }
+    return out;
+  }
 
   // ---------------------------------------------------------------- the 2F wall (a canvas the 3D office draws on a board)
   // the same rows in the same order, the top 10; far: title and counts; the label and the ruling at the foot
@@ -98,7 +120,12 @@
     g.font = '600 ' + px(34) + 'px sans-serif'; g.fillStyle = '#9aa7b8';
     g.fillText(c.SIGNAL + tr(' Signal · ', ' 个信号 · ') + c.WATCH + tr(' Watch · ', ' 个观察 · ') + c.quiet + tr(' quiet', ' 个无'), px(40), px(140));
     var shown = rows.filter(function (r) { return r.level !== 'quiet'; }).slice(0, 10), y = px(210);
-    if (!shown.length) { g.fillStyle = '#9aa7b8'; g.font = '600 ' + px(38) + 'px sans-serif'; g.fillText(opt.empty || tr('No signals yet: the first comes at the next market open.', '暂无信号：第一个在下次开市时出现。'), px(40), y); }
+    if (!shown.length && (opt.empty || !opt.briefs)) { g.fillStyle = '#9aa7b8'; g.font = '600 ' + px(38) + 'px sans-serif'; g.fillText(opt.empty || tr(NO_BRIEF[0], NO_BRIEF[1]), px(40), y); }
+    else if (!shown.length) noSignal(opt.lang).forEach(function (m) {
+      g.fillStyle = '#e8edf4'; g.font = '800 ' + px(30) + 'px sans-serif'; g.fillText(m.name, px(40), y);
+      g.fillStyle = '#9aa7b8'; g.font = '600 ' + px(26) + 'px sans-serif';
+      wrapText(g, m.text, W - px(300), 2).forEach(function (l, i) { g.fillText(l, px(260), y + i * px(34)); }); y += px(96);
+    });
     shown.forEach(function (r) {
       var sig = r.level === 'SIGNAL';
       g.fillStyle = sig ? '#22d3ee' : 'rgba(0,0,0,0)'; g.strokeStyle = sig ? '#22d3ee' : '#ffbf47'; g.lineWidth = px(4);
@@ -133,7 +160,10 @@
       filters.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === filter)); });
       ul.textContent = '';
       var list = rows.filter(function (r) { return filter === 'all' || GROUP[r.market] === filter; }), quiet = list.filter(function (r) { return r.level === 'quiet'; });
-      if (!(ctx.data.briefs || []).some(function (b) { return b.kind === 'signal' || b.kind === 'watch'; })) ul.appendChild(el('li', 'tr-empty', tr('No signals yet: the first comes at the next market open.', '暂无信号：第一个在下次开市时出现。')));
+      if (!(ctx.data.briefs || []).some(function (b) { return b.kind === 'signal' || b.kind === 'watch'; })) {
+        if (!(ctx.data.briefs || []).length) ul.appendChild(el('li', 'tr-empty', tr(NO_BRIEF[0], NO_BRIEF[1])));
+        else noSignal(ctx.lang).forEach(function (m) { ul.appendChild(ap(el('li', 'tr-empty'), el('b', null, m.name + ' · '), document.createTextNode(m.text))); });
+      }
       list.filter(function (r) { return r.level !== 'quiet' || showQuiet; }).forEach(function (r) { ul.appendChild(rowNode(r)); });
       if (quiet.length && !showQuiet) ul.appendChild(ap(el('li', 'tr-more'), btn('link', tr('Show ' + quiet.length + ' quiet', '显示 ' + quiet.length + ' 个无信号'), function () { showQuiet = true; draw(); })));
     }
@@ -232,5 +262,5 @@
     return { pct: pct, each: each, budget: budget, size: size.toFixed(dp), loss: size * per };
   }
   function localStore(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
-  return { render: render, board: board, levelOf: levelOf, statLine: statLine, counts: counts, drawWall: drawWall, sizeFor: sizeFor, liveCheck: liveCheck, prefillFor: prefillFor, COINS7: COINS7 };
+  return { render: render, board: board, levelOf: levelOf, statLine: statLine, counts: counts, drawWall: drawWall, noSignal: noSignal, wrapText: wrapText, sizeFor: sizeFor, liveCheck: liveCheck, prefillFor: prefillFor, COINS7: COINS7 };
 });

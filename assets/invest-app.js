@@ -170,7 +170,7 @@
       try { console.error('3D office:', e); } catch (x) { /* no console */ }
       setView('2d', words2);
     };
-    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=15'); })]).then(function (r) {
+    officeLoading = Promise.all([cssReady, loadScripts(SCENE_SCRIPTS).then(function () { return import('./invest-office-3d.js?v=16'); })]).then(function (r) {
       if (st.view !== '3d') { officeLoading = null; host.remove(); css.remove(); return; }
       try {
         office = r[1].start({ root: host, fake: FAKE, data: officeData, base: 'assets/office/',

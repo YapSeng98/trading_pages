@@ -104,6 +104,14 @@ after(async () => {
 const base = () => process.env.INV_BASE || `http://127.0.0.1:${port}/`;
 const OWNER = '00000000-0000-4000-8000-0000000000a1', NOWISO = new Date().toISOString();
 const P = (market, symbol, price, prev, currency, source) => ({ market, symbol, price: String(price), prev_close: String(prev), currency, unit: market === 'GOLD' ? 'oz' : 'unit', as_of: NOWISO, fetched_at: NOWISO, source, delayed_by: 15, status: 'ok' });
+// real-shaped brief rows (the strategist's payload, no signal rows: 29 Dec), so the brief board and the Signals wall draw real
+// content: an empty table hid the board's "Made-up examples" footer from this guard (QA 2026-12-30)
+const BR = (market, run, at, instruments, news) => ({ id: 'b-' + market, market, kind: 'brief', session_date: '2026-12-29', run, title: market + ' brief', created_at: at, seen_at: at,
+  payload: { run, market, news, labels: ['For your own decisions; not financial advice.'], holdings: [], instruments, session_date: '2026-12-29' } });
+const BI = (symbol, trend) => ({ symbol, trend, lines: [symbol + ': ' + trend + '.'] }), BN = ['News: not in the free version', 'Events calendar: not in the free version; check it before entering.'];
+const BRIEFS = [BR('SG', 'asia_open', '2026-12-29T01:43:00Z', [BI('ES3', 'not enough data')], BN), BR('MY', 'asia_open', '2026-12-29T01:43:01Z', [BI('KLCI', 'not enough data')], BN),
+  { id: 'b-ALL', market: 'ALL', kind: 'brief', session_date: '2026-12-29', run: 'asia_open', title: 'Pattern of the day', created_at: '2026-12-29T01:43:04Z', seen_at: '2026-12-29T01:43:04Z', payload: { run: 'asia_open', pattern: 'Pattern of the day: Double top on BTC (forming: watch the neckline).', reliability: 'Reliability: one input, never a signal by itself.' } },
+  BR('US', 'us_open', '2026-12-29T14:39:05Z', [BI('SPY', 'uptrend')], BN), BR('GOLD', 'us_open', '2026-12-29T14:39:06Z', [BI('XAU', 'strong downtrend')], BN), BR('CRYPTO', 'us_open', '2026-12-29T14:39:07Z', [BI('BTC', 'downtrend')], BN)];
 const ROWS = {
   inv_owner: [{ user_id: OWNER }],
   inv_holdings: [
@@ -113,14 +121,14 @@ const ROWS = {
     { id: 'h4', market: 'GOLD', symbol: 'XAU-OZ', quote_code: null, shares: '1', unit: 'oz', avg_cost: '2400', currency: 'USD', account: null, note: null }],
   inv_prices: [P('US', 'AAPL', 231.42, 229.87, 'USD', 'SRC_US'), P('MY', 'MAYBANK', 10.36, 10.30, 'MYR', 'SRC_MY'), P('CRYPTO', 'BTC', 89312.5, 88140.1, 'USD', 'SRC_CRYPTO'),
     P('GOLD', 'XAU-OZ', 2651.3, 2644.8, 'USD', 'SRC_GOLD'), P('FX', 'USDSGD', 1.3467, 1.3452, 'SGD', 'SRC_FX'), P('FX', 'MYRSGD', 0.3021, 0.3019, 'SGD', 'SRC_FX')],
-  inv_sync_status: [{ source: '_job', last_ok_at: NOWISO, last_error: null, last_error_at: null }], inv_briefs: [],
+  inv_sync_status: [{ source: '_job', last_ok_at: NOWISO, last_error: null, last_error_at: null }], inv_briefs: BRIEFS,
 };
 // the hard-coded sample values, read from the 3D file so the guard follows any edit: index levels and the coins' made-up prices
 const SRC3D = fs.readFileSync(path.join(ROOT, 'assets', 'invest-office-3d.js'), 'utf8');
 const fmt2 = (v) => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const SAMPLE_VALUES = [...new Set([...SRC3D.matchAll(/\blast: (\d+(?:\.\d+)?), prev: /g)].map((m) => fmt2(m[1]))
   .concat([...SRC3D.matchAll(/\['(?:ETH|SOL|BNB|XRP)', (\d+(?:\.\d+)?), /g)].map((m) => fmt2(m[1]))))];
-const MARKER = /\bsamples?\b|示例/i;
+const MARKER = /\bsamples?\b|示例|made-up|\bexamples?\b|虚构/i;   // "Made-up examples to show the layout" slipped past /sample/ (QA 2026-12-30)
 const STUB = (rows) => `(() => {
   const R = ${JSON.stringify(rows)};
   localStorage.setItem('inv.auth.v1', JSON.stringify({ access_token: 'qa', refresh_token: 'qa', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: '${OWNER}', email: '' } }));

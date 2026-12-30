@@ -45,7 +45,13 @@ test('TR-2: Signals: only a spot LONG on the 7 coins is SIGNAL (with its plan); 
   const text = calls.filter((c) => c[0] === 'fillText').map((c) => c[1]);
   assert.deepEqual(text.slice(0, 2), ['Signals', '1 Signal · 1 Watch · 2 quiet']);
   assert.ok(text.includes('ETH') && text.includes('BTC') && !text.includes('ADA'), 'the wall: the fired rows, quiet ones left out');
-  S.drawWall((calls.length = 0, g), 1600, 900, []); assert.ok(calls.some((c) => c[0] === 'fillText' && /No signals yet: the first comes at the next market open/.test(c[1])));
+  // an empty wall says why (Signals board hotfix, 2026-12-30): "No brief yet." with no brief; with briefs, one line per market;
+  // never "the first comes at the next market open" (untrue on days like 29-30 Dec)
+  const drawn = (rs, o) => { calls.length = 0; S.drawWall(g, 1600, 900, rs, o); return calls.filter((c) => c[0] === 'fillText').map((c) => c[1]); };
+  const none = drawn([]), noSig = drawn([], { briefs: 6 });
+  assert.ok(none.includes('No brief yet.') && ![...none, ...noSig].some((x) => /the first comes/.test(x)), 'no brief: "No brief yet."');
+  assert.ok(['Crypto', 'XAUUSD', 'US', 'SG', 'MY'].every((m) => noSig.includes(m)) && noSig.some((x) => /^No signal today\. A signal needs one of the 7 tested coins/.test(x)), 'briefs, no signal: a line per market: ' + noSig.join(' | '));
+  assert.deepEqual(S.noSignal('zh').map((m) => m.name), ['加密', 'XAUUSD', '美股', '新股', '马股']);
 });
 
 test('TR-3: trades: valued at the right price row, totals per currency (the Accountant\'s +US$286.23), the close\'s arguments and journal row, MT5 match', () => {
