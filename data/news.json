@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 01:37 SGT",
+ "updated": "2026-12-31 01:53 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,6 +19,13 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQem5nYm9Oa0hjbWI1UmRzbktGZlBJUGdfenMtUEdFbXN2TUVtcGFLeXBlRjdPX1NlVEVKN0hXVXg1MDctR2hOeTM5elMteGZPYzBuTUZKSjIxNDdJbTRpN2xwUjk1bmtUNmpkNFZ4X3NYOFdrWU5EZW1yOWxiczVrYVZRQkIxbDV0T05pczNBZjlQVFZrSGR6Mjd5SGJwZkNUdEctZzZaX096RDFnN2dhUlIyaE5ES2M?oc=5",
    "ms": 1798649377000,
    "time": "12/31 00:49"
+  },
+  {
+   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
+   "ms": 1798647229000,
+   "time": "12/31 00:13"
   },
   {
    "t": "Gold slips to fresh monthly low ahead of Fed meeting minutes",
@@ -89,13 +96,6 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHY4SlB0U3I5WEdfeGI2T3FfaVFOdF9YM2RhUVY2bnFrRlowUnA1RHVFemRZS3QwU1ZHLVg4THRoTFFwaFhQcEVZb3dNMEtzMWlVd1VmbHlfeThTRTBHN3ltd0loc2h5d0g4cVF2RTVON0RxX3ZLanQycHZFYXlLZVJuamZFY3F4eS1VOVIzbFhMTUVrbVFQN0JHOWR6UlhDeGc?oc=5",
    "ms": 1798632545000,
    "time": "12/30 20:09"
-  },
-  {
-   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
-   "ms": 1798630928000,
-   "time": "12/30 19:42"
   },
   {
    "t": "Silver Price Forecast: XAG/USD turns upside down ahead of FOMC minutes",
