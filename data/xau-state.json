@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31 00:32 SGT",
+ "updated": "2026-12-31 01:26 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3525.6,
- "priceTime": "2026-12-31 00:30 SGT",
+ "price": 3520.8,
+ "priceTime": "2026-12-31 01:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3543.9,
   "high": 3572.6,
-  "low": 3521.3,
-  "changeFromPrevClose": -16.3,
-  "changePct": -0.46,
+  "low": 3515.7,
+  "changeFromPrevClose": -21.1,
+  "changePct": -0.6,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -53,7 +53,7 @@
  ],
  "thisWeek": {
   "high": 3643.2,
-  "low": 3521.3
+  "low": 3519.6
  },
  "previousWeek": {
   "open": 3655.6,
@@ -86,11 +86,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 3525.6,
-  "stop": 3566.8,
-  "target": 3402.1,
-  "stopDistance": 41.2,
-  "trailDistance": 82.3,
+  "entry": 3520.8,
+  "stop": 3563.1,
+  "target": 3394.1,
+  "stopDistance": 42.2,
+  "trailDistance": 84.5,
   "rule": "现价进，止损 3 倍 1 小时波幅，目标 3R；或不设目标、每天把止损挪到最好价格后面 2R"
  },
  "watch": [
@@ -183,22 +183,22 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-29 23:00 SGT",
-   "rsi": 40.4,
-   "atr": 13.72,
-   "ema20": 3551.6,
-   "ema50": 3570,
-   "ema200": 3615.2,
+   "rsi": 34.2,
+   "atr": 14.08,
+   "ema20": 3548.6,
+   "ema50": 3568,
+   "ema200": 3614.2,
    "emaOrder": "空头排列",
    "range": {
     "top": 3572.6,
-    "bottom": 3521.3,
-    "positionPct": 32
+    "bottom": 3519.6,
+    "positionPct": 0
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
     "level": 3530.5,
-    "barsAgo": 3
+    "barsAgo": 4
    },
    "turnsUpAbove": 3572.6,
    "turnsDownBelow": null
@@ -208,28 +208,33 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-30 19:00 SGT",
-   "rsi": 37.4,
-   "atr": 7.61,
-   "ema20": 3539.2,
-   "ema50": 3544.8,
-   "ema200": 3569.3,
+   "rsi": 35.6,
+   "atr": 7.31,
+   "ema20": 3534.8,
+   "ema50": 3542.3,
+   "ema200": 3567.9,
    "emaOrder": "空头排列",
    "range": {
-    "top": 3572.6,
-    "bottom": 3521.3,
-    "positionPct": 8
+    "top": 3558.6,
+    "bottom": 3515.7,
+    "positionPct": 12
    },
    "lastBreak": {
-    "kind": "转折",
+    "kind": "延续",
     "direction": "向下",
-    "level": 3546.6,
-    "barsAgo": 22
+    "level": 3521.3,
+    "barsAgo": 1
    },
    "turnsUpAbove": 3558.6,
-   "turnsDownBelow": 3521.3
+   "turnsDownBelow": null
   }
  ],
  "resistance": [
+  {
+   "price": 3521.3,
+   "what": "4小时区间底、1小时区间底",
+   "strength": 3
+  },
   {
    "price": 3530.5,
    "what": "4小时近期小低点、1小时向下突破位",
@@ -249,19 +254,9 @@
    "price": 3572.6,
    "what": "1小时前高、1小时区间顶、4小时区间中点、1小时近期小高点",
    "strength": 4
-  },
-  {
-   "price": 3581.5,
-   "what": "4小时向下突破位",
-   "strength": 1
   }
  ],
  "support": [
-  {
-   "price": 3521.3,
-   "what": "4小时区间底、1小时区间底、1小时近期小低点",
-   "strength": 4
-  },
   {
    "price": 3426.4,
    "what": "周线前低、日线前低、周线区间底、日线区间底",
