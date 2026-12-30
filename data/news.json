@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 21:06 SGT",
+ "updated": "2026-12-30 22:01 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -16,9 +16,9 @@
   {
    "t": "Gold at $6,200: What Reserve Parity Would—and Would Not—Mean",
    "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHY4SlB0U3I5WEdfeGI2T3FfaVFOdF9YM2RhUVY2bnFrRlowUnA1RHVFemRZS3QwU1ZHLVg4THRoTFFwaFhQcEVZb3dNMEtzMWlVd1VmbHlfeThTRTBHN3ltd0loc2h5d0g4cVF2RTVON0RxX3ZLanQycHZFYXlLZVJuamZFY3F4eS1VOVIzbFhMTUVrbVFQN0JHOWR6UlhDeGc?oc=5",
-   "ms": 1798632545000,
-   "time": "12/30 20:09"
+   "url": "https://www.investing.com/analysis/gold-at-6200-what-reserve-parity-wouldand-would-notmean-200694442",
+   "ms": 1798631160000,
+   "time": "12/30 19:46"
   },
   {
    "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
@@ -56,13 +56,6 @@
    "time": "12/30 17:57"
   },
   {
-   "t": "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWi1BdzJBZXEzd2pEa2syWmFxZlFWS3dnMXJHR01rQW1lOVlMRktaT1hmczd3empZN0s1VlVaWjZodjVXY2tpc2l6LWh2eUE2WHVSSklZNjRhUUtaamhxaFdPVndITWNxUW9mYXZyYmdEU3Y5YVZQRXh1VC1ycUMxeURnTlNOenpMNE5OdXRUWUlxQmxZblkzMEpaQ1JXTHdJa1I5cnljTENXMTA0LXc?oc=5",
-   "ms": 1798621535000,
-   "time": "12/30 17:05"
-  },
-  {
    "t": "Gold Rebounds From December Lows: Could the Fed Minutes Trigger Another Sell-Off?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-rebounds-from-december-lows-could-the-fed-minutes-trigger-another-selloff-200694432",
@@ -75,6 +68,13 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSHhfRVFIYV9yZGpDQkhETG9tOFVQWHVwcnFqMUpLcGMyTTZXdFpGdjNmbXBuZWtCREtuSGRFNy11U05LWUo4UUl1Q1Y5bVhEMFA4QVRzVUt5VUxZc1M3ZGJCWjZqSHZLRktxQkdIYlBhRS16M3lSNkdBUnRvTGFKellKcXI0MkpvRXgzRG9DQS1xN004T3ZCZFpBNFkyU1JVdHc0dWtFUzU5eVM5WS1YalEzenhkWm9OVzc4?oc=5",
    "ms": 1798619212000,
    "time": "12/30 16:26"
+  },
+  {
+   "t": "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-price-outlook-2027--looking-back-at-2026-and-the-road-ahead-200694430",
+   "ms": 1798618860000,
+   "time": "12/30 16:21"
   },
   {
    "t": "Silver Leads Gold With the Ratio at 85.7: What Would Confirm the Move?",
@@ -91,13 +91,6 @@
    "time": "12/30 14:58"
   },
   {
-   "t": "Gold price may hit $5,000, silver $80 in 2027: Targets from leading global banks",
-   "src": "CNBC TV18",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWDNXVEgzaC1XV3BYeGE0bUEtREZWODE5MG9pdmNRVkdsMGNqMkhvWDljRTZfTmpJb3ZFeTlqRy1ISzVGNWZBZE1NUjliU3FhQUFKQWJLVWpMTzVxeE1sb3dmdmdFT3pRNHBPUTZuaE1mS0MydFFneFBPMm10WUtQaW9CUDFVaWd1YWljMC0xLXR1Z3NqSnMxb0FOUDVyNkttZy01TUkyNXlQTWthYXEzRFdsN0hlSXV0TzZvdHhfQWExSTc1M0VfYm9PZjdlMVZRVElTWk1CcHotY2VtM01mWHZQT0dDdXFuTkhJLTZld2VlQdIB9wFBVV95cUxObGlESkp3THVPSmQ3YU9PNWV3SWVrTEJ5THI0d0RUdlJidjdqaS04R1BiYnlVa3FmZ0xjaWU3R3hvMkVkRjF1b1paTTZUbFo0SlAweFQ4eHBTVjlzRFFDQ29IQXNXMEFkY1hPZXlRMHotY2tBbEVpRld2ajc3U2dLMVlXVHRCNDRsenVfMG8yeW5xMnI0VHJ4OE9nQ0tweld6bjZQbnFoN2t0S1hWYnBsbkNSMVotbnRiUUs4WVZjMER5YkcxMnRpdTRjdUlPd0V6UWJCZ3RxbVhrcDBCdmlyV0tTWDhuYWFJZUcxV0hZMUdWTEdYd0tJ?oc=5",
-   "ms": 1798613074000,
-   "time": "12/30 14:44"
-  },
-  {
    "t": "Gold: Fed’s Uncertainty and Heightened Geopolitical Risks May Spark Selling",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-feds-uncertainty-and-heightened-geopolitical-risks-may-spark-selling-200694419",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOThaMVpzNHpEdGhWTTdxaUNmTEpyNkp5RER2aFdRNDFYYzlLTGtTSUdSaS1OVXRyamlHSng2RWgwX2s1WHJHOHAwdGNnY3ZwY000SDU3WWpzUy1GWEw1V1dOMk02ZDV6cHo3VDlJN1JMTzhhSUlfUnN2YUdCdkdlVmFVRWp2MXFDXzVRWlEzWU1lUkRmc3BSR2MtV2N6X0NOR3ZqZXg0bUMxS1gwRlNfaUhHYUpLRGxRakhCcVpjazNCLVZRLWhTWQ?oc=5",
    "ms": 1798607768000,
    "time": "12/30 13:16"
+  },
+  {
+   "t": "GBP/USD Price Forecast: Bears eye trading range break below 1.2700 as FOMC Minutes loom",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTDVsNkt4T2dXdlYtMUNKdFkwMW96QkVTajFObVpjaTFtaW9CTXNxVG5BZHo2N1VaU0xGaERBM2d3U0RUR3RzRkNpTDVHVlFRd3AyR2o4TF9aVzJWeE5GRjdCdUE4SEdLS1lNVE9GR0tQRFZ2amU5aW9rdFF2NnNlTUNxMzROZWphRGJxdGNYS3lzeHFTS3BGcUpZOE9KNnhfVzh2N3ltdnY5dThsaVJwZzJ1NjQ2VEFxVnotWlM5REZoOVBwaHNz?oc=5",
+   "ms": 1798604577000,
+   "time": "12/30 12:22"
   }
  ]
 }
