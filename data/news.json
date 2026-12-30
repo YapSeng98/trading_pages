@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-30 18:35 SGT",
+ "updated": "2026-12-30 19:02 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold struggles near monthly lows ahead of Fed meeting minutes",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQX3V3MUFxOEVtYkh4VW5JVnRoWE1nbmhGMDQ3c1BBdllYV2hIUDBlSmt3Sk83SC1vaGIxRi11bXN4ek5Jd240ZEh3dWRRd0RTSzM0RHlBX1hTYkRhTmo3LVVHWTU5anR3UWNtTkI2bjBER2hTZUpqLUtFcm9ONnpzaFA3M01jLWdlc3VzSU11dUNfTDZVN25Hb0l0RjlOZmJYYW9jMHFjVQ?oc=5",
+   "ms": 1798627770000,
+   "time": "12/30 18:49"
+  },
   {
    "t": "US Dollar’s Breakout Looks Fragile as Gold Flashes Signs of Strength",
    "src": "Investing.com",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNXFOWFFWcVF4XzZVS2NDeDNtd0NPamZaanNGaE1KRWR4MnNfQUNyM2lsOGNnZ1JEbGQyUUw1ajZKYkZ1TGZOU3ZHa3JSemZ4MHY5MHhvclZZNzMtY09YSUlaTDlSU2hSOXlwcDVHWkpYak5TUnhBS05KTjNRdG9oSkt4OEpSc3BjNDVsUlNidDdrcmhWMzJZUGdfV3J1ZVgyTmpzMnMtOTk3XzlZOTM4?oc=5",
    "ms": 1798597988000,
    "time": "12/30 10:33"
-  },
-  {
-   "t": "Gold edges higher after two-session slide; Fed minutes in focus",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQalFTNi1NTDExeU9kNXBSUXN3cnNUdVJsZW5meWwwOTloQlNZX1lfQkxJUHFWZ0lxWVNjVU90X05ZZVh3U0cyZUZIekZCUE9wY3Q1ZVA2MXF4YksxQUZpelByQzF4OWt6c0V6WVhod0ZNaXgya3RQTXBrZmxoOWJTTjZ3ZG9EQ0hfdDNudzdnN182OENGLVJiQVJoR0xPRWJTM2lTZW1TQVUzeTlhOUxaT1VscWRvN2V0MXBNMUJ2Szh2SDctX0E?oc=5",
-   "ms": 1798596837000,
-   "time": "12/30 10:13"
   }
  ]
 }
