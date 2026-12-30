@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 17:26 SGT",
+ "updated": "2026-12-30 17:40 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -40,6 +40,13 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSHhfRVFIYV9yZGpDQkhETG9tOFVQWHVwcnFqMUpLcGMyTTZXdFpGdjNmbXBuZWtCREtuSGRFNy11U05LWUo4UUl1Q1Y5bVhEMFA4QVRzVUt5VUxZc1M3ZGJCWjZqSHZLRktxQkdIYlBhRS16M3lSNkdBUnRvTGFKellKcXI0MkpvRXgzRG9DQS1xN004T3ZCZFpBNFkyU1JVdHc0dWtFUzU5eVM5WS1YalEzenhkWm9OVzc4?oc=5",
    "ms": 1798613962000,
    "time": "12/30 14:59"
+  },
+  {
+   "t": "Forex Today: US Dollar Index holds near 22-month high ahead of FOMC Minutes",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU0ZLY1hQcWt0UmdOdmNTWHNMdzNQNkx5RFRFcDN5Y29SUWprRmN6dUVZeWVPZUNjSjBneDUySUh4ZlNNQlI3MXJjNmMxWjRYNWJFanA3U2ZKeFN3VUctNEU1ZFczVWlQV0tqRnY2NzVkWkFxbFBQUjZaR2EwcUhMRndKQW1XT2xoMGloSFgzRjlMblNFMlV5WUZlTnU5MzFIR1lKeE00b3gzMzBrSVMtcWhaVk45Z09U?oc=5",
+   "ms": 1798613900000,
+   "time": "12/30 14:58"
   },
   {
    "t": "Gold price may hit $5,000, silver $80 in 2027: Targets from leading global banks",
@@ -84,13 +91,6 @@
    "time": "12/30 10:42"
   },
   {
-   "t": "United States Dollar Index softens below 107.00, Fed Minutes in focus",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNXFOWFFWcVF4XzZVS2NDeDNtd0NPamZaanNGaE1KRWR4MnNfQUNyM2lsOGNnZ1JEbGQyUUw1ajZKYkZ1TGZOU3ZHa3JSemZ4MHY5MHhvclZZNzMtY09YSUlaTDlSU2hSOXlwcDVHWkpYak5TUnhBS05KTjNRdG9oSkt4OEpSc3BjNDVsUlNidDdrcmhWMzJZUGdfV3J1ZVgyTmpzMnMtOTk3XzlZOTM4?oc=5",
-   "ms": 1798597988000,
-   "time": "12/30 10:33"
-  },
-  {
    "t": "Gold edges higher after two-session slide; Fed minutes in focus",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQalFTNi1NTDExeU9kNXBSUXN3cnNUdVJsZW5meWwwOTloQlNZX1lfQkxJUHFWZ0lxWVNjVU90X05ZZVh3U0cyZUZIekZCUE9wY3Q1ZVA2MXF4YksxQUZpelByQzF4OWt6c0V6WVhod0ZNaXgya3RQTXBrZmxoOWJTTjZ3ZG9EQ0hfdDNudzdnN182OENGLVJiQVJoR0xPRWJTM2lTZW1TQVUzeTlhOUxaT1VscWRvN2V0MXBNMUJ2Szh2SDctX0E?oc=5",
@@ -105,11 +105,11 @@
    "time": "12/30 10:01"
   },
   {
-   "t": "Euro edges higher despite ECB pause signals, Fed hike bets",
+   "t": "Gold slumps below $3,550, set for weakest year since 2013 ahead of Fed Minutes",
    "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNHQ0ZjJiTlV6dmpyR2lZUkh4cDY2NHBaNi16XzBuaC1yU3pHeDZIYTZoQVpPZzF2MkZ1UHVLUkNlOU0yamJpdmFlLWRqcUROWkJjTTFQZTdkR3hYemVWZDUtM1BNcXJIeTFJc3lBQmVkY1VMUHVadFRLSTNTUV9IQkp5RENEVm41RnRQUExJSjVSc0FXSkdsTnpfakh6Z3BRUUE?oc=5",
-   "ms": 1798592348000,
-   "time": "12/30 08:59"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVE9ZQjQ5cmpfTU8wYkVGVUNPVnczQnR1bDBmdElJbFhEYkpqdGtEY3lya2I4ZjV1QVJUVWVZR3R5OVBNS0Q0X3d2MEZ2ZXl1Rlc4bDMzQV9JQ1lKWG5lSlZ1YjUzZEpwRmk3N3Q1eFF5SnhnVkpnNXp0cEFmVjFwaU1yRGhSZEVtU0syWG1TcWdkZWg3TkE5SGY1cWZKY2ZIenhjUVBkZjRBTlJhNGpJSkw4OVFWVEVmSDFV?oc=5",
+   "ms": 1798585139000,
+   "time": "12/30 06:58"
   }
  ]
 }
