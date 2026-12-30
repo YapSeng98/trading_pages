@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-30 22:42 SGT",
+ "updated": "2026-12-30 22:56 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold price today, Wednesday, December 30, 2026: Gold prices dip below $3,600 on strong dollar, Fed expectations",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOSlhDcnVXS2tsZE52ekxqZ2xXMWRobGxqNzZBVXFxZHJyZG1JTlUzX0JoTEpoUV91dGFacUtHSmxEcGNBcW11SXZwVVAySmIwLUhvb2VQZGx6eThuVmVldzBGNjM3ckVjS2tLaXNKamlUdXN4dlJsaDBKZ25YNXhJYkRIMGJYSVotSmgweE5IN3lIclBhUHV1VWhMWS14Y250eDBuSGJ1ZHJ0aHhXWUpiOUF3VVFMODVyUVZ6cGxSZEpYT0gxcC0tOVhNRl9hTmdEZ3AtV3A1TzlqLUpfcU5meEpBV0Jiekk5b2VyS1U0cmpvVWVUb3lCVUoxY2M2LTVRZ3pPQkFNY0ItcmR3?oc=5",
+   "ms": 1798641626000,
+   "time": "12/30 22:40"
+  },
   {
    "t": "Gold's weakest year since 2013 is the US Dollar's best in over a decade",
    "src": "FXStreet",
@@ -84,13 +91,6 @@
    "time": "12/30 17:05"
   },
   {
-   "t": "Gold Rebounds From December Lows: Could the Fed Minutes Trigger Another Sell-Off?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-rebounds-from-december-lows-could-the-fed-minutes-trigger-another-selloff-200694432",
-   "ms": 1798621500000,
-   "time": "12/30 17:05"
-  },
-  {
    "t": "Gold stalls intraday recovery from one-month low as traders eye FOMC Minutes for rate cues",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSHhfRVFIYV9yZGpDQkhETG9tOFVQWHVwcnFqMUpLcGMyTTZXdFpGdjNmbXBuZWtCREtuSGRFNy11U05LWUo4UUl1Q1Y5bVhEMFA4QVRzVUt5VUxZc1M3ZGJCWjZqSHZLRktxQkdIYlBhRS16M3lSNkdBUnRvTGFKellKcXI0MkpvRXgzRG9DQS1xN004T3ZCZFpBNFkyU1JVdHc0dWtFUzU5eVM5WS1YalEzenhkWm9OVzc4?oc=5",
@@ -98,18 +98,18 @@
    "time": "12/30 16:26"
   },
   {
-   "t": "Silver Leads Gold With the Ratio at 85.7: What Would Confirm the Move?",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/silver-leads-gold-with-the-ratio-at-857-what-would-confirm-the-move-200694425",
-   "ms": 1798617420000,
-   "time": "12/30 15:57"
-  },
-  {
    "t": "Gold price may hit $5,000, silver $80 in 2027: Targets from leading global banks",
    "src": "CNBC TV18",
    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWDNXVEgzaC1XV3BYeGE0bUEtREZWODE5MG9pdmNRVkdsMGNqMkhvWDljRTZfTmpJb3ZFeTlqRy1ISzVGNWZBZE1NUjliU3FhQUFKQWJLVWpMTzVxeE1sb3dmdmdFT3pRNHBPUTZuaE1mS0MydFFneFBPMm10WUtQaW9CUDFVaWd1YWljMC0xLXR1Z3NqSnMxb0FOUDVyNkttZy01TUkyNXlQTWthYXEzRFdsN0hlSXV0TzZvdHhfQWExSTc1M0VfYm9PZjdlMVZRVElTWk1CcHotY2VtM01mWHZQT0dDdXFuTkhJLTZld2VlQdIB9wFBVV95cUxObGlESkp3THVPSmQ3YU9PNWV3SWVrTEJ5THI0d0RUdlJidjdqaS04R1BiYnlVa3FmZ0xjaWU3R3hvMkVkRjF1b1paTTZUbFo0SlAweFQ4eHBTVjlzRFFDQ29IQXNXMEFkY1hPZXlRMHotY2tBbEVpRld2ajc3U2dLMVlXVHRCNDRsenVfMG8yeW5xMnI0VHJ4OE9nQ0tweld6bjZQbnFoN2t0S1hWYnBsbkNSMVotbnRiUUs4WVZjMER5YkcxMnRpdTRjdUlPd0V6UWJCZ3RxbVhrcDBCdmlyV0tTWDhuYWFJZUcxV0hZMUdWTEdYd0tJ?oc=5",
    "ms": 1798613074000,
    "time": "12/30 14:44"
+  },
+  {
+   "t": "Euro languishes near March 2025 lows as USD bulls retain control ahead of FOMC Minutes",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOThaMVpzNHpEdGhWTTdxaUNmTEpyNkp5RER2aFdRNDFYYzlLTGtTSUdSaS1OVXRyamlHSng2RWgwX2s1WHJHOHAwdGNnY3ZwY000SDU3WWpzUy1GWEw1V1dOMk02ZDV6cHo3VDlJN1JMTzhhSUlfUnN2YUdCdkdlVmFVRWp2MXFDXzVRWlEzWU1lUkRmc3BSR2MtV2N6X0NOR3ZqZXg0bUMxS1gwRlNfaUhHYUpLRGxRakhCcVpjazNCLVZRLWhTWQ?oc=5",
+   "ms": 1798607768000,
+   "time": "12/30 13:16"
   }
  ]
 }
