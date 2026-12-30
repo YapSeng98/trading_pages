@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-31 00:45 SGT",
+ "updated": "2026-12-31 00:59 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold slips to fresh monthly low ahead of Fed meeting minutes",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQX3V3MUFxOEVtYkh4VW5JVnRoWE1nbmhGMDQ3c1BBdllYV2hIUDBlSmt3Sk83SC1vaGIxRi11bXN4ek5Jd240ZEh3dWRRd0RTSzM0RHlBX1hTYkRhTmo3LVVHWTU5anR3UWNtTkI2bjBER2hTZUpqLUtFcm9ONnpzaFA3M01jLWdlc3VzSU11dUNfTDZVN25Hb0l0RjlOZmJYYW9jMHFjVQ?oc=5",
+   "ms": 1798647083000,
+   "time": "12/31 00:11"
+  },
   {
    "t": "Gold price nears one-month low as dollar firms ahead of Fed minutes",
    "src": "mining.com",
@@ -61,13 +68,6 @@
    "url": "https://www.mining.com/gold-prices-to-average-4200-in-2027-easing-by-2030-report/",
    "ms": 1798635600000,
    "time": "12/30 21:00"
-  },
-  {
-   "t": "Gold slips to fresh monthly low ahead of Fed meeting minutes",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQX3V3MUFxOEVtYkh4VW5JVnRoWE1nbmhGMDQ3c1BBdllYV2hIUDBlSmt3Sk83SC1vaGIxRi11bXN4ek5Jd240ZEh3dWRRd0RTSzM0RHlBX1hTYkRhTmo3LVVHWTU5anR3UWNtTkI2bjBER2hTZUpqLUtFcm9ONnpzaFA3M01jLWdlc3VzSU11dUNfTDZVN25Hb0l0RjlOZmJYYW9jMHFjVQ?oc=5",
-   "ms": 1798634202000,
-   "time": "12/30 20:36"
   },
   {
    "t": "Gold at $6,200: What Reserve Parity Would—and Would Not—Mean",
