@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 06:59 SGT",
+ "updated": "2026-12-31 07:12 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -49,6 +49,13 @@
    "time": "12/31 04:03"
   },
   {
+   "t": "FOMC minutes show Fed sees more hikes needed in 2027, two voters favored 50-bps hike in December",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaDlIb3VpVmZuM3VNMlhzV3pNVU03Y193bzd1dUI5cmFFVjRhWE16dG4yS0ZVeDgwdk40amNZM2VqdllHb1F6STBEcnZLNGkwNWtkSDhsQjRRZWxVRmdzMlBKd1ZmdXZnbWNuQ0FuNllTTnprcFg5VXJxMHZ6VWpfd0UxbDQ4LUNlZVN3MUc1NGd2bWp2ekNnX0JYbHc5azNsMUNOX0RwMHJ1SldCc1hDdG0tV0ZURWZFVzAtcFB3?oc=5",
+   "ms": 1798660814000,
+   "time": "12/31 04:00"
+  },
+  {
    "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
    "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
@@ -61,6 +68,13 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEtyeVZiMUFPdmE2Y0tveHhZNzdETDkxXzRya3pJejhTWDJibUtTX3ExVXI5S1lydUUwZnFIdDVtLTdGMk1ydU1TWEpWUTdKWFBGYjlVUG5MSmV0N0dtSkxUaXVtY0JyaWZ2ZFFwaWpPNDRHVlN3TjZwNXNHdDBDcVZvQWVvNWNydFNQSnM1Sjh6Y095Wmx6Nlo5aFoyOHZMM1JjQ1FCYlprYmFpUkJqdWJHc2s4dw?oc=5",
    "ms": 1798658539000,
    "time": "12/31 03:22"
+  },
+  {
+   "t": "Wall Street Expects Gold, Silver To Recover After Crashing To Multi-Year Lows — Why Fed Rate Hike Breather Could Be The Key",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOd1JBUm9GVzlvWjI2TDBaYjhZWWNEdEEtalBKUmJIY0dUeWpHQlpKOVBMd0FzcEQ5U0tCd0FkdGpFVE90Qjl4aEFUcXluYlE0Qkw2akpyVDlDNlZzSE5SSFdpS29OcUh6UDd1cmpMQ0RkVFIyTWxOTDRPXzNsMXMtMWZtYkVIVWxtRll6QWQxNHZ5X2NVVXhoclpocFdvOGV2R2pn?oc=5",
+   "ms": 1798658379000,
+   "time": "12/31 03:19"
   },
   {
    "t": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison",
@@ -96,20 +110,6 @@
    "url": "https://www.mining.com/web/gold-price-nears-one-month-low-as-dollar-firms-ahead-of-fed-minutes/",
    "ms": 1798646261000,
    "time": "12/30 23:57"
-  },
-  {
-   "t": "Gold price today, Wednesday, December 30, 2026: Gold prices dip below $3,600 on strong dollar, Fed expectations",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOSlhDcnVXS2tsZE52ekxqZ2xXMWRobGxqNzZBVXFxZHJyZG1JTlUzX0JoTEpoUV91dGFacUtHSmxEcGNBcW11SXZwVVAySmIwLUhvb2VQZGx6eThuVmVldzBGNjM3ckVjS2tLaXNKamlUdXN4dlJsaDBKZ25YNXhJYkRIMGJYSVotSmgweE5IN3lIclBhUHV1VWhMWS14Y250eDBuSGJ1ZHJ0aHhXWUpiOUF3VVFMODVyUVZ6cGxSZEpYT0gxcC0tOVhNRl9hTmdEZ3AtV3A1TzlqLUpfcU5meEpBV0Jiekk5b2VyS1U0cmpvVWVUb3lCVUoxY2M2LTVRZ3pPQkFNY0ItcmR3?oc=5",
-   "ms": 1798641626000,
-   "time": "12/30 22:40"
-  },
-  {
-   "t": "Gold’s Technical Outlook Points to a Potential Retest of April 2025 Lows",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/golds-technical-outlook-points-to-a-potential-retest-of-april-2025-lows-200694451",
-   "ms": 1798641540000,
-   "time": "12/30 22:39"
   }
  ]
 }
