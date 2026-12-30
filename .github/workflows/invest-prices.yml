@@ -30,8 +30,38 @@ on:
 permissions: {}
 
 jobs:
+  # Fix 9a (design: .claude/team/review/fix-9a-chain-catchup-design.md): a chain run that sat in GitHub's queue skips its wait
+  # when SG, MY or US is open and the newest sync (the later of this run's creation and the latest finish among recent completed
+  # runs) is 15 min old or more (scripts/invest/chain-gate.sh). Either time unread means wait. It reads the run list only: no
+  # secrets here. A failed gate gives no output, and the run waits as before.
+  gate:
+    if: vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && (inputs.chain == 'fast' || inputs.chain == 'slow')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 2
+    outputs:
+      wait: ${{ steps.gate.outputs.wait }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (node24), the same pin as sync
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/invest
+            assets/invest-figures.js
+            data/invest-markets.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0 (node24)
+        with:
+          node-version: 24
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/invest/chain-gate.sh
+
   wait-fast:
-    if: vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.chain == 'fast'
+    needs: gate
+    if: ${{ !cancelled() && vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.chain == 'fast' && needs.gate.outputs.wait != 'no' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,7 +70,8 @@ jobs:
       - run: echo "The wait is over."
 
   wait-slow:
-    if: vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.chain == 'slow'
+    needs: gate
+    if: ${{ !cancelled() && vars.INV_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.chain == 'slow' && needs.gate.outputs.wait != 'no' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -49,7 +80,7 @@ jobs:
       - run: echo "The wait is over."
 
   sync:
-    needs: [wait-fast, wait-slow]
+    needs: [gate, wait-fast, wait-slow]   # the gate's own result is not checked: the waits' results decide, as before
     if: >-
       ${{ !cancelled() && vars.INV_ENABLED == 'true'
           && (needs.wait-fast.result == 'success' || needs.wait-fast.result == 'skipped')

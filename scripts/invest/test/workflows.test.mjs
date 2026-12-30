@@ -57,9 +57,32 @@ test('W-3 the jobs get only what they use: commits need contents write, the chai
   assert.deepEqual(p.sync.perms, { contents: 'read', actions: 'write' }, 'prices sync: next.sh starts and cancels runs');
   assert.deepEqual(p['wait-fast'].perms, { contents: 'read' });
   assert.deepEqual(p['wait-slow'].perms, { contents: 'read' });
+  if (p.gate) assert.deepEqual(p.gate.perms, { contents: 'read', actions: 'read' }, 'prices gate (fix 9a): reads the run list only');
   assert.deepEqual(q.update.perms, { contents: 'write' });
   assert.deepEqual(read('invest-backfill.yml').jobs.backfill.perms, { contents: 'read' });
   assert.deepEqual(read('invest-strategist.yml').jobs.brief.perms, { contents: 'read' });
+});
+test('W-gate (fix 9a) the price chain\'s gate: read-only (contents and actions), no secret; both waits need it, run unless it said "no", and still run when it failed; sync needs it, its own condition unchanged', () => {
+  const j = read('invest-prices.yml').jobs, txt = (k) => j[k].text.join('\n');
+  assert.ok(j.gate, 'a gate job');
+  assert.deepEqual(j.gate.perms, { contents: 'read', actions: 'read' });
+  assert.ok(!/secrets\./.test(txt('gate')), 'no secret in the gate');
+  assert.match(txt('gate'), /run: bash scripts\/invest\/chain-gate\.sh/);
+  assert.match(txt('gate'), /inputs\.chain == 'fast' \|\| inputs\.chain == 'slow'/, 'chain runs only');
+  for (const w of ['wait-fast', 'wait-slow']) {
+    assert.match(txt(w), /needs: gate/, w);
+    assert.match(txt(w), /!cancelled\(\)/, w + ' still runs when the gate failed');
+    assert.match(txt(w), /needs\.gate\.outputs\.wait != 'no'/, w);
+    assert.match(txt(w), /environment: inv-(fast|slow)/, w + ' keeps its environment');
+  }
+  assert.match(txt('sync'), /needs: \[gate, wait-fast, wait-slow\]/);
+  assert.match(txt('sync'), /needs\.wait-fast\.result == 'success' \|\| needs\.wait-fast\.result == 'skipped'/, 'sync\'s condition as before');
+  assert.ok(!/needs\.gate\.result/.test(txt('sync')), 'the gate\'s own result is not checked');
+});
+test('W-pin (fix 9a) the gate checks out with the same pinned commit as sync', () => {
+  const j = read('invest-prices.yml').jobs, pin = (k) => j[k].text.map((l) => /uses:\s*actions\/checkout@(\S+)/.exec(l)?.[1]).filter(Boolean);
+  assert.deepEqual(pin('gate'), pin('sync'));
+  assert.equal(pin('gate')[0], PIN['actions/checkout']);
 });
 test('W-4 the invest jobs keep persist-credentials: false (they never push); market and quotes keep it (they commit)', () => {
   for (const [f, job] of [['invest-backfill.yml', 'backfill'], ['invest-prices.yml', 'sync'], ['invest-strategist.yml', 'brief']])
