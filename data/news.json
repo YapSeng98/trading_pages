@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 22:01 SGT",
+ "updated": "2026-12-30 22:14 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -16,9 +16,9 @@
   {
    "t": "Gold at $6,200: What Reserve Parity Would—and Would Not—Mean",
    "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-at-6200-what-reserve-parity-wouldand-would-notmean-200694442",
-   "ms": 1798631160000,
-   "time": "12/30 19:46"
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHY4SlB0U3I5WEdfeGI2T3FfaVFOdF9YM2RhUVY2bnFrRlowUnA1RHVFemRZS3QwU1ZHLVg4THRoTFFwaFhQcEVZb3dNMEtzMWlVd1VmbHlfeThTRTBHN3ltd0loc2h5d0g4cVF2RTVON0RxX3ZLanQycHZFYXlLZVJuamZFY3F4eS1VOVIzbFhMTUVrbVFQN0JHOWR6UlhDeGc?oc=5",
+   "ms": 1798632545000,
+   "time": "12/30 20:09"
   },
   {
    "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
@@ -56,6 +56,13 @@
    "time": "12/30 17:57"
   },
   {
+   "t": "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWi1BdzJBZXEzd2pEa2syWmFxZlFWS3dnMXJHR01rQW1lOVlMRktaT1hmczd3empZN0s1VlVaWjZodjVXY2tpc2l6LWh2eUE2WHVSSklZNjRhUUtaamhxaFdPVndITWNxUW9mYXZyYmdEU3Y5YVZQRXh1VC1ycUMxeURnTlNOenpMNE5OdXRUWUlxQmxZblkzMEpaQ1JXTHdJa1I5cnljTENXMTA0LXc?oc=5",
+   "ms": 1798621535000,
+   "time": "12/30 17:05"
+  },
+  {
    "t": "Gold Rebounds From December Lows: Could the Fed Minutes Trigger Another Sell-Off?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-rebounds-from-december-lows-could-the-fed-minutes-trigger-another-selloff-200694432",
@@ -70,13 +77,6 @@
    "time": "12/30 16:26"
   },
   {
-   "t": "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-price-outlook-2027--looking-back-at-2026-and-the-road-ahead-200694430",
-   "ms": 1798618860000,
-   "time": "12/30 16:21"
-  },
-  {
    "t": "Silver Leads Gold With the Ratio at 85.7: What Would Confirm the Move?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/silver-leads-gold-with-the-ratio-at-857-what-would-confirm-the-move-200694425",
@@ -84,11 +84,11 @@
    "time": "12/30 15:57"
   },
   {
-   "t": "Forex Today: US Dollar Index holds near 22-month high ahead of FOMC Minutes",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU0ZLY1hQcWt0UmdOdmNTWHNMdzNQNkx5RFRFcDN5Y29SUWprRmN6dUVZeWVPZUNjSjBneDUySUh4ZlNNQlI3MXJjNmMxWjRYNWJFanA3U2ZKeFN3VUctNEU1ZFczVWlQV0tqRnY2NzVkWkFxbFBQUjZaR2EwcUhMRndKQW1XT2xoMGloSFgzRjlMblNFMlV5WUZlTnU5MzFIR1lKeE00b3gzMzBrSVMtcWhaVk45Z09U?oc=5",
-   "ms": 1798613900000,
-   "time": "12/30 14:58"
+   "t": "Gold price may hit $5,000, silver $80 in 2027: Targets from leading global banks",
+   "src": "CNBC TV18",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWDNXVEgzaC1XV3BYeGE0bUEtREZWODE5MG9pdmNRVkdsMGNqMkhvWDljRTZfTmpJb3ZFeTlqRy1ISzVGNWZBZE1NUjliU3FhQUFKQWJLVWpMTzVxeE1sb3dmdmdFT3pRNHBPUTZuaE1mS0MydFFneFBPMm10WUtQaW9CUDFVaWd1YWljMC0xLXR1Z3NqSnMxb0FOUDVyNkttZy01TUkyNXlQTWthYXEzRFdsN0hlSXV0TzZvdHhfQWExSTc1M0VfYm9PZjdlMVZRVElTWk1CcHotY2VtM01mWHZQT0dDdXFuTkhJLTZld2VlQdIB9wFBVV95cUxObGlESkp3THVPSmQ3YU9PNWV3SWVrTEJ5THI0d0RUdlJidjdqaS04R1BiYnlVa3FmZ0xjaWU3R3hvMkVkRjF1b1paTTZUbFo0SlAweFQ4eHBTVjlzRFFDQ29IQXNXMEFkY1hPZXlRMHotY2tBbEVpRld2ajc3U2dLMVlXVHRCNDRsenVfMG8yeW5xMnI0VHJ4OE9nQ0tweld6bjZQbnFoN2t0S1hWYnBsbkNSMVotbnRiUUs4WVZjMER5YkcxMnRpdTRjdUlPd0V6UWJCZ3RxbVhrcDBCdmlyV0tTWDhuYWFJZUcxV0hZMUdWTEdYd0tJ?oc=5",
+   "ms": 1798613074000,
+   "time": "12/30 14:44"
   },
   {
    "t": "Gold: Fed’s Uncertainty and Heightened Geopolitical Risks May Spark Selling",
