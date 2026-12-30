@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-30 20:38 SGT",
+ "updated": "2026-12-30 21:06 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold prices to average $4,200 in 2027, ease by 2030: report",
+   "src": "mining.com",
+   "url": "https://www.mining.com/gold-prices-to-average-4200-in-2027-easing-by-2030-report/",
+   "ms": 1798635600000,
+   "time": "12/30 21:00"
+  },
   {
    "t": "Gold at $6,200: What Reserve Parity Would—and Would Not—Mean",
    "src": "Investing.com",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOThaMVpzNHpEdGhWTTdxaUNmTEpyNkp5RER2aFdRNDFYYzlLTGtTSUdSaS1OVXRyamlHSng2RWgwX2s1WHJHOHAwdGNnY3ZwY000SDU3WWpzUy1GWEw1V1dOMk02ZDV6cHo3VDlJN1JMTzhhSUlfUnN2YUdCdkdlVmFVRWp2MXFDXzVRWlEzWU1lUkRmc3BSR2MtV2N6X0NOR3ZqZXg0bUMxS1gwRlNfaUhHYUpLRGxRakhCcVpjazNCLVZRLWhTWQ?oc=5",
    "ms": 1798607768000,
    "time": "12/30 13:16"
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD sees a profit-taking pullback ahead of FOMC Minutes",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUjV1RjFZZkNMM2x3M21UNFQycFpmZWMxYTZUTzFMUXJBMGdCWlVMUkRoNURwckpUVTdRTmRUN0J2UmdnenFxVGY2aWtQMzhlLXVSa0xUeldCNFZyUVZHdHc3ZE1LNXFIT0RTTGs4aXpIT1pieTFSTzJNRHFlTkI2ZlJObXY1NWhIeWZtdEJWTUtNT2tOOEN2eVVtNzBhemQ4QTFpTEhSb0RLdmRpdGhrcVk1bk1nU1dOcXpZUjhpYlhHYl9q?oc=5",
-   "ms": 1798598758000,
-   "time": "12/30 10:45"
   }
  ]
 }
