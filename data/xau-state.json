@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31 08:48 SGT",
+ "updated": "2026-12-31 09:42 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3524.5,
- "priceTime": "2026-12-31 08:45 SGT",
+ "price": 3525.3,
+ "priceTime": "2026-12-31 09:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3526.3,
-  "high": 3527.7,
-  "low": 3516.3,
-  "changeFromPrevClose": -0.5,
-  "changePct": -0.01,
+  "high": 3528,
+  "low": 3508.8,
+  "changeFromPrevClose": 0.3,
+  "changePct": 0.01,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -86,11 +86,11 @@
  },
  "plan": {
   "side": "做空",
-  "entry": 3524.5,
-  "stop": 3564.1,
-  "target": 3405.5,
-  "stopDistance": 39.7,
-  "trailDistance": 79.3,
+  "entry": 3525.3,
+  "stop": 3563.9,
+  "target": 3409.4,
+  "stopDistance": 38.6,
+  "trailDistance": 77.3,
   "rule": "现价进，止损 3 倍 1 小时波幅，目标 3R；或不设目标、每天把止损挪到最好价格后面 2R"
  },
  "watch": [
@@ -183,22 +183,22 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2026-12-29 23:00 SGT",
-   "rsi": 37.9,
-   "atr": 13.22,
-   "ema20": 3536.6,
-   "ema50": 3558.2,
-   "ema200": 3608.8,
+   "rsi": 37.4,
+   "atr": 12.88,
+   "ema20": 3535,
+   "ema50": 3556.7,
+   "ema200": 3608,
    "emaOrder": "空头排列",
    "range": {
     "top": 3572.6,
     "bottom": 3513.5,
-    "positionPct": 13
+    "positionPct": 11
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
     "level": 3530.5,
-    "barsAgo": 10
+    "barsAgo": 11
    },
    "turnsUpAbove": 3558.6,
    "turnsDownBelow": 3513.5
@@ -208,25 +208,25 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-30 19:00 SGT",
-   "rsi": 49.8,
-   "atr": 5.48,
-   "ema20": 3523.3,
-   "ema50": 3529.6,
-   "ema200": 3557.6,
+   "rsi": 51.6,
+   "atr": 6.49,
+   "ema20": 3522.5,
+   "ema50": 3528.5,
+   "ema200": 3556.5,
    "emaOrder": "交错",
    "range": {
-    "top": 3558.6,
-    "bottom": 3513.5,
-    "positionPct": 24
+    "top": 3530.4,
+    "bottom": 3508.8,
+    "positionPct": 76
    },
    "lastBreak": {
     "kind": "延续",
     "direction": "向下",
-    "level": 3521.3,
-    "barsAgo": 27
+    "level": 3517.4,
+    "barsAgo": 1
    },
    "turnsUpAbove": 3537,
-   "turnsDownBelow": 3517.4
+   "turnsDownBelow": null
   }
  ],
  "resistance": [

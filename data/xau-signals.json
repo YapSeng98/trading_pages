@@ -2,7 +2,7 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1798677900000,
+ "lastChecked": 1798680600000,
  "a3": -1,
  "a5": -1,
  "open": 34,
@@ -2611,7 +2611,7 @@
       "target": null,
       "risk": 39.66,
       "spread": 0.54,
-      "best": 3514.005,
+      "best": 3509.335,
       "day": 20818,
       "status": "open"
      }
@@ -2975,7 +2975,7 @@
       "target": null,
       "risk": 39.66,
       "spread": 0.54,
-      "best": 3514.005,
+      "best": 3509.335,
       "day": 20818,
       "status": "open"
      }
