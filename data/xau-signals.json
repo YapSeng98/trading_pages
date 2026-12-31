@@ -2,7 +2,7 @@
  "rule": "五个周期同向时进场，止损 3 倍小时波幅，目标 3R；一次只持有一笔",
  "since": "2026-10-12 17:30 SGT",
  "sinceMs": 1791797400000,
- "lastChecked": 1798726500000,
+ "lastChecked": 1798730100000,
  "a3": -1,
  "a5": 0,
  "open": null,
@@ -2519,7 +2519,7 @@
   "books": {
    "trail": {
     "name": "同一信号，跟踪止损出场",
-    "open": 7,
+    "open": null,
     "nextId": 8,
     "skipped": 18,
     "prev": 0,
@@ -2657,16 +2657,21 @@
       "spread": 0.54,
       "best": 3509.335,
       "day": 20818,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-31 23:15 SGT",
+      "exitMs": 1798730100000,
+      "exitPrice": 3593.33,
+      "nights": 4,
+      "R": -0.47
      }
     ],
     "summary": {
      "taken": 7,
-     "closed": 6,
+     "closed": 7,
      "wins": 3,
-     "totalR": 5.69,
-     "avgR": 0.95,
-     "open": 1
+     "totalR": 5.22,
+     "avgR": 0.75,
+     "open": 0
     }
    },
    "noW": {
@@ -2888,7 +2893,7 @@
    },
    "noWtrail": {
     "name": "不看周线，跟踪止损出场",
-    "open": 7,
+    "open": null,
     "nextId": 8,
     "skipped": 18,
     "prev": 0,
@@ -3026,16 +3031,21 @@
       "spread": 0.54,
       "best": 3509.335,
       "day": 20818,
-      "status": "open"
+      "status": "stop",
+      "exitTime": "2026-12-31 23:15 SGT",
+      "exitMs": 1798730100000,
+      "exitPrice": 3593.33,
+      "nights": 4,
+      "R": -0.47
      }
     ],
     "summary": {
      "taken": 7,
-     "closed": 6,
+     "closed": 7,
      "wins": 3,
-     "totalR": 5.69,
-     "avgR": 0.95,
-     "open": 1
+     "totalR": 5.22,
+     "avgR": 0.75,
+     "open": 0
     }
    }
   }
