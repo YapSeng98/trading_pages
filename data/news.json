@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-31 10:37 SGT",
+ "updated": "2026-12-31 11:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold could gain 20% in 2027 as the Fed risks breaking the economy – Thorsten Polleit",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSGdJVlBxMkhJZXJnZmtZdmdpSHZMcDFOa0huT25wRmUxdW1CNEFmOTk3bGRDU2Zua3g1SXQ4TzdZTlZoSWtFekNPV2tjM0s4WHFaM25RQy1EOU9vUXBvSnRPSGhOdEdVRUp4TTVoUUZEeVF1MTdQREplb250cTNaelZoQW51dGFRZDlHakUzaDIweWI1UHU0TGxNZzhXY2dWY0pMQUhxQjVlNGhpU21PSTRoTQ?oc=5",
+   "ms": 1798685970000,
+   "time": "12/31 10:59"
+  },
   {
    "t": "Gold price falls again as the Fed signals more rate hikes",
    "src": "Kitco",
@@ -26,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LWGQyRzk0RzZ3VmV6RUxvbHBWQ1hieG9ZZ05kNGFYUnJ5THM4a3gzUktLRXF4N1dDRFlPcEYxa3B6RVBSMDdKUUtna1BEY3RoNnhwUjV2TVpnV0Ezd0lyV01yVGVMRXJFSy1QUmRHcnEtNzdiQkJZ0gF8QVVfeXFMTXU2cXFCdTRvWjdxRVVMdUJGT29YTmtXdWVlcEtCOHJaU2VfWHU1dkk4cV9wR2JzNU91cUNhZml6TU9GbTdxYmtyVUs2MG5TeTFSUlR6MjZBV3ZNSXlCWFZCVTNLUWJiT1VhckdGVFpoVF83cnNJTkVUVmFxYw?oc=5",
    "ms": 1798676640000,
    "time": "12/31 08:24"
-  },
-  {
-   "t": "US President Donald Trump weighs fresh strikes on Iran in days as security team meets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMENTeF9EaXgxeUFJMmV0VnZvX0YtdEdZa1hPckNNSEpka0hoVWVYaU5pV24yM2JSbmFzc1d4c1g3WC1EWEsxTlZWU2ZfT3hDQ2EyYThDSFZTOGxxSHd1UHlVOVdtNFBmaUpoUW1VUWxCR3RPZ0xOWFJLWWdQUmtxdl9iemVrdFFYRzJGX2xuSmYxbHRHUVNyUHp1eHdldnJiRjhTZGtkRlpGNVo2Z3BrVmdPZjZacmdyalROUzVvVThMRXAzelZz?oc=5",
-   "ms": 1798674184000,
-   "time": "12/31 07:43"
   },
   {
    "t": "Gold falls to more than one-month low below $3,550 on hawkish Fed Minutes",
