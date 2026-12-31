@@ -1,11 +1,32 @@
 {
- "updated": "2026-12-31 20:37 SGT",
+ "updated": "2026-12-31 20:51 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Ends 2026 Down 17%, Silver Makes Worst Price Drop Since 1981",
+   "src": "BullionVault",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWnI2bmI3Q0tDN0U5eFBBSktfUEtteWc5N19qN2lrOG40RTBUR3FJTVlvcEtrYzNaUTdWdUpYTlVEeDZqODFELVoxNk9xOEF1ZFp6UGQ5UlZzREMyTUNhcU0wRW9WOG5hUnB6bVVEYmZHWVlZZVF2YW5tUU10UzZYOTdsQkUzcWU5Ym0xa2RIeDQ?oc=5",
+   "ms": 1798720687000,
+   "time": "12/31 20:38"
+  },
+  {
+   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
+   "ms": 1798717537000,
+   "time": "12/31 19:45"
+  },
+  {
+   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
+   "ms": 1798716803000,
+   "time": "12/31 19:33"
+  },
   {
    "t": "Fed tightening sets gold for worst year since 2013",
    "src": "Reuters",
@@ -28,13 +49,6 @@
    "time": "12/31 16:55"
   },
   {
-   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
-   "ms": 1798703460000,
-   "time": "12/31 15:51"
-  },
-  {
    "t": "Gold Needs a 57% Rally to Revisit Its January High",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-needs-a-57-rally-to-revisit-its-january-high-200694485",
@@ -49,6 +63,13 @@
    "time": "12/31 14:49"
   },
   {
+   "t": "Gold Slips As Strong Dollar And Fed Rate Hike Bets Weigh On Bullion Prices By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOFZYZGFBbGoyT3JZZks4Yk5iMUFxa3Y5UW9TZ0lEUG1BaFhqVFdqSEJpbS1hRXpOd3NIVnJtUzRnaDBKNTNYNXN6NUtTNXVDTEpMbUZGVDNKOEluWVhMYzBydFFONlZ0NXBLZ1NYSkk0TTNjbUo3dU1FbHJuTGtYRXRpeTVVYUU2SUdRRUZENVBjdTViYWFlN3JwbDBId19TNTJCU3V5ZGpOYmhiUzBLdUkwU3pnTTIzYXZRNUVnLW9XQVVqd1hkeA?oc=5",
+   "ms": 1798697525000,
+   "time": "12/31 14:12"
+  },
+  {
    "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
    "src": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa1AxQ19oQXVOWkpQMC05ZTRYUk9xY3lheDVmNzZkRFp3VFpMZDR6ZjBkZk90ZFJERi1zY2FLUndGUjFuR3JjWTVaT3RvVWFnak5mdm5yQk8zWEFHY01oMmliWVhSOElvV29CQXI3YU5vN0lUc3FoSjBxRzYwWmNaVTR3eWh4SzRhTElBLVRRbHlYRXVuanlzT0tLWTZnODFIZUNUQWVnNjhxMjladDVKYkw3OGNGUnFyZDNwMmJYbDlSN0doSzY2VlRXYw?oc=5",
@@ -61,13 +82,6 @@
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZU9vSDNvMDZYWXpKLUVpaHROQUhYUElNU3paVDNJODR1aDl4eGl5a3JLYnU0M2VtZlRHNHprY2wxZmx2Rm90WDh0Q0hvSE9qX0x0eERCUnVoZ3hlUzUybXExeXBaQ3pMdHplNjJlVHdrSnljU0RTOVV3VUNyekpSSEx1bWRjd1MyTVMyY2daSS1NcEtobkJPWFN0Wm1DNlpYb1ozMmtZOEhJQjhBcG40WWNYbVhoa3JEYUlXQkhUaHBUMTBK?oc=5",
    "ms": 1798694263000,
    "time": "12/31 13:17"
-  },
-  {
-   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
-   "ms": 1798692364000,
-   "time": "12/31 12:46"
   },
   {
    "t": "Gold heads for worst year since 2013 as rate hikes dim its shine",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ1FBYnlZcU1iSUtyUE1ka0hMcTdmTVpzbDNIb1F0VG15TGpsTHM2eW14OXliUUpEaGN1MGlSNXVhMDBjZC01anZSUVUybXNDUkU1emZ5MWMxcHNrTWVSYTFyYmRxcVItMzBBZGl4MFhoSzczcFFCVHE5Sy1LVHJEbE5oc0dCaGpTVHVaTV8zNXE5b1BLNUE?oc=5",
    "ms": 1798683395000,
    "time": "12/31 10:16"
-  },
-  {
-   "t": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
-   "src": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LWGQyRzk0RzZ3VmV6RUxvbHBWQ1hieG9ZZ05kNGFYUnJ5THM4a3gzUktLRXF4N1dDRFlPcEYxa3B6RVBSMDdKUUtna1BEY3RoNnhwUjV2TVpnV0Ezd0lyV01yVGVMRXJFSy1QUmRHcnEtNzdiQkJZ0gF8QVVfeXFMTXU2cXFCdTRvWjdxRVVMdUJGT29YTmtXdWVlcEtCOHJaU2VfWHU1dkk4cV9wR2JzNU91cUNhZml6TU9GbTdxYmtyVUs2MG5TeTFSUlR6MjZBV3ZNSXlCWFZCVTNLUWJiT1VhckdGVFpoVF83cnNJTkVUVmFxYw?oc=5",
-   "ms": 1798676640000,
-   "time": "12/31 08:24"
-  },
-  {
-   "t": "US President Donald Trump weighs fresh strikes on Iran in days as security team meets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMENTeF9EaXgxeUFJMmV0VnZvX0YtdEdZa1hPckNNSEpka0hoVWVYaU5pV24yM2JSbmFzc1d4c1g3WC1EWEsxTlZWU2ZfT3hDQ2EyYThDSFZTOGxxSHd1UHlVOVdtNFBmaUpoUW1VUWxCR3RPZ0xOWFJLWWdQUmtxdl9iemVrdFFYRzJGX2xuSmYxbHRHUVNyUHp1eHdldnJiRjhTZGtkRlpGNVo2Z3BrVmdPZjZacmdyalROUzVvVThMRXAzelZz?oc=5",
-   "ms": 1798674184000,
-   "time": "12/31 07:43"
   }
  ]
 }
