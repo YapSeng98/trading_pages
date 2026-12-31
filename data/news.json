@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-31 22:26 SGT",
+ "updated": "2026-12-31 23:07 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Current price of gold: Month Day, Year",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiakpvVEdzMkRJaGV6VDRXWE9KQi1LWlZwY3pTN1hoZVNkUVpCLUVXalNEWjZWTUliTlR0c0V5WGtDanBKT3pnSVV6dnI0NjhEbWVYU3dIME5DMEhiMEQ4cHRCTW1wcEkyaEJOMDN3?oc=5",
+   "ms": 1798729080000,
+   "time": "12/31 22:58"
+  },
   {
    "t": "Gold prices today, Thursday, December 31, 2026: Gold prices continue to move lower on the eve of the new year",
    "src": "Yahoo Finance",
@@ -19,6 +26,13 @@
    "url": "https://www.mining.com/web/fed-rate-hike-fears-drag-gold-price-towards-worst-annual-loss-since-2013/",
    "ms": 1798725427000,
    "time": "12/31 21:57"
+  },
+  {
+   "t": "Gold attracts some bargain hunting as U.S. labor market remains robust",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGtEcVVBQkpwanJwQlo2bWU3SlozWHJHYk5xMUVZajZGcGRkNGhBY3JZUU9ESk1HZ0ZZVG9NSVljemxGQ1BOQUJuSE4ycHl0N29WQXJJeDBEcUdkUmFEdGg5YlVhUE9uUW5weUdXYWF5X19fdzN6WUpGd0c0b2ZobzZqamdWSldOWmxSR1RHUEtGMy1DZkU2Tm5vSWd6QXhYTzBCRmxWVlhuX1BmSEtCcA?oc=5",
+   "ms": 1798724309000,
+   "time": "12/31 21:38"
   },
   {
    "t": "Will Billions in Fund Trades Boost Gold, Silver and Oil in January?",
@@ -96,20 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa1AxQ19oQXVOWkpQMC05ZTRYUk9xY3lheDVmNzZkRFp3VFpMZDR6ZjBkZk90ZFJERi1zY2FLUndGUjFuR3JjWTVaT3RvVWFnak5mdm5yQk8zWEFHY01oMmliWVhSOElvV29CQXI3YU5vN0lUc3FoSjBxRzYwWmNaVTR3eWh4SzRhTElBLVRRbHlYRXVuanlzT0tLWTZnODFIZUNUQWVnNjhxMjladDVKYkw3OGNGUnFyZDNwMmJYbDlSN0doSzY2VlRXYw?oc=5",
    "ms": 1798696651000,
    "time": "12/31 13:57"
-  },
-  {
-   "t": "Gold Price Forecast: XAU/USD rebounds 1% on final day of 2026; will it last?",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMFcxRTVaWDdpSG9JM19WdTBxZTRQSFdNOXpGOS1FTDZaLVpoamIwejVKUXV3MWFBRTMtMW5EdzBLVEFZcW1GaGJvZlJNOFV6T1diNUo3bWUwMEhQSkljZ3pXd2xGWDZBMEdsUkdEclM5SzNmTlEwU1hTYXVpbXlBWU45dkFNbXhlWklhdExESlp1Y2VidFpKRlV4V1pGY0Q5RXNQWGtaNkFocms2UWlxc1BQRUJ4cjM3ZDZR?oc=5",
-   "ms": 1798687865000,
-   "time": "12/31 11:31"
-  },
-  {
-   "t": "Gold could gain 20% in 2027 as the Fed risks breaking the economy – Thorsten Polleit",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSGdJVlBxMkhJZXJnZmtZdmdpSHZMcDFOa0huT25wRmUxdW1CNEFmOTk3bGRDU2Zua3g1SXQ4TzdZTlZoSWtFekNPV2tjM0s4WHFaM25RQy1EOU9vUXBvSnRPSGhOdEdVRUp4TTVoUUZEeVF1MTdQREplb250cTNaelZoQW51dGFRZDlHakUzaDIweWI1UHU0TGxNZzhXY2dWY0pMQUhxQjVlNGhpU21PSTRoTQ?oc=5",
-   "ms": 1798685970000,
-   "time": "12/31 10:59"
   }
  ]
 }
