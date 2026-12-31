@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 14:02 SGT",
+ "updated": "2026-12-31 14:16 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,18 @@
  ],
  "items": [
   {
+   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
+   "src": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa1AxQ19oQXVOWkpQMC05ZTRYUk9xY3lheDVmNzZkRFp3VFpMZDR6ZjBkZk90ZFJERi1zY2FLUndGUjFuR3JjWTVaT3RvVWFnak5mdm5yQk8zWEFHY01oMmliWVhSOElvV29CQXI3YU5vN0lUc3FoSjBxRzYwWmNaVTR3eWh4SzRhTElBLVRRbHlYRXVuanlzT0tLWTZnODFIZUNUQWVnNjhxMjladDVKYkw3OGNGUnFyZDNwMmJYbDlSN0doSzY2VlRXYw?oc=5",
+   "ms": 1798696651000,
+   "time": "12/31 13:57"
+  },
+  {
    "t": "Gold Slips As Strong Dollar And Fed Rate Hike Bets Weigh On Bullion Prices By Kedia Advisory",
    "src": "Investing.com India",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOFZYZGFBbGoyT3JZZks4Yk5iMUFxa3Y5UW9TZ0lEUG1BaFhqVFdqSEJpbS1hRXpOd3NIVnJtUzRnaDBKNTNYNXN6NUtTNXVDTEpMbUZGVDNKOEluWVhMYzBydFFONlZ0NXBLZ1NYSkk0TTNjbUo3dU1FbHJuTGtYRXRpeTVVYUU2SUdRRUZENVBjdTViYWFlN3JwbDBId19TNTJCU3V5ZGpOYmhiUzBLdUkwU3pnTTIzYXZRNUVnLW9XQVVqd1hkeA?oc=5",
-   "ms": 1798695641000,
-   "time": "12/31 13:40"
+   "ms": 1798695693000,
+   "time": "12/31 13:41"
   },
   {
    "t": "Gold rebounds from one-month low as USD rally pauses",
@@ -49,18 +56,18 @@
    "time": "12/31 10:59"
   },
   {
+   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop By Investing.com",
+   "src": "Investing.com South Africa",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT1F0Z3U5Y0hYZmM0UG5TenhPUXZ1bWNDUTZjNnRFT1ppdDllM01RLVNEU2dQTGM3Qzd4dkhXRHc0aVk4b2JjS2QzRFE3YjFZOUZrU3U5U294ZHJFU2JrOGJCUFN0V1lWUWJiYWMxc0g1RkI0ZWNPX2ZtMU9hUm55Q3pHTWFxYm5qamZhSjUtT3psMnlEeTB4SHZueHVLeGh2aTg1dlhLckRDeXdSZDRIeXpudEtyeGVoUnVFekFwa1kxTEdheXgySkd3?oc=5",
+   "ms": 1798684650000,
+   "time": "12/31 10:37"
+  },
+  {
    "t": "Gold price falls again as the Fed signals more rate hikes",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ1FBYnlZcU1iSUtyUE1ka0hMcTdmTVpzbDNIb1F0VG15TGpsTHM2eW14OXliUUpEaGN1MGlSNXVhMDBjZC01anZSUVUybXNDUkU1emZ5MWMxcHNrTWVSYTFyYmRxcVItMzBBZGl4MFhoSzczcFFCVHE5Sy1LVHJEbE5oc0dCaGpTVHVaTV8zNXE5b1BLNUE?oc=5",
    "ms": 1798683395000,
    "time": "12/31 10:16"
-  },
-  {
-   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
-   "src": "Investing.com UK",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPal9VWG93VWhqOWhUVGttYkNBejNCdzFlRmM5elZBMHRRcFpqRnk5NTZXc1N4WGk2bTdCNEhaMTYybHN6bHAyb0U0c2tWeUZkWFF5TWxxeldmN3ZZVnhOdE9uUUVCZS1fQWFyZkwyRXhqNy11bnc5TUlpcmgyeG44bGo1MFk1VUNTNzd4NjM3MlJhMWEyUUNOVmF4UGxtSHowQnVROGpBR1ZpdjlhVmVjWGFfUjV6OXhpdkl5YjNpcmJhcGNOS19pVVl3?oc=5",
-   "ms": 1798683000000,
-   "time": "12/31 10:10"
   },
   {
    "t": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc1dfSTNJYUNOeWhUaC1hSHMyMmh4VkxjaVNhcWl3VUVfdlhqVnRkTUNXeHIwa3pOZVNzbllsTW1FNndiTmpheXEtdE9lUlhRX1M1WDdlNVVIZDVZRkYxLVZZT3pIVndzM0ktYlhvZFd3c1ZQSkxTQVJxTU5LS2NMNGVaNjEwb2lxcjYweTE1Z3ZGZDBPTm9fNjc2VUFRVW1rY08w?oc=5",
    "ms": 1798666680000,
    "time": "12/31 05:38"
-  },
-  {
-   "t": "Gold price tests $3,500 as Fed minutes fuel more rate hike bets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
-   "ms": 1798662536000,
-   "time": "12/31 04:28"
   }
  ]
 }
