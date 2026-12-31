@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-31 23:48 SGT",
+ "updated": "2027-01-01 00:43 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 50280.9,
- "priceTime": "2026-12-31 23:45 SGT",
+ "price": 49239.6,
+ "priceTime": "2027-01-01 00:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 50000,
   "high": 51691.6,
-  "low": 49952.1,
-  "changeFromPrevClose": 280.9,
-  "changePct": 0.56,
+  "low": 49202,
+  "changeFromPrevClose": -760.4,
+  "changePct": -1.52,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -107,8 +107,8 @@
    "name": "4 小时",
    "trend": "向上",
    "since": "2026-12-31 08:00 SGT",
-   "rsi": 66.7,
-   "atr": 852.5,
+   "rsi": 53.3,
+   "atr": 905.15,
    "turnsUpAbove": null,
    "turnsDownBelow": 47703.3
   },
@@ -117,8 +117,8 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-29 08:00 SGT",
-   "rsi": 58.7,
-   "atr": 454.35,
+   "rsi": 41.8,
+   "atr": 505.38,
    "turnsUpAbove": 51691.6,
    "turnsDownBelow": 48198.1
   },
@@ -127,44 +127,17 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-31 17:30 SGT",
-   "rsi": 33.6,
-   "atr": 260.78,
-   "turnsUpAbove": 51185.1,
+   "rsi": 20.4,
+   "atr": 301.3,
+   "turnsUpAbove": 51234.6,
    "turnsDownBelow": null
   }
  ],
  "resistance": [
   {
-   "price": 50704.7,
-   "what": "上周高点、日线前高、1小时近期小低点",
-   "strength": 8
-  },
-  {
-   "price": 50923.6,
-   "what": "4小时双底目标",
-   "strength": 1
-  },
-  {
-   "price": 51093.4,
-   "what": "4小时 200 均线",
-   "strength": 2
-  },
-  {
-   "price": 51185.1,
-   "what": "1小时近期小高点",
-   "strength": 1
-  },
-  {
-   "price": 51441,
-   "what": "1小时牛旗关键位",
-   "strength": 2
-  }
- ],
- "support": [
-  {
-   "price": 50150,
-   "what": "昨日高点",
-   "strength": 3
+   "price": 49300,
+   "what": "4小时双底关键位、1小时向上突破位、4小时向上转折位",
+   "strength": 4
   },
   {
    "price": 49697.5,
@@ -172,10 +145,22 @@
    "strength": 1
   },
   {
-   "price": 49300,
-   "what": "4小时双底关键位、1小时向上突破位、4小时向上转折位",
-   "strength": 4
+   "price": 50150,
+   "what": "昨日高点",
+   "strength": 3
   },
+  {
+   "price": 50704.7,
+   "what": "上周高点、日线前高",
+   "strength": 7
+  },
+  {
+   "price": 50923.6,
+   "what": "4小时双底目标",
+   "strength": 1
+  }
+ ],
+ "support": [
   {
    "price": 48198.1,
    "what": "1小时前低、1小时区间底、4小时近期小低点",
@@ -185,6 +170,16 @@
    "price": 47703.3,
    "what": "昨日低点、4小时前低、4小时等低点（止损密集）、1小时等低点（止损密集）、4小时区间底",
    "strength": 15
+  },
+  {
+   "price": 44468,
+   "what": "上周低点",
+   "strength": 4
+  },
+  {
+   "price": 42507,
+   "what": "日线前低、日线双顶关键位、日线熊旗关键位",
+   "strength": 7
   }
  ],
  "record": {
