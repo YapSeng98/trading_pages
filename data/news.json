@@ -1,11 +1,25 @@
 {
- "updated": "2027-01-01 05:15 SGT",
+ "updated": "2027-01-01 06:51 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMURCbVFRNGlYanYya01aWkdTZm9ZcTFPLWNWSE9XQzlEN0ZqMTVfbXVOZnI0ajFxalV6ei1hei1TZ2FFeFpUMDVneWUtNVpRb1h6YldDOU10SEp6Q1V0a2cyVEFIZTFGelhGdHpRT2huanZVNHRCSlBULXhnWXVWcE5OeFZmLU12U3d5NngwRTRGWFNRZGo3bDVZLU1oMlZLQVc3YmtKeVAzT082Qmc?oc=5",
+   "ms": 1798756297000,
+   "time": "01/01 06:31"
+  },
+  {
+   "t": "Over 50% of retail investors see silver prices above $60/oz in 2027, experts predict silver in top spot once rally resumes",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWXFic1UzM2JpUjFDdEJoRi1ILVUwMFdHbFo1aUVSVjdwR2dlQUFEdnV2WnVwNkFTdWRTYWQyWUpZemZZaXlNdEFvQTZ4Z0dhNzhHLURCZ012WDg4ckNyMUZCaWtqT0lfaDF1RTNaSW45djZuYTNqOEljVTZ2MzVHRVhFX1hDLXBmYlBNb2hKU3NhQjFaWWQ5eWV0ZzRXbk85SmxoSTRkQjJvV1RFUGY1azhIZ1N3eTRxNFBSUA?oc=5",
+   "ms": 1798754535000,
+   "time": "01/01 06:02"
+  },
   {
    "t": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand",
    "src": "Kitco",
@@ -56,6 +70,13 @@
    "time": "01/01 00:41"
   },
   {
+   "t": "Forecasting the upcoming week: Dollar's 2026 rally faces first 2027 NFP test",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNN2lTR0FFeWdRam1XVmYxSlYxcHczaTE5V282eUpCLUpzV0ZvWTN1TnJ4UkNxMXNUNFJtU3hXLU01RjMtVGYyb2w2SzV1VmlSUVE4ZjJRWjRKZkZXOTM5Y3JTeWFzRlUzTVVlLXFBWm53WWZwWXdTRDJhSlNmaU5vbU9EN2Z0dDY2N3FuRHFQQ015Y2s3MTN1RTdLNVFrVkpibzlfUGlvZzdiR3ZHSHFaWHJFNFAzX29pWm5keTJB?oc=5",
+   "ms": 1798734915000,
+   "time": "01/01 00:35"
+  },
+  {
    "t": "Gold price dip spurs buying in India and China",
    "src": "mining.com",
    "url": "https://www.mining.com/web/gold-price-dip-spurs-buying-in-india-and-china/",
@@ -89,27 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOc2l5Y2ZhRmk0YWxVTHVSUFp1NWJrTlRXNG5mTDdULXFYTkd6VnREUTJ0ZVlBVk55Yzlmc2w0SHpqMHdKV1IxeXJYOGZUSVRqWkdiSmJ4aFJ4QUppZlpKeThLYmFQSGd3WFVZbURRZmllaUo2aWd5LUNLdFp4b2d4SWVJaEJGTC1YNEp6MW82NTVaWkhOa09PdC0ta2dtaThXZV80UA?oc=5",
    "ms": 1798728303000,
    "time": "12/31 22:45"
-  },
-  {
-   "t": "Gold heads for worst year since 2013 amid hawkish Fed outlook",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckd3aXBxNzZON2dORl94TWd6ZkZGV3BvQ1ItR0h2Ykx3Y2xPMndnTnJXODd1R2JQZERTY3VWVU5pa1RXUUxNeFEtS01WeFJETlFZZUIya0o4QjVOTE5GZTRnZXhlN1hUQTJ0QzAwNDRoRGRIUnNacUZBdkcweGxRZFdmejUybVd0MG9mMVByYUVMczg5OG9UTHdPX2diVGpHc0VxMWloOFQ4bGtXWThxN0Vn?oc=5",
-   "ms": 1798727195000,
-   "time": "12/31 22:26"
-  },
-  {
-   "t": "Gold prices today, Thursday, December 31, 2026: Gold prices continue to move lower on the eve of the new year",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQVm00TTdvYmxLU3ZOZWtqdURUV2d4eVFMYXIwQUltS05JMkZJaXdPWldkRTF2b0VwbUZBSk5xbHhqNWNTN0NObXdIbVBEZlY2OTdJVFN2eFhya2tpWkcwdzhSaDA4SGR2TGZGLVNKWlBYQURsWjMwd1RsT2dDUFVPMk5RNzhoWExOUWF0bEE4TVNSVEtpU1NHWWE4VGlZejFya05tcW4tRHlxNi1fMzlxdUYyVzFqSEl1V1BBQ0ZvSW9NeDZ6OWhMMC01aS1VbnRBTVBqMkh2dlYyWjAtNkw5MTFNTDJXbDB6Umk0Z0E5d2NUeWJXRlBVUUdzMUNVbVE3aDVUQjVFSHJYSHhUeUE?oc=5",
-   "ms": 1798726908000,
-   "time": "12/31 22:21"
-  },
-  {
-   "t": "Fed rate hike fears drag gold price towards worst annual loss since 2013",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/fed-rate-hike-fears-drag-gold-price-towards-worst-annual-loss-since-2013/",
-   "ms": 1798725427000,
-   "time": "12/31 21:57"
   }
  ]
 }
