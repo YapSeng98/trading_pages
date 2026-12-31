@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 10:10 SGT",
+ "updated": "2026-12-31 10:23 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,11 @@
  ],
  "items": [
   {
-   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drops",
-   "src": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa1AxQ19oQXVOWkpQMC05ZTRYUk9xY3lheDVmNzZkRFp3VFpMZDR6ZjBkZk90ZFJERi1zY2FLUndGUjFuR3JjWTVaT3RvVWFnak5mdm5yQk8zWEFHY01oMmliWVhSOElvV29CQXI3YU5vN0lUc3FoSjBxRzYwWmNaVTR3eWh4SzRhTElBLVRRbHlYRXVuanlzT0tLWTZnODFIZUNUQWVnNjhxMjladDVKYkw3OGNGUnFyZDNwMmJYbDlSN0doSzY2VlRXYw?oc=5",
-   "ms": 1798682871000,
-   "time": "12/31 10:07"
+   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drops By Investing.com",
+   "src": "Investing.com South Africa",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT1F0Z3U5Y0hYZmM0UG5TenhPUXZ1bWNDUTZjNnRFT1ppdDllM01RLVNEU2dQTGM3Qzd4dkhXRHc0aVk4b2JjS2QzRFE3YjFZOUZrU3U5U294ZHJFU2JrOGJCUFN0V1lWUWJiYWMxc0g1RkI0ZWNPX2ZtMU9hUm55Q3pHTWFxYm5qamZhSjUtT3psMnlEeTB4SHZueHVLeGh2aTg1dlhLckRDeXdSZDRIeXpudEtyeGVoUnVFekFwa1kxTEdheXgySkd3?oc=5",
+   "ms": 1798683196000,
+   "time": "12/31 10:13"
   },
   {
    "t": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
@@ -33,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOODd3UzlMVVVXU003dzVjSEtlRDZzalE0YjZzQkE3a3E2SFNYc3Jsd1RhSEhIaHNTWVJLZXFuMHBNWFJmcGdVWTJPRE5ramtwdGhhZThKRXduaDU5cFc2U3RXRjBxSjlSMG45dHM1RFl2UkN3SWwzZmZZeGs5dkJkQkR6MU80Q0tjWXBpeEowOXlUQWxWUThLMTZRTTBhZ1lOYVhNZUVfX0I0RWVsckRFazd6VEVLZw?oc=5",
    "ms": 1798672513000,
    "time": "12/31 07:15"
-  },
-  {
-   "t": "World shares stay down after hawkish Fed minutes, oil drops",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
-   "ms": 1798668296000,
-   "time": "12/31 06:04"
   },
   {
    "t": "Forex Today: King Dollar reigns as Fed signals more rate hikes",
@@ -109,6 +102,13 @@
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQY2I1LTRSZlNPYWxwRHRPTk1tcms4Tm82WTJmMUlYYnZkQ3dXUkZVd09wSEJ3ZmhSbzdwOVV6MFdWdjZCWjFxU3ZtaW9vVjl3dUVRdHo2bXBJVkFmUEZMV1FXQ0J5WVI4Z29fYWhZTWNncGlMUkVJOFNmQkFrSlZVRFU1QzhCVXhkYnh0Uktvc1NvQ2lva0FENHJROER1OTFqRURyYmNRSGNuQmtPQnc?oc=5",
    "ms": 1798658547000,
+   "time": "12/31 03:22"
+  },
+  {
+   "t": "Gold price will reach $4,500/oz, copper will hit $14,500/t as structural demand for bullion and electricity increases in 2027 – Deutsche Bank",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEtyeVZiMUFPdmE2Y0tveHhZNzdETDkxXzRya3pJejhTWDJibUtTX3ExVXI5S1lydUUwZnFIdDVtLTdGMk1ydU1TWEpWUTdKWFBGYjlVUG5MSmV0N0dtSkxUaXVtY0JyaWZ2ZFFwaWpPNDRHVlN3TjZwNXNHdDBDcVZvQWVvNWNydFNQSnM1Sjh6Y095Wmx6Nlo5aFoyOHZMM1JjQ1FCYlprYmFpUkJqdWJHc2s4dw?oc=5",
+   "ms": 1798658539000,
    "time": "12/31 03:22"
   }
  ]
