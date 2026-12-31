@@ -1,11 +1,18 @@
 {
- "updated": "2027-01-01 04:07 SGT",
+ "updated": "2027-01-01 04:21 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQjlEV3hSNGYzQW5uSzlJMnpzaEw1Njd6YzA5c1hKZ0FGcEtjaFZteGh6S1MzaFJGa0ZrNWwxblJNU1cxbkxGS1R5MGJSSFp0VDNIdXNhejByRVR2WnhGb0R4NXRjSkxrbVFobE1PNFFUZWRlRzZMcUIxcE4yeDNMb2Nfbll5RG5lYWROWlVFWTZwQTRvSnU3blRPS0VOLURSTXNxQnc3dkczck1LTnRuN3lTZnljQWhwaHZpVA?oc=5",
+   "ms": 1798747364000,
+   "time": "01/01 04:02"
+  },
   {
    "t": "Precious metals market report will not be published on Friday, Jan 1",
    "src": "Reuters",
@@ -103,13 +110,6 @@
    "url": "https://www.mining.com/web/fed-rate-hike-fears-drag-gold-price-towards-worst-annual-loss-since-2013/",
    "ms": 1798725427000,
    "time": "12/31 21:57"
-  },
-  {
-   "t": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYjRreW56YnlFeFhjRDR6d0FZQVIyMU1oREZCVGdvS215Unl5TTJ5VnFLUnpHR3diSXpwT2JmdDhYMVctVXJqYllxZmFySlV0Mjk4V3NJVEVlMExESFBodUdTaEd5dDhTYmdDZ2FaeDZRazNlUXlJa1pYcXJuX3dYbERoNGNhMTBSV1B4LWh5NnlzOHJTbGFUU0Z5THc0dXg3TDVSLXh6ZWxSRjVTVjJ2Sk1sS3lMZw?oc=5",
-   "ms": 1798725334000,
-   "time": "12/31 21:55"
   }
  ]
 }
