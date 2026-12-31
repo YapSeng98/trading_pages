@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31 10:37 SGT",
+ "updated": "2026-12-31 11:31 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3537.5,
- "priceTime": "2026-12-31 10:30 SGT",
+ "price": 3569.6,
+ "priceTime": "2026-12-31 11:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3526.3,
-  "high": 3540,
+  "high": 3572,
   "low": 3508.8,
-  "changeFromPrevClose": 12.6,
-  "changePct": 0.36,
+  "changeFromPrevClose": 44.6,
+  "changePct": 1.27,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -64,8 +64,8 @@
  "verdict": {
   "level": "ready",
   "tag": "反弹中 · 大方向向下",
-  "title": "大方向向下，现在在反弹（15 分钟向上）",
-  "text": "周线、日线、4 小时都向下；15 分钟已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,623.9（差 86.4）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 316.6）、周线收盘站上 4,696.6（差 1,159.1）。",
+  "title": "大方向向下，现在在反弹（1 小时、15 分钟向上）",
+  "text": "周线、日线、4 小时都向下；1 小时和 15 分钟已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,623.9（差 54.3）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 284.5）、周线收盘站上 4,696.6（差 1,127.1）。",
   "reasons": [
    {
     "label": "大方向",
@@ -75,7 +75,7 @@
    {
     "label": "小周期",
     "ok": false,
-    "text": "15 分钟还是向上，等它转回向下"
+    "text": "1 小时、15 分钟还是向上，等它转回向下"
    },
    {
     "label": "形态",
@@ -87,6 +87,11 @@
  "plan": null,
  "watch": [
   {
+   "price": 3513.5,
+   "dir": "down",
+   "text": "1 小时收盘跌破这里，就转回向下"
+  },
+  {
    "price": 3508.8,
    "dir": "down",
    "text": "15 分钟收盘跌破这里，就转回向下"
@@ -97,8 +102,17 @@
    "text": "4 小时收盘站上这里，三周期不再同向：用跟踪止损的持仓在这里离场"
   }
  ],
- "odds": null,
- "score": -8,
+ "odds": {
+  "dir": -1,
+  "extAtr": 0.01,
+  "atLeast": 0,
+  "n": 210,
+  "back": 58.1,
+  "brk": 41.9,
+  "backAt": 3513.5,
+  "breakAt": 3623.9
+ },
+ "score": -6,
  "timeframes": [
   {
    "tf": "W",
@@ -178,26 +192,26 @@
   {
    "tf": "1H",
    "name": "1 小时",
-   "trend": "向下",
-   "since": "2026-12-29 23:00 SGT",
-   "rsi": 44.9,
-   "atr": 13.92,
-   "ema20": 3534.6,
-   "ema50": 3555.7,
-   "ema200": 3607.2,
-   "emaOrder": "空头排列",
+   "trend": "向上",
+   "since": "2026-12-31 11:00 SGT",
+   "rsi": 61.3,
+   "atr": 15.84,
+   "ema20": 3537.8,
+   "ema50": 3556.2,
+   "ema200": 3606.8,
+   "emaOrder": "交错",
    "range": {
-    "top": 3572.6,
+    "top": 3569.4,
     "bottom": 3508.8,
-    "positionPct": 35
+    "positionPct": 98
    },
    "lastBreak": {
-    "kind": "延续",
-    "direction": "向下",
-    "level": 3530.5,
-    "barsAgo": 12
+    "kind": "转折",
+    "direction": "向上",
+    "level": 3558.6,
+    "barsAgo": 0
    },
-   "turnsUpAbove": 3558.6,
+   "turnsUpAbove": null,
    "turnsDownBelow": 3513.5
   },
   {
@@ -205,22 +219,22 @@
    "name": "15 分钟",
    "trend": "向上",
    "since": "2026-12-31 10:30 SGT",
-   "rsi": 62.5,
-   "atr": 6.76,
-   "ema20": 3525.9,
-   "ema50": 3529.2,
-   "ema200": 3555.5,
+   "rsi": 74.9,
+   "atr": 8.36,
+   "ema20": 3538,
+   "ema50": 3534,
+   "ema200": 3555.8,
    "emaOrder": "交错",
    "range": {
-    "top": 3540,
+    "top": 3572,
     "bottom": 3508.8,
-    "positionPct": 92
+    "positionPct": 96
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3537,
-    "barsAgo": 0
+    "barsAgo": 4
    },
    "turnsUpAbove": null,
    "turnsDownBelow": 3508.8
@@ -228,19 +242,9 @@
  ],
  "resistance": [
   {
-   "price": 3558.6,
-   "what": "1小时前高",
-   "strength": 1
-  },
-  {
-   "price": 3567.7,
-   "what": "上周低点、4小时区间中点",
-   "strength": 5
-  },
-  {
    "price": 3572.6,
-   "what": "昨日高点、1小时区间顶、4小时近期小高点",
-   "strength": 5
+   "what": "昨日高点、4小时近期小高点",
+   "strength": 4
   },
   {
    "price": 3581.5,
@@ -249,19 +253,29 @@
   },
   {
    "price": 3623.9,
-   "what": "4小时前高、4小时区间顶",
+   "what": "4小时前高、4小时区间顶、1小时等高点（止损密集）",
+   "strength": 6
+  },
+  {
+   "price": 3690,
+   "what": "上周高点",
    "strength": 4
+  },
+  {
+   "price": 3713.9,
+   "what": "4小时 200 均线",
+   "strength": 2
   }
  ],
  "support": [
   {
-   "price": 3537,
-   "what": "1小时近期小高点",
-   "strength": 1
+   "price": 3567.7,
+   "what": "上周低点、1小时区间顶、4小时区间中点",
+   "strength": 6
   },
   {
-   "price": 3530.5,
-   "what": "1小时向下突破位",
+   "price": 3558.6,
+   "what": "1小时向上转折位",
    "strength": 1
   },
   {
