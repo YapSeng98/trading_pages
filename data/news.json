@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 14:56 SGT",
+ "updated": "2026-12-31 15:10 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -9,7 +9,7 @@
   {
    "t": "Gold price outlook 2027: SBI MF explains when investors should buy",
    "src": "CNBC TV18",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUC13YTEyR1dSTldHU3R6NkFwSDQxdUlPMUNmc1ZZeVVFWGhjRVVYNi1DWTVsVVhNNU9uXzgxMnFCeDV4cElHQXRESndkd0ZlSDdDdnFpQ1lGQUNoUUFONXVYVzBFWjhLVkE3R3JKX24xQUdwTkR4RVNoZVYwR0ZYZ2MzVDVxMWRSb1hIOUhraU1RZWxuLU11VF9kSzlybEZqVEZPLVR5b2luNXdfT19vQ0lJMVVnaWY0eDIyRw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUC13YTEyR1dSTldHU3R6NkFwSDQxdUlPMUNmc1ZZeVVFWGhjRVVYNi1DWTVsVVhNNU9uXzgxMnFCeDV4cElHQXRESndkd0ZlSDdDdnFpQ1lGQUNoUUFONXVYVzBFWjhLVkE3R3JKX24xQUdwTkR4RVNoZVYwR0ZYZ2MzVDVxMWRSb1hIOUhraU1RZWxuLU11VF9kSzlybEZqVEZPLVR5b2luNXdfT19vQ0lJMVVnaWY0eDIyR9IBwgFBVV95cUxQdy1UdzhjbE0wdG9McUo4cU5pTjJLSDZySWdQXzZ0b1BzOEk2Z2tvaTk1Nm1ZS1ktVmRRSEhuTW51bm85dllZU1hmeXJoTG5kQVl5ZXFzQklhNWcxLVdHSDh3Um9tQWNSUGRjbnRxTWJYUjNXREdDU21DTHRJbjBiczRraHIxRG9oVnNncFhsMW9qVnpPYUNsbTl6LVlrbFNMQmNrLVM4X2JFRUg1dmxYeDUtendaamIwd2ZvX0cyTGFsQQ?oc=5",
    "ms": 1798698445000,
    "time": "12/31 14:27"
   },
@@ -70,13 +70,6 @@
    "time": "12/31 10:59"
   },
   {
-   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop By Investing.com",
-   "src": "Investing.com South Africa",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT1F0Z3U5Y0hYZmM0UG5TenhPUXZ1bWNDUTZjNnRFT1ppdDllM01RLVNEU2dQTGM3Qzd4dkhXRHc0aVk4b2JjS2QzRFE3YjFZOUZrU3U5U294ZHJFU2JrOGJCUFN0V1lWUWJiYWMxc0g1RkI0ZWNPX2ZtMU9hUm55Q3pHTWFxYm5qamZhSjUtT3psMnlEeTB4SHZueHVLeGh2aTg1dlhLckRDeXdSZDRIeXpudEtyeGVoUnVFekFwa1kxTEdheXgySkd3?oc=5",
-   "ms": 1798684650000,
-   "time": "12/31 10:37"
-  },
-  {
    "t": "Gold price falls again as the Fed signals more rate hikes",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ1FBYnlZcU1iSUtyUE1ka0hMcTdmTVpzbDNIb1F0VG15TGpsTHM2eW14OXliUUpEaGN1MGlSNXVhMDBjZC01anZSUVUybXNDUkU1emZ5MWMxcHNrTWVSYTFyYmRxcVItMzBBZGl4MFhoSzczcFFCVHE5Sy1LVHJEbE5oc0dCaGpTVHVaTV8zNXE5b1BLNUE?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSC1XNFFvZ29FZE15a3FsUWpQeTI0VTBGTDZuaXRjUWpEOEx4NTV2S0QteXpNMGt3UzlGUmE2T1Blcms5ZWhGSjVrdzJWS25FbU5mY0dxMWR0REZlRF9TWmlrQ3BIaEJrN080U0Q5c2VVZTJ4UkpGQkFYZFlsRmRucmlZd1N5T3BYYVNrNkJYeG1wMEp0OEhLcmNudmZ3YThhc09OYmN5WUhCUUE2VTREbmJTZjFod24xTFE?oc=5",
    "ms": 1798667028000,
    "time": "12/31 05:43"
+  },
+  {
+   "t": "Gold price tests $3,500 as Fed minutes fuel more rate hike bets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
+   "ms": 1798662536000,
+   "time": "12/31 04:28"
   }
  ]
 }
