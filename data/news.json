@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 21:05 SGT",
+ "updated": "2026-12-31 21:18 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -15,17 +15,10 @@
   },
   {
    "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
-   "src": "Bloomberg.com",
+   "src": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
    "ms": 1798717537000,
    "time": "12/31 19:45"
-  },
-  {
-   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
-   "ms": 1798716803000,
-   "time": "12/31 19:33"
   },
   {
    "t": "Fed tightening sets gold for worst year since 2013",
@@ -89,6 +82,13 @@
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZU9vSDNvMDZYWXpKLUVpaHROQUhYUElNU3paVDNJODR1aDl4eGl5a3JLYnU0M2VtZlRHNHprY2wxZmx2Rm90WDh0Q0hvSE9qX0x0eERCUnVoZ3hlUzUybXExeXBaQ3pMdHplNjJlVHdrSnljU0RTOVV3VUNyekpSSEx1bWRjd1MyTVMyY2daSS1NcEtobkJPWFN0Wm1DNlpYb1ozMmtZOEhJQjhBcG40WWNYbVhoa3JEYUlXQkhUaHBUMTBK?oc=5",
    "ms": 1798694263000,
    "time": "12/31 13:17"
+  },
+  {
+   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
+   "ms": 1798692364000,
+   "time": "12/31 12:46"
   },
   {
    "t": "Gold heads for worst year since 2013 as rate hikes dim its shine",
