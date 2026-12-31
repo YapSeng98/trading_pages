@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 14:16 SGT",
+ "updated": "2026-12-31 14:29 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -77,13 +77,6 @@
    "time": "12/31 08:24"
   },
   {
-   "t": "US President Donald Trump weighs fresh strikes on Iran in days as security team meets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMENTeF9EaXgxeUFJMmV0VnZvX0YtdEdZa1hPckNNSEpka0hoVWVYaU5pV24yM2JSbmFzc1d4c1g3WC1EWEsxTlZWU2ZfT3hDQ2EyYThDSFZTOGxxSHd1UHlVOVdtNFBmaUpoUW1VUWxCR3RPZ0xOWFJLWWdQUmtxdl9iemVrdFFYRzJGX2xuSmYxbHRHUVNyUHp1eHdldnJiRjhTZGtkRlpGNVo2Z3BrVmdPZjZacmdyalROUzVvVThMRXAzelZz?oc=5",
-   "ms": 1798674184000,
-   "time": "12/31 07:43"
-  },
-  {
    "t": "Gold falls to more than one-month low below $3,550 on hawkish Fed Minutes",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOODd3UzlMVVVXU003dzVjSEtlRDZzalE0YjZzQkE3a3E2SFNYc3Jsd1RhSEhIaHNTWVJLZXFuMHBNWFJmcGdVWTJPRE5ramtwdGhhZThKRXduaDU5cFc2U3RXRjBxSjlSMG45dHM1RFl2UkN3SWwzZmZZeGs5dkJkQkR6MU80Q0tjWXBpeEowOXlUQWxWUThLMTZRTTBhZ1lOYVhNZUVfX0I0RWVsckRFazd6VEVLZw?oc=5",
@@ -110,6 +103,13 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc1dfSTNJYUNOeWhUaC1hSHMyMmh4VkxjaVNhcWl3VUVfdlhqVnRkTUNXeHIwa3pOZVNzbllsTW1FNndiTmpheXEtdE9lUlhRX1M1WDdlNVVIZDVZRkYxLVZZT3pIVndzM0ktYlhvZFd3c1ZQSkxTQVJxTU5LS2NMNGVaNjEwb2lxcjYweTE1Z3ZGZDBPTm9fNjc2VUFRVW1rY08w?oc=5",
    "ms": 1798666680000,
    "time": "12/31 05:38"
+  },
+  {
+   "t": "Gold price tests $3,500 as Fed minutes fuel more rate hike bets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
+   "ms": 1798662536000,
+   "time": "12/31 04:28"
   }
  ]
 }
