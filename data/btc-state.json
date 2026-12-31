@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01 05:15 SGT",
+ "updated": "2027-01-01 06:10 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 49272.5,
- "priceTime": "2027-01-01 05:15 SGT",
+ "price": 49420.3,
+ "priceTime": "2027-01-01 06:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 50000,
   "high": 51691.6,
   "low": 48874,
-  "changeFromPrevClose": -727.5,
-  "changePct": -1.45,
+  "changeFromPrevClose": -579.7,
+  "changePct": -1.16,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -80,7 +80,7 @@
    "text": "4 小时收盘跌破这里，就三周期同向向下"
   }
  ],
- "score": -4,
+ "score": -2,
  "timeframes": [
   {
    "tf": "W",
@@ -117,28 +117,23 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-29 08:00 SGT",
-   "rsi": 39.7,
-   "atr": 457.74,
+   "rsi": 42.3,
+   "atr": 446.97,
    "turnsUpAbove": 51234.6,
-   "turnsDownBelow": 48198.1
+   "turnsDownBelow": 48874
   },
   {
    "tf": "15M",
    "name": "15 分钟",
-   "trend": "向下",
-   "since": "2026-12-31 17:30 SGT",
-   "rsi": 36.3,
-   "atr": 184.06,
-   "turnsUpAbove": 49418.7,
+   "trend": "向上",
+   "since": "2027-01-01 05:30 SGT",
+   "rsi": 44.4,
+   "atr": 171.78,
+   "turnsUpAbove": null,
    "turnsDownBelow": 48874
   }
  ],
  "resistance": [
-  {
-   "price": 49300,
-   "what": "4小时双底关键位、1小时向上突破位、4小时向上转折位",
-   "strength": 4
-  },
   {
    "price": 49697.5,
    "what": "4小时区间中点",
@@ -158,18 +153,28 @@
    "price": 50923.6,
    "what": "4小时双底目标",
    "strength": 1
+  },
+  {
+   "price": 51062,
+   "what": "4小时 200 均线",
+   "strength": 2
   }
  ],
  "support": [
   {
+   "price": 49300,
+   "what": "4小时双底关键位、1小时向上突破位、4小时向上转折位",
+   "strength": 4
+  },
+  {
    "price": 48874,
-   "what": "1小时近期小低点",
-   "strength": 1
+   "what": "1小时前低、1小时近期小低点",
+   "strength": 2
   },
   {
    "price": 48198.1,
-   "what": "1小时前低、1小时区间底、4小时近期小低点",
-   "strength": 3
+   "what": "1小时区间底、4小时近期小低点",
+   "strength": 2
   },
   {
    "price": 47703.3,
@@ -180,11 +185,6 @@
    "price": 44468,
    "what": "上周低点",
    "strength": 4
-  },
-  {
-   "price": 42507,
-   "what": "日线前低、日线双顶关键位、日线熊旗关键位",
-   "strength": 7
   }
  ],
  "record": {
