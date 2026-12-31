@@ -1,11 +1,18 @@
 {
- "updated": "2027-01-01 02:04 SGT",
+ "updated": "2027-01-01 02:45 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
+   "ms": 1798739656000,
+   "time": "01/01 01:54"
+  },
   {
    "t": "Gold and Platinum Hit Targets: What Comes Next?",
    "src": "Investing.com",
@@ -19,6 +26,13 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjE3bXJ5R1hudE5sRll3cGMxNjBMOXRKZnJjWXM4anIwVzV4QWhua1oyRGZfVkQ1eGszcTVjUW1kcGFEZUloRU8teTRudWRkaHJMaFZEc2ZOejh3NVE0ai1YN1pnenJ3QldvZGVIOHIxX0JsS1c0ZDVXWWg1S1FyYnhTNXlFT0tGa2M2cjdKSDFyUnFpcGZ1cFF0WFJaSnpGUlFXZmpxWUhlZ1lJUTRWb3JIUmU2NEtpdVhSTHFB?oc=5",
    "ms": 1798737057000,
    "time": "01/01 01:10"
+  },
+  {
+   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
+   "ms": 1798735316000,
+   "time": "01/01 00:41"
   },
   {
    "t": "Gold price dip spurs buying in India and China",
@@ -84,32 +98,18 @@
    "time": "12/31 21:45"
   },
   {
-   "t": "Gold attracts some bargain hunting as U.S. labor market remains robust",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGtEcVVBQkpwanJwQlo2bWU3SlozWHJHYk5xMUVZajZGcGRkNGhBY3JZUU9ESk1HZ0ZZVG9NSVljemxGQ1BOQUJuSE4ycHl0N29WQXJJeDBEcUdkUmFEdGg5YlVhUE9uUW5weUdXYWF5X19fdzN6WUpGd0c0b2ZobzZqamdWSldOWmxSR1RHUEtGMy1DZkU2Tm5vSWd6QXhYTzBCRmxWVlhuX1BmSEtCcA?oc=5",
-   "ms": 1798724309000,
-   "time": "12/31 21:38"
-  },
-  {
    "t": "Gold Ends 2026 Down 17%, Silver Makes Worst Price Drop Since 1981",
    "src": "BullionVault",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWnI2bmI3Q0tDN0U5eFBBSktfUEtteWc5N19qN2lrOG40RTBUR3FJTVlvcEtrYzNaUTdWdUpYTlVEeDZqODFELVoxNk9xOEF1ZFp6UGQ5UlZzREMyTUNhcU0wRW9WOG5hUnB6bVVEYmZHWVlZZVF2YW5tUU10UzZYOTdsQkUzcWU5Ym0xa2RIeDQ?oc=5",
-   "ms": 1798720687000,
-   "time": "12/31 20:38"
+   "ms": 1798720939000,
+   "time": "12/31 20:42"
   },
   {
-   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
-   "ms": 1798717537000,
-   "time": "12/31 19:45"
-  },
-  {
-   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
-   "ms": 1798716803000,
-   "time": "12/31 19:33"
+   "t": "Gold bulls seem hesitant above $3,550 as USD buying remains unabated amid Fed hike bets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVnAwMDVfbXBaR3F2Z1hJeU5lS3FXM1lRdzF0QWRTbUxlUDdfM2l6ZDZqeXNBY0hNa1NIMmpHd0c0OTMyRHo1bTNyLVYwUFVkZ1Q1RUtadExPN2RvcHoyV2d6ODVZZmUtSmpfakhwcXV5WTRHWjFzYTg4N1lpQXYyaThHaVpKOFNPc2NxemhlRTJqeUJIa0ExMVVXZTc4cF9YbjBEb1BFRy1SMXVMcHAzbUpGYXpxSnluLXhvV0VQdW85dw?oc=5",
+   "ms": 1798707345000,
+   "time": "12/31 16:55"
   }
  ]
 }
