@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31 20:37 SGT",
+ "updated": "2026-12-31 21:32 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3555.6,
- "priceTime": "2026-12-31 20:30 SGT",
+ "price": 3553.4,
+ "priceTime": "2026-12-31 21:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3526.3,
   "high": 3579.3,
   "low": 3508.8,
-  "changeFromPrevClose": 30.6,
-  "changePct": 0.87,
+  "changeFromPrevClose": 28.5,
+  "changePct": 0.81,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -65,7 +65,7 @@
   "level": "ready",
   "tag": "反弹中 · 大方向向下",
   "title": "大方向向下，现在在反弹（1 小时向上）",
-  "text": "周线、日线、4 小时都向下；1 小时已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,623.9（差 68.3）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 298.5）、周线收盘站上 4,696.6（差 1,141.1）。",
+  "text": "周线、日线、4 小时都向下；1 小时已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,623.9（差 70.4）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 300.7）、周线收盘站上 4,696.6（差 1,143.2）。",
   "reasons": [
    {
     "label": "大方向",
@@ -189,22 +189,22 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-31 11:00 SGT",
-   "rsi": 52.5,
-   "atr": 15.14,
+   "rsi": 50.2,
+   "atr": 14.62,
    "ema20": 3552.9,
-   "ema50": 3558.6,
-   "ema200": 3603.2,
+   "ema50": 3558.4,
+   "ema200": 3602.7,
    "emaOrder": "交错",
    "range": {
     "top": 3579.3,
     "bottom": 3508.8,
-    "positionPct": 69
+    "positionPct": 63
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3558.6,
-    "barsAgo": 9
+    "barsAgo": 10
    },
    "turnsUpAbove": 3579.3,
    "turnsDownBelow": 3508.8
@@ -214,24 +214,24 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-31 18:30 SGT",
-   "rsi": 47.3,
-   "atr": 6.52,
-   "ema20": 3558.4,
-   "ema50": 3555.1,
-   "ema200": 3558.1,
+   "rsi": 45.8,
+   "atr": 6.23,
+   "ema20": 3556.9,
+   "ema50": 3554.9,
+   "ema200": 3557.9,
    "emaOrder": "交错",
    "range": {
     "top": 3574,
     "bottom": 3548.3,
-    "positionPct": 28
+    "positionPct": 20
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向下",
     "level": 3555.4,
-    "barsAgo": 8
+    "barsAgo": 12
    },
-   "turnsUpAbove": 3574,
+   "turnsUpAbove": 3562.8,
    "turnsDownBelow": 3548.3
   }
  ],
@@ -263,6 +263,11 @@
   }
  ],
  "support": [
+  {
+   "price": 3548.3,
+   "what": "1小时近期小低点",
+   "strength": 1
+  },
   {
    "price": 3513.5,
    "what": "昨日低点",
