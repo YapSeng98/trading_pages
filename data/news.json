@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 20:10 SGT",
+ "updated": "2026-12-31 20:37 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -19,13 +19,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckd3aXBxNzZON2dORl94TWd6ZkZGV3BvQ1ItR0h2Ykx3Y2xPMndnTnJXODd1R2JQZERTY3VWVU5pa1RXUUxNeFEtS01WeFJETlFZZUIya0o4QjVOTE5GZTRnZXhlN1hUQTJ0QzAwNDRoRGRIUnNacUZBdkcweGxRZFdmejUybVd0MG9mMVByYUVMczg5OG9UTHdPX2diVGpHc0VxMWloOFQ4bGtXWThxN0Vn?oc=5",
    "ms": 1798713243000,
    "time": "12/31 18:34"
-  },
-  {
-   "t": "Silver Price Today | Price of Silver Per Ounce | 24 Hour Spot Chart",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8yMEZVZlBMcVNiamZhXy0zc09ncWhlZDByYTFoUnhVWTBZUExUVXdKYzFGNkUzdGg5cG9EUXZUVXJuaVRITHE1bnhtbw?oc=5",
-   "ms": 1798707585000,
-   "time": "12/31 16:59"
   },
   {
    "t": "Gold bulls seem hesitant above $3,550 as USD buying remains unabated amid Fed hike bets",
@@ -54,13 +47,6 @@
    "url": "https://www.investing.com/analysis/gold-bears-eye-new-lows-in-2027-as-congress-may-rein-in-trump-200694482",
    "ms": 1798699740000,
    "time": "12/31 14:49"
-  },
-  {
-   "t": "Gold Slips As Strong Dollar And Fed Rate Hike Bets Weigh On Bullion Prices By Kedia Advisory",
-   "src": "Investing.com India",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOFZYZGFBbGoyT3JZZks4Yk5iMUFxa3Y5UW9TZ0lEUG1BaFhqVFdqSEJpbS1hRXpOd3NIVnJtUzRnaDBKNTNYNXN6NUtTNXVDTEpMbUZGVDNKOEluWVhMYzBydFFONlZ0NXBLZ1NYSkk0TTNjbUo3dU1FbHJuTGtYRXRpeTVVYUU2SUdRRUZENVBjdTViYWFlN3JwbDBId19TNTJCU3V5ZGpOYmhiUzBLdUkwU3pnTTIzYXZRNUVnLW9XQVVqd1hkeA?oc=5",
-   "ms": 1798697525000,
-   "time": "12/31 14:12"
   },
   {
    "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
@@ -110,6 +96,20 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ1FBYnlZcU1iSUtyUE1ka0hMcTdmTVpzbDNIb1F0VG15TGpsTHM2eW14OXliUUpEaGN1MGlSNXVhMDBjZC01anZSUVUybXNDUkU1emZ5MWMxcHNrTWVSYTFyYmRxcVItMzBBZGl4MFhoSzczcFFCVHE5Sy1LVHJEbE5oc0dCaGpTVHVaTV8zNXE5b1BLNUE?oc=5",
    "ms": 1798683395000,
    "time": "12/31 10:16"
+  },
+  {
+   "t": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LWGQyRzk0RzZ3VmV6RUxvbHBWQ1hieG9ZZ05kNGFYUnJ5THM4a3gzUktLRXF4N1dDRFlPcEYxa3B6RVBSMDdKUUtna1BEY3RoNnhwUjV2TVpnV0Ezd0lyV01yVGVMRXJFSy1QUmRHcnEtNzdiQkJZ0gF8QVVfeXFMTXU2cXFCdTRvWjdxRVVMdUJGT29YTmtXdWVlcEtCOHJaU2VfWHU1dkk4cV9wR2JzNU91cUNhZml6TU9GbTdxYmtyVUs2MG5TeTFSUlR6MjZBV3ZNSXlCWFZCVTNLUWJiT1VhckdGVFpoVF83cnNJTkVUVmFxYw?oc=5",
+   "ms": 1798676640000,
+   "time": "12/31 08:24"
+  },
+  {
+   "t": "US President Donald Trump weighs fresh strikes on Iran in days as security team meets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMENTeF9EaXgxeUFJMmV0VnZvX0YtdEdZa1hPckNNSEpka0hoVWVYaU5pV24yM2JSbmFzc1d4c1g3WC1EWEsxTlZWU2ZfT3hDQ2EyYThDSFZTOGxxSHd1UHlVOVdtNFBmaUpoUW1VUWxCR3RPZ0xOWFJLWWdQUmtxdl9iemVrdFFYRzJGX2xuSmYxbHRHUVNyUHp1eHdldnJiRjhTZGtkRlpGNVo2Z3BrVmdPZjZacmdyalROUzVvVThMRXAzelZz?oc=5",
+   "ms": 1798674184000,
+   "time": "12/31 07:43"
   }
  ]
 }
