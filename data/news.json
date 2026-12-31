@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 00:43 SGT",
+ "updated": "2027-01-01 01:23 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -12,6 +12,13 @@
    "url": "https://www.mining.com/web/gold-price-dip-spurs-buying-in-india-and-china/",
    "ms": 1798730696000,
    "time": "12/31 23:24"
+  },
+  {
+   "t": "Gold Prices Today: What The Precious Metal’s Latest Move Is Telling Investors",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMlJYY2tnWXpEVURHV1dCSnpTSGl3dTRxcmZWalNibmgxSjVhZnRCRFVvemcza0g2c3prdUV6S3JKVVE5cEZhaUNVN2IwWVRKaUhXQkdoSHg3UDZDTnpVdmlXM09PNHpBejk0MmhVSkNkbW43QkJhSUcyVEFEc0RyT21TVWg1a25KbUhaOXdETE16endSNDBqenlaNFpTbHNVU3k5NQ?oc=5",
+   "ms": 1798729895000,
+   "time": "12/31 23:11"
   },
   {
    "t": "Will Billions in Fund Trades Boost Gold, Silver and Oil in January?",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-needs-a-57-rally-to-revisit-its-january-high-200694485",
    "ms": 1798700760000,
    "time": "12/31 15:06"
-  },
-  {
-   "t": "Gold Bears Eye New Lows in 2027 as Congress May Rein In Trump",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-bears-eye-new-lows-in-2027-as-congress-may-rein-in-trump-200694482",
-   "ms": 1798699740000,
-   "time": "12/31 14:49"
   }
  ]
 }
