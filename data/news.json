@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 13:49 SGT",
+ "updated": "2026-12-31 14:02 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,25 @@
  ],
  "items": [
   {
+   "t": "Gold Slips As Strong Dollar And Fed Rate Hike Bets Weigh On Bullion Prices By Kedia Advisory",
+   "src": "Investing.com India",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOFZYZGFBbGoyT3JZZks4Yk5iMUFxa3Y5UW9TZ0lEUG1BaFhqVFdqSEJpbS1hRXpOd3NIVnJtUzRnaDBKNTNYNXN6NUtTNXVDTEpMbUZGVDNKOEluWVhMYzBydFFONlZ0NXBLZ1NYSkk0TTNjbUo3dU1FbHJuTGtYRXRpeTVVYUU2SUdRRUZENVBjdTViYWFlN3JwbDBId19TNTJCU3V5ZGpOYmhiUzBLdUkwU3pnTTIzYXZRNUVnLW9XQVVqd1hkeA?oc=5",
+   "ms": 1798695641000,
+   "time": "12/31 13:40"
+  },
+  {
    "t": "Gold rebounds from one-month low as USD rally pauses",
    "src": "FXStreet",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVnAwMDVfbXBaR3F2Z1hJeU5lS3FXM1lRdzF0QWRTbUxlUDdfM2l6ZDZqeXNBY0hNa1NIMmpHd0c0OTMyRHo1bTNyLVYwUFVkZ1Q1RUtadExPN2RvcHoyV2d6ODVZZmUtSmpfakhwcXV5WTRHWjFzYTg4N1lpQXYyaThHaVpKOFNPc2NxemhlRTJqeUJIa0ExMVVXZTc4cF9YbjBEb1BFRy1SMXVMcHAzbUpGYXpxSnluLXhvV0VQdW85dw?oc=5",
    "ms": 1798692258000,
    "time": "12/31 12:44"
+  },
+  {
+   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
+   "ms": 1798691460000,
+   "time": "12/31 12:31"
   },
   {
    "t": "Gold heads for worst year since 2013 as rate hikes dim its shine",
@@ -28,11 +42,39 @@
    "time": "12/31 11:31"
   },
   {
+   "t": "Gold could gain 20% in 2027 as the Fed risks breaking the economy – Thorsten Polleit",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSGdJVlBxMkhJZXJnZmtZdmdpSHZMcDFOa0huT25wRmUxdW1CNEFmOTk3bGRDU2Zua3g1SXQ4TzdZTlZoSWtFekNPV2tjM0s4WHFaM25RQy1EOU9vUXBvSnRPSGhOdEdVRUp4TTVoUUZEeVF1MTdQREplb250cTNaelZoQW51dGFRZDlHakUzaDIweWI1UHU0TGxNZzhXY2dWY0pMQUhxQjVlNGhpU21PSTRoTQ?oc=5",
+   "ms": 1798685970000,
+   "time": "12/31 10:59"
+  },
+  {
    "t": "Gold price falls again as the Fed signals more rate hikes",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ1FBYnlZcU1iSUtyUE1ka0hMcTdmTVpzbDNIb1F0VG15TGpsTHM2eW14OXliUUpEaGN1MGlSNXVhMDBjZC01anZSUVUybXNDUkU1emZ5MWMxcHNrTWVSYTFyYmRxcVItMzBBZGl4MFhoSzczcFFCVHE5Sy1LVHJEbE5oc0dCaGpTVHVaTV8zNXE5b1BLNUE?oc=5",
    "ms": 1798683395000,
    "time": "12/31 10:16"
+  },
+  {
+   "t": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
+   "src": "Investing.com UK",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPal9VWG93VWhqOWhUVGttYkNBejNCdzFlRmM5elZBMHRRcFpqRnk5NTZXc1N4WGk2bTdCNEhaMTYybHN6bHAyb0U0c2tWeUZkWFF5TWxxeldmN3ZZVnhOdE9uUUVCZS1fQWFyZkwyRXhqNy11bnc5TUlpcmgyeG44bGo1MFk1VUNTNzd4NjM3MlJhMWEyUUNOVmF4UGxtSHowQnVROGpBR1ZpdjlhVmVjWGFfUjV6OXhpdkl5YjNpcmJhcGNOS19pVVl3?oc=5",
+   "ms": 1798683000000,
+   "time": "12/31 10:10"
+  },
+  {
+   "t": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LWGQyRzk0RzZ3VmV6RUxvbHBWQ1hieG9ZZ05kNGFYUnJ5THM4a3gzUktLRXF4N1dDRFlPcEYxa3B6RVBSMDdKUUtna1BEY3RoNnhwUjV2TVpnV0Ezd0lyV01yVGVMRXJFSy1QUmRHcnEtNzdiQkJZ0gF8QVVfeXFMTXU2cXFCdTRvWjdxRVVMdUJGT29YTmtXdWVlcEtCOHJaU2VfWHU1dkk4cV9wR2JzNU91cUNhZml6TU9GbTdxYmtyVUs2MG5TeTFSUlR6MjZBV3ZNSXlCWFZCVTNLUWJiT1VhckdGVFpoVF83cnNJTkVUVmFxYw?oc=5",
+   "ms": 1798676640000,
+   "time": "12/31 08:24"
+  },
+  {
+   "t": "US President Donald Trump weighs fresh strikes on Iran in days as security team meets",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMENTeF9EaXgxeUFJMmV0VnZvX0YtdEdZa1hPckNNSEpka0hoVWVYaU5pV24yM2JSbmFzc1d4c1g3WC1EWEsxTlZWU2ZfT3hDQ2EyYThDSFZTOGxxSHd1UHlVOVdtNFBmaUpoUW1VUWxCR3RPZ0xOWFJLWWdQUmtxdl9iemVrdFFYRzJGX2xuSmYxbHRHUVNyUHp1eHdldnJiRjhTZGtkRlpGNVo2Z3BrVmdPZjZacmdyalROUzVvVThMRXAzelZz?oc=5",
+   "ms": 1798674184000,
+   "time": "12/31 07:43"
   },
   {
    "t": "Gold falls to more than one-month low below $3,550 on hawkish Fed Minutes",
@@ -68,48 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
    "ms": 1798662536000,
    "time": "12/31 04:28"
-  },
-  {
-   "t": "How the Fed's Interest Rate Decisions Shaped Gold in 2026, and What Retirement Investors Should Know for 2027",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbkE5RnRQdEZyMmdXeW5EZEtidTVSajZRR0R4UU1EZkhtaVZ5WDdpUjd1dm1raDZaeC1nOXJad21xc2VRc1VaV012Ui01NWZ6ZnlIZWtWcVpNVTBLQnYwMFB2S0VpcWlLdXFpeXM5eWpYODRCaVV5UnRBRWpobHdCT1lNMnBzdw?oc=5",
-   "ms": 1798661700000,
-   "time": "12/31 04:15"
-  },
-  {
-   "t": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength",
-   "src": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
-   "ms": 1798661026000,
-   "time": "12/31 04:03"
-  },
-  {
-   "t": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-   "src": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
-   "ms": 1798660201000,
-   "time": "12/31 03:50"
-  },
-  {
-   "t": "Gold price will reach $4,500/oz, copper will hit $14,500/t as structural demand for bullion and electricity increases in 2027 – Deutsche Bank",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEtyeVZiMUFPdmE2Y0tveHhZNzdETDkxXzRya3pJejhTWDJibUtTX3ExVXI5S1lydUUwZnFIdDVtLTdGMk1ydU1TWEpWUTdKWFBGYjlVUG5MSmV0N0dtSkxUaXVtY0JyaWZ2ZFFwaWpPNDRHVlN3TjZwNXNHdDBDcVZvQWVvNWNydFNQSnM1Sjh6Y095Wmx6Nlo5aFoyOHZMM1JjQ1FCYlprYmFpUkJqdWJHc2s4dw?oc=5",
-   "ms": 1798658539000,
-   "time": "12/31 03:22"
-  },
-  {
-   "t": "Wall Street Expects Gold, Silver To Recover After Crashing To Multi-Year Lows — Why Fed Rate Hike Breather Could Be The Key",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOd1JBUm9GVzlvWjI2TDBaYjhZWWNEdEEtalBKUmJIY0dUeWpHQlpKOVBMd0FzcEQ5U0tCd0FkdGpFVE90Qjl4aEFUcXluYlE0Qkw2akpyVDlDNlZzSE5SSFdpS29OcUh6UDd1cmpMQ0RkVFIyTWxOTDRPXzNsMXMtMWZtYkVIVWxtRll6QWQxNHZ5X2NVVXhoclpocFdvOGV2R2pn?oc=5",
-   "ms": 1798658379000,
-   "time": "12/31 03:19"
-  },
-  {
-   "t": "Gold price nears one-month low as dollar firms ahead of Fed minutes",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-nears-one-month-low-as-dollar-firms-ahead-of-fed-minutes/",
-   "ms": 1798646261000,
-   "time": "12/30 23:57"
   }
  ]
 }
