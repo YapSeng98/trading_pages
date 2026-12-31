@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 17:27 SGT",
+ "updated": "2026-12-31 17:40 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -10,7 +10,7 @@
    "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
-   "ms": 1798703460000,
+   "ms": 1798703479000,
    "time": "12/31 15:51"
   },
   {
@@ -33,6 +33,13 @@
    "url": "https://www.investing.com/analysis/gold-needs-a-57-rally-to-revisit-its-january-high-200694485",
    "ms": 1798700760000,
    "time": "12/31 15:06"
+  },
+  {
+   "t": "Gold Bears Eye New Lows in 2027 as Congress May Rein In Trump",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-bears-eye-new-lows-in-2027-as-congress-may-rein-in-trump-200694482",
+   "ms": 1798699740000,
+   "time": "12/31 14:49"
   },
   {
    "t": "Gold price outlook 2027: SBI MF explains when investors should buy",
@@ -103,13 +110,6 @@
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LWGQyRzk0RzZ3VmV6RUxvbHBWQ1hieG9ZZ05kNGFYUnJ5THM4a3gzUktLRXF4N1dDRFlPcEYxa3B6RVBSMDdKUUtna1BEY3RoNnhwUjV2TVpnV0Ezd0lyV01yVGVMRXJFSy1QUmRHcnEtNzdiQkJZ0gF8QVVfeXFMTXU2cXFCdTRvWjdxRVVMdUJGT29YTmtXdWVlcEtCOHJaU2VfWHU1dkk4cV9wR2JzNU91cUNhZml6TU9GbTdxYmtyVUs2MG5TeTFSUlR6MjZBV3ZNSXlCWFZCVTNLUWJiT1VhckdGVFpoVF83cnNJTkVUVmFxYw?oc=5",
    "ms": 1798676640000,
    "time": "12/31 08:24"
-  },
-  {
-   "t": "US President Donald Trump weighs fresh strikes on Iran in days as security team meets",
-   "src": "FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMENTeF9EaXgxeUFJMmV0VnZvX0YtdEdZa1hPckNNSEpka0hoVWVYaU5pV24yM2JSbmFzc1d4c1g3WC1EWEsxTlZWU2ZfT3hDQ2EyYThDSFZTOGxxSHd1UHlVOVdtNFBmaUpoUW1VUWxCR3RPZ0xOWFJLWWdQUmtxdl9iemVrdFFYRzJGX2xuSmYxbHRHUVNyUHp1eHdldnJiRjhTZGtkRlpGNVo2Z3BrVmdPZjZacmdyalROUzVvVThMRXAzelZz?oc=5",
-   "ms": 1798674184000,
-   "time": "12/31 07:43"
   }
  ]
 }
