@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31 18:48 SGT",
+ "updated": "2026-12-31 19:39 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": true,
- "price": 3553.2,
- "priceTime": "2026-12-31 18:45 SGT",
+ "price": 3556.9,
+ "priceTime": "2026-12-31 19:30 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 3526.3,
   "high": 3579.3,
   "low": 3508.8,
-  "changeFromPrevClose": 28.3,
-  "changePct": 0.8,
+  "changeFromPrevClose": 31.9,
+  "changePct": 0.91,
   "note": "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）"
  },
  "previousDay": {
@@ -65,7 +65,7 @@
   "level": "ready",
   "tag": "反弹中 · 大方向向下",
   "title": "大方向向下，现在在反弹（1 小时向上）",
-  "text": "周线、日线、4 小时都向下；1 小时已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,623.9（差 70.7）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 300.9）、周线收盘站上 4,696.6（差 1,143.4）。",
+  "text": "周线、日线、4 小时都向下；1 小时已经转向上，价格在反弹。按规则：不追这段反弹（逆着三个大周期做，回放里长期亏损），也先不卖；反弹结束、小周期转回向下，才是做空信号。4 小时收盘站上 3,623.9（差 67.0）：三个大周期不再同向，变成观望。要转成做多方向，还要日线收盘站上 3,854.1（差 297.2）、周线收盘站上 4,696.6（差 1,139.8）。",
   "reasons": [
    {
     "label": "大方向",
@@ -189,22 +189,22 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-31 11:00 SGT",
-   "rsi": 57.2,
-   "atr": 15.13,
-   "ema20": 3552.5,
-   "ema50": 3558.9,
-   "ema200": 3604.2,
-   "emaOrder": "交错",
+   "rsi": 49.3,
+   "atr": 15.35,
+   "ema20": 3552.4,
+   "ema50": 3558.6,
+   "ema200": 3603.6,
+   "emaOrder": "空头排列",
    "range": {
     "top": 3579.3,
     "bottom": 3508.8,
-    "positionPct": 81
+    "positionPct": 59
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向上",
     "level": 3558.6,
-    "barsAgo": 7
+    "barsAgo": 8
    },
    "turnsUpAbove": 3579.3,
    "turnsDownBelow": 3508.8
@@ -214,22 +214,22 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2026-12-31 18:30 SGT",
-   "rsi": 44,
-   "atr": 7.14,
-   "ema20": 3561.3,
-   "ema50": 3555,
-   "ema200": 3558.2,
+   "rsi": 48.1,
+   "atr": 6.82,
+   "ema20": 3559.5,
+   "ema50": 3554.9,
+   "ema200": 3558.1,
    "emaOrder": "交错",
    "range": {
     "top": 3574,
-    "bottom": 3549.2,
-    "positionPct": 16
+    "bottom": 3548.3,
+    "positionPct": 33
    },
    "lastBreak": {
     "kind": "转折",
     "direction": "向下",
     "level": 3555.4,
-    "barsAgo": 1
+    "barsAgo": 4
    },
    "turnsUpAbove": 3574,
    "turnsDownBelow": null
@@ -237,9 +237,9 @@
  ],
  "resistance": [
   {
-   "price": 3556.9,
-   "what": "1小时近期小低点、1小时向上转折位",
-   "strength": 2
+   "price": 3558.6,
+   "what": "1小时向上转折位",
+   "strength": 1
   },
   {
    "price": 3567.7,
