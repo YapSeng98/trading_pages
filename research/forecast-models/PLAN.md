@@ -41,3 +41,17 @@ Passes only if all hold: likely minus unlikely is above zero in 2010-2018 and in
 years; the bootstrap over calendar months puts it above zero in at least 99.3% of draws (Holm, eighth idea).
 A pass would be shown to the owner as a proposal and kept as a shadow book first; it would not change the rule.
 Expected to fail: no filter on this rule has passed yet.
+
+# Calibration: plan
+
+Written on 2027-01-01 after M1, M2 and S1, before the numbers below were computed (ChatGPT's point in the cross-check: both
+models are overconfident at the low end; correct that before showing them as odds).
+
+C1. For each test year from 2012 on, the model's probability p becomes sigmoid(a + b x logit(p)), with a and b fitted only
+on the model's own walk-forward forecasts of earlier years whose outcome was known by then. Compared on the same days, 2012
+to 2026, in 10 equal-sized groups by forecast: calibration error = average absolute gap between said and happened.
+
+Used for a model only if: its calibration error is lower over all years and in both 2012-2018 and 2019-2026, and its Brier
+score is not more than 0.5% worse. Otherwise the page keeps the raw number and never shows one below the level where it was
+found to be too low (20% for M1, 45% for M2).
+Check at the same time: with outcomes shuffled by month the models must show no improvement over the usual rate.
