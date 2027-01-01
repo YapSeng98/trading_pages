@@ -1,0 +1,92 @@
+{
+ "tested": "2027-01-02",
+ "to": "2026-08-18",
+ "m1Check": {
+  "n": 4278,
+  "brier": 0.1945,
+  "published": 0.1945
+ },
+ "lookAhead": {
+  "fed": {
+   "compared": 3668,
+   "different": 0
+  },
+  "cpi": {
+   "compared": 3522,
+   "different": 0
+  },
+  "jobs": {
+   "compared": 3522,
+   "different": 0
+  }
+ },
+ "fed": {
+  "n": 3754,
+  "eventDays": 580,
+  "m1Brier": 0.195,
+  "withEventBrier": 0.1909,
+  "lowerPct": 2.12,
+  "early": 1.71,
+  "late": 2.49,
+  "pAbove0": 99.22,
+  "pass": false,
+  "withEvent": {
+   "m1Said": 53.3,
+   "happened": 69,
+   "medianRangeOverNormal": 1.113
+  },
+  "without": {
+   "m1Said": 56,
+   "happened": 54.7,
+   "medianRangeOverNormal": 1.035
+  },
+  "weight": 0.947,
+  "moved10Days": -0.06
+ },
+ "cpi": {
+  "n": 3608,
+  "eventDays": 841,
+  "m1Brier": 0.1963,
+  "withEventBrier": 0.1968,
+  "lowerPct": -0.22,
+  "early": -0.47,
+  "late": 0.01,
+  "pAbove0": 1.89,
+  "pass": false,
+  "withEvent": {
+   "m1Said": 56,
+   "happened": 58.1,
+   "medianRangeOverNormal": 1.048
+  },
+  "without": {
+   "m1Said": 54.6,
+   "happened": 55.4,
+   "medianRangeOverNormal": 1.039
+  },
+  "weight": 0.114,
+  "moved10Days": 0.04
+ },
+ "jobs": {
+  "n": 3608,
+  "eventDays": 837,
+  "m1Brier": 0.1963,
+  "withEventBrier": 0.1952,
+  "lowerPct": 0.56,
+  "early": -0.03,
+  "late": 1.12,
+  "pAbove0": 94.74,
+  "pass": false,
+  "withEvent": {
+   "m1Said": 55.2,
+   "happened": 62.6,
+   "medianRangeOverNormal": 1.099
+  },
+  "without": {
+   "m1Said": 54.8,
+   "happened": 54.1,
+   "medianRangeOverNormal": 1.023
+  },
+  "weight": 0.424,
+  "moved10Days": -0.1
+ }
+}

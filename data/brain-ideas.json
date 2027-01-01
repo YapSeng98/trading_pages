@@ -4,6 +4,27 @@
  "tested": [
   {
    "date": "2027-01-02",
+   "idea": "Weeks with a US rate decision move more than the range model expects",
+   "verdict": "failed",
+   "result": "Those weeks were wide 69 times in 100 where the model said 53, but the proof fell just short of the mark set beforehand. Watched on new prices, not used.",
+   "where": "research/event-weeks"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Weeks with a US inflation report move more than the range model expects",
+   "verdict": "failed",
+   "result": "Knowing the report was due made the forecasts very slightly worse.",
+   "where": "research/event-weeks"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Weeks with a US jobs report move more than the range model expects",
+   "verdict": "failed",
+   "result": "Forecasts got 0.6% closer to the truth, only since 2019. The mark was 2%.",
+   "where": "research/event-weeks"
+  },
+  {
+   "date": "2027-01-02",
    "idea": "The rule on the newest prices, 19 August to 31 December 2026",
    "verdict": "found",
    "result": "18 trades, 7 won, +0.51R a trade. All were sells in a falling market, so it is too little to prove anything.",
@@ -152,12 +173,17 @@
  ],
  "queue": [
   {
-   "idea": "Weeks with a US rate decision, inflation or jobs report have bigger moves than the usual rate already expects.",
-   "pass": "Against the tested range model (M1 in research/forecast-models), not the usual rate: Brier at least 2% lower walk-forward from 2012, better in both 2012-2018 and 2019-2026, bootstrap over months above zero at Holm's level. Rate decisions, inflation and jobs reports each on their own, event windows fixed beforehand, dates from the Fed's and the BLS's own calendars only. The three event types count as three ideas in Holm's correction."
+   "idea": "The size of all 15-minute moves over the last 1, 5 and 20 days forecasts next week's range better than the daily highs and lows alone.",
+   "pass": "Against M1 in research/forecast-models: Brier at least 2% lower walk-forward from 2012, better in both 2012-2018 and 2019-2026, bootstrap over months above zero at Holm's level for the number of ideas judged by then. One model fixed beforehand: M1 plus the three realised-volatility figures over their own 250-day median, from the same 15-minute file. No trying of other windows."
+  },
+  {
+   "idea": "Weeks with a US market holiday are quieter than the range model expects.",
+   "pass": "Against M1 in research/forecast-models: Brier at least 2% lower walk-forward from 2012, better in both 2012-2018 and 2019-2026, bootstrap over months above zero at Holm's level for the number of ideas judged by then. Holiday dates from official US government or exchange calendars only, event window as in research/event-weeks/PLAN.md, all holidays as one group, and the fitted weight must be below zero."
   }
  ],
  "watch": [
   "Trades right after three losses in a row averaged +0.02R against +0.19R for the rest (2008-2026), and sells -0.03R against +0.24R for buys. Both were seen after looking, so old prices cannot settle them: only trades from 2027 on can.",
-  "Pausing when the rule's last 12 months averaged below zero, or dropping a side whose last 24 months did, cut the worst fall from 44.7R to 19.8R and 14.8R (2010-2026) at about the same yearly total. Noticed after the run and within chance: judge on trades from 2027 on, with the same definitions (research/recent/PLAN.md, T3 and T4)."
+  "Pausing when the rule's last 12 months averaged below zero, or dropping a side whose last 24 months did, cut the worst fall from 44.7R to 19.8R and 14.8R (2010-2026) at about the same yearly total. Noticed after the run and within chance: judge on trades from 2027 on, with the same definitions (research/recent/PLAN.md, T3 and T4).",
+  "Weeks with a US rate decision were wide 69 times in 100 where the range model said 53 (2012 to August 2026), just short of the proof mark. Old prices cannot settle it any more: judge on closes from 2027 on, with the same definitions (research/event-weeks/PLAN.md, E1)."
  ]
 }
