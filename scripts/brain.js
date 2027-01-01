@@ -13,6 +13,9 @@
    - sources dated in the future or older than 8 days, and fewer than two of them;
    - a gold price in the note that is not in data/xau-state.json (within $1), so no price comes from a web search;
    - probabilities outside 5% to 95%, and wording that tells people to buy or sell.
+   The note also carries a news reading for gold (news.lean 1 helps, 0 mixed, -1 weighs, and why), locked with the forecast
+   together with the headlines and the calendar as they stood. It only ever adds a caution to a signal; it is scored on its
+   own (did gold move that way in 5 days), apart from the trades.
    Each forecast carries a hash of itself and the one before it, so a later edit breaks the chain. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
 const ROOT = path.resolve(__dirname, ".."), at = f => path.join(ROOT, "data", f);
@@ -72,6 +75,7 @@ function score(B, days) {
   for (const k of KEYS) { if (!done.length) break; const h = f => B.results[f.id].hit[k], own = avg(done.map(f => sq(f.p[k], h(f)))), usual = avg(done.map(f => sq(f.usual[k], h(f)))); S.by[k] = { brier: r(own, 4), usual: r(usual, 4), said: r(avg(done.map(f => f.p[k])), 3), happened: r(avg(done.map(h)), 3) }; }
   // the models' own numbers, scored on the same days: does the writer add anything to them?
   for (const k of ["wider", "same"]) { const m = done.filter(f => f.model && typeof f.model[k] === "number"); if (m.length) S.by[k].model = { n: m.length, brier: r(avg(m.map(f => sq(f.model[k], B.results[f.id].hit[k]))), 4), usual: r(avg(m.map(f => sq(f.usual[k], B.results[f.id].hit[k]))), 4) }; }
+  { const w = done.filter(f => f.news && f.news.lean), up = f => B.results[f.id].hit.up; if (w.length) S.news = { n: w.length, right: w.filter(f => up(f) === +(f.news.lean > 0)).length, usual: r(avg(w.map(f => f.news.lean > 0 ? f.usual.up : 1 - f.usual.up)), 3) }; }
   if (done.length) {
     const d = done.map(f => avg(KEYS.map(k => sq(f.usual[k], B.results[f.id].hit[k]) - sq(f.p[k], B.results[f.id].hit[k]))));
     S.better = r(avg(d), 4); S.skill = r(S.better / avg(KEYS.map(k => S.by[k].usual)) * 100, 1);
@@ -87,15 +91,18 @@ function add(B, N, days, L, ST, t) {
   if (t - ms(ST.updated) > 6 * 3600000 || t - open > 5 * 86400000) bad.push("the price files are old: gold " + ST.updated + ", last close " + Z.day);
   for (const k of KEYS) { if (!(N.p && N.p[k] >= .05 && N.p[k] <= .95)) bad.push("p." + k + " must be between 0.05 and 0.95"); if (!(N.why && String(N.why[k] || "").length >= 15 && N.why[k].length <= 220)) bad.push("why." + k + " needs one sentence of up to 220 characters"); }
   for (const [k, hi] of [["headline", 110], ["trend", 420], ["drove", 520], ["change", 320]]) if (typeof N[k] !== "string" || N[k].length < 15 || N[k].length > hi) bad.push(k + " needs 15 to " + hi + " characters");
-  const all = [N.headline, N.trend, N.drove, N.change, ...Object.values(N.why || {})].join(" "), ok = prices({ ...ST, updated: 0, priceTime: 0 }).concat(Z.close);
+  const W = N.news || {}; if (![-1, 0, 1].includes(W.lean)) bad.push("news.lean must be -1, 0 or 1"); if (typeof W.why !== "string" || W.why.length < 15 || W.why.length > 240) bad.push("news.why needs 15 to 240 characters");
+  const all = [W.why, N.headline, N.trend, N.drove, N.change, ...Object.values(N.why || {})].join(" "), ok = prices({ ...ST, updated: 0, priceTime: 0 }).concat(Z.close);
   for (const m of all.match(/\$\d{1,2},?\d{3}(\.\d+)?/g) || []) { const v = +m.replace(/[$,]/g, ""); if (!ok.some(p => Math.abs(p - v) <= 1)) bad.push(m + " is not in data/xau-state.json"); }
   if (/\b(buy|sell|go long|go short)\b[^.]{0,20}\b(now|today|here|gold)\b|guarantee|risk-free/i.test(all)) bad.push("the note must not tell people to buy or sell");
   const today = SGT(t).slice(0, 10), src = N.sources || []; if (src.length < 2 || src.length > 6) bad.push("2 to 6 sources");
   for (const s of src) { if (!/^https:\/\//.test(s.url || "") || !s.title) bad.push("a source needs a title and an https link"); if (!/^\d{4}-\d\d-\d\d$/.test(s.date || "") || s.date > today) bad.push("source date missing or in the future: " + s.title); else if (Date.parse(today) - Date.parse(s.date) > 8 * 86400000) bad.push("source older than 8 days: " + s.title); }
   if (bad.length) throw new Error("not added:\n- " + bad.join("\n- "));
   const f = { id: B.forecasts.length + 1, made: SGT(t), day: Z.day, close: Z.close, state: Z.state, width: Z.width, base: Z.base, p: { up: r(N.p.up, 2), wider: r(N.p.wider, 2), same: r(N.p.same, 2) }, usual: Z.usual, model: Z.model, why: { up: N.why.up, wider: N.why.wider, same: N.why.same } };
+  const C = (read("calendar.json") || {}).events || [], big = C.filter(e => e.impact === "high" && !e.allDay && e.ms > t).sort((a, b) => a.ms - b.ms)[0];
+  f.news = { lean: W.lean, why: W.why, headlines: ((read("news.json") || {}).items || []).filter(x => x.ms <= t).slice(0, 8).map(x => [x.t, x.src, x.ms, x.url.slice(0, 200)]), calendar: C.length ? big ? [big.title, big.ms] : "no big release left in the file" : "no calendar" };
   f.hash = hash(f, B.forecasts.length ? B.forecasts[B.forecasts.length - 1].hash : ""); B.forecasts.push(f);
-  B.note = { id: f.id, made: f.made, day: f.day, headline: N.headline, trend: N.trend, drove: N.drove, change: N.change, sources: src.map(s => ({ title: String(s.title).slice(0, 140), url: s.url, date: s.date })) };
+  B.note = { id: f.id, made: f.made, day: f.day, headline: N.headline, trend: N.trend, drove: N.drove, change: N.change, news: { lean: W.lean, why: W.why }, sources: src.map(s => ({ title: String(s.title).slice(0, 140), url: s.url, date: s.date })) };
   B.notes = [{ id: f.id, day: f.day, headline: N.headline }, ...B.notes].slice(0, 60); B.updated = f.made; return f;
 }
 /* the market job's entry: never throws, so the gold files are written whatever happens here */

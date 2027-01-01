@@ -19,7 +19,12 @@
     "url": "https://finscans.com/news/2026/12/31/gold-trades-near-3553-as-hawkish-fed-minutes-signal-further",
     "date": "2026-12-31"
    }
-  ]
+  ],
+  "news": {
+   "lean": 0,
+   "why": "Fear about Iran and falling shares helped gold, while a stronger dollar, higher yields and a Fed that wants more rate rises weighed on it.",
+   "unscored": true
+  }
  },
  "notes": [
   {
