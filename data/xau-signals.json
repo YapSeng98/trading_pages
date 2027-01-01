@@ -24,7 +24,11 @@
    "exitMs": 1793384100000,
    "exitPrice": 3879.14,
    "nights": 8,
-   "R": 3
+   "R": 3,
+   "rv": {
+    "best": 2.99,
+    "worst": 0.84
+   }
   },
   {
    "id": 2,
@@ -112,7 +116,12 @@
    "exitMs": 1793627100000,
    "exitPrice": 3948.82,
    "nights": 0,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 0.06,
+    "worst": 0.19,
+    "after": "wrong"
+   }
   },
   {
    "id": 8,
@@ -130,7 +139,12 @@
    "exitMs": 1793771100000,
    "exitPrice": 3973.09,
    "nights": 1,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 0.64,
+    "worst": 0.97,
+    "after": "wrong"
+   }
   },
   {
    "id": 9,
@@ -162,7 +176,11 @@
    "exitMs": 1794496500000,
    "exitPrice": 3855.7,
    "nights": 4,
-   "R": 3
+   "R": 3,
+   "rv": {
+    "best": 2.8,
+    "worst": 0.9
+   }
   },
   {
    "id": 11,
@@ -208,7 +226,11 @@
    "exitMs": 1795006800000,
    "exitPrice": 3744.92,
    "nights": 3,
-   "R": 3
+   "R": 3,
+   "rv": {
+    "best": 3,
+    "worst": 0.39
+   }
   },
   {
    "id": 14,
@@ -282,7 +304,11 @@
    "exitMs": 1795144500000,
    "exitPrice": 3523.85,
    "nights": 1,
-   "R": 3
+   "R": 3,
+   "rv": {
+    "best": 2.96,
+    "worst": 0.58
+   }
   },
   {
    "id": 19,
@@ -300,7 +326,12 @@
    "exitMs": 1795419000000,
    "exitPrice": 3637.14,
    "nights": 1,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 0.72,
+    "worst": 0.92,
+    "after": "wrong"
+   }
   },
   {
    "id": 20,
@@ -318,7 +349,11 @@
    "exitMs": 1795620600000,
    "exitPrice": 3430.37,
    "nights": 1,
-   "R": 3
+   "R": 3,
+   "rv": {
+    "best": 2.62,
+    "worst": 0.44
+   }
   },
   {
    "id": 21,
@@ -350,7 +385,12 @@
    "exitMs": 1796828400000,
    "exitPrice": 3795.72,
    "nights": 0,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 0.17,
+    "worst": 1,
+    "after": "wrong"
+   }
   },
   {
    "id": 23,
@@ -382,7 +422,12 @@
    "exitMs": 1797513300000,
    "exitPrice": 3692.01,
    "nights": 3,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 0.55,
+    "worst": 1,
+    "after": "neither"
+   }
   },
   {
    "id": 25,
@@ -414,7 +459,12 @@
    "exitMs": 1797531300000,
    "exitPrice": 3714.03,
    "nights": 0,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 0.17,
+    "worst": 1,
+    "after": "right"
+   }
   },
   {
    "id": 27,
@@ -432,7 +482,11 @@
    "exitMs": 1798570800000,
    "exitPrice": 3546.07,
    "nights": 9,
-   "R": 3
+   "R": 3,
+   "rv": {
+    "best": 3,
+    "worst": 0.16
+   }
   },
   {
    "id": 28,
@@ -534,7 +588,12 @@
    "exitMs": 1798690500000,
    "exitPrice": 3579.72,
    "nights": 3,
-   "R": -1
+   "R": -1,
+   "rv": {
+    "best": 1.01,
+    "worst": 1,
+    "after": "open"
+   }
   }
  ],
  "events": [
@@ -3045,6 +3104,23 @@
      "wins": 3,
      "totalR": 5.22,
      "avgR": 0.75,
+     "open": 0
+    }
+   },
+   "steady": {
+    "name": "同一信号，0.75R 先平一半",
+    "since": "2027-01-01 06:00 SGT",
+    "open": null,
+    "nextId": 1,
+    "skipped": 0,
+    "prev": null,
+    "trades": [],
+    "summary": {
+     "taken": 0,
+     "closed": 0,
+     "wins": 0,
+     "totalR": 0,
+     "avgR": null,
      "open": 0
     }
    }

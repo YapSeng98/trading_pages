@@ -3053,6 +3053,23 @@
      "avgR": 0.68,
      "open": 0
     }
+   },
+   "steady": {
+    "name": "同一信号，0.75R 先平一半",
+    "since": "2027-01-02 00:15 SGT",
+    "open": null,
+    "nextId": 1,
+    "skipped": 0,
+    "prev": null,
+    "trades": [],
+    "summary": {
+     "taken": 0,
+     "closed": 0,
+     "wins": 0,
+     "totalR": 0,
+     "avgR": null,
+     "open": 0
+    }
    }
   }
  }
