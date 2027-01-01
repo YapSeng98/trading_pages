@@ -105,6 +105,48 @@
   document.addEventListener("click", function (ev) { if (panel && !panel.contains(ev.target)) close(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
 
+  // ---------- the command bar (2027-01-01, owner: "new modern generation trading design") ----------
+  // Ctrl or ⌘ + K, or the magnifier in the navbar: type to jump to any page or section, or hand a question to Ask Claude
+  // on the gold page (it is only filled in there; nothing is sent until the button is pressed).
+  var EN = pick === "en", cmd = null, CMDS = [
+    ["黄金", "Gold", "report.html", "xauusd answer signal 结论 信号"], ["黄金 · 简易版", "Gold, simple page", "gold-signal.html", "simple signal 简易"], ["黄金图表", "Gold chart", "report.html#chart-sec", "candles k线"], ["黄金交易计划", "Gold trade plan", "report.html#plan", "lots stop target size 手数 止损 计划"],
+    ["黄金趋势变化", "Gold trend changes", "report.html#changes", "turn flip 转折"], ["黄金驱动因素", "What is moving gold", "report.html#drivers", "dollar yield oil silver 美元 收益率"], ["黄金统计", "Gold statistics", "report.html#mstats", "volatility atr 波动"], ["成绩记录", "Record of paper trades", "report.html#record", "results performance 回放"],
+    ["市场快讯", "Market news", "report.html#read-news", "headlines 头条 新闻"], ["日历与风险", "Calendar and risk", "report.html#read-risk", "events fomc cpi 数据"], ["比特币", "Bitcoin", "btc.html", "btc crypto"], ["外汇", "Forex", "forex.html", "eurusd usdjpy pairs 货币"],
+    ["盈亏日历", "P&L Journal", "journal.html", "log trade profit loss 记一笔"], ["策略", "Strategy", "strategy.html", "rule evidence 规则 证据"], ["股票", "Stocks", "stocks.html", "us singapore malaysia nvda dbs 美股"], ["潜力精选", "High Potential", "potential.html", "growth 高成长"], ["首页", "Home", "index.html", "hub dashboard"]];
+  function openCmd() {
+    if (!window.HTMLDialogElement) return;
+    if (!cmd) {
+      var inp = h("input", { type: "text", class: "cmd-i", autocomplete: "off", spellcheck: "false", role: "combobox", "aria-expanded": "true", "aria-controls": "cmd-l", "aria-label": EN ? "Go to a page or ask" : "跳到页面或提问", placeholder: EN ? "Go to a page, or type a question" : "跳到页面，或直接输入问题" }), ul = h("ul", { class: "cmd-l", id: "cmd-l", role: "listbox" }), dlg = h("dialog", { class: "cmd", "aria-label": EN ? "Command bar" : "快速跳转" }, [inp, ul]);
+      cmd = { dlg: dlg, inp: inp, ul: ul, at: 0, rows: [] };
+      var mark = function () { [].forEach.call(ul.children, function (li, i) { li.setAttribute("aria-selected", String(i === cmd.at)); if (i === cmd.at) { inp.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); } }); };
+      var run = function (r) { if (!r) return; dlg.close(); if (r.ask) { try { sessionStorage.setItem("ask.q", r.ask); } catch (e) {} if (location.pathname.split("/").pop() === "report.html") { fillAsk(); return; } } if (r.lang) { choose(r.lang); return; } location.href = r.href; };
+      cmd.paint = function () {
+        var q = inp.value.trim().toLowerCase(), ws = q.split(/\s+/).filter(Boolean), rows = CMDS.filter(function (c) { var t = c.join(" ").toLowerCase(); return ws.every(function (w) { return t.indexOf(w) >= 0; }); }).map(function (c) { return { name: EN ? c[1] : c[0], href: c[2] }; });
+        if (!q || /lang|english|chinese|中文|英文|语言/.test(q)) rows.push({ name: EN ? "切换到中文" : "Switch to English", lang: EN ? "zh" : "en" });
+        if (q.length > 2) rows.push({ name: (EN ? "Ask Claude: " : "问 Claude：") + inp.value.trim(), ask: inp.value.trim(), href: "report.html#ask" });
+        cmd.rows = rows; cmd.at = 0; while (ul.firstChild) ul.removeChild(ul.firstChild);
+        rows.forEach(function (r, i) { ul.appendChild(h("li", { id: "cmd-" + i, role: "option", text: r.name, onclick: function () { run(r); }, onpointermove: function () { if (cmd.at !== i) { cmd.at = i; mark(); } } })); }); mark();
+      };
+      inp.addEventListener("input", cmd.paint);
+      inp.addEventListener("keydown", function (ev) { var n = cmd.rows.length; if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (n) { cmd.at = (cmd.at + (ev.key === "ArrowDown" ? 1 : n - 1)) % n; mark(); } } else if (ev.key === "Enter" && !ev.isComposing) { ev.preventDefault(); run(cmd.rows[cmd.at]); } });
+      dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    if (cmd.dlg.open) { cmd.dlg.close(); return; }
+    close(); cmd.inp.value = ""; cmd.paint(); cmd.dlg.showModal(); cmd.inp.focus();
+  }
+  // a question typed in the command bar lands in the gold page's Ask Claude box
+  function fillAsk() {
+    var box = document.getElementById("ask-q"), q = null; try { q = sessionStorage.getItem("ask.q"); } catch (e) {} if (!box || !q) return;
+    try { sessionStorage.removeItem("ask.q"); } catch (e) {} box.value = q; box.dispatchEvent(new Event("input", { bubbles: true })); var a = document.getElementById("ask"); if (a) a.scrollIntoView({ block: "start" }); box.focus({ preventScroll: true });
+  }
+  if (nav && !embedded) {
+    var mac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+    nav.insertBefore(h("button", { type: "button", class: "nav-gear nav-cmd", "aria-haspopup": "dialog", "aria-label": EN ? "Go to a page or ask" : "跳到页面或提问", title: mac ? "⌘K" : "Ctrl K", onclick: function (ev) { ev.stopPropagation(); openCmd(); } }, [icon('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')]), nav.querySelector(".nav-bell") || gear);
+    document.addEventListener("keydown", function (ev) { if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && !ev.shiftKey && ev.key.toLowerCase() === "k") { ev.preventDefault(); openCmd(); } });
+    fillAsk();
+  }
+
   // ---------- back to top, on long pages ----------
   if (!embedded) {
     var top = h("button", { type: "button", class: "to-top", "aria-label": T.top, title: T.top, onclick: function () { window.scrollTo({ top: 0, behavior: "smooth" }); } }, [icon('<path d="M12 19V5M5 12l7-7 7 7"/>')]);

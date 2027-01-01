@@ -58,26 +58,36 @@
     return out.sort(function (a, b) { return a.ms - b.ms; });
   }
 
+  // Gold day by day (data/xau-days.json, finished broker days): each bar is the day's range, its body runs from the close
+  // before to that day's close. 1M / 3M / 1Y, a crosshair that reads out the day, and the price now as a line.
+  var CH = { n: 0, days: null, hit: null };
+  try { CH.n = +localStorage.getItem("hub.chart") || 66; } catch (e) { CH.n = 66; }
+  get("data/xau-days.json").then(function (d) { CH.days = (d && d.days || []).map(function (r) { return { d: r[0], h: r[2], l: r[3], c: r[4] }; }); if (S.state) drawDays(S.state); }).catch(function () {});
+  function dayTxt(d) { var t = new Date(d + "T12:00Z"); return EN ? t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: CH.n > 200 ? "numeric" : undefined, timeZone: "UTC" }) : (t.getUTCMonth() + 1) + "/" + t.getUTCDate(); }
   function drawDays(st) {
-    var svg = $("g7svg"); if (!svg) return; while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var pts = (st.recentDays || []).map(function (p) { return { d: p.date, v: p.close }; });
-    if (S.live !== null && st.marketOpen) pts.push({ d: tr("现在", "Now"), v: S.live });
-    pts = pts.slice(-7); if (pts.length < 2) return;
-    var vs = pts.map(function (p) { return p.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), pad = (hi - lo) * 0.15 || 10, mn = lo - pad, mx = hi + pad;
-    var W = 340, H = 96, L = 8, R = 52, T = 10, B = 18, X = function (i) { return L + i * (W - L - R) / (pts.length - 1); }, Y = function (v) { return T + (mx - v) * (H - T - B) / (mx - mn); };
-    var line = pts.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.v).toFixed(1); });
-    var defs = mk("defs", {}, svg), gr = mk("linearGradient", { id: "g7g", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    mk("stop", { offset: "0%", "stop-color": "#F0B93A", "stop-opacity": "0.28" }, gr); mk("stop", { offset: "100%", "stop-color": "#F0B93A", "stop-opacity": "0" }, gr);
-    mk("polygon", { points: line.join(" ") + " " + X(pts.length - 1).toFixed(1) + "," + (H - B) + " " + L + "," + (H - B), fill: "url(#g7g)" }, svg);
-    mk("polyline", { points: line.join(" "), fill: "none", stroke: "#F0B93A", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    pts.forEach(function (p, i) {
-      mk("circle", { cx: X(i).toFixed(1), cy: Y(p.v).toFixed(1), r: i === pts.length - 1 ? "3.5" : "2", fill: "#F0B93A", stroke: "#0D1828", "stroke-width": "1" }, svg);
-      mk("text", { x: i === 0 ? "0" : X(i).toFixed(1), y: H - 3, fill: "#8499B3", "font-size": "11", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": i === 0 ? "start" : "middle" }, svg).textContent = p.d;
+    var svg = $("g7svg"); if (!svg || !CH.days || CH.days.length < 5) return;
+    var all = CH.days, from = Math.max(1, all.length - CH.n), K = all.slice(from).map(function (k, i) { return { d: k.d, h: k.h, l: k.l, c: k.c, o: all[from + i - 1].c }; });
+    var W = Math.max(240, svg.clientWidth || 340), H = Math.max(170, svg.clientHeight || 190), Rt = 50, T = 8, B = 20, now = S.live !== null && st.marketOpen ? S.live : st.price;
+    var lo = Math.min.apply(null, K.map(function (k) { return Math.min(k.l, k.o); }).concat(now)), hi = Math.max.apply(null, K.map(function (k) { return Math.max(k.h, k.o); }).concat(now)), pad = (hi - lo) * 0.05, mn = lo - pad, mx = hi + pad;
+    var step = (W - Rt) / K.length, X = function (i) { return step * (i + 0.5); }, Y = function (v) { return T + (mx - v) * (H - T - B) / (mx - mn); }, txt = function (x, y, t, col, anc) { mk("text", { x: x.toFixed(1), y: y.toFixed(1), fill: col || "#8499B3", "font-size": "11", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": anc || "start" }, svg).textContent = t; };
+    while (svg.firstChild) svg.removeChild(svg.firstChild); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var raw = (mx - mn) / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), g = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).filter(function (m) { return m >= raw; })[0], ny = Y(now);
+    for (var v = Math.ceil(mn / g) * g; v < mx; v += g) { mk("line", { x1: 0, x2: W - Rt, y1: Y(v).toFixed(1), y2: Y(v).toFixed(1), stroke: "#1D3048" }, svg); if (Math.abs(Y(v) - ny) > 13) txt(W - Rt + 7, Y(v) + 4, fmt(v, 0)); }
+    K.forEach(function (k, i) {
+      var up = k.c >= k.o, col = up ? "#2FE0A2" : "#FF6F80", y0 = Y(Math.max(k.o, k.c)), y1 = Y(Math.min(k.o, k.c)), bw = Math.max(1, step * 0.62);
+      mk("line", { x1: X(i).toFixed(1), x2: X(i).toFixed(1), y1: Y(k.h).toFixed(1), y2: Y(k.l).toFixed(1), stroke: col, "stroke-width": step < 2.5 ? 0.8 : 1 }, svg);
+      if (step > 2) mk("rect", { x: (X(i) - bw / 2).toFixed(1), y: y0.toFixed(1), width: bw.toFixed(1), height: Math.max(1, y1 - y0).toFixed(1), fill: col }, svg);
     });
-    var last = pts[pts.length - 1];
-    mk("text", { x: (X(pts.length - 1) + 5).toFixed(1), y: (Y(last.v) + 3).toFixed(1), fill: "#EEF4FB", "font-size": "11", "font-weight": "700", "font-family": "'Inter',monospace" }, svg).textContent = "$" + fmt(last.v, 0);
-    set("g7-range", tr("低 $", "Low $") + fmt(lo, 0) + tr(" · 高 $", " · High $") + fmt(hi, 0));
+    [0, Math.floor(K.length / 2), K.length - 1].forEach(function (i, j) { txt(j === 0 ? 0 : j === 1 ? X(i) : W - Rt, H - 4, dayTxt(K[i].d), null, j === 0 ? "start" : j === 1 ? "middle" : "end"); });
+    mk("line", { x1: 0, x2: W - Rt, y1: ny.toFixed(1), y2: ny.toFixed(1), stroke: "#F0B93A", "stroke-dasharray": "3 3" }, svg);
+    mk("rect", { x: W - Rt + 2, y: (ny - 9).toFixed(1), width: Rt - 3, height: 18, rx: 2, fill: "#F0B93A" }, svg); txt(W - Rt / 2, ny + 4, fmt(now, 0), "#14100A", "middle");
+    var cr = mk("g", { visibility: "hidden" }, svg), vl = mk("line", { y1: T, y2: H - B, stroke: "#7CC9FF" }, cr), hl = mk("line", { x1: 0, x2: W - Rt, stroke: "#7CC9FF", "stroke-opacity": ".5" }, cr), rd = function (k) { var p = (k.c / k.o - 1) * 100; set("g7-range", dayTxt(k.d) + tr("  高 ", "  high ") + fmt(k.h, 0) + tr("  低 ", "  low ") + fmt(k.l, 0) + tr("  收 ", "  close ") + fmt(k.c, 0) + "  " + sgn(p, 2) + "%"); };
+    rd(K[K.length - 1]);
+    svg.onpointermove = function (ev) { var r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(K.length - 1, Math.floor((ev.clientX - r.left) * W / r.width / step))), k = K[i]; cr.setAttribute("visibility", "visible"); vl.setAttribute("x1", X(i)); vl.setAttribute("x2", X(i)); hl.setAttribute("y1", Y(k.c)); hl.setAttribute("y2", Y(k.c)); rd(k); };
+    svg.onpointerleave = function () { cr.setAttribute("visibility", "hidden"); rd(K[K.length - 1]); };
+    [].forEach.call(document.querySelectorAll("[data-hc]"), function (b) { var n = +b.getAttribute("data-hc"); b.setAttribute("aria-pressed", String(n === CH.n)); b.onclick = function () { CH.n = n; try { localStorage.setItem("hub.chart", n); } catch (e) {} drawDays(S.state); }; });
   }
+  window.addEventListener("resize", function () { clearTimeout(CH.t); CH.t = setTimeout(function () { if (S.state) drawDays(S.state); }, 150); });
   function drawScore(sc) {
     var svg = $("scoresvg"); if (!svg) return; while (svg.firstChild) svg.removeChild(svg.firstChild);
     var cx = 85, cy = 82, r = 58, pt = function (p) { var a = Math.PI * (1 - p); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
@@ -255,7 +265,7 @@
     });
     var info = el("div", "bq info"), p1 = el("p"), p2 = el("p");
     p1.appendChild(el("b", null, tr("数据时间", "Data as of"))); p1.appendChild(el("br")); p1.appendChild(document.createTextNode(d ? String(d.updated || "").slice(5, 16) + " SGT" : "—"));
-    p2.textContent = tr("Yahoo、FRED、币安。黄金看下面。参考，不是信号。", "Yahoo, FRED, Binance. Gold is below. Context, not a signal.");
+    p2.textContent = tr("Yahoo、FRED、币安。黄金看下面。参考，不是信号。", "Yahoo, FRED, Binance. Context, not a signal.");
     info.appendChild(p1); info.appendChild(p2); box.appendChild(info);
   }
   // ---------- 规则成绩: the rule's paper record on the home page (2026-11-29) ----------
