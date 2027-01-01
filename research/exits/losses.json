@@ -1,0 +1,123 @@
+{
+ "tested": "2027-01-02",
+ "to": "2026-08-18",
+ "trades": 575,
+ "losers": 399,
+ "winners": 176,
+ "part1": {
+  "neverHalfR": 47,
+  "half": 22,
+  "one": 22,
+  "two": 9,
+  "medianBest": 0.54,
+  "loserHours": 28,
+  "winnerHours": 108,
+  "afterRight": 16,
+  "afterWrong": 75,
+  "afterNeither": 9,
+  "winnersWorstMedian": 0.45,
+  "winnersOverHalfDown": 47
+ },
+ "cuts": {
+  "far": 1.495,
+  "run": 0.768
+ },
+ "found": {
+  "later": {
+   "yes": {
+    "n": 136,
+    "avgR": 0.088,
+    "win": 29.4
+   },
+   "no": {
+    "n": 115,
+    "avgR": 0.096,
+    "win": 29.6
+   },
+   "gap": -0.007
+  },
+  "afterLoss": {
+   "yes": {
+    "n": 79,
+    "avgR": 0.163,
+    "win": 31.6
+   },
+   "no": {
+    "n": 172,
+    "avgR": 0.059,
+    "win": 28.5
+   },
+   "gap": 0.104
+  },
+  "behind": {
+   "yes": {
+    "n": 58,
+    "avgR": 0.146,
+    "win": 31
+   },
+   "no": {
+    "n": 176,
+    "avgR": 0.099,
+    "win": 29.5
+   },
+   "gap": 0.047
+  },
+  "far": {
+   "yes": {
+    "n": 123,
+    "avgR": 0.085,
+    "win": 29.3
+   },
+   "no": {
+    "n": 122,
+    "avgR": 0.1,
+    "win": 29.5
+   },
+   "gap": -0.015
+  },
+  "run": {
+   "yes": {
+    "n": 126,
+    "avgR": -0.013,
+    "win": 27
+   },
+   "no": {
+    "n": 125,
+    "avgR": 0.197,
+    "win": 32
+   },
+   "gap": -0.21
+  },
+  "dayWith": {
+   "yes": {
+    "n": 162,
+    "avgR": 0.081,
+    "win": 29
+   },
+   "no": {
+    "n": 89,
+    "avgR": 0.11,
+    "win": 30.3
+   },
+   "gap": -0.029
+  }
+ },
+ "check": {
+  "pick": "run",
+  "yes": {
+   "n": 151,
+   "avgR": 0.319,
+   "win": 35.1
+  },
+  "no": {
+   "n": 173,
+   "avgR": 0.047,
+   "win": 28.3
+  },
+  "gap": 0.272,
+  "sameSign": false,
+  "sure": 11.2,
+  "book": false,
+  "proposal": false
+ }
+}

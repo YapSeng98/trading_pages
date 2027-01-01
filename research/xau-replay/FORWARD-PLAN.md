@@ -42,3 +42,11 @@ change is written down as a plan first.
 Until then the books are information: the gold page shows their totals under the paper record, labelled as
 candidates that the tests so far did not support, with no alerts. They are not signals and must not be presented
 as reasons to trade.
+
+## Added 2027-01-02: `steady`
+
+The rule's own signal, half off at 0.75R, the stop of the rest to entry, then the trailing stop and the same regime exit (research/exits).
+Starts at the first run after this was written, no look back. A candle that reaches 0.75R and also touches entry counts as stopped at
+entry for the rest. Checked on 2021-01 to 2026-08 against the study: 189 trades with the same entry, no result more than 0.19R apart.
+Judged like the others after 100 closed trades, which is a first look and not proof: the range of its average will still be wide.
+It was chosen for winning more often and falling less, not for earning more; it does not replace the rule by passing.

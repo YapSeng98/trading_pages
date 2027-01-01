@@ -3,6 +3,55 @@
  "rules": "One idea at a time, top of the queue. Write PLAN.md with fixed pass marks and commit it before running. Holm's correction over every idea already tested in `tested` with verdict held up or failed. Prices from 2027-01-01 on are the untouched holdout: never used to choose anything. An idea may improve the forecasts; changing the trading rule is the owner's decision, never the job's. It is fine if nothing ever holds up.",
  "tested": [
   {
+   "date": "2027-01-02",
+   "idea": "Wait when price has already run far in 5 days (don't chase)",
+   "verdict": "failed",
+   "result": "It looked best of six warning signs in 2008 to 2016, then did the opposite in 2017 to 2026. Skipping those trades would have cost money.",
+   "where": "research/exits"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Why losing trades lose",
+   "verdict": "found",
+   "result": "Of 399 losing trades, 47 in 100 never got going and 75 in 100 kept going the wrong way after the stop. Only 16 in 100 were stopped too soon.",
+   "where": "research/exits"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "What winning trades look like",
+   "verdict": "found",
+   "result": "They take about 4.5 days, against about 1 day for losing trades. Almost half were down more than half the stop before they worked.",
+   "where": "research/exits"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Take half the profit early to win more often",
+   "verdict": "found",
+   "result": "It wins 59 in 100 instead of 31, but earns about half as much a trade and nothing if costs double. Now followed on paper.",
+   "where": "research/exits"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Use both exits at once, half the size each",
+   "verdict": "failed",
+   "result": "No steadier than the plain target and no better.",
+   "where": "research/exits"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Tomorrow's move can be sized better than its usual rate",
+   "verdict": "failed",
+   "result": "4.8% closer to the truth. The mark set beforehand was 5%, and it does not move.",
+   "where": "research/exits"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Gold's 12-month direction says where it goes in the next 20 days",
+   "verdict": "failed",
+   "result": "Forecasts using it were 3% further from the truth than the usual rate.",
+   "where": "research/exits"
+  },
+  {
    "date": "2027-01-01",
    "idea": "The two forecasts can be corrected where they were too low",
    "verdict": "failed",
@@ -70,18 +119,9 @@
   {
    "idea": "Weeks with a US rate decision, inflation or jobs report have bigger moves than the usual rate already expects.",
    "pass": "Against the tested range model (M1 in research/forecast-models), not the usual rate: Brier at least 2% lower walk-forward from 2012, better in both 2012-2018 and 2019-2026, bootstrap over months above zero at Holm's level. Rate decisions, inflation and jobs reports each on their own, event windows fixed beforehand, dates from the Fed's and the BLS's own calendars only. The three event types count as three ideas in Holm's correction."
-  },
-  {
-   "idea": "After three losses in a row, the next trade is no better or worse than any other.",
-   "pass": "Descriptive: average and interval of trades after 3 straight losses against the rest. Expected: no difference."
-  },
-  {
-   "idea": "Gold's own long-term direction (12 months) says something about the next 20 days that the usual rate misses.",
-   "pass": "Brier score at least 5% lower than the plain up rate, walk-forward 2010 on, better in both halves, bootstrap over months above zero at Holm's level."
-  },
-  {
-   "idea": "The size of tomorrow's move can be forecast better than its usual rate.",
-   "pass": "Same method and marks as M1 in research/forecast-models, one day ahead."
   }
+ ],
+ "watch": [
+  "Trades right after three losses in a row averaged +0.02R against +0.19R for the rest (2008-2026), and sells -0.03R against +0.24R for buys. Both were seen after looking, so old prices cannot settle them: only trades from 2027 on can."
  ]
 }

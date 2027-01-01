@@ -54,12 +54,15 @@ function changesBetween(before, eng, T, price) {
 // the version without the weekly trend with each exit. Recorded only: no alerts, nothing on the page's answer changes.
 // Trailing exit as replayed: no target; at the first candle of each UTC day (08:00 SGT) the stop moves to 2R behind the
 // best price since entry, never back; out at the close where the book's big trends stop agreeing with the trade.
+// 2027-01-02, research/exits: `steady` takes half off at 0.75R, moves the stop of the rest to entry and trails it. It wins about six
+// in ten in the replay and earns about half as much a trade as the rule; recorded from now on, never a signal.
 const TRAIL_R = 2, WAYS = { bullish: 1, bearish: -1 };
 function sameDir(eng, tfs) { let d = 0; for (const tf of tfs) { const t = eng.tfs[tf], v = t && !t.error ? WAYS[t.trend] || 0 : 0; if (!v || (d && v !== d)) return 0; d = v; } return d; }
 const BOOKS = {
   trail: { name: "同一信号，跟踪止损出场", go: e => e.overall.agree5, big: e => e.overall.agree3, trail: true },
   noW: { name: "不看周线，目标 3R", go: e => sameDir(e, ["D", "4H", "1H", "15M"]), big: e => sameDir(e, ["D", "4H"]), trail: false },
   noWtrail: { name: "不看周线，跟踪止损出场", go: e => sameDir(e, ["D", "4H", "1H", "15M"]), big: e => sameDir(e, ["D", "4H"]), trail: true },
+  steady: { name: "同一信号，0.75R 先平一半", go: e => e.overall.agree5, big: e => e.overall.agree3, trail: true, half: .75 },
 };
 function bookSummary(trades) {
   const done = trades.filter(s => s.status !== "open"), total = done.reduce((a, s) => a + s.R, 0);
@@ -67,16 +70,21 @@ function bookSummary(trades) {
 }
 function closeBook(b, s, exit, why, T, cfg) {
   const dir = s.side === "做多" ? 1 : -1, n = cfg.nights(s.ms, T), cost = n * s.entry * (dir > 0 ? cfg.finLong : cfg.finShort) / 360;
-  s.status = why; s.exitTime = SGT(T); s.exitMs = T; s.exitPrice = r2(exit); s.nights = n; s.R = r2(((exit - s.entry) * dir - cost) / s.risk); b.open = null;
+  s.status = why; s.exitTime = SGT(T); s.exitMs = T; s.exitPrice = r2(exit); s.nights = n; const rest = ((exit - s.entry) * dir - cost) / s.risk; s.R = r2(s.halfMs ? (s.halfR + rest) / 2 : rest); b.open = null;
 }
 // the open book trade lives through candle k (bid prices; the ask is one spread above), as the main record's does
-function bookCandle(b, k, T, cfg, trail) {
+function bookCandle(b, k, T, cfg, def) {
+  const trail = def.trail;
   const s = b.open ? b.trades.find(x => x.id === b.open) : null; if (!s) return;
   const dir = s.side === "做多" ? 1 : -1, sp = s.spread, day = Math.floor(k[0] / 86400000); let exit = null, why = null;
   if (trail && day > s.day) { const to = r2(s.best - dir * TRAIL_R * s.risk); if ((to - s.stop) * dir > 0) s.stop = to; s.day = day; }
   if (dir > 0) { if (k[1] <= s.stop) { exit = k[1]; why = "stop"; } else if (k[3] <= s.stop) { exit = s.stop; why = "stop"; } else if (s.target !== null && k[2] >= s.target) { exit = s.target; why = "target"; } }
   else { if (k[1] + sp >= s.stop) { exit = k[1] + sp; why = "stop"; } else if (k[2] + sp >= s.stop) { exit = s.stop; why = "stop"; } else if (s.target !== null && k[3] + sp <= s.target) { exit = s.target; why = "target"; } }
   if (why) return closeBook(b, s, exit, why, T, cfg);
+  if (def.half && !s.halfMs && (dir > 0 ? k[2] - s.entry : s.entry - k[3] - sp) >= def.half * s.risk) {
+    const n = cfg.nights(s.ms, T); s.halfMs = T; s.halfR = def.half - n * s.entry * (dir > 0 ? cfg.finLong : cfg.finShort) / 360 / s.risk; if ((s.entry - s.stop) * dir > 0) s.stop = s.entry;
+    if ((dir > 0 ? k[3] - s.stop : s.stop - k[2] - sp) <= 0) return closeBook(b, s, s.stop, "stop", T, cfg);      // the same candle also touched entry: taken as stopped, as in the study
+  }
   if (trail) s.best = dir > 0 ? Math.max(s.best, k[2]) : Math.min(s.best, k[3] + sp);
 }
 // after the engine has read the candles closed by T: the trailing books' big-trend exit, then new entries
@@ -127,7 +135,7 @@ function track(K, log, deps) {
   const note = (ms, type, text) => { log.events.push({ ms, time: SGT(ms), type, text }); };
   if (!log.shadow) log.shadow = { since: SGT(log.lastChecked), sinceMs: log.lastChecked, books: {} };
   const books = log.shadow.books;
-  for (const id of Object.keys(BOOKS)) if (!books[id]) books[id] = { name: BOOKS[id].name, open: null, nextId: 1, skipped: 0, prev: null, trades: [], summary: bookSummary([]) };
+  for (const id of Object.keys(BOOKS)) if (!books[id]) books[id] = { name: BOOKS[id].name, since: SGT(log.lastChecked), open: null, nextId: 1, skipped: 0, prev: null, trades: [], summary: bookSummary([]) };
   for (let i = start; i < m15.length; i++) {
     const k = m15[i], T = k[6] + 1;
     // 1. the open paper trade lives through this candle (bid prices; the ask is one spread above)
@@ -142,7 +150,7 @@ function track(K, log, deps) {
         alerts.push((why === "target" ? "✅" : "❌") + " 纸面记录 #" + s.id + "（" + s.side + "）" + (why === "target" ? "到目标 " : "止损 ") + money(exit) + "，结果 " + (s.R >= 0 ? "+" : "−") + Math.abs(s.R).toFixed(2) + "R。上线以来合计 " + (() => { const z = summary(log.signals); return (z.totalR >= 0 ? "+" : "−") + Math.abs(z.totalR).toFixed(1) + "R（" + z.closed + " 笔）"; })() + "。");
       }
     }
-    for (const id of Object.keys(BOOKS)) bookCandle(books[id], k, T, cfg, BOOKS[id].trail);
+    for (const id of Object.keys(BOOKS)) bookCandle(books[id], k, T, cfg, BOOKS[id]);
     // 2. what the engine says with the candles closed by now
     const eng = evalAt(T), ov = eng.overall, a3 = ov.agree3, a5 = ov.agree5, H1 = eng.tfs["1H"], way = d => (d > 0 ? "向上" : "向下");
     { const r = changesBetween(log.trends, eng, T, k[4]); log.changes.push(...r.out); log.trends = r.now; }

@@ -103,7 +103,7 @@ const WAY = { bullish: "向上", bearish: "向下", unclear: "不明" };
   };
   // the live record: only on real spot candles, never on the fallback feed
   let alerts = [], log = readJson(LOG), before = log ? JSON.stringify([log.signals, log.events, log.a3, log.a5, log.open]) : "";
-  if (feed.source === "spot") { const r = TR.track(feed.K, log, { E, F }); log = r.log; alerts = r.alerts; }
+  if (feed.source === "spot") { const r = TR.track(feed.K, log, { E, F }); log = r.log; alerts = r.alerts; try { require(path.join(__dirname, "review.js")).review(log, feed.K); } catch (e) { console.error("review: " + e.message); } }
   const happened = !!log && JSON.stringify([log.signals, log.events, log.a3, log.a5, log.open]) !== before;
   if (log) state.record = Object.assign({ since: log.since }, log.summary);
 

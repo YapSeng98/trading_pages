@@ -1723,7 +1723,7 @@
   function renderProof() { var el = clear($("proof")); ownBlock(el); recordBlock(el); }
   // where the rule's open paper trade stands at the live price, in R (its own risk, before costs)
   // The paper record (data/xau-signals.json) is written in Chinese by scripts/xau_track.js: its fixed phrases in English
-  var BOOK_EN = { trail: "same signal, trailing-stop exit", noW: "no weekly trend, 3R target", noWtrail: "no weekly trend, trailing-stop exit" };
+  var BOOK_EN = { trail: "same signal, trailing-stop exit", noW: "no weekly trend, 3R target", noWtrail: "no weekly trend, trailing-stop exit", steady: "same signal, half off at 0.75R (since 2 Jan 2027)" };
   function dataEn(t) {
     if (!EN || !t) return t;
     return String(t).replace(/已有纸面持仓/g, "a paper position was open").replace(/出现在每日休市的那一小时/g, "came in the daily closed hour").replace(/，按规则跳过/g, ", skipped by the rule")
