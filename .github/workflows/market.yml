@@ -2,6 +2,7 @@
 #   data/calendar.json     this week's US economic releases (scripts/update_calendar.py)
 #   data/xau-state.json    what the report page's engine says about gold right now (scripts/update_gold.js)
 #   data/xau-signals.json  the live record: every "go" signal as a paper trade, followed to its stop or target
+#   data/xau-days.json     finished broker days; data/brain.json: the daily forecasts, scored here (scripts/brain.js)
 #   data/news.json         the latest gold headlines for news.html (scripts/update_news.py)
 #   data/btc-state.json, data/btc-signals.json   the same for Bitcoin (scripts/update_btc.js)
 #   data/drivers.json      what gold is moving with: dollar, yields, oil, silver, S&P 500 (scripts/update_drivers.py)
@@ -34,7 +35,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["scripts/update_calendar.py", "scripts/update_news.py", "scripts/update_gold.js", "scripts/xau_track.js", "scripts/update_btc.js", "scripts/update_drivers.py", "scripts/keep_going.sh", "assets/xau-*.js", "assets/btc-feed.js", "data/refresh-request.txt", ".github/workflows/market.yml"]
+    paths: ["scripts/update_calendar.py", "scripts/update_news.py", "scripts/update_gold.js", "scripts/xau_track.js", "scripts/brain.js", "scripts/update_btc.js", "scripts/update_drivers.py", "scripts/keep_going.sh", "assets/xau-*.js", "assets/btc-feed.js", "data/refresh-request.txt", ".github/workflows/market.yml"]
 
 # Nothing by default; each job gets only what it uses (design §3.2, R2).
 permissions: {}
@@ -104,7 +105,7 @@ jobs:
         run: python3 scripts/update_drivers.py || echo "::warning::drivers not updated"
       - name: Commit if the data changed
         run: |
-          git add data/calendar.json data/xau-state.json data/xau-signals.json data/news.json data/btc-state.json data/btc-signals.json data/drivers.json 2>/dev/null || true
+          git add data/calendar.json data/xau-state.json data/xau-signals.json data/news.json data/btc-state.json data/btc-signals.json data/drivers.json data/xau-days.json data/brain.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git config user.name "market-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

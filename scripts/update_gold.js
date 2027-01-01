@@ -103,6 +103,9 @@ const WAY = { bullish: "向上", bearish: "向下", unclear: "不明" };
   const happened = !!log && JSON.stringify([log.signals, log.events, log.a3, log.a5, log.open]) !== before;
   if (log) state.record = Object.assign({ since: log.since }, log.summary);
 
+  // the finished days and the scoring of the daily forecasts (gold-signal.html); spot candles only
+  if (feed.source === "spot") require(path.join(__dirname, "brain.js")).daily(feed.K);
+
   // rewrite the files only when something happened, or the state on disk is getting old
   const old = readJson(OUT), oldMs = old && old.updated ? Date.parse(old.updated.replace(" SGT", ":00+08:00").replace(" ", "T")) : 0;
   if (!happened && !alerts.length && now - oldMs < 50 * 60000 && !process.env.XAU_FORCE) { console.log("Nothing new since " + old.updated + "; files left as they are."); return; }

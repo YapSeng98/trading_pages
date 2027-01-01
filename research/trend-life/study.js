@@ -42,6 +42,10 @@ for (const H of [5, 20]) { const x = ok.filter(z => z.i + H < D.c.length).map(z 
 // D3: volatility persistence
 { const x = []; for (const z of ok) if (z.i + 5 < D.c.length) { const a = avg(rng.slice(z.i - 19, z.i + 1)), b = avg(rng.slice(z.i + 1, z.i + 6)), base = z.i >= 270 ? med(rng.slice(z.i - 249, z.i + 1)) : null; x.push({ a, b, base }); } const la = x.map(z => Math.log(z.a)), lb = x.map(z => Math.log(z.b)), ma = avg(la), mb = avg(lb), cov = avg(la.map((v, i) => (v - ma) * (lb[i] - mb))), c = cov / Math.sqrt(avg(la.map(v => (v - ma) ** 2)) * avg(lb.map(v => (v - mb) ** 2))); const y = x.filter(z => z.base), hi = y.filter(z => z.a > z.base), lo = y.filter(z => z.a <= z.base);
   out.vol = { corr: r(c), wideNextWhenWide: r(100 * hi.filter(z => z.b > z.base).length / hi.length, 0), wideNextWhenQuiet: r(100 * lo.filter(z => z.b > z.base).length / lo.length, 0), ratio: { p10: r(q(x.map(z => z.b / z.a), .1)), median: r(med(x.map(z => z.b / z.a))), p90: r(q(x.map(z => z.b / z.a), .9)) } }; }
+// round 2: usual rates for the range forecast, by thirds of (last 20 days' range / the year's median)
+{ const x = []; for (const z of ok) if (z.i >= 270 && z.i + 5 < D.c.length) { const base = med(rng.slice(z.i - 249, z.i + 1)); x.push({ q: avg(rng.slice(z.i - 19, z.i + 1)) / base, w: avg(rng.slice(z.i + 1, z.i + 6)) > base }); }
+  const c1 = q(x.map(z => z.q), 1 / 3), c2 = q(x.map(z => z.q), 2 / 3), one = a => ({ n: a.length, wider: r(100 * a.filter(z => z.w).length / a.length, 0) });
+  out.range5 = { cuts: [r(c1, 3), r(c2, 3)], all: one(x), thirds: [one(x.filter(z => z.q <= c1)), one(x.filter(z => z.q > c1 && z.q <= c2)), one(x.filter(z => z.q > c2))] }; }
 // D4: state persistence over 5 days
 { const p = {}; for (const k of [1, -1, 0]) { const a = ok.filter(z => z.s === k && day[z.i + 5]); p[k === 1 ? "up" : k ? "down" : "mixed"] = { n: a.length, same: r(100 * a.filter(z => day[z.i + 5].s === k).length / a.length, 0), opposite: k ? r(100 * a.filter(z => day[z.i + 5].s === -k).length / a.length, 1) : null }; } out.state5 = p; }
 // T1: the rule's trades, split by efficiency
@@ -51,11 +55,15 @@ for (let i = 1; i < M.c.length; i++) { const t = M.end[i], ix = { W: cs.W(t), D:
   if (pos) { const S = pos.sp, bad = pos.d > 0 ? M.l[i] : M.h[i] + S, good = pos.d > 0 ? M.h[i] : M.l[i] + S; let x = null; if (pos.d * (bad - pos.sl) <= 0) { const o = pos.d > 0 ? M.o[i] : M.o[i] + S; x = pos.d * (o - pos.sl) < 0 ? o : pos.sl; } else if (pos.d * (good - pos.tp) >= 0) x = pos.tp;
     if (x !== null) { const nights = Math.floor(t / 86400) - Math.floor(pos.t / 86400); tr.push({ ...pos, out: t, R: (pos.d * (x - pos.e) - (pos.d > 0 ? pos.e * .075 / 365 * nights : 0)) / pos.risk, y: year(pos.t), m: new Date(pos.t * 1000).toISOString().slice(0, 7) }); pos = null; } }
   const dirs = [T.W.dir[ix.W] || 0, T.D.dir[ix.D] || 0, T["4H"].dir[ix["4H"]] || 0, T["1H"].dir[ix["1H"]] || 0, M.dir[i]], a = ix.W >= 59 && dirs.every(z => z && z === dirs[0]) ? dirs[0] : 0;
-  if (a && a !== prev && !pos && !F.closed(t)) { const atr = T["1H"].atr[ix["1H"]], sp = M.c[i] * 1.5e-4, e = a > 0 ? M.c[i] + sp : M.c[i], risk = 3 * atr; pos = { t, d: a, e, sp, risk, sl: e - a * risk, tp: e + a * 3 * risk, er: er[ix.D], eb: erBase[ix.D] }; }
+  if (a && a !== prev && !pos && !F.closed(t)) { const atr = T["1H"].atr[ix["1H"]], sp = M.c[i] * 1.5e-4, e = a > 0 ? M.c[i] + sp : M.c[i], risk = 3 * atr; pos = { t, d: a, e, sp, risk, sl: e - a * risk, tp: e + a * 3 * risk, er: er[ix.D], eb: erBase[ix.D], qt: avg(rng.slice(ix.D - 4, ix.D + 1)) / avg(rng.slice(ix.D - 19, ix.D + 1)) }; }
   prev = a; }
 const one = a => a.length ? { n: a.length, avgR: r(avg(a.map(z => z.R)), 3), win: r(100 * a.filter(z => z.R > 0).length / a.length, 0) } : { n: 0 }, U = tr.filter(z => z.eb), tren = z => z.er >= z.eb, dif = s => avg(s.filter(tren).map(z => z.R)) - avg(s.filter(z => !tren(z)).map(z => z.R)), bs = boot(U, dif);
 out.rule = { all: one(tr), from2011: one(tr.filter(z => z.y >= 2011)), trending: one(U.filter(tren)), not: one(U.filter(z => !tren(z))), diff: r(dif(U), 3), early: r(dif(U.filter(z => z.y < 2019)), 3), late: r(dif(U.filter(z => z.y >= 2019)), 3), pAbove0: r(100 * bs.filter(v => v > 0).length / bs.length, 1) };
 out.rule.pass = out.rule.early > 0 && out.rule.late > 0 && out.rule.diff >= .15 && out.rule.pAbove0 >= 95;
+// T2: the same trades, split by a market that has gone quiet
+{ const isQ = z => z.qt < .8, d2 = s => avg(s.filter(isQ).map(z => z.R)) - avg(s.filter(z => !isQ(z)).map(z => z.R)), b2 = boot(U, d2);
+  out.quiet = { quiet: one(U.filter(isQ)), not: one(U.filter(z => !isQ(z))), diff: r(d2(U), 3), early: r(d2(U.filter(z => z.y < 2019)), 3), late: r(d2(U.filter(z => z.y >= 2019)), 3), pBelow0: r(100 * b2.filter(v => v < 0).length / b2.length, 1) };
+  out.quiet.pass = out.quiet.early < 0 && out.quiet.late < 0 && out.quiet.diff <= -.15 && out.quiet.pBelow0 >= 97.5; }
 out.now = { er: r(er[er.length - 1]), base: r(erBase[erBase.length - 1]) };
 console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) fs.writeFileSync(path.join(ROOT, "data/trend-life.json"), JSON.stringify(out) + "\n");
