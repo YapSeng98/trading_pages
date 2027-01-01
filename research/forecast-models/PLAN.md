@@ -28,3 +28,16 @@ Each passes only if all hold:
 
 What follows from a pass: `scripts/brain.js` shows the model's number as the starting point for that forecast. The usual
 rate it is scored against stays as it is, so the live score from 2027 on is the untouched check of this result.
+
+# Does the second model make the signal better? Plan
+
+Written on 2027-01-01 after M1 and M2 passed, before the numbers below were computed (owner: "better signal").
+
+S1. "The rule earns more when the big three are likely to keep agreeing." The rule's own trades (`trend-life/study.js`, same
+costs, one at a time), each given M2's walk-forward probability at the last daily close before the signal, model fitted only
+on years before. Likely: at or above the median probability of all earlier agreeing days.
+
+Passes only if all hold: likely minus unlikely is above zero in 2010-2018 and in 2019-2026; at least +0.20R a trade over all
+years; the bootstrap over calendar months puts it above zero in at least 99.3% of draws (Holm, eighth idea).
+A pass would be shown to the owner as a proposal and kept as a shadow book first; it would not change the rule.
+Expected to fail: no filter on this rule has passed yet.
