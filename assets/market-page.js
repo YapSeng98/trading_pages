@@ -237,6 +237,7 @@
   }
   function sysPlanNow(trail) { var R = P.regime(S.E); return R.dir ? P.systemPlan(S.E, R.dir, { trail: !!trail }) : null; }
   function toPlan() { var r = $("plan").getBoundingClientRect(); if (r.top > window.innerHeight - 200 || r.top < 0) $("plan").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  function caps(t) { return EN ? String(t || "").replace(/(^|[.?!] )a (?=(Weekly|Daily|4-hour|1-hour|15-min) close)/g, "$1A ") : t; }   // the plan's phrases start in lower case
   function renderVerdict() {
     var E = S.E, ov = E.overall || {}, V = P.verdict(E), box = $("verdict"), nw = newsCheck();
     // On the backup feed (PAXG) the structure can differ from spot. The server works the answer out on spot every few
@@ -245,39 +246,42 @@
     var agrees = !!(srv && srv.level === V.level && (V.level !== "go" || srv.side === V.side)), unconfirmed = backup && V.level !== "none" && !agrees;
     box.className = "verdict live-data " + (unconfirmed ? "wait" : V.level);
     $("v-tag").textContent = (V.closed ? tx("休市中 · ", "Market closed · ") : "") + (unconfirmed ? tx("备用数据 · 待确认", "Backup data · unconfirmed") : V.tag);
-    $("v-title").textContent = unconfirmed ? (EN ? "The backup data says «" + V.tag + "»; spot has not confirmed it" : "备用数据显示「" + V.tag + "」，现货还没确认") : V.title; $("v-text").textContent = V.text;
+    $("v-title").textContent = unconfirmed ? (EN ? "The backup data says «" + V.tag + "»; spot has not confirmed it" : "备用数据显示「" + V.tag + "」，现货还没确认") : V.title; $("v-text").textContent = caps(V.text);
     var rs = clear($("v-reasons")), reasons = V.reasons.slice();
     reasons.push(V.closed ? { label: tx("时机", "Timing"), ok: false, text: M.closedText } : nw ? { label: tx("时机", "Timing"), ok: nw.ok, text: nw.detail } : { label: tx("时机", "Timing"), ok: null, text: tx("没读到日历：进场前自己看一眼有没有大数据", "Calendar not read: check yourself for big releases before entering") });
     reasons.forEach(function (r) { rs.appendChild(h("li", null, [h("div", { class: "rl" }, [mark(r.ok), r.label]), h("div", { class: "rt", text: r.text })])); });
 
     // what to do now, as steps: the first is the action, the rest is what to wait for and what follows
-    var steps = V.next.slice(), hold = false;
-    if (V.closed) { steps.unshift({ lead: tx("现在休市，什么都不用做", "Market closed: nothing to do"), text: EN ? "It opens " + openWords() + ", possibly with a gap. Come back after the open for the answer." : openWords() + "开盘，可能跳空。开盘后再回来看一次结论。" }); hold = true; }
-    else if (V.level === "go" && nw && nw.ok === false) { steps.unshift({ lead: tx("先等数据过去", "Let the release pass first"), text: nw.detail + tx("。数据前后价格乱跳，点差也会放大。", ". Around a release price jumps and spreads widen.") }); hold = true; }
+    var steps = V.next.slice(), hold = false, main = null, warns = [];
+    if (V.level === "go" && V.patterns && V.patterns.against.length && !V.patterns.agree.length) warns.push(steps.splice(1, 1)[0]);   // a finished pattern against the signal
+    if (V.closed) { steps.unshift(main = { lead: tx("现在休市，什么都不用做", "Market closed: nothing to do"), text: EN ? "It opens " + openWords() + ", possibly with a gap. Come back after the open for the answer." : openWords() + "开盘，可能跳空。开盘后再回来看一次结论。" }); hold = true; }
+    else if (V.level === "go" && nw && nw.ok === false) { steps.unshift(main = { lead: tx("先等数据过去", "Let the release pass first"), text: nw.detail + tx("。数据前后价格乱跳，点差也会放大。", ". Around a release price jumps and spreads widen.") }); hold = true; }
     // A trade opened on a Friday is held over the weekend: Monday can open beyond the stop. The replay held through
     // weekends too, so this is already in its results; the page only says when the market shuts.
     if (V.level === "go" && !V.closed && M.weekend) {
       var nowS = Date.now() / 1000, off = Feed.serverOff(nowS), sd = new Date((nowS + off) * 1000);
       if (sd.getUTCDay() === 5) {
         var shut = Date.UTC(sd.getUTCFullYear(), sd.getUTCMonth(), sd.getUTCDate()) - off * 1000 + 24 * 3600000;   // Friday 17:00 New York = 24:00 broker time
-        steps.splice(Math.min(2, steps.length), 0, { lead: tx("今天是周五", "It is Friday"), text: EN ? "Gold closes in " + left(shut - Date.now()) + " (Saturday " + sgt(shut, "t") + " SGT); a trade entered now is held over the weekend. Monday can open beyond the stop and lose more than 1R. The replay's trades were held over weekends too, so this risk is already in its results; trade the planned size, do not add." : "黄金 " + left(shut - Date.now()) + "后（周六 " + sgt(shut, "t") + " SGT）收市，进场的单会带过周末。周一开盘可能跳空越过止损，亏得比 1R 多。回放里的单子也都带着周末，这个风险已经算在结果里；按计划的手数做，别加码。" });
+        warns.push({ lead: tx("今天是周五", "It is Friday"), text: EN ? "Gold closes in " + left(shut - Date.now()) + " (Saturday " + sgt(shut, "t") + " SGT); a trade entered now is held over the weekend. Monday can open beyond the stop and lose more than 1R. The replay's trades were held over weekends too, so this risk is already in its results; trade the planned size, do not add." : "黄金 " + left(shut - Date.now()) + "后（周六 " + sgt(shut, "t") + " SGT）收市，进场的单会带过周末。周一开盘可能跳空越过止损，亏得比 1R 多。回放里的单子也都带着周末，这个风险已经算在结果里；按计划的手数做，别加码。" });
       }
     }
     // On the backup feed (PAXG) the structure can differ from spot: say so, compare with the server's last spot answer,
     // and offer no one-click plan unless the two agree.
     if (backup) {
-      steps.unshift({ lead: tx("备用数据：这里的结论可能不准", "Backup data: this answer may be wrong"), text: EN ? "The spot feed cannot be reached, so this page uses the PAXG token's candles, whose structure sometimes differs from spot. " + (srv ? "The server's spot answer at " + srv.updated.slice(5, 16) + " was «" + tagEn(srv.tag) + "»" + (agrees ? ", the same as here." : ", different from here: go by spot and do not trade on this one.") : "Do not trade on this signal; wait for the spot feed to return.") : "现货数据暂时连不上，这一页改用 PAXG 代币的 K 线计算，它的结构有时和现货不一样。" + (srv ? "服务器 " + srv.updated.slice(5, 16) + " 用现货算的结论是「" + srv.tag + "」" + (agrees ? "，和这里一致。" : "，和这里不一样：以现货为准，先别按这里下单。") : "先别按这里的信号下单，等现货数据恢复。") });
+      warns.unshift({ lead: tx("备用数据：这里的结论可能不准", "Backup data: this answer may be wrong"), text: EN ? "The spot feed cannot be reached, so this page uses the PAXG token's candles, whose structure sometimes differs from spot. " + (srv ? "The server's spot answer at " + srv.updated.slice(5, 16) + " was «" + tagEn(srv.tag) + "»" + (agrees ? ", the same as here." : ", different from here: go by spot and do not trade on this one.") : "Do not trade on this signal; wait for the spot feed to return.") : "现货数据暂时连不上，这一页改用 PAXG 代币的 K 线计算，它的结构有时和现货不一样。" + (srv ? "服务器 " + srv.updated.slice(5, 16) + " 用现货算的结论是「" + srv.tag + "」" + (agrees ? "，和这里一致。" : "，和这里不一样：以现货为准，先别按这里下单。") : "先别按这里的信号下单，等现货数据恢复。") });
       hold = true; if (!agrees) steps.forEach(function (x) { delete x.fill; });
     }
-    if (S.pos) { steps.unshift({ lead: tx("你有一笔持仓在跟踪", "You have a position being tracked"), text: tx("怎么管理看上面「我的持仓」：止损、目标、每天该挪到哪里、什么时候离场都写好了。", "See «My position» above for how to manage it: stop, target, where to move it each day and when to leave.") }); hold = true; }
+    if (S.pos) { steps.unshift(main = { lead: tx("你有一笔持仓在跟踪", "You have a position being tracked"), text: tx("怎么管理看这页的「我的持仓」：止损、目标、每天该挪到哪里、什么时候离场都写好了。", "See «My position» on this page for how to manage it: stop, target, where to move it each day and when to leave.") }); hold = true; }
+    renderNow(V, main || steps[0], warns, hold, unconfirmed);
+    renderKey(V, steps, unconfirmed || !!S.pos, !V.closed && V.level === "go" && hold);   // one trade at a time: a tracked position has its own card
     var ol = clear($("v-next")); $("v-next-wrap").hidden = !steps.length;
-    steps.forEach(function (st, i) {
-      var acts = [];
-      if (st.fill) acts.push(h("button", { type: "button", class: "btn sm", text: st.fill, onclick: function () { var c = sysPlanNow(false); if (c) loadCandidate(c, tx("目标 3R 方案", "3R target plan")); toPlan(); } }));
-      ol.appendChild(h("li", { class: i === 0 ? "now" + (hold ? " hold" : "") : "" }, [h("div", null, [h("div", { class: "nl", text: st.lead }), h("div", { class: "nt", text: st.text })]), acts.length ? h("div", { class: "na" }, acts) : null]));
-    });
+    steps.forEach(function (st, i) { ol.appendChild(h("li", { class: i === 0 ? "now" + (hold ? " hold" : "") : "" }, [h("div", null, [h("div", { class: "nl", text: st.lead }), h("div", { class: "nt", text: caps(st.text) })])])); });
+    $("vf-steps").textContent = EN ? steps.length + (steps.length === 1 ? " step" : " steps") : steps.length + " 步";
+    var wm = clear($("vf-why")); reasons.forEach(function (r) { wm.appendChild(h("span", { class: "vf-m" }, [mark(r.ok), r.label])); });
+    var nl = V.lines.slice().sort(function (x, y) { return (x.dist === null ? 1e9 : x.dist) - (y.dist === null ? 1e9 : y.dist); })[0];
+    var vl = clear($("vf-lines")); if (nl) { vl.appendChild(h("span", { text: (nl.dir === "up" ? "▲ " : "▼ ") + fmt(nl.price, 1) })); if (nl.dist !== null) vl.appendChild(h("span", { class: "vf-x", text: EN ? "$" + fmt(nl.dist, 1) + " away" : "差 " + fmt(nl.dist, 1) + " 美元" })); }
     $("v-other").hidden = !V.other; $("v-other").textContent = V.other || "";
-    var lw = $("v-lines-wrap"), ll = clear($("v-lines")); lw.hidden = !V.lines.length && !V.other;
+    var lw = $("v-lines-wrap"), ll = clear($("v-lines")); lw.hidden = false;
     V.lines.forEach(function (l) { ll.appendChild(h("div", { class: "v-line " + l.dir }, [h("i", { text: l.dir === "up" ? "▲" : "▼" }), h("b", { text: fmt(l.price, 1) }), h("span", null, [l.text, l.dist !== null ? h("small", { text: EN ? "$" + fmt(l.dist, 1) + " from the price now" : "离现价 " + fmt(l.dist, 1) + " 美元" }) : null])])); });
     renderProofLine(V);
     renderOdds();
@@ -334,8 +338,74 @@
 
     $("closed").hidden = !V.closed;
     alertCheck(V, unconfirmed);
-    S.vLevel = V.level; paintLive();
+    S.vLevel = V.level; S.V = V; paintNeed(true); paintLive();
   }
+  // ---------- the answer at a glance (owner, 2027-01-01: "improve the design", then "yes do it" to the answer card) ----------
+  // In view: the answer, what to do, every caution, the trade's prices (or the prices it would have), the closes still
+  // missing and the five trends. Folded: why, the steps, the levels. No number here is new: they are XauPlan's own.
+  function renderNow(V, st, warns, hold, unconfirmed) {
+    var box = clear($("v-now")), sig = V.signal, go = V.level === "go" && !hold && !unconfirmed, txt = st ? st.text : "";
+    if (go && sig) {          // the prices are in the row below: here only how old the signal is and where price has gone since
+      var m = num(sig.movedR);
+      txt = EN ? "The signal came " + ago(sig.at) + (sig.price !== null ? " at " + fmt(sh(sig.price), 1) : "") + (m === null ? "." : Math.abs(m) < 0.25 ? "; price is about where it was." : m > 0 ? "; price has since run " + m.toFixed(1) + "R its way." : "; price has since come back " + (-m).toFixed(1) + "R.")
+        : "信号 " + ago(sig.at) + "出现" + (sig.price !== null ? "，当时 " + fmt(sh(sig.price), 1) : "") + (m === null ? "。" : Math.abs(m) < 0.25 ? "，价格和当时差不多。" : m > 0 ? "，之后顺着走了 " + m.toFixed(1) + "R。" : "，之后往回走了 " + (-m).toFixed(1) + "R。");
+    }
+    if (st) box.appendChild(h("div", { class: "vn-a" }, [h("b", { text: st.lead }), txt ? h("span", { text: txt }) : null]));
+    warns.forEach(function (w) { box.appendChild(h("div", { class: "vn-w" }, [h("b", { text: "⚠ " + w.lead }), h("span", { text: w.text })])); });
+  }
+  // The trade the rule gives now (go), or would give if it fired at the last close still needed (ready): entry, stop,
+  // target and the visitor's own lots. Nothing when the big three disagree or the backup feed is not confirmed.
+  function keyTrade(V) {
+    var R = V.regime, k = V.plan; if (!k || !R.dir) return null;
+    if (V.level === "go") return { now: true, side: k.side, entry: k.entry, stop: k.stop, tp1: k.tp1, dist: k.dist };
+    var ps = R.lagging.map(function (tf) { return P.flipLevel(S.E, tf, R.dir); }); if (!ps.length || ps.some(function (p) { return num(p) === null; })) return null;
+    var e = R.dir > 0 ? Math.max.apply(null, ps) : Math.min.apply(null, ps);
+    return { now: false, side: k.side, entry: r1(e), stop: r1(e - R.dir * k.dist), tp1: r1(e + R.dir * P.SYS.targetR * k.dist), dist: k.dist };
+  }
+  function renderKey(V, steps, none, wait) {
+    var box = clear($("v-key")), t = none ? null : keyTrade(V), obs = P.words().observe, can = steps.some(function (s) { return s.fill; }); box.hidden = !t; if (!t) return;
+    var live = t.now && !V.closed, buy = t.side === "long", about = live ? "" : tx("约 ", "about ");
+    box.className = "v-key " + (live && !wait && !obs ? "on " : "") + (buy ? "long" : "short");
+    var cell = function (cls, k, v, s) { return h("div", { class: "vk-c " + cls }, [h("span", { class: "vk-k", text: k }), h("b", { text: v }), s && s.nodeType ? s : h("small", { text: s })]); };
+    box.appendChild(h("div", { class: "vk-h" }, [h("b", { text: live ? (obs ? tx("规则的单（只记在纸上）", "The rule's trade, on paper only") : tx("现在这笔单", "The trade now")) : t.now ? tx("开盘后信号还在的话", "If the signal still holds at the open") : tx("如果信号出现", "If the signal fires") }),
+      h("span", { text: obs ? tx("仅观察，不用真钱", "watch only, no real money") : live ? (wait ? tx("先看上面的提醒", "read the note above first") : tx("五个周期同向", "all five agree")) : tx("还不是信号，先别下单", "not a signal yet: do not enter") })]));
+    var a = S.acct, bal = num(a.balance) > 0 && num(a.riskPct) > 0, sz = bal ? P.size({ side: t.side, entry: t.entry, stop: t.stop, tp1: t.tp1, balance: a.balance, riskPct: a.riskPct, contract: a.contract, lotStep: a.lotStep, spread: a.spread }) : null, small;
+    var l1 = num(a.contract) ? 0.01 * a.contract * t.dist : null;            // before a balance is filled in: what the smallest usual size risks
+    if (!bal) small = h("small", null, [l1 !== null ? (EN ? "0.01 lot loses " + P.usd(l1) + " at the stop " : "0.01 手到止损亏 " + P.usd(l1) + " ") : "", h("button", { type: "button", class: "vk-b", text: tx("填余额 →", "Add balance →"), onclick: function () { $("in-bal").scrollIntoView({ behavior: "smooth", block: "center" }); $("in-bal").focus({ preventScroll: true }); } })]);
+    box.appendChild(h("div", { class: "vk-g" }, [
+      cell("e", buy ? tx("买入", "Buy") : tx("卖出", "Sell"), about + fmt(sh(t.entry), 1), live ? tx("现价进场", "at the price now") : tx("估算，不是下单价", "an estimate, not an order")),
+      cell("s", tx("止损", "Stop"), about + fmt(sh(t.stop), 1), EN ? "$" + fmt(t.dist, 0) + " from entry" : "离入场 " + fmt(t.dist, 0) + " 美元"),
+      cell("t", tx("目标", "Target"), about + fmt(sh(t.tp1), 1), EN ? "3R · $" + fmt(P.SYS.targetR * t.dist, 0) + " from entry" : "3R · 离入场 " + fmt(P.SYS.targetR * t.dist, 0) + " 美元"),
+      obs ? null : cell("l", tx("你的手数", "Your lots"), !bal ? "—" : sz.valid && sz.lots > 0 ? String(sz.lots) : tx("不做", "Skip"), !bal ? small : sz.valid && sz.lots > 0 ? (EN ? P.usd(sz.actualRisk) + " lost at the stop" : "到止损亏 " + P.usd(sz.actualRisk)) : tx("最小手数也超过你的风险", "even the smallest lot is over your risk"))
+    ]));
+    var g = S.bt && S.bt.rules && S.bt.rules.go3r, foot = h("div", { class: "vk-f" }, [h("span", { text: !g ? "" : EN ? "Past replay, not the odds of this one: " + Math.round(g.win) + "% won, winners " + sgn(g.avgWin, 1) + "R, losers " + sgn(g.avgLoss, 1) + "R on average. " + (obs ? "No proven edge here, so watch only." : "Most lose and the edge is not proven, so keep each one small.") : "过去的回放，不是这一笔的胜算：" + Math.round(g.win) + "% 赚，赢的平均 " + sgn(g.avgWin, 1) + "R，输的平均 " + sgn(g.avgLoss, 1) + "R。" + (obs ? "这里没有可靠的优势，只作观察。" : "多数会亏，优势也还没证实，所以每笔要小。") })]);
+    if (!obs && t.now) box.appendChild(h("div", { class: "vk-x" }, [h("b", { text: tx("离场：", "Exit: ") }), tx("碰到止损或目标就结束，中途两个都不动。另一种做法（跟踪止损）在下面「一步一步怎么做」。", "it ends at the stop or the target; leave both where they are. The other way out, a trailing stop, is under «What to do, step by step».")]));
+    if (can) foot.appendChild(h("button", { type: "button", class: "btn sm", text: live ? tx("填进计划 →", "Put it in the plan →") : tx("先填进计划看看 →", "Try it in the plan →"), onclick: function () {
+      loadCandidate({ side: t.side, entry: t.entry, stop: t.stop, tp1: t.tp1, tp2: null }, live ? tx("目标 3R 方案", "3R target plan") : tx("信号出现时的方案（估算）", "the plan if it fires (estimate)")); toPlan(); } }));
+    box.appendChild(foot);
+  }
+  // The closes still missing before all five agree, as a checklist that follows the live price. Same direction as the
+  // steps: the big three's, or, when they disagree, the way whose furthest close is nearer.
+  var needAt = 0;
+  function paintNeed(force) {
+    var box = $("v-need"), E = S.E; if (!box || !E || (!force && Date.now() - needAt < 1000)) return; needAt = Date.now();
+    var V = S.V; if (!V) return;
+    var R = V.regime, dir = R.dir || (V.lines.length ? (V.lines[0].dir === "up" ? 1 : -1) : 0), miss = dir && !R.full ? P.TF_ORDER.filter(function (tf) { return R.dirs[tf] !== dir; }) : [];
+    clear(box); box.hidden = !miss.length; if (!miss.length) return;
+    var open = marketOpen(), px = open && num(S.live) !== null ? S.live : E.price, buy = dir > 0;
+    box.appendChild(h("div", { class: "vd-h", text: EN ? "Still needed for a " + (buy ? "buy" : "sell") + " signal: " + miss.length + (miss.length > 1 ? " closes" : " close") : "离" + (buy ? "买入" : "卖出") + "信号还差 " + miss.length + " 个收盘" }));
+    miss.forEach(function (tf) {
+      var lv = P.flipLevel(E, tf, dir), gap = lv === null ? null : (px - lv) * dir, ca = closeAt(tf);
+      box.appendChild(h("div", { class: "vd-r" + (gap !== null && gap > 0 ? " past" : "") }, [h("i", { text: buy ? "▲" : "▼" }),
+        h("span", { class: "vd-t" }, lv === null ? [EN ? P.TF_ZH[tf] + " to turn " + (buy ? "up" : "down") : P.TF_ZH[tf] + "转" + (buy ? "向上" : "向下")] : [EN ? P.TF_ZH[tf] + " close " + (buy ? "above " : "below ") : P.TF_ZH[tf] + "收盘" + (buy ? "站上 " : "跌破 "), h("b", { text: fmt(sh(lv), 1) })]),
+        h("span", { class: "vd-g", text: gap === null ? "—" : gap > 0 ? tx("价格已到，等收盘", "price is there, wait for the close") : EN ? "$" + fmt(-gap, 1) + " to go" : "差 " + fmt(-gap, 1) + " 美元" }),
+        h("span", { class: "vd-c", text: open ? (EN ? "closes " + ca.t : ca.t + " 收盘") : "" })]));
+    });
+  }
+  all("[data-vf]").forEach(function (d) {            // which folds are open is remembered in this browser
+    var k = d.getAttribute("data-vf"), st = LS.get("vfold", {}) || {}; if (st[k]) d.open = true;
+    d.addEventListener("toggle", function () { var s2 = LS.get("vfold", {}) || {}; s2[k] = d.open; LS.set("vfold", s2); });
+  });
   // The parts that move with every price tick: the number, and where it sits between support and resistance.
   function paintLive() {
     var E = S.E; if (!E) return;
@@ -353,7 +423,7 @@
       $("vr-res").textContent = fmt(b, 1); $("vr-res-l").textContent = nr.res.labels.slice(0, 2).join(" · ") + (EN ? ", $" + fmt(b - shown, 1) + " above the price" : "，比现价高 " + fmt(b - shown, 1) + " 美元");
       $("vr-dot").style.left = pos + "%"; $("vr-cap").style.left = pos + "%"; $("vr-cap").textContent = tx("现价 ", "Now ") + fmt(shown, 1);
     }
-    paintPreview(E, shown); paintPatLive(); paintPal(); paintGap();
+    paintPreview(E, shown); paintNeed(); paintPatLive(); paintPal(); paintGap();
   }
   // ---------- Monday's gap (gold) ----------
   // From the open (Sunday 18:00 New York) until that broker day ends: how far gold opened from Friday's close, which of
@@ -754,7 +824,7 @@
     if (!force && S.patE === S.E) return; S.patE = S.E;
     var list = patItems(), Rp = P.regime(S.E); clear(box); box.hidden = false; patW = box.clientWidth;
     var it = list.filter(function (x) { return x.key === S.patSel; })[0] || list[0];
-    var head = h("div", { class: "vp-h" }, [h("span", { class: "vp-k" }, [tx("图表形态", "Chart pattern"), h("i", { text: tx("参考", "reference") })])]);
+    var head = h("div", { class: "vp-h" }, [h("span", { class: "vp-k" }, [tx("图表形态", "Chart pattern"), h("i", { text: tx("参考，不是信号", "reference, not a signal") })])]);
     if (list.length > 1) head.appendChild(h("div", { class: "vp-tabs" }, list.map(function (x) {
       return h("button", { type: "button", "aria-pressed": String(x === it), text: P.TF_ZH[x.tf] + " " + P.patternText(x.p), onclick: function () { S.patSel = x.key; renderPatChart(true); } });
     })));
@@ -773,10 +843,12 @@
     S.patChart = chart || null; S.patPlan = pl || null; S.patTf = it.tf; S.patP = p;
     if (chart) box.appendChild(chart); else box.appendChild(h("p", { class: "vp-none", text: tx("这个形态的 K 线还没读到，下一次刷新再画。", "This pattern's candles are not loaded yet; it is drawn at the next refresh.") }));
     box.appendChild(h("p", { class: "vp-live", id: "vp-live" }));
-    if (pl) box.appendChild(h("p", { class: "vp-plan", id: "vp-plan", text: patPlanText(pl) }));
-    box.appendChild(h("div", { class: "vp-pal", id: "vp-pal" })); renderPatPal();
+    var more = h("details", { class: "vp-more" }, [h("summary", { text: tx("形态的价位、提醒和成绩", "Its levels, alerts and record") })]); if (S.patOpen) more.open = true;
+    more.addEventListener("toggle", function () { S.patOpen = more.open; }); box.appendChild(more);
+    if (pl) more.appendChild(h("p", { class: "vp-plan", id: "vp-plan", text: patPlanText(pl) }));
+    more.appendChild(h("div", { class: "vp-pal", id: "vp-pal" })); renderPatPal();
     paintPatLive();
-    box.appendChild(h("p", { class: "vp-n", text: tx("参考，不是信号：回放里形态单独拿来做没有优势（按它自己的止损和目标，大约六成赢、平均约 0R）。它的用处是标出关键位、目标和失效位；进场仍以上面的结论为准。", "Reference, not a signal: in the replay patterns had no edge on their own (with their own stop and target, about six in ten won, about 0R on average). They mark key levels, targets and where a move fails; entries still go by the answer above.") }));
+    more.appendChild(h("p", { class: "vp-n", text: tx("参考，不是信号：回放里形态单独拿来做没有优势（按它自己的止损和目标，大约六成赢、平均约 0R）。它的用处是标出关键位、目标和失效位；进场仍以这页的结论为准。每根 15 分钟 K 线收盘后重算。", "Reference, not a signal: in the replay patterns had no edge on their own (with their own stop and target, about six in ten won, about 0R on average). They mark key levels, targets and where a move fails; entries still go by the answer on this page. Worked out again after every 15-minute close.") }));
   }
 
   // The pattern's own textbook trade in one line. A pattern that has already broken is entered at the price now, so
@@ -815,7 +887,7 @@
     line.appendChild(h("span", { class: "vp-dot" + (open ? " on" : "") }));
     line.appendChild(h("b", { text: open ? (EN ? "Live " + (L !== null ? fmt(sh(L), 1) : "—") : "现价 " + (L !== null ? fmt(sh(L), 1) : "—")) : tx("休市中", "Market closed") }));
     line.appendChild(document.createTextNode(!open ? (EN ? ": opens " + openWords() + ". From the open, the live price and the candle still forming are drawn on the chart." : "：" + openWords() + "开盘。开盘后，现价和正在走的这根 K 线会实时画在图上。")
-      : (bits.length ? tx("：", ": ") + bits.join(tx("；", "; ")) : "") + tx(" · ", " · ") + (EN ? "pattern worked out again after every 15-minute close (last " + at + " SGT)" : "形态在每根 15 分钟 K 线收盘后自动重算（上次 " + at + " SGT）")));
+      : (bits.length ? tx("：", ": ") + bits.join(tx("；", "; ")) : "") + tx(" · ", " · ") + (EN ? "checked " + at : at + " 重算")));
   }
 
   // ---------- plan ----------
@@ -2731,7 +2803,7 @@
       var d = R.dirs[tf]; return h("span", { class: "al-rd-c " + (d === dir ? (buy ? "up" : "dn") : "no"), title: P.TF_ZH[tf], text: tf + " " + (d > 0 ? "↑" : d < 0 ? "↓" : "–") });
     })));
     var miss = P.TF_ORDER.filter(function (tf) { return R.dirs[tf] !== dir; });
-    var lead = R.full ? (EN ? "All five point " + (buy ? "up" : "down") + ": the rule's " + sideW + " signal is on. The plan is on the page under «What to do now»." : "五个周期都" + (buy ? "向上" : "向下") + "：规则的" + sideW + "信号正在生效。计划在页面「现在该做什么」。")
+    var lead = R.full ? (EN ? "All five point " + (buy ? "up" : "down") + ": the rule's " + sideW + " signal is on. The plan is on the page under the answer card." : "五个周期都" + (buy ? "向上" : "向下") + "：规则的" + sideW + "信号正在生效。计划就在页面最上面的结论卡里。")
       : R.dir ? (EN ? "The big three point " + (buy ? "up" : "down") + ", so the next signal would be a " + sideW + ". Still missing " + miss.length + (miss.length > 1 ? " closes:" : " close:") : "大方向" + (buy ? "向上" : "向下") + "，下一个信号会是" + sideW + "。还差 " + miss.length + " 个收盘：")
       : (EN ? "The weekly, daily and 4-hour do not agree yet. The nearer signal is a " + sideW + "; it still needs " + miss.length + " closes:" : "周线、日线、4 小时还不同向。离得近的信号是" + sideW + "，还差 " + miss.length + " 个收盘：");
     RADAR.appendChild(h("p", { class: "al-rd-s", text: lead }));

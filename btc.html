@@ -582,13 +582,6 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 
 /* ---- phones (2026-10-25 mobile check) ---- */
 @media(max-width:980px){
-  /* answer first, then the price, the gauge and the five lights, then the reasons and the steps */
-  .verdict{row-gap:0}
-  .verdict>div:first-child{display:contents}
-  .verdict .v-top{order:1}.verdict .v-title{order:2}.verdict .v-text{order:3}
-  .verdict .v-side{order:4;margin-top:22px}
-  .verdict .v-range{order:5;margin-top:22px}
-  .verdict .v-reasons{order:6}.verdict #v-next-wrap{order:7}.verdict .v-proof{order:8}.verdict .v-alert{order:9}.verdict .v-palert{order:10}
 }
 @media(max-width:640px){
   /* 16px stops iPhone from zooming into a field when it is tapped */
@@ -629,7 +622,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0B0E13!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=16">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -678,14 +671,18 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 
   <!-- the answer first -->
   <section class="verdict none live-data" id="verdict" aria-label="结论" data-en-label="Answer">
-    <div>
+    <!-- at a glance: the answer, the trade's prices or what is still missing, the five trends; the reasons are folded below (2027-01-01) -->
+    <div class="v-main">
       <div class="v-top"><span class="v-tag"><i></i><span id="v-tag"><span data-en="Working it out">计算中</span></span></span><span id="v-chips" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span></div>
       <h2 class="v-title" id="v-title"><span class="sk" style="min-width:60%"></span></h2>
-      <p class="v-text" id="v-text"><span class="sk" style="min-width:90%"></span></p>
-      <ul class="v-reasons" id="v-reasons"></ul>
-      <div id="v-next-wrap" hidden><div class="v-sub" data-en="What to do now">现在该做什么</div><ol class="v-next" id="v-next"></ol></div>
-      <p class="v-proof" id="v-proof" hidden></p>
-      <div class="al-home" id="al-home" hidden><div class="v-alert" id="v-alert" hidden></div><div class="v-palert" id="v-palert" hidden></div></div>
+      <div class="v-now" id="v-now"></div>
+      <div class="v-key" id="v-key" hidden></div>
+      <div class="v-need" id="v-need" hidden></div>
+      <div class="v-lights">
+        <div class="tfl" id="tfl"></div>
+        <div class="tfg"><span data-en="Big trend: all three must agree">大方向：三个都要同向</span><span data-en="Entry timing">入场时机</span></div>
+        <p class="v-pre" id="v-pre" hidden></p>
+      </div>
     </div>
     <div class="v-side">
       <div class="v-price">
@@ -694,23 +691,29 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
         <div class="subl" id="price-sub"><span data-en="Binance BTC/USDT">币安 BTC/USDT</span></div>
       </div>
       <div class="v-pat" id="v-pat" hidden></div>
-      <div class="gauge">
-        <svg id="gauge" viewBox="0 0 200 116" role="img" aria-label="多周期综合评分" data-en-label="Multi-timeframe score"></svg>
-        <div><div class="g-word"><span id="g-word">—</span><button type="button" class="q" data-g="score" aria-label="解释：综合评分" data-en-label="Explain: score">?</button></div><div class="g-sub" id="g-sub"><span data-en="The five timeframes' directions, weighted and added">五个周期的方向加权后的总分</span></div></div>
-      </div>
-      <div>
-        <div class="tfl" id="tfl"></div>
-        <div class="tfg"><span data-en="Big trend: all three must agree">大方向：三个都要同向</span><span data-en="Entry timing">入场时机</span></div>
-        <p class="tfl-note" id="tfl-note" hidden></p>
-        <p class="v-pre" id="v-pre" hidden></p>
-      </div>
-      <div id="v-lines-wrap" hidden><div class="v-sub" style="margin-top:0" data-en="Levels that change the picture">会改变局面的价位</div><div class="v-lines" id="v-lines"></div><p class="v-other" id="v-other" hidden></p></div>
     </div>
     <div class="v-range" id="v-range" hidden>
       <div class="vr-end"><span class="k2" data-en="Support below">下方支撑</span><b id="vr-sup">—</b><span id="vr-sup-l"></span></div>
       <div class="vr-mid"><div class="vr-track"><span class="vr-dot" id="vr-dot" style="left:50%"></span></div><span class="vr-cap" id="vr-cap" style="left:50%"><span data-en="Now">现价</span></span></div>
       <div class="vr-end r"><span class="k2" data-en="Resistance above">上方阻力</span><b id="vr-res">—</b><span id="vr-res-l"></span></div>
     </div>
+    <div class="v-folds" id="v-folds">
+      <details class="v-fold" data-vf="why"><summary><span class="vf-t" data-en="Why this answer">为什么是这个结论</span><span class="vf-s" id="vf-why"></span></summary><div class="vf-b">
+        <p class="v-text" id="v-text"></p>
+        <ul class="v-reasons" id="v-reasons"></ul>
+        <div class="gauge">
+          <svg id="gauge" viewBox="0 0 200 116" role="img" aria-label="多周期综合评分" data-en-label="Multi-timeframe score"></svg>
+          <div><div class="g-word"><span id="g-word">—</span><button type="button" class="q" data-g="score" aria-label="解释：综合评分" data-en-label="Explain: score">?</button></div><div class="g-sub" id="g-sub"><span data-en="The five timeframes' directions, weighted and added">五个周期的方向加权后的总分</span></div></div>
+        </div>
+      </div></details>
+      <details class="v-fold" id="v-next-wrap" data-vf="steps"><summary><span class="vf-t" data-en="What to do, step by step">一步一步怎么做</span><span class="vf-s" id="vf-steps"></span></summary><div class="vf-b"><ol class="v-next" id="v-next"></ol></div></details>
+      <details class="v-fold" id="v-lines-wrap" data-vf="lines"><summary><span class="vf-t" data-en="Levels that change the picture">会改变局面的价位</span><span class="vf-s" id="vf-lines"></span></summary><div class="vf-b">
+        <div class="v-lines" id="v-lines"></div><p class="v-other" id="v-other" hidden></p>
+        <p class="tfl-note" id="tfl-note" hidden></p>
+      </div></details>
+    </div>
+    <p class="v-proof" id="v-proof" hidden></p>
+    <div class="al-home" id="al-home" hidden><div class="v-alert" id="v-alert" hidden></div><div class="v-palert" id="v-palert" hidden></div></div>
   </section>
 
   <section class="card chg" id="changes" aria-label="趋势变化" data-en-label="Trend changes">
@@ -1040,7 +1043,7 @@ XauPlan.setMarket({ goText: T("这个规则是在黄金上选出来的，在比�
   }).catch(function () { var b = document.getElementById("rp-body"); if (b) b.innerHTML = window.LANG === "en" ? '<p class="note">The replay results (data/btc-backtest.json) cannot be read.</p>' : '<p class="note">读不到回放结果（data/btc-backtest.json）。</p>'; });
 })();
 </script>
-<script src="assets/market-page.js?v=45"></script>
+<script src="assets/market-page.js?v=46"></script>
 <script src="assets/site.js?v=7" defer></script>
 </body>
 </html>
