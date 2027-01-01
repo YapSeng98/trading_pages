@@ -67,36 +67,43 @@
   function drawDays(st) {
     var svg = $("g7svg"); if (!svg || !CH.days || CH.days.length < 5) return;
     var all = CH.days, from = Math.max(1, all.length - CH.n), K = all.slice(from).map(function (k, i) { return { d: k.d, h: k.h, l: k.l, c: k.c, o: all[from + i - 1].c }; });
-    var W = Math.max(240, svg.clientWidth || 340), H = Math.max(170, svg.clientHeight || 190), Rt = 50, T = 8, B = 20, now = S.live !== null && st.marketOpen ? S.live : st.price;
-    var lo = Math.min.apply(null, K.map(function (k) { return Math.min(k.l, k.o); }).concat(now)), hi = Math.max.apply(null, K.map(function (k) { return Math.max(k.h, k.o); }).concat(now)), pad = (hi - lo) * 0.05, mn = lo - pad, mx = hi + pad;
-    var step = (W - Rt) / K.length, X = function (i) { return step * (i + 0.5); }, Y = function (v) { return T + (mx - v) * (H - T - B) / (mx - mn); }, txt = function (x, y, t, col, anc) { mk("text", { x: x.toFixed(1), y: y.toFixed(1), fill: col || "#8499B3", "font-size": "11", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": anc || "start" }, svg).textContent = t; };
+    // wide: the levels the rule watches are named in a column on the right and the scale goes to the left; narrow: only the
+    // close that changes the answer and a running plan's stop and target, as lines with their prices (S.lvl, from paint)
+    var W = Math.max(240, svg.clientWidth || 340), H = Math.max(170, svg.clientHeight || 190), wide = W > 620, Lt = wide ? 46 : 0, Rt = wide ? 196 : 52, T = 10, B = 22, now = S.live !== null && st.marketOpen ? S.live : st.price;
+    var lo = Math.min.apply(null, K.map(function (k) { return Math.min(k.l, k.o); }).concat(now)), hi = Math.max.apply(null, K.map(function (k) { return Math.max(k.h, k.o); }).concat(now)), room = (hi - lo) * 0.2, LV = (S.lvl || []).filter(function (l) { return l.cls !== "now" && (wide || l.cls === "watch" || l.cls === "stop" || l.cls === "tgt") && l.p > lo - room && l.p < hi + room; });
+    LV.forEach(function (l) { lo = Math.min(lo, l.p); hi = Math.max(hi, l.p); });
+    var pad = (hi - lo) * 0.05, mn = lo - pad, mx = hi + pad;
+    var step = (W - Rt - Lt) / K.length, X = function (i) { return Lt + step * (i + 0.5); }, Y = function (v) { return T + (mx - v) * (H - T - B) / (mx - mn); }, txt = function (x, y, t, col, anc) { mk("text", { x: x.toFixed(1), y: y.toFixed(1), fill: col || "#8499B3", "font-size": "11", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": anc || "start" }, svg).textContent = t; };
     while (svg.firstChild) svg.removeChild(svg.firstChild); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var raw = (mx - mn) / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), g = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).filter(function (m) { return m >= raw; })[0], ny = Y(now);
-    for (var v = Math.ceil(mn / g) * g; v < mx; v += g) { mk("line", { x1: 0, x2: W - Rt, y1: Y(v).toFixed(1), y2: Y(v).toFixed(1), stroke: "#1D3048" }, svg); if (Math.abs(Y(v) - ny) > 13) txt(W - Rt + 7, Y(v) + 4, fmt(v, 0)); }
+    var raw = (mx - mn) / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), g = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).filter(function (m) { return m >= raw; })[0], ny = Y(now), gl = [];
+    for (var v = Math.ceil(mn / g) * g; v < mx; v += g) { mk("line", { x1: Lt, x2: W - Rt, y1: Y(v).toFixed(1), y2: Y(v).toFixed(1), stroke: "#1D3048" }, svg); if (wide) txt(Lt - 8, Y(v) + 4, fmt(v, 0), null, "end"); else gl.push(v); }
     K.forEach(function (k, i) {
       var up = k.c >= k.o, col = up ? "#2FE0A2" : "#FF6F80", y0 = Y(Math.max(k.o, k.c)), y1 = Y(Math.min(k.o, k.c)), bw = Math.max(1, step * 0.62);
       mk("line", { x1: X(i).toFixed(1), x2: X(i).toFixed(1), y1: Y(k.h).toFixed(1), y2: Y(k.l).toFixed(1), stroke: col, "stroke-width": step < 2.5 ? 0.8 : 1 }, svg);
       if (step > 2) mk("rect", { x: (X(i) - bw / 2).toFixed(1), y: y0.toFixed(1), width: bw.toFixed(1), height: Math.max(1, y1 - y0).toFixed(1), fill: col }, svg);
     });
-    [0, Math.floor(K.length / 2), K.length - 1].forEach(function (i, j) { txt(j === 0 ? 0 : j === 1 ? X(i) : W - Rt, H - 4, dayTxt(K[i].d), null, j === 0 ? "start" : j === 1 ? "middle" : "end"); });
-    mk("line", { x1: 0, x2: W - Rt, y1: ny.toFixed(1), y2: ny.toFixed(1), stroke: "#F0B93A", "stroke-dasharray": "3 3" }, svg);
-    mk("rect", { x: W - Rt + 2, y: (ny - 9).toFixed(1), width: Rt - 3, height: 18, rx: 2, fill: "#F0B93A" }, svg); txt(W - Rt / 2, ny + 4, fmt(now, 0), "#14100A", "middle");
-    var cr = mk("g", { visibility: "hidden" }, svg), vl = mk("line", { y1: T, y2: H - B, stroke: "#7CC9FF" }, cr), hl = mk("line", { x1: 0, x2: W - Rt, stroke: "#7CC9FF", "stroke-opacity": ".5" }, cr), rd = function (k) { var p = (k.c / k.o - 1) * 100; set("g7-range", dayTxt(k.d) + tr("  高 ", "  high ") + fmt(k.h, 0) + tr("  低 ", "  low ") + fmt(k.l, 0) + tr("  收 ", "  close ") + fmt(k.c, 0) + "  " + sgn(p, 2) + "%"); };
+    [0, Math.floor(K.length / 2), K.length - 1].forEach(function (i, j) { txt(j === 0 ? Lt : j === 1 ? X(i) : W - Rt, H - 4, dayTxt(K[i].d), null, j === 0 ? "start" : j === 1 ? "middle" : "end"); });
+    // the labels keep 19px apart whatever the prices are, each tied to its line; the price now never moves from its own
+    var LC = { res: "#FF6F80", sup: "#2FE0A2", watch: "#7CC9FF", stop: "#FF6F80", tgt: "#2FE0A2" }, LB = LV.map(function (l) { return { l: l, y: Y(l.p), at: Y(l.p) }; }).concat([{ y: ny, at: ny }]).sort(function (a, b) { return a.y - b.y || (a.l ? a.l.p < now : 0) - (b.l ? b.l.p < now : 0); }), me = LB.map(function (q) { return !q.l; }).indexOf(true), gap = 19;
+    for (var u = me - 1; u >= 0; u--) LB[u].at = Math.min(LB[u].at, LB[u + 1].at - gap);
+    for (u = me + 1; u < LB.length; u++) LB[u].at = Math.max(LB[u].at, LB[u - 1].at + gap);
+    if (LB.length && LB[LB.length - 1].at > H - B + 4) { LB[LB.length - 1].at = H - B + 4; for (u = LB.length - 2; u >= 0; u--) LB[u].at = Math.min(LB[u].at, LB[u + 1].at - gap); }
+    gl.forEach(function (v) { if (LB.every(function (q) { return Math.abs(Y(v) - q.at) > 15; })) txt(W - Rt + 7, Y(v) + 4, fmt(v, 0)); });
+    LB.forEach(function (q) {
+      var e = W - Rt, c = q.l ? LC[q.l.cls] : "#F0B93A";
+      mk("line", { x1: Lt, x2: e, y1: q.y.toFixed(1), y2: q.y.toFixed(1), stroke: c, "stroke-dasharray": q.l && q.l.cls === "watch" ? "none" : "3 3", "stroke-opacity": q.l && q.l.cls !== "watch" ? 0.6 : 1 }, svg);
+      if (wide) mk("path", { d: "M" + e + " " + q.y.toFixed(1) + "L" + (e + 14) + " " + q.at.toFixed(1), stroke: c, fill: "none", "stroke-opacity": q.l ? 0.6 : 1 }, svg);
+      var x = wide ? e + 16 : e + 2, w = wide ? 50 : Rt - 3;
+      if (!q.l) { mk("rect", { x: x, y: (q.at - 9).toFixed(1), width: w, height: 18, rx: 2, fill: "#F0B93A" }, svg); txt(x + w / 2, q.at + 4, fmt(now, 0), "#14100A", "middle"); if (wide) txt(x + w + 7, q.at + 4, st.marketOpen ? tr("现价", "Price now") : tr("收盘价", "Last close"), "#FFD06A"); }
+      else { txt(wide ? x + 7 : x + 5, q.at + 4, fmt(q.l.p, 0), c); if (wide) txt(x + w + 7, q.at + 4, q.l.name, "#B7C6D8"); }
+    });
+    var cr = mk("g", { visibility: "hidden" }, svg), vl = mk("line", { y1: T, y2: H - B, stroke: "#7CC9FF" }, cr), hl = mk("line", { x1: Lt, x2: W - Rt, stroke: "#7CC9FF", "stroke-opacity": ".5" }, cr), rd = function (k) { var p = (k.c / k.o - 1) * 100; set("g7-range", dayTxt(k.d) + tr("  高 ", "  high ") + fmt(k.h, 0) + tr("  低 ", "  low ") + fmt(k.l, 0) + tr("  收 ", "  close ") + fmt(k.c, 0) + "  " + sgn(p, 2) + "%"); };
     rd(K[K.length - 1]);
-    svg.onpointermove = function (ev) { var r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(K.length - 1, Math.floor((ev.clientX - r.left) * W / r.width / step))), k = K[i]; cr.setAttribute("visibility", "visible"); vl.setAttribute("x1", X(i)); vl.setAttribute("x2", X(i)); hl.setAttribute("y1", Y(k.c)); hl.setAttribute("y2", Y(k.c)); rd(k); };
+    svg.onpointermove = function (ev) { var r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(K.length - 1, Math.floor(((ev.clientX - r.left) * W / r.width - Lt) / step))), k = K[i]; cr.setAttribute("visibility", "visible"); vl.setAttribute("x1", X(i)); vl.setAttribute("x2", X(i)); hl.setAttribute("y1", Y(k.c)); hl.setAttribute("y2", Y(k.c)); rd(k); };
     svg.onpointerleave = function () { cr.setAttribute("visibility", "hidden"); rd(K[K.length - 1]); };
     [].forEach.call(document.querySelectorAll("[data-hc]"), function (b) { var n = +b.getAttribute("data-hc"); b.setAttribute("aria-pressed", String(n === CH.n)); b.onclick = function () { CH.n = n; try { localStorage.setItem("hub.chart", n); } catch (e) {} drawDays(S.state); }; });
   }
   window.addEventListener("resize", function () { clearTimeout(CH.t); CH.t = setTimeout(function () { if (S.state) drawDays(S.state); }, 150); });
-  function drawScore(sc) {
-    var svg = $("scoresvg"); if (!svg) return; while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var cx = 85, cy = 82, r = 58, pt = function (p) { var a = Math.PI * (1 - p); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
-    var arc = function (p0, p1, color) { var s = pt(Math.min(p0, p1)), e = pt(Math.max(p0, p1)); mk("path", { d: "M" + s[0].toFixed(1) + " " + s[1].toFixed(1) + " A" + r + " " + r + " 0 0 1 " + e[0].toFixed(1) + " " + e[1].toFixed(1), fill: "none", stroke: color, "stroke-width": 10, "stroke-linecap": "round" }, svg); };
-    var p = (Math.max(-10, Math.min(10, sc)) + 10) / 20;
-    arc(0, 1, "#1A2C45"); if (sc !== 0) arc(0.5, p, sc > 0 ? "#16C78C" : "#F2475E");
-    mk("text", { x: cx, y: cy - 8, fill: "#EEF4FB", "font-size": "22", "font-weight": "700", "font-family": "'Inter',monospace", "text-anchor": "middle" }, svg).textContent = sgn(sc, 0);
-    mk("text", { x: cx, y: cy + 8, fill: "#8499B3", "font-size": "8.5", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": "middle" }, svg).textContent = scoreWord(sc) + tr(" · 范围 ±10", " · range ±10");
-  }
 
   // New Year, Christmas: the file's job goes by the clock, so gold counts as shut when no 15-minute candle has closed for an hour
   function shutIfHoliday(st) {
@@ -111,7 +118,7 @@
       var nx = hi[0];
       set("pulse-event", nx ? nx.name + " " + (EN ? nx.when.split(") ")[0] + ")" : nx.when.split("）")[0] + "）") : tr("本周没有剩下的大数据", "No big releases left this week"));
       set("pulse-event-d", nx ? nx.when + tr(" SGT，还有 ", " SGT, in ") + left(nx.ms - now) + tr("。", ".") + (hi.length > 1 ? tr("之后：", " Then: ") + hi.slice(1, 4).map(function (e) { return e.name + " " + e.when; }).join(" · ") : "") : tr("日历每周日换到新的一周。", "The calendar moves to the new week every Sunday."));
-      chips("hub-risk-chips", hi.length ? hi.slice(0, 2).map(function (e, i) { return [i ? "gold" : "bear", (i ? tr("之后：", "Then: ") : tr("下一个大数据：", "Next big release: ")) + e.name + " · " + e.when + " SGT"]; }) : [["gold", tr("本周没有剩下的大数据", "No big releases left this week")]]);
+      chips("hub-risk-chips", hi.length ? hi.slice(0, 2).map(function (e, i) { return [i ? "gold" : "bear", (i ? tr("之后：", "Then: ") : tr("下一个大数据：", "Next big release: ")) + e.name + " · " + e.when + " SGT"]; }) : []);
     } else { set("pulse-event", tr("日历暂时读不到", "Calendar not available right now")); set("pulse-event-d", tr("请打开风险计划页查看。", "Open the gold page's calendar tab.")); chips("hub-risk-chips", [["gold", tr("经济日历与风险计划", "Calendar and risk plan")]]); }
     if (!st) {
       ["pulse-gold", "pulse-verdict-d", "pulse-tf-d"].forEach(function (id) { set(id, tr("数据文件暂时读不到，请打开 4H 报告看实时结论。", "The data file is not available right now; open the gold page for the live answer.")); });
@@ -138,6 +145,7 @@
     var crossed = !!(w0 && S.live !== null && st.marketOpen && (/跌破/.test(w0.text) ? S.live < w0.price : S.live > w0.price)), ageTxt = old ? Math.round(ageH) + tr(" 小时前", " h ago") : "";
     set("pulse-updated", EN ? "⟳ Data " + st.updated + (old ? " (" + Math.round(ageH) + " h ago, the update is late)" : " · auto-updated") + " · price live" : "⟳ 数据 " + st.updated + (old ? "（" + Math.round(ageH) + " 小时前，自动更新晚了）" : " · 自动更新") + " · 价格实时");
     set("hub-upd", EN ? "⟳ Data file " + st.updated + (old ? ", " + Math.round(ageH) + " h old; take the direction and levels from the gold page" : "") + " · gold price and chart live" : "⟳ 数据文件 " + st.updated + (old ? "，已是 " + Math.round(ageH) + " 小时前；方向和价位请以 4H 报告为准" : "") + " · 金价与图表实时");
+    [$("pulse-chg")].concat([].slice.call(document.querySelectorAll(".js-chg"))).forEach(function (e) { if (!e) return; e.textContent = chg === null ? "" : sgn(chg) + " (" + sgn(pct, 2) + "%)"; e.className = e.className.replace(/ (up|dn)\b/g, "") + (chg > 0 ? " up" : chg < 0 ? " dn" : ""); });
     set("pulse-gold", EN
       ? dayWord + (chg === null ? "" : " " + sgn(chg) + " USD (" + sgn(pct, 2) + "%)") + ", range " + fmt(dayLo) + "–" + fmt(dayHi) + ". " + (shut ? "" : "Yesterday closed " + fmt(pd.close) + ", range " + fmt(pd.low) + "–" + fmt(pd.high) + ". ") + "Last week's range " + fmt(pw.low) + "–" + fmt(pw.high) + "."
       : dayWord + (chg === null ? "" : " " + sgn(chg) + " 美元（" + sgn(pct, 2) + "%）") + "，区间 " + fmt(dayLo) + "–" + fmt(dayHi) + "。" + (shut ? "" : "昨日收 " + fmt(pd.close) + "，区间 " + fmt(pd.low) + "–" + fmt(pd.high) + "。") + "上周区间 " + fmt(pw.low) + "–" + fmt(pw.high) + "。");
@@ -164,14 +172,12 @@
       var dl = $("hub-dial"), dd = {}; tfs.forEach(function (t) { dd[t.tf] = t.trend === "向上" ? 1 : t.trend === "向下" ? -1 : 0; });
       if (dl && window.AlignDial && tfs.length) { S.dial = S.dial || AlignDial.mount(dl); S.dial.set({ dirs: dd, open: !!st.marketOpen }); }
     }
-    set("pulse-tf-d", tr("周线、日线、4 小时同向才做；1 小时和 15 分钟也同向才进场。现在：", "Trade only when the weekly, daily and 4-hour agree; enter when the 1-hour and 15-minute agree too. Now: ") + big + tr("。", "."));
     chips("hub-main-chips", [
       [chg === null ? "gold" : chg >= 0 ? "bull" : "bear", (st.marketOpen ? tr("今日 ", "Today ") : (pdKey ? pdKey + " " : "") + tr("收盘 ", "close ")) + (chg === null ? "" : sgn(chg) + tr("（" + sgn(pct, 2) + "%）· ", " (" + sgn(pct, 2) + "%) · ")) + tr("区间 ", "range ") + fmt(dayLo, 0) + "–" + fmt(dayHi, 0)],
       [go ? "bull" : "gold", tr("系统结论", "The rule") + (L ? tr("（实时）", " (live)") : vOld ? tr("（" + ageTxt + "）", " (" + ageTxt + ")") : "") + tr("：", ": ") + (vTag || "—") + " · " + dirs],
       hi[0] ? ["gold", tr("下一个大数据：", "Next big release: ") + hi[0].name + " " + hi[0].when] : null
     ]);
     chips("hub-news-chips", [["gold", tr("昨日收 ", "Yesterday's close ") + fmt(pd.close) + tr(" · 上周区间 ", " · last week's range ") + fmt(pw.low, 0) + "–" + fmt(pw.high, 0)]]);
-    drawDays(st); drawScore(L && typeof L.score === "number" ? L.score : typeof st.score === "number" ? st.score : 0);
     // key levels around the price, highest first: nearest resistance and support, the plan's stop and target while there
     // is a signal, and the price that would change the answer
     var lad = $("hub-levels");
@@ -188,13 +194,14 @@
       if (go && pl) { add(pl.stop, "stop", tr("方案止损", "The plan's stop"), tr("3 倍小时波幅", "3 × the 1-hour ATR")); add(pl.target, "tgt", tr("方案目标", "The plan's target"), "3R"); }
       if (w0 && typeof w0.price === "number") add(w0.price, "watch", tr("会改变结论的价位", "Changes the answer"), EN ? watchEn(w0) : String(w0.text || "").split("，")[0]);
       add(price, "now", shut ? tr("收盘价", "Last close") : tr("现价", "Price now"), "");
-      rows.sort(function (x, y) { return y.p - x.p; });
+      rows.sort(function (x, y) { return y.p - x.p; }); S.lvl = rows;
       rows.forEach(function (r) {
         var li = el("li", r.cls), mid = el("span"); li.appendChild(el("b", null, fmt(r.p)));
         mid.appendChild(el("strong", null, r.name)); if (r.note) mid.appendChild(el("small", null, r.note));
         li.appendChild(mid); li.appendChild(el("em", null, r.cls === "now" ? "" : sgn(r.p - price))); lad.appendChild(li);
       });
     }
+    drawDays(st);
   }
 
   function livePrice() {
@@ -442,9 +449,9 @@
     get("data/btc-state.json").then(function (b) {
       if (!b || !b.verdict) return;
       SN.btc = b; paintSince();
-      var arrows = (b.timeframes || []).map(function (t) { return (EN ? SHORT[t.tf] || t.tf : (t.name || t.tf).replace(" ", "")) + (t.trend === "向上" ? "↑" : t.trend === "向下" ? "↓" : "–"); }).join(" ");
       var at = Date.parse(String(b.updated).replace(" SGT", ":00+08:00").replace(" ", "T")), ageH = isFinite(at) ? (Date.now() - at) / 3600000 : 0;   // written by the same late job as gold's file
-      chips("hub-btc-chips", [[b.verdict.level === "go" ? "bull" : "gold", tr("结论", "Answer") + (ageH >= 1 ? tr("（" + Math.round(ageH) + " 小时前）", " (" + Math.round(ageH) + " h ago)") : "") + tr("：", ": ") + (EN ? tagEn(b.verdict, b.timeframes || []) : b.verdict.tag) + " · " + arrows]]);
+      if (($("hub-btc-price") || {}).textContent === "—" && typeof b.price === "number") set("hub-btc-price", "$" + fmt(b.price, 0));
+      set("hub-btc-ans", (EN ? tagEn(b.verdict, b.timeframes || []) : b.verdict.tag) + (ageH >= 1 ? tr("（" + Math.round(ageH) + " 小时前）", " (" + Math.round(ageH) + " h ago)") : ""));
     }).catch(function () {});
     fetch("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
       var p = d && parseFloat(d.price); if (isFinite(p) && p > 0) set("hub-btc-price", "$" + fmt(p, 0));

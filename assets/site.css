@@ -34,7 +34,7 @@ body{background:var(--bg);font-family:'Inter','Noto Sans SC',sans-serif;font-fea
 ::-webkit-scrollbar-track{background:transparent}
 
 /* ── navbar: one bar for the whole site, flush with the top edge ── */
-.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:2px;min-height:56px;padding:0 max(16px,calc((100% - 1240px) / 2 + 24px));background:rgba(8,16,28,.92);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--border);box-shadow:none}
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:2px;min-height:56px;padding:0 max(16px,calc((100% - 1360px) / 2 + 24px));background:rgba(8,16,28,.92);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--border);box-shadow:none}
 .navbar .brand{display:flex;align-items:center;gap:10px;font:650 14.5px/1 'Inter','Noto Sans SC',sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.2px;margin-right:auto;white-space:nowrap;flex-shrink:0;padding:4px 0}
 .navbar .brand .dot{display:none}
 .navbar .brand .logo{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;background:#F0B93A;box-shadow:none}
@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 h1{font-family:'Saira','Noto Sans SC',sans-serif;font-weight:600;letter-spacing:-.01em}
 h1 em{font-style:normal;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
 /* stocks and potential: the title block lines up with the content below it, like the other pages */
-header.pg-head{max-width:1120px;margin:0 auto;text-align:left;padding:36px 24px 6px}
+header.pg-head{max-width:1240px;margin:0 auto;text-align:left;padding:36px 24px 6px}
 header.pg-head .eyebrow{font-size:11px;margin-bottom:12px}
 header.pg-head .hdate{text-align:left}
 @media(max-width:640px){header.pg-head{padding:24px 14px 4px}}
@@ -148,7 +148,7 @@ header.pg-head .hdate{text-align:left}
 .nav-bell .nav-bd{display:none;position:absolute;left:6px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#5F7590;box-shadow:0 0 0 2px #08101C}.nav-bell.mk .nav-bd{display:block}.nav-bell.on .nav-bd{background:#2FE0A2}
 .nav-bell .nav-bn{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:3px;background:#EF4444;color:#fff;font:700 11px/18px 'Saira','Noto Sans SC',sans-serif;text-align:center;box-sizing:border-box}.nav-bell .nav-bn[hidden]{display:none}
 @media(max-width:860px){.navbar .brand{order:0}.nav-bell{order:1;margin:0 6px 0 0}.nav-gear{order:1;margin:0 6px 0 0}.navbar a.nl{order:2}}
-.set-panel{position:fixed;right:max(16px,calc((100% - 1240px) / 2 + 24px));z-index:80;width:min(340px,calc(100vw - 32px));padding:16px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(15,28,47,.98);box-shadow:0 24px 60px rgba(0,0,0,.6);color:#B7C6D8}
+.set-panel{position:fixed;right:max(16px,calc((100% - 1360px) / 2 + 24px));z-index:80;width:min(340px,calc(100vw - 32px));padding:16px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(15,28,47,.98);box-shadow:0 24px 60px rgba(0,0,0,.6);color:#B7C6D8}
 @media(max-width:860px){.set-panel{left:16px;right:auto}}
 .set-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .set-h b{font:700 15px/1 'Inter','Noto Sans SC',sans-serif;color:#EEF4FB}
@@ -328,41 +328,57 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ad.shut .ad-a path{opacity:.62}
 @media(prefers-reduced-motion:reduce){.ad-a,.ad-beam{transition:none}}
 /* home: the dial beside the answer */
-.gold-card{display:grid!important;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:28px;align-items:center;padding:26px!important}
-.hub-dial{min-height:240px}
-.gold-card .verdict-big{font-size:clamp(25px,2.4vw,30px);font-family:'Saira','Noto Sans SC',sans-serif;font-weight:600;letter-spacing:-.01em;margin-top:2px}
-.gold-card .gc-top{align-items:flex-start}
-.gold-card .tfrow{border-top:1px solid var(--border)}
 .bento+.board{margin:16px 0}
 /* gold and Bitcoin: the dial beside the five lights */
 .v-lights{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 22px;align-items:center}
 .v-dial{grid-row:1/span 2;min-height:168px}
 .v-lights .tfl{align-self:end}.v-lights .tfg{align-self:start}.v-lights .v-pre{grid-column:1/-1;margin-top:14px}
 @media(max-width:720px){
-  .gold-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 16px!important}
-  .hub-dial,.v-dial{width:min(236px,72vw);margin:0 auto;min-height:0;aspect-ratio:1}
+  .v-dial{width:min(236px,72vw);margin:0 auto;min-height:0;aspect-ratio:1}
   .v-lights{grid-template-columns:minmax(0,1fr);gap:14px}.v-dial{grid-row:auto}.v-lights .tfg{margin-top:-8px}
 }
 h1,.hero h1,header h1{font-family:'Saira','Noto Sans SC',sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important}
-.bento>.card:has(.g7){display:flex;flex-direction:column}.bento>.card .g7{margin-top:auto}
 #rk-tab{table-layout:auto}@media(max-width:400px){#rk-tab th,#rk-tab td{padding-left:4px;padding-right:4px}}
 .tldr,.fab,.j-fab{box-shadow:none!important}
 .v-dial .ad-k,.v-dial .ad-l{display:none}.v-dial .ad-n{font-size:34px}.v-dial .ad-m{font-size:16px}
 /* narrow screens */
 @media(max-width:900px){#changes .cg{grid-template-columns:auto auto minmax(0,1fr)!important}#changes .cg-p,#changes .cg-a{grid-column:1/-1}#changes .cg-a{justify-self:start}}
 @media(max-width:400px){.rv-seg{flex-wrap:wrap}.box .tab th{white-space:normal}.box .tab td,.box .tab th{padding-left:3px;padding-right:3px}.box .tab td{white-space:normal}}
-.ad-c{font-size:12px;line-height:1.5;color:var(--dim)}.gc-d .ad-c{text-align:center;max-width:270px;margin:10px auto 0}.v-lights .ad-c{grid-column:1/-1;margin-top:8px}
+.ad-c{font-size:12px;line-height:1.5;color:var(--dim)}.v-lights .ad-c{grid-column:1/-1;margin-top:8px}
 /* home: gold day by day */
 .g7-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dim);margin-bottom:10px}
 .g7-b{display:inline-flex;gap:2px}.g7-b button{border:0;background:none;color:var(--dim);font:600 12.5px/1 'Saira','Noto Sans SC',sans-serif;padding:8px 10px;min-height:32px;border-radius:3px;cursor:pointer}.g7-b button:hover{color:var(--ink)}.g7-b button[aria-pressed=true]{background:rgba(124,201,255,.14);color:#DDF2FF}
-.g7 #g7svg{height:200px;cursor:crosshair;touch-action:pan-y}.g7-r{font:500 12.5px/1.5 'Saira','Noto Sans SC',sans-serif;color:var(--text);margin-top:8px;min-height:1.5em;white-space:pre-wrap}
+.g7 #g7svg{display:block;width:100%;height:clamp(280px,44vh,410px);cursor:crosshair;touch-action:pan-y}.g7-r{font:500 12.5px/1.5 'Saira','Noto Sans SC',sans-serif;color:var(--text);margin-top:8px;min-height:1.5em;white-space:pre-wrap}
 /* the command bar */
 .cmd{margin:12vh auto auto;width:min(560px,calc(100vw - 28px));padding:0;border:1px solid var(--border-2);border-radius:6px;background:#0F1C2F;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
 .cmd::backdrop{background:rgba(4,9,17,.66)}
 .cmd-i{display:block;width:100%;border:0;border-bottom:1px solid var(--border-2);background:none;color:var(--ink);font:500 17px/1.3 'Saira','Noto Sans SC',sans-serif;padding:17px 18px;outline:none!important}.cmd-i::placeholder{color:var(--dim)}
 .cmd-l{list-style:none;margin:0;padding:6px;max-height:min(420px,58vh);overflow:auto}.cmd-l li{padding:11px 13px;border-radius:4px;font:500 14.5px/1.35 'Saira','Noto Sans SC',sans-serif;cursor:pointer;overflow-wrap:anywhere}.cmd-l li[aria-selected=true]{background:rgba(124,201,255,.14);color:#fff}
 @media(max-width:860px){.nav-cmd{order:1}}
-.bento>.card .g7{padding-top:14px}.ptime{margin-bottom:14px}
 @media(min-width:861px) and (max-width:1120px){.navbar a.nl svg{display:none}.navbar a.nl{padding:9px 8px}}
 @media(min-width:861px) and (max-width:960px){.navbar .brand .t{display:none}}
 @media(min-width:1200px) and (max-width:1380px){.navbar.has-pill a.nl svg{display:none}.navbar.has-pill a.nl{padding:9px 8px}.navbar.has-pill .nav-pill{margin-left:12px;padding:0 9px}}
+
+/* ══ the desk (2027-01-02, owner: "best and high tech like professional design, improve entire view"; agreed with ChatGPT):
+   the chart is the biggest thing on the home page with the rule's own prices drawn on it, the answer stands beside it,
+   every page uses 1360px, and phones get the bar at the bottom (assets/tabbar.js) ══ */
+.px-card .g7{margin-top:14px!important;padding-top:0;border-top:0}.px-card .pbig{font-size:clamp(34px,3.4vw,46px);margin-top:4px}.px-card .pd{margin-top:4px;color:var(--dim)}.px-card .ptime{margin:2px 0 0}
+.desk .gold-card{display:flex;flex-direction:column;padding:22px}.desk .verdict-big{font:600 clamp(24px,2.2vw,31px)/1.2 var(--f-d);letter-spacing:-.01em;margin-top:10px}
+.gc-al{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:18px;margin-top:auto;padding-top:18px;border-top:1px solid var(--border)}
+.desk .hub-dial{max-width:230px;width:100%;margin:0;aspect-ratio:1}.desk .hub-dial .ad-k,.desk .hub-dial .ad-l{display:none}.desk .hub-dial .ad-n{font-size:36px}.desk .hub-dial .ad-m{font-size:17px}
+.desk .tfv{display:grid;gap:0;margin:0;min-height:190px}
+.desk .tfl{display:grid;grid-template-columns:38px 16px minmax(0,1fr);gap:8px;padding:10px 2px;border:0;border-radius:0;background:none}.desk .tfl+.tfl{border-top:1px solid var(--border)}.desk .tfl small{text-align:right;font-size:12px}.desk .tfl i{font-size:15px}.desk .tfl b{font-size:12px}
+.desk .gold-card .ad-c{margin-top:14px}
+.desk .gc-px .pbig{font-size:30px;margin:0}.desk .gc-px .px-c{font-size:15px}
+@media(max-width:1020px){.desk .hub-dial{margin:0 auto}}
+@media(max-width:640px){.desk .gold-card{padding:16px}.gc-al{gap:14px}.desk .tfl{padding:8px 0}.desk .tfv{min-height:170px}.px-card .px-n .pbig{font-size:26px}.px-card .px-c{font-size:14px}.g7 #g7svg{height:270px}.desk .vd{margin:8px 0 14px}}
+@media(max-width:860px){.navbar{overflow:visible;padding:6px 12px;-webkit-mask-image:none!important;mask-image:none!important}.navbar a.nl{display:none}.navbar .brand{margin-right:auto}.navbar .brand .t{display:inline!important}.nav-gear,.nav-bell{margin:0 0 0 6px}.set-panel{left:auto;right:12px}}
+@media(max-width:640px){.mf h2{white-space:nowrap}.px-card .px-n{display:none}
+  .pstat .stamp{line-height:1.45}#refresh-now{font-size:0;margin-left:auto}#refresh-now::before{content:"⟳";font-size:16px;line-height:1}#howto-b,#refresh-now{min-height:36px}
+  /* gold and Bitcoin on a phone: the four long background sections are one line each until opened (assets/market-page.js) */
+  .mf>.card-head{position:relative;margin:0!important;padding-right:26px;flex-wrap:nowrap}.mf>.card-head .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;border:0;background:none;padding:0;color:var(--dim);font-weight:400;min-width:0}
+  .mf-b{position:absolute;inset:-18px -16px;border:0;background:none;cursor:pointer}.mf-b::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+  .mf.open .mf-b::after{transform:rotate(-135deg);margin-top:-2px}
+  .mf:not(.open)>*:not(.card-head){height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;visibility:hidden}.mf.open>.card-head{margin-bottom:16px!important}}
+@media(min-width:641px){.mf-b{display:none}}
+@media(min-width:1021px){.desk .tfl{padding:13px 2px}.gc-al{grid-template-columns:repeat(2,minmax(0,1fr))}}

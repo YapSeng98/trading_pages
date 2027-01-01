@@ -144,12 +144,27 @@
     [["live", tr("有信号（回放里不赚钱）", "Signal (lost money in the replay)")], ["ready", tr("大方向一致 · 等小周期", "Big trends agree · waiting for small timeframes")], ["none", tr("方向不一致 · 先不做", "Mixed · nothing to do")], [null, tr("读取中 / 读取失败", "Loading / not read")]].forEach(function (g) {
       var rows = list.filter(function (r) { return (GROUP[r.state] || null) === g[0]; }); if (!rows.length) return;
       box.appendChild(h("h3", { class: "fx-grp" }, [g[1] + " ", h("span", { text: rows.length + tr(" 个", "") })]));
-      rows.forEach(function (r) { box.appendChild(card(r)); });
+      if (g[0] === "live") { rows.forEach(function (r) { box.appendChild(card(r)); }); return; }
+      var tb = h("div", { class: "fx-rows" }); rows.forEach(function (r) { tb.appendChild(line(r)); }); box.appendChild(tb);
     });
     renderLots(); renderStats();
   }
   function arrows(r) {
     return h("div", { class: "fx-tf" }, TFS.map(function (tf) { var v = r.dirs ? r.dirs[tf] : 0; return h("span", { class: v > 0 ? "up" : v < 0 ? "dn" : "", title: TFN[tf] }, [h("i", { text: (EN ? { W: "W", D: "D", "4H": "4H", "1H": "1H", "15M": "15M" } : { W: "周", D: "日", "4H": "4H", "1H": "1H", "15M": "15M" })[tf] }), h("b", { text: v > 0 ? "↑" : v < 0 ? "↓" : "–" })]); }));
+  }
+  // a pair without a signal: one row (price, the five directions, the close it waits for); opened, what its card said
+  var OPEN = {};
+  function line(r) {
+    if (!r.dirs || r.state === "load" || r.state === "err") return card(r);
+    var p = r.p, go = (r.lag || []).filter(function (g) { return g.price !== null; }), w = (r.paths || [])[0], to = r.state === "ready" ? r.dir : w ? w.to : 0, need = r.state === "ready" ? go : w ? w.steps : [], c = card(r);
+    var d = h("details", { class: "fx-row " + r.state, open: OPEN[p.i] ? "" : null });
+    d.appendChild(h("summary", null, [
+      h("span", { class: "fr-n" }, [h("b", { text: p.i }), h("small", { text: p.n })]),
+      h("span", { class: "fr-p" }, [h("b", { class: "mono", text: px(p, r.price) }), typeof r.chg === "number" ? h("small", { class: "mono " + (r.chg >= 0 ? "up" : "dn"), text: (r.chg >= 0 ? "+" : "") + r.chg.toFixed(2) + "%" + (r.at && late(r.at) ? tr(" · 延迟", " · delayed") : "") }) : null]),
+      arrows(r),
+      h("span", { class: "fr-s", text: need.length ? (r.state === "ready" ? tr("等 ", "Waits for ") : tr("最近一步：", "Next step: ")) + need.map(function (s) { return EN ? "a " + TFN[s.tf] + " close " + (to > 0 ? "above " : "below ") + px(p, s.price) : TFN[s.tf] + "收盘" + (to > 0 ? "站上 " : "跌破 ") + px(p, s.price); }).join(tr("、", " and ")) : tr("先不做", "Nothing to do") })]));
+    d.appendChild(c); d.addEventListener("toggle", function () { OPEN[p.i] = d.open; });
+    return d;
   }
   function card(r) {
     var p = r.p, el = h("div", { class: "fx-c " + r.state });

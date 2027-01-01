@@ -2426,15 +2426,24 @@
     if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); if (!S.readTab) showRead("daily"); } }, { rootMargin: "400px 0px" }); io.observe($("read")); }
     else showRead("daily");
   })();
+  // phones: trend changes, intraday, drivers and statistics fold to one line (site.css, 640px and below); a link opens its own
+  ["changes", "short", "drivers", "mstats"].forEach(function (id) {
+    var sec = $(id), hd = sec && sec.querySelector(".card-head"), t = hd && hd.querySelector("h2"); if (!t) return;
+    sec.classList.add("mf");
+    var b = h("button", { type: "button", class: "mf-b", "aria-expanded": "false", "aria-label": t.textContent.trim() }), open = function (on) { sec.classList.toggle("open", on); b.setAttribute("aria-expanded", String(on)); };
+    b.addEventListener("click", function () { open(!sec.classList.contains("open")); }); hd.appendChild(b);
+    all('#gnav a[href="#' + id + '"]').forEach(function (a) { a.addEventListener("click", function () { open(true); }); });
+    if (location.hash === "#" + id) open(true);
+  });
   // the section in view lights up in the quick links
   if ("IntersectionObserver" in window) {
     var gnLinks = all("#gnav a"), seen = {};
     var gio = new IntersectionObserver(function (es) {
       es.forEach(function (x) { seen[x.target.id] = x.isIntersecting; });
-      var cur = ["verdict", "changes", "ask", "chart-sec", "plan", "read", "replay", "dtabs"].filter(function (id) { return seen[id]; })[0];
-      gnLinks.forEach(function (a) { var href = a.getAttribute("href").slice(1), id = /^read-/.test(href) ? "read" : href; a.classList.toggle("on", id === cur && (id !== "read" || a.getAttribute("data-read") === S.readTab)); });
+      var cur = ["verdict", "changes", "short", "drivers", "mstats", "ask", "chart-sec", "plan", "read", "replay", "dtabs"].filter(function (id) { return seen[id]; })[0];
+      gnLinks.forEach(function (a) { var href = a.getAttribute("href").slice(1), id = /^read-/.test(href) ? "read" : href; if (!cur) return; var on = id === cur && (id !== "read" || a.getAttribute("data-read") === S.readTab); if (on && !a.classList.contains("on")) { var g = $("gnav"); g.scrollTo({ left: a.offsetLeft - g.clientWidth / 2 + a.offsetWidth / 2 }); } a.classList.toggle("on", on); });
     }, { rootMargin: "-25% 0px -60% 0px" });
-    ["verdict", "changes", "ask", "chart-sec", "plan", "read", "replay", "dtabs"].forEach(function (id) { var el = $(id); if (el) gio.observe(el); });
+    ["verdict", "changes", "short", "drivers", "mstats", "ask", "chart-sec", "plan", "read", "replay", "dtabs"].forEach(function (id) { var el = $(id); if (el) gio.observe(el); });
   }
   (function navH() { var nb = document.querySelector(".navbar"); document.documentElement.style.setProperty("--navh", (nb ? nb.offsetHeight : 54) + "px"); window.addEventListener("resize", function () { document.documentElement.style.setProperty("--navh", (nb ? nb.offsetHeight : 54) + "px"); }); })();
 
@@ -2771,8 +2780,8 @@
   $("retry").addEventListener("click", refresh);
   $("refresh-now").addEventListener("click", function () { refresh(); loadContext(); loadSnapshot(); loadProof(); loadNews(); loadOdds(); });
   $("ladder").addEventListener("mouseenter", function () { S.overLadder = true; }); $("ladder").addEventListener("mouseleave", function () { S.overLadder = false; });
-  $("howto").hidden = !!LS.get("howtoDone", false);
-  $("howto-x").addEventListener("click", function () { LS.set("howtoDone", true); $("howto").hidden = true; });
+  $("howto-b").addEventListener("click", function () { var o = $("howto").hidden; $("howto").hidden = !o; this.setAttribute("aria-expanded", String(o)); });
+  $("howto-x").addEventListener("click", function () { $("howto").hidden = true; $("howto-b").setAttribute("aria-expanded", "false"); });
   $("tbl").addEventListener("toggle", fillTable);
   window.addEventListener("storage", function (e) { if (e.key === "pnl.v1") renderProof(); if (e.key === M.ls + "palerts") palChanged(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closePop(); if (S.armed) { S.armed = null; renderArm(); } } });

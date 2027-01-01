@@ -53,25 +53,23 @@ button,input,textarea,select{font:inherit;color:inherit}
 .navbar a.nl.on{color:var(--gold-lt);background:rgba(184,134,11,.10)}
 @media(max-width:760px){.navbar{padding:10px 14px;overflow-x:auto}.navbar a.nl{white-space:nowrap;font-size:11.5px;padding:6px 10px}}
 
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;gap:18px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px;display:grid;gap:18px}
 @media(max-width:560px){.wrap{padding:0 16px;gap:14px}}
 
 /* ── page head ── */
-.phead{display:grid;gap:10px;padding:34px 0 6px}
+.phead{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:20px 0 0}
 .ph-t{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .vsw{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--border);border-radius:4px;background:var(--bg2)}
 .vsw>*{display:inline-flex;align-items:center;min-height:32px;padding:0 15px;border-radius:4px;font-size:13px;font-weight:600;color:var(--dim);text-decoration:none;white-space:nowrap}
 .vsw a:hover{color:var(--ink);background:var(--bg3)}
 .vsw [aria-current]{background:var(--bg3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border-2)}
-.pstat{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:8px;padding:8px 8px 8px 14px;border:1px solid var(--border);border-radius:4px;background:var(--bg2)}
+.pstat{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-left:auto}
 .pstat .stamp{font-size:12px;line-height:1.5}
-.pstat .psrc{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
-.phead h1{font-family:var(--f-d);font-size:clamp(28px,4.4vw,40px);font-weight:700;color:var(--ink);line-height:1.1;letter-spacing:-1.3px}
+.pstat .psrc{display:inline-flex;align-items:center;gap:4px}
+.phead h1{font-family:var(--f-d);font-size:26px;font-weight:600;color:var(--ink);line-height:1.2}
 .phead h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold) 0%,var(--amber) 55%,var(--gold-dk) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.phead .sub{font-size:13.5px;color:var(--dim);margin:0;max-width:720px;line-height:1.7}
-@media(max-width:760px){.phead{padding-top:24px}}
 @media(max-width:640px){.vsw{width:100%}.vsw>*{flex:1;justify-content:center;min-height:38px}}
-@media(max-width:860px){.pstat{padding:12px}.pstat .stamp{width:100%}.pstat .psrc{margin-left:0;margin-right:auto}}
+@media(max-width:860px){.phead{padding-top:14px}.pstat{margin-left:0;width:100%}.pstat .stamp{flex:1 1 100%}}
 .stamp{font-size:11px;color:var(--dim)}
 .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--neut);margin-right:7px;vertical-align:middle}
 .ldot.on{background:var(--bull);box-shadow:0 0 0 3px rgba(47,224,162,.18);animation:pulse 2s ease-in-out infinite}
@@ -124,10 +122,11 @@ body.refreshing .live-data{opacity:.72;transition:opacity .2s}
 .hn,.st-n{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-d);color:#17130A;background:linear-gradient(135deg,#FFD884,var(--gold));flex-shrink:0}
 .st-n.done{background:var(--m-bull);color:#04130d} .st-n.bad{background:var(--m-bear);color:#fff} .st-n.na{background:var(--bg4);color:var(--dim)}
 .howto .btn{margin-left:auto}
-.gnav{position:sticky;top:var(--navh,54px);z-index:40;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:-6px 0 -4px;background:linear-gradient(var(--bg) 70%,rgba(8,16,28,0))}
+.gnav{position:sticky;top:var(--navh,54px);z-index:40;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0;background:var(--bg);border-bottom:1px solid var(--border)}
 .gnav::-webkit-scrollbar{display:none}
-.gnav a{flex:none;font-size:12px;color:var(--dim);text-decoration:none;padding:6px 12px;border-radius:3px;border:1px solid var(--border);background:var(--bg2);transition:color .15s,border-color .15s}
-.gnav a:hover,.gnav a.on{color:var(--gold-lt);border-color:rgba(240,185,58,.45)}
+.gnav a{flex:none;position:relative;display:inline-flex;align-items:center;min-height:44px;font:500 13.5px/1 var(--f-d);color:var(--dim);text-decoration:none;padding:0 12px}
+.gnav a:first-child{padding-left:0}
+.gnav a:hover{color:var(--ink)}.gnav a.on{color:var(--ink)}.gnav a.on::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--gold)}.gnav a:first-child.on::after{left:0}
 #verdict,#changes,#ask,#chart-sec,#plan,#read,#replay,#dtabs,#pos{scroll-margin-top:calc(var(--navh,54px) + 56px)}
 .read .tabs{margin-bottom:14px}
 .read-box{position:relative;min-height:240px}
@@ -634,7 +633,7 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#08101C!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -654,14 +653,12 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 <main class="wrap">
 
   <header class="phead">
-    <div class="ph-t">
-      <h1 data-en-html="Gold &lt;em&gt;XAU/USD&lt;/em&gt;">黄金 <em>XAU/USD</em></h1>
-      <nav class="vsw" aria-label="黄金页的两种看法" data-en-label="Two ways to see gold"><span aria-current="page" data-en="Full">完整版</span><a href="gold-signal.html" data-en="Simple">简易版</a></nav>
-    </div>
-    <p class="sub" data-en="Everything on gold is on this page: the live answer and trade plan, Ask Claude, the daily brief, news, calendar and risk. Read the answer first, then make a plan in three steps.">黄金的一切都在这一页：实时结论和交易计划、问 Claude、每日分析、快讯、日历与风险。先看结论，再用三步做好一笔计划。</p>
+    <h1 data-en-html="Gold &lt;em&gt;XAU/USD&lt;/em&gt;">黄金 <em>XAU/USD</em></h1>
+    <nav class="vsw" aria-label="黄金页的两种看法" data-en-label="Two ways to see gold"><span aria-current="page" data-en="Full">完整版</span><a href="gold-signal.html" data-en="Simple">简易版</a></nav>
     <div class="pstat">
       <span class="stamp"><i class="ldot" id="ldot"></i><span id="stamp"><span data-en="Loading prices…">正在载入行情…</span></span></span>
       <span class="psrc"><span class="chip neut" id="src"><span data-en="Loading data">数据载入中</span></span><button type="button" class="q" data-g="basis" aria-label="解释：数据来源" data-en-label="Explain: data source">?</button></span>
+      <button class="btn sm ghost" type="button" id="howto-b" aria-expanded="false" aria-controls="howto" data-en="How to use">怎么用</button>
       <button class="btn sm ghost" type="button" id="refresh-now" title="立即重新计算" data-en-title="Work it out again now" data-en="⟳ Refresh">⟳ 刷新</button>
     </div>
   </header>
@@ -678,7 +675,6 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
     <button class="btn sm ghost" type="button" id="howto-x" data-en="Got it ×">知道了 ×</button>
   </div>
 
-  <script>try{if(!JSON.parse(localStorage.getItem("xau4h.howtoDone")))document.getElementById("howto").hidden=false}catch(e){document.getElementById("howto").hidden=false}</script>
 <div class="banner" id="feed-warn" hidden><span>⚠</span><div id="feed-warn-t"></div></div>
   <div class="banner err" id="err" hidden><span>⚠</span><div><b data-en="Prices failed to load.">行情加载失败。</b> <span id="err-t"></span> <button class="btn sm" type="button" id="retry" data-en="Retry">重试</button></div></div>
 
@@ -990,8 +986,9 @@ table.pf{width:100%;border-collapse:collapse;min-width:620px}
 <script src="assets/alert-kit.js?v=7"></script>
 <script>window.MARKET = { id: "xau" };   // gold: the defaults in assets/market-page.js</script>
 <script src="assets/align-dial.js?v=1"></script>
-<script src="assets/market-page.js?v=48"></script>
+<script src="assets/market-page.js?v=49"></script>
 <script src="assets/drivers.js?v=5" defer></script>
 <script src="assets/site.js?v=8" defer></script>
+<script src="assets/tabbar.js?v=1" defer></script>
 </body>
 </html>

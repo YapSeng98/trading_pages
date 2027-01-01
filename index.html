@@ -23,17 +23,26 @@
 body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans SC',sans-serif;font-size:14px;line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
 @media(max-width:560px){.wrap{padding:0 14px}}
 
 /* hero */
-.hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:30px 0 20px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--f-m);color:var(--dim)}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--bull);box-shadow:0 0 0 3px rgba(47,224,162,.18)}
-.hero h1{font:700 clamp(28px,3.4vw,38px)/1.1 var(--f-d);color:var(--ink);letter-spacing:-.025em;margin-top:10px}
-.hero h1 em{font-style:normal;color:var(--gold-lt)}
-.hero .sub{font-size:13.5px;color:var(--dim);margin-top:8px;max-width:680px;line-height:1.75}
-.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:18px 0 16px}
+.hero h1{font:600 24px/1.2 var(--f-d);color:var(--ink)}
+.hero .sub{font-size:13.5px;color:var(--dim);line-height:1.5}
+.hero .acts{display:flex;gap:8px;margin-left:auto}.hero .acts .btn{padding:10px 14px}
+/* the desk: the chart is the biggest thing, the rule's answer stands beside it */
+.desk{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.px-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.px-n,.gc-px{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}.px-c{font:600 17px/1.3 var(--f-m);font-variant-numeric:tabular-nums}.px-c.up{color:var(--bull)}.px-c.dn{color:var(--bear)}
+.gc-px{display:none}
+.px-card{display:flex;flex-direction:column}
+.launch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:16px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.launch a{display:flex;align-items:center;gap:13px;min-height:64px;padding:11px 16px;background:#0E1B2E;transition:background .15s}.launch a:hover{background:var(--bg3)}
+.launch svg.i{width:20px;height:20px;color:var(--dim)}.launch a:hover svg.i{color:var(--gold-lt)}.launch a>span{min-width:0}
+.launch b{display:block;font:600 14.5px/1.3 var(--f-d);color:var(--ink)}.launch small{display:block;font-size:12px;line-height:1.45;color:var(--dim)}.launch small span{font-variant-numeric:tabular-nums}
+@media(max-width:1020px){.desk{grid-template-columns:minmax(0,1fr)}.desk .gold-card{order:-1}.launch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.launch a{padding:11px 12px;gap:10px;align-items:flex-start}.hero{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.hero .acts{display:none}main.wrap{padding-top:14px}.gc-px{display:flex;margin-top:8px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border-2);background:var(--bg3);color:var(--ink);font:600 13px/1 var(--f-d);padding:12px 18px;border-radius:3px;cursor:pointer;transition:border-color .15s,transform .15s;white-space:nowrap}
 .btn:hover{border-color:var(--gold-dk)}
 .btn.pri{background:linear-gradient(135deg,#EDD27A,var(--gold));color:#17130A;border-color:transparent;box-shadow:0 8px 28px rgba(240,185,58,.24)}
@@ -74,9 +83,9 @@ a.card:hover{border-color:var(--border-2)}
 .gc-top{display:flex;align-items:center;gap:14px}
 .gc-top .go{margin-left:auto}
 .verdict-big{font:700 clamp(24px,3.4vw,34px)/1.2 var(--f-d);color:var(--ink);letter-spacing:-.6px;margin-top:4px}
-.vd{font-size:14px;color:var(--text);line-height:1.8;margin:16px 0 14px;max-width:680px}
+.vd{font-size:14px;color:var(--text);line-height:1.65;margin:10px 0 18px;max-width:62ch}
 /* room for the text that arrives a moment later, so the cards below do not jump */
-.vd{min-height:3.6em}.pd{min-height:3.2em}.tfd{min-height:3.4em}#hub-main-chips{min-height:30px}
+.vd{min-height:3.6em}.pd{min-height:1.6em}#hub-main-chips{min-height:30px}
 .tfrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.09)}
 .tfv{font:600 16px/1.4 var(--f-d);color:var(--ink);display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px;min-height:34px;align-items:center}
 .tfl{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);font:600 13px/1 var(--f-d);color:var(--text)}
@@ -180,31 +189,13 @@ a.bq:hover{background:var(--bg3)}
 .sys-tip:empty{display:none}
 @media(max-width:900px){.sys-list{grid-template-columns:minmax(0,1fr);min-height:0}}
 @media(max-width:560px){.sys-card{padding:16px 14px}.sys-list li{grid-template-columns:auto minmax(0,1fr);row-gap:6px}.sys-list .rt{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.sys-list .rt em,.sys-list .rt span{white-space:normal}}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media(max-width:1240px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1060px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.tiles{grid-template-columns:minmax(0,1fr)}}
-.tile{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:6px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 140px),var(--bg2);transition:border-color .2s,transform .2s;min-width:0}
-.tile:hover{border-color:rgba(240,185,58,.4);transform:translateY(-2px)}
-.tile .th{display:flex;align-items:center;gap:12px}
-.tile .tt{font:700 16px/1.25 var(--f-d);color:var(--ink);letter-spacing:-.2px}
-.tile .tt small{display:block;font:500 12px/1.4 var(--f-m);color:var(--dim);margin-top:3px}
-.tile .arr{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-2);color:var(--dim);transition:all .2s}
-.tile:hover .arr{color:#17130A;background:var(--gold-lt);border-color:transparent}
-.tile p{font-size:12.5px;color:var(--dim);line-height:1.75;flex:1}
-.tile .ib{width:40px;height:40px;border-radius:6px}
-.ib.b{background:rgba(247,147,26,.12);color:#F7A23C;border-color:rgba(247,147,26,.3)}
-.ib.g{background:rgba(22,199,140,.1);color:var(--bull);border-color:rgba(22,199,140,.28)}
-.ib.v{background:rgba(147,168,196,.1);color:#B8C2D2;border-color:rgba(147,168,196,.28)}
-.ib.s{background:rgba(111,184,255,.11);color:#7CC4FF;border-color:rgba(111,184,255,.28)}
-.ib.r{background:rgba(242,71,94,.1);color:var(--bear);border-color:rgba(242,71,94,.28)}
 
 /* chart */
 .chart-card{padding:0;overflow:hidden}
 .tape{border-bottom:1px solid var(--border);min-height:46px}
 .chart-box{height:480px}
 @media(max-width:640px){.chart-box{height:380px}}
-footer{max-width:1240px;margin:40px auto 0;padding:0 24px 44px}
+footer{max-width:1360px;margin:40px auto 0;padding:0 24px 44px}
 .upd{font:500 11.5px var(--f-m);color:var(--dim);margin-bottom:10px}
 .disc{font-size:11.5px;color:var(--dim);line-height:1.85;border-top:1px solid var(--border);padding-top:18px}
 .disc strong{color:var(--text)}
@@ -212,9 +203,9 @@ footer{max-width:1240px;margin:40px auto 0;padding:0 24px 44px}
 
 /* phones: nothing smaller than 11px */
 .al-card{padding:18px 20px}.al-more{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.al-more .al-btn{margin-left:0}.al-last{font-size:12px;color:var(--dim);min-width:0}
-@media(max-width:640px){.al-card{padding:14px}.lbl,.tile .tt small,.pv-k,.upd,.ptime,.chip{font-size:11px}.hero{padding-top:26px}.hero .acts{width:100%}.hero .acts .btn{flex:1}.gc-top .go{display:none}.sec{margin-top:32px}}
+@media(max-width:640px){.al-card{padding:14px}.lbl,.pv-k,.upd,.ptime,.chip{font-size:11px}.gc-top .go{display:none}.sec{margin-top:32px}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 <meta name="i18n" content="en">
 <meta name="i18n-title" content="Trading Hub · Gold first">
 <script src="assets/i18n.js?v=2"></script>
@@ -235,13 +226,9 @@ footer{max-width:1240px;margin:40px auto 0;padding:0 24px 44px}
 
 <main class="wrap">
   <header class="hero">
-    <div>
-      <span class="eyebrow"><i></i>Live · Gold first</span>
-      <h1 data-en-html="Trading <em>Hub</em>">交易<em>中心</em></h1>
-      <p class="sub" data-en="One rule, replayed on real spot gold from 2011 to 2026: enter only when the weekly, daily, 4-hour, 1-hour and 15-minute trends all agree. The answer comes first here; open the gold page for the plan and the details.">一条用 2011–2026 年真实现货金回放过的规则：周线、日线、4 小时、1 小时、15 分钟同向才进场。这里先给结论，点进黄金页看计划和细节。</p>
-    </div>
+    <h1 data-en-html="Trading <em>Hub</em>">交易<em>中心</em></h1>
+    <p class="sub" data-en="One rule for gold: trade only when all five timeframes agree.">黄金只用一条规则：五个周期同向才做。</p>
     <div class="acts">
-      <a class="btn pri" href="report.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 19h18l-2.2-5H5.2z"/><path d="M7 14l1.6-4h6.8l1.6 4"/><path d="M10 10l.8-3h2.4l.8 3"/></svg><span data-en="Open gold">打开黄金</span></a>
       <a class="btn" href="gold-signal.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg><span data-en="Simple signal">简易信号</span></a>
       <a class="btn" href="journal.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-en="Log a trade">记一笔</span></a>
     </div>
@@ -253,27 +240,25 @@ footer{max-width:1240px;margin:40px auto 0;padding:0 24px 44px}
   </section>
   <script>try{var s0=JSON.parse(localStorage.getItem("hub.seen"));if(s0&&s0.at&&Date.now()-s0.at>9e5)document.getElementById("hub-since").hidden=false}catch(e){}</script>
 
-  <section class="bento" aria-label="黄金现在" data-en-label="Gold now">
-    <a class="card gold-card s8" href="report.html">
-      <div class="gc-d"><div class="hub-dial" id="hub-dial"></div><p class="ad-c" data-en="How many trends agree, not a chance of winning. Only 5/5 is a signal. The marks round the edge count to the next check.">表示几个周期同向，不是胜算。5/5 才是信号。外圈的刻度是离下次重算还有多久。</p></div>
-      <div class="gc-b">
-      <div class="gc-top">
-        <div><div class="lbl" data-en="Gold XAU/USD · The rule's answer">黄金 XAU/USD · 系统结论</div><div class="verdict-big" id="pulse-verdict">—</div></div>
-        <span class="go"><span data-en="See the plan">看计划</span> <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <section class="desk" aria-label="黄金现在" data-en-label="Gold now">
+    <div class="card px-card">
+      <div class="px-h">
+        <div><div class="lbl"><span class="live"></span><span data-en="Gold XAU/USD">黄金 XAU/USD</span></div>
+        <div class="px-n"><span class="pbig js-live-price">—</span><span class="px-c" id="pulse-chg"></span></div></div>
+        <span class="g7-b" role="group" aria-label="时间范围" data-en-label="Range"><button type="button" data-hc="22" aria-pressed="false" data-en="1M">1月</button><button type="button" data-hc="66" aria-pressed="true" data-en="3M">3月</button><button type="button" data-hc="260" aria-pressed="false" data-en="1Y">1年</button></span>
       </div>
-      <p class="vd" id="pulse-verdict-d" data-en="Loading…">载入中…</p>
-      <div class="tfrow"><div class="lbl" data-en="Direction on the five timeframes">五个周期的方向</div><div class="tfv" id="pulse-tf">—</div><div class="tfd" id="pulse-tf-d" data-en="Loading…">载入中…</div></div>
-      </div>
-    </a>
-
-    <div class="card s4">
-      <div class="lbl"><span class="live"></span><span data-en="XAU/USD · Live gold price">XAU/USD · 实时金价</span></div>
-      <div class="pbig js-live-price">—</div>
+      <div class="g7"><svg id="g7svg" role="img" aria-label="黄金日线：每天的区间和收盘，和规则看的价位" data-en-label="Gold day by day: each day's range and close, with the levels the rule watches"></svg><p class="g7-r" id="g7-range"></p></div>
       <div class="pd" id="pulse-gold" data-en="Loading…">载入中…</div>
       <div class="ptime"><span data-en="Updated">更新于</span> <span class="js-live-time" data-en="loading…">载入中…</span></div>
-      <div class="g7"><div class="g7-h"><span data-en="Gold, day by day">黄金日线</span><span class="g7-b" role="group" aria-label="时间范围" data-en-label="Range"><button type="button" data-hc="22" aria-pressed="false" data-en="1M">1月</button><button type="button" data-hc="66" aria-pressed="true" data-en="3M">3月</button><button type="button" data-hc="260" aria-pressed="false" data-en="1Y">1年</button></span></div><svg id="g7svg" role="img" aria-label="黄金日线：每天的区间和收盘" data-en-label="Gold day by day: each day's range and close"></svg><p class="g7-r" id="g7-range"></p></div>
     </div>
-
+    <a class="card gold-card" href="report.html">
+      <div class="gc-top"><div class="lbl" data-en="The rule's answer">规则的结论</div><span class="go"><span data-en="See the plan">看计划</span> <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="verdict-big" id="pulse-verdict">—</div>
+      <div class="gc-px" aria-hidden="true"><span class="pbig js-live-price">—</span><span class="px-c js-chg"></span></div>
+      <p class="vd" id="pulse-verdict-d" data-en="Loading…">载入中…</p>
+      <div class="gc-al"><div class="hub-dial" id="hub-dial"></div><div class="tfv" id="pulse-tf">—</div></div>
+      <p class="ad-c" data-en="How many trends agree, not a chance of winning. Only 5/5 is a signal. The marks round the edge count to the next check.">表示几个周期同向，不是胜算。5/5 才是信号。外圈的刻度是离下次重算还有多久。</p>
+    </a>
   </section>
   <section class="board" id="hub-board" aria-label="市场行情" data-en-label="Markets"></section>
   <section class="bento" aria-label="事件、成绩与价位" data-en-label="Events, record and levels">
@@ -297,49 +282,16 @@ footer{max-width:1240px;margin:40px auto 0;padding:0 24px 44px}
     </a>
   </section>
 
-  <div class="sec"><h2 data-en="Everything">全部功能</h2><span data-en="One page per market, each with its answer first">一页只看一个市场，每一页都先给结论</span></div>
-  <section class="tiles" aria-label="全部功能" data-en-label="Everything on the site">
-    <a class="tile" href="btc.html">
-      <div class="th"><span class="ib b"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 7.5v9M9.5 7.5h3.3a2.2 2.2 0 0 1 0 4.5H9.5M9.5 12h3.8a2.2 2.2 0 0 1 0 4.5H9.5M11 6v1.5M11 16.5V18"/></svg></span><div class="tt" data-en-html="Bitcoin<small>BTC/USD · observe only</small>">比特币<small>BTC/USD · 仅观察</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="The same five-timeframe rule as gold, worked out live on Binance BTC/USDT. In its replay the rule showed no clear edge on Bitcoin, so it is for watching only.">和黄金同一套五周期规则，用币安 BTC/USDT 实时计算。回放里这个规则在比特币上优势不明显，所以只作观察。</p>
-      <div class="meta"><span class="chip bull" data-en-html="Price <span id=&quot;hub-btc-price&quot;>—</span>">现价 <span id="hub-btc-price">—</span></span><span id="hub-btc-chips" style="display:contents"><span class="chip gold" data-en="Loading…">载入中…</span></span></div>
-    </a>
-    <a class="tile" href="journal.html">
-      <div class="th"><span class="ib g"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><div class="tt" data-en-html="P&amp;L Journal<small>Goals · withdrawals · sync</small>">盈亏日历<small>Journal</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="Log a trade in one line, see how far you are from your goal, get your habits worked out from your own records, and keep withdrawals by platform, the same on phone and computer.">一句话记一笔赚亏，进度条显示离目标还差多少；复盘自动算出你的习惯，提现按平台记账，手机和电脑同一份。</p>
-      <div class="meta"><span class="chip gold" data-en="Goal bar">目标进度条</span><span class="chip gold" data-en="Insights">智能复盘</span><span class="chip gold" data-en="Cloud sync">云端同步</span></div>
-    </a>
-    <a class="tile" href="strategy.html">
-      <div class="th"><span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><div class="tt" data-en-html="Strategy<small>Why this rule</small>">策略<small>这条规则凭什么</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="The replay results year by year, what each trade's risk means for the account's worst fall, and the approaches that were tested and showed no edge (patterns, short-term, indicators, forex, other futures).">回放成绩分年份写出，每笔冒多大风险换算成账户回撤；测过但没有优势的做法（形态、短线、指标、外汇、其他期货）一并列出。</p>
-      <div class="meta"><span class="chip gold" data-en="Replay evidence">回放证据</span><span class="chip gold" data-en="Risk in numbers">风险换算</span><span class="chip gold" data-en="What failed">没通过的做法</span></div>
-    </a>
-    <a class="tile" href="report.html#read-news">
-      <div class="th"><span class="ib v"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></span><div class="tt" data-en-html="Market news<small>News · Live</small>">市场快讯<small>News · Live</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="The latest gold headlines (in English with links, fetched automatically), and the 10:10 daily write-up of what moved gold (in Chinese).">最新黄金头条（英文原文带链接，自动抓取），和每天 10:10 写的要闻解读。</p>
-      <div class="meta"><span class="chip gold" data-en="Live headlines">实时头条</span><span class="chip" data-en="Daily write-up">每日解读</span></div>
-    </a>
-    <a class="tile" href="forex.html">
-      <div class="th"><span class="ib s"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></span><div class="tt" data-en-html="Forex<small>11 pairs · loses in the replay</small>">外汇<small>11 pairs · 回放不赚钱</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="The same rule on 11 currency pairs, results as they are: it loses on forex in the replay, so its signals are for watching only. With lot sizes for each pair.">同一条规则跑 11 个货币对，结果照实写：在外汇上回放是亏的，信号只作观察。附每个货币对的手数换算。</p>
-      <div class="meta"><span class="chip bear" data-en="Loses in the replay">回放不赚钱</span><span class="chip gold" data-en="Lot sizes">手数换算</span></div>
-    </a>
-    <a class="tile" href="stocks.html">
-      <div class="th"><span class="ib s"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><div class="tt" data-en-html="Stocks<small>US · SG · MY</small>">股票精选<small>US · SG · MY</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="Growth and dividend stocks in the US, Singapore and Malaysia, with prices and yields updated every day (research text in Chinese).">美国、新加坡、马来西亚三大市场的成长股与股息股，价格和收益率每天自动更新。</p>
-      <div class="meta"><span class="chip bull" data-en="Growth">成长股</span><span class="chip gold" data-en="Dividend">股息股</span><span class="chip">🇺🇸 🇸🇬 🇲🇾</span></div>
-    </a>
-    <a class="tile" href="report.html#ask">
-      <div class="th"><span class="ib v"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9 4.9 1.8-4.9 1.8L12 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M19 15v4M17 17h4"/></svg></span><div class="tt" data-en-html="Ask Claude<small>With live data</small>">问 Claude<small>Ask · 带实时数据</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="Ask in your own words: the gold page hands Claude its live answer, the five timeframes, the plan, the calendar and the headlines along with your question.">用自己的话提问：黄金页会把此刻的结论、五个周期、方案、日历和头条连同你的问题一起交给 Claude。</p>
-      <div class="meta"><span class="chip gold" data-en="Can I enter now?">现在能进场吗？</span><span class="chip" data-en="Your own Claude account">用你自己的账号</span></div>
-    </a>
-    <a class="tile" href="potential.html">
-      <div class="th"><span class="ib r"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9 4.9 1.8-4.9 1.8L12 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M19 15v4M17 17h4"/></svg></span><div class="tt" data-en-html="High Potential<small>volatile</small>">潜力精选<small>高波动</small></div><span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <p data-en="Low-priced, fast-growing stocks in the three markets, each analysed on its own: target upside, strengths and risks (in Chinese).">三个市场的低价高成长个股，每只独立分析：目标价上涨空间、优势与风险。</p>
-      <div class="meta"><span class="chip bear" data-en="Volatile">高波动</span><span class="chip gold" data-en="Target upside">目标价空间</span></div>
-    </a>
-  </section>
+  <nav class="launch" aria-label="其他页面" data-en-label="Other pages">
+    <a href="btc.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 7.5v9M9.5 7.5h3.3a2.2 2.2 0 0 1 0 4.5H9.5M9.5 12h3.8a2.2 2.2 0 0 1 0 4.5H9.5M11 6v1.5M11 16.5V18"/></svg><span><b data-en="Bitcoin">比特币</b><small><span id="hub-btc-price">—</span> <span id="hub-btc-ans"></span></small></span></a>
+    <a href="journal.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><span><b data-en="P&amp;L Journal">盈亏日历</b><small data-en="Goals, withdrawals, review">目标、提现、复盘</small></span></a>
+    <a href="strategy.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span><b data-en="Strategy">策略</b><small data-en="Why this rule, what failed">规则凭什么，什么没通过</small></span></a>
+    <a href="report.html#read-news"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span><b data-en="Market news">市场快讯</b><small data-en="Live gold headlines">实时头条</small></span></a>
+    <a href="forex.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg><span><b data-en="Forex">外汇</b><small data-en="11 pairs, loses in the replay">11 对，回放不赚钱</small></span></a>
+    <a href="stocks.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><span><b data-en="Stocks">股票</b><small data-en="US, Singapore, Malaysia">美国、新加坡、马来西亚</small></span></a>
+    <a href="report.html#ask"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9 4.9 1.8-4.9 1.8L12 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M19 15v4M17 17h4"/></svg><span><b data-en="Ask Claude">问 Claude</b><small data-en="With the live data">带上实时数据提问</small></span></a>
+    <a href="potential.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9 4.9 1.8-4.9 1.8L12 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M19 15v4M17 17h4"/></svg><span><b data-en="High Potential">潜力精选</b><small data-en="Volatile growth stocks">高波动成长股</small></span></a>
+  </nav>
 
   <div class="sec"><h2 data-en="System status">系统状态</h2><span data-en="Is everything still updating itself? Checked each time you open this page">每一项是不是还在自动更新？每次打开这页都检查一遍</span></div>
   <section class="card sys-card" id="hub-sys" aria-label="系统状态" data-en-label="System status">
@@ -376,8 +328,9 @@ footer{max-width:1240px;margin:40px auto 0;padding:0 24px 44px}
 <script src="assets/gold-live.js?v=3"></script>
 <script src="assets/alert-kit.js?v=7"></script>
 <script src="assets/align-dial.js?v=1"></script>
-<script src="assets/hub-live.js?v=25"></script>
+<script src="assets/hub-live.js?v=26"></script>
 <script src="assets/tv-lazy.js?v=2"></script>
 <script src="assets/site.js?v=8" defer></script>
+<script src="assets/tabbar.js?v=1" defer></script>
 </body>
 </html>

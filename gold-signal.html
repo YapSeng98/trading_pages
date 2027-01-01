@@ -10,7 +10,7 @@
 :root{--bg:#08101C;--c:#0D1828;--c2:#122136;--line:#1D3048;--line2:#2A4362;--ink:#EEF4FB;--tx:#B7C6D8;--mut:#93A8C4;--gold:#FFD06A;--btn:#F0B93A;--up:#2FE0A2;--dn:#FF6F80;--mono:'Saira',ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}body{color-scheme:dark;margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{color:var(--ink)}h1{font-size:15px;font-weight:600}h2{font-size:20px;font-weight:650;letter-spacing:-.2px;line-height:1.25}h3{font-size:16px;font-weight:600}p{max-width:68ch}
-.w{max-width:1240px;margin:auto;padding:0 20px}.g{display:grid;gap:14px;align-content:start}.mut{color:var(--mut);font-size:14px}.up{color:var(--up)!important}.dn{color:var(--dn)!important}
+.w{max-width:1360px;margin:auto;padding:0 20px}.g{display:grid;gap:14px;align-content:start}.mut{color:var(--mut);font-size:14px}.up{color:var(--up)!important}.dn{color:var(--dn)!important}
 .card{background:var(--c);border:1px solid var(--line);border-radius:6px;padding:22px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:4px;background:var(--c2);color:var(--ink);cursor:pointer}button:hover{background:#1A2C45}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}a{color:var(--gold);text-underline-offset:3px;overflow-wrap:anywhere}
@@ -69,7 +69,7 @@ body{background:linear-gradient(rgba(8,16,28,0),var(--bg) 640px),repeating-linea
 <div class="card g"><h2>Good to know</h2><p class="mut">This is the same rule as the <a href="report.html">full gold page</a>, in plain words. It trades only when the weekly, daily, 4-hour, 1-hour and 15-minute charts all point the same way. The stop is 3 times the usual 1-hour move, and the target is 3 times the stop.</p><p class="mut">Candles are real spot gold. The moving price comes from PAXG, a token backed by one ounce of gold, shifted to match spot. Your broker's price will differ a little, so copy the dollar distances, not the exact prices.</p><p class="mut">The odds in the live read come from two simple models tested year by year on gold prices from 2010 to 2026, always using only the past. They were 6 to 8% closer to the truth than the usual rate. They say how long a trend may last and how big the moves may be, not which way price will go.</p><p class="mut">The forecasts never change the rule, and neither does a single win or loss. This page places no trades and sends nothing anywhere. General information, not financial advice.</p></div></div>
 </main>
 <script>window.LANG='en'</script>
-<script src="assets/xau-feed.js?v=12"></script><script src="assets/xau-engine.js?v=6"></script><script src="assets/xau-plan.js?v=20"></script><script src="assets/alert-kit.js?v=7"></script>
+<script src="assets/tabbar.js?v=1" defer></script><script src="assets/xau-feed.js?v=12"></script><script src="assets/xau-engine.js?v=6"></script><script src="assets/xau-plan.js?v=20"></script><script src="assets/alert-kit.js?v=7"></script>
 <script>{
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},CB='https://api.exchange.coinbase.com/products/PAXG-USD/',DAY=864e5,Q=9e5;
 const store={get(k){try{return JSON.parse(localStorage.getItem('gold.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('gold.'+k,JSON.stringify(v))}catch{}}};
@@ -254,4 +254,5 @@ async function beat(){const now=Date.now();if(now-lastTick>15e3){lastTick=now;aw
 start();setInterval(()=>{if(!document.hidden||Date.now()>=nextTry)beat()},1000);
 // come back at once after sleep, a hidden tab or lost internet
 for(const[o,e]of[[document,'visibilitychange'],[window,'online'],[window,'pageshow']])o.addEventListener(e,()=>{if(!document.hidden&&A){lastTick=0;if(Date.now()-lastFiles>12e4){lastFiles=0}beat()}});
-}</script></body></html>
+}</script>
+</body></html>

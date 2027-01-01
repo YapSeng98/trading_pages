@@ -53,7 +53,7 @@ header{padding:52px 24px 30px;text-align:center;position:relative}
 header h1{font-family:'Inter','Noto Sans SC',sans-serif;font-size:clamp(32px,6vw,52px);font-weight:700;color:var(--ink);line-height:1.05;letter-spacing:-2px;margin-bottom:10px}
 header h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold) 0%,var(--amber) 55%,var(--gold-dk) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hdate{font-family:'Saira','Noto Sans SC',sans-serif;font-size:11px;color:var(--dim)}
-main{max-width:1120px;margin:0 auto;padding:24px 24px 64px}
+main{max-width:1240px;margin:0 auto;padding:24px 24px 64px}
 @media(max-width:760px){main{padding:16px 14px 48px}header{padding:36px 16px 22px}}
 .tldr{background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-brd);border-radius:var(--r-lg);padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow-sm),var(--shadow-violet);position:relative;overflow:hidden}
 .tldr::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--gold-dk))}
@@ -141,7 +141,7 @@ main{max-width:1120px;margin:0 auto;padding:24px 24px 64px}
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#08101C!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 </head>
 <body>
 <div class="mesh"><div class="orb-violet"></div></div>
@@ -564,5 +564,6 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <script src="assets/site.js?v=8" defer></script>
+<script src="assets/tabbar.js?v=1" defer></script>
 </body>
 </html>
