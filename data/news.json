@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 13:12 SGT",
+ "updated": "2027-01-01 14:20 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -56,6 +56,13 @@
    "time": "01/01 02:41"
   },
   {
+   "t": "U.S. copper tariffs ignite fresh inflation fears, creating another headwind for gold in 2027",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORV9UM0xvOXdJZUFmdjBZbTB3ZnJEcl8wcmRpV2xWNVpkT1dRdUxBb0s1bC1hNi1CMFpSS000NWlTcW1TbWg3N1RwRjAwU2FMV3pxZURkN0htc0N4NXVodVhCQ0s2RGhiRnY4ZnNuLTNsU0JxUzZpblloVDNPRXpzZzBCemFNRi1jLVo0anlfTWVZMGt3YklsRzVMWmI1TjhDaFpLb3F0Vk0ybHpvb2djZEJyNnlhcmxfOWc?oc=5",
+   "ms": 1798741042000,
+   "time": "01/01 02:17"
+  },
+  {
    "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
    "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/will-billions-in-fund-trades-boost-gold-silver-and-oil-in-january-200694509",
    "ms": 1798729800000,
    "time": "12/31 23:10"
-  },
-  {
-   "t": "Current price of gold as of December 31, 2026",
-   "src": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiakpvVEdzMkRJaGV6VDRXWE9KQi1LWlZwY3pTN1hoZVNkUVpCLUVXalNEWjZWTUliTlR0c0V5WGtDanBKT3pnSVV6dnI0NjhEbWVYU3dIME5DMEhiMEQ4cHRCTW1wcEkyaEJOMDN3?oc=5",
-   "ms": 1798729080000,
-   "time": "12/31 22:58"
   }
  ]
 }
