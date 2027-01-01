@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01 23:26 SGT",
+ "updated": "2027-01-02 00:18 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 49039,
- "priceTime": "2027-01-01 23:15 SGT",
+ "price": 49164.4,
+ "priceTime": "2027-01-02 00:15 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 49383,
   "high": 49657.1,
   "low": 48611,
-  "changeFromPrevClose": -343.9,
-  "changePct": -0.7,
+  "changeFromPrevClose": -218.6,
+  "changePct": -0.44,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -69,7 +69,7 @@
    {
     "label": "形态",
     "ok": null,
-    "text": "1 小时双顶（已向下突破），只作参考"
+    "text": "日线、4 小时、1 小时都没有已完成的形态"
    }
   ]
  },
@@ -107,8 +107,8 @@
    "name": "4 小时",
    "trend": "向上",
    "since": "2026-12-31 08:00 SGT",
-   "rsi": 52,
-   "atr": 775.09,
+   "rsi": 48.5,
+   "atr": 790.37,
    "turnsUpAbove": 51691.6,
    "turnsDownBelow": 47703.3
   },
@@ -117,8 +117,8 @@
    "name": "1 小时",
    "trend": "向下",
    "since": "2027-01-01 23:00 SGT",
-   "rsi": 38,
-   "atr": 332.3,
+   "rsi": 41.8,
+   "atr": 330.95,
    "turnsUpAbove": 49729,
    "turnsDownBelow": null
   },
@@ -127,18 +127,13 @@
    "name": "15 分钟",
    "trend": "向下",
    "since": "2027-01-01 22:30 SGT",
-   "rsi": 34,
-   "atr": 150.09,
+   "rsi": 44.5,
+   "atr": 156.04,
    "turnsUpAbove": 49600,
-   "turnsDownBelow": null
+   "turnsDownBelow": 48611
   }
  ],
  "resistance": [
-  {
-   "price": 49080.7,
-   "what": "1小时双顶关键位、1小时向下转折位",
-   "strength": 3
-  },
   {
    "price": 49300,
    "what": "4小时向上转折位",
@@ -155,12 +150,22 @@
    "strength": 7
   },
   {
-   "price": 50997.2,
+   "price": 50978.5,
    "what": "4小时 200 均线",
    "strength": 2
+  },
+  {
+   "price": 51691.6,
+   "what": "昨日高点、4小时前高、4小时区间顶、4小时近期小高点",
+   "strength": 8
   }
  ],
  "support": [
+  {
+   "price": 49080.7,
+   "what": "1小时双顶关键位、1小时向下转折位",
+   "strength": 3
+  },
   {
    "price": 48874,
    "what": "昨日低点、4小时近期小低点",
@@ -180,11 +185,6 @@
    "price": 47703.3,
    "what": "4小时前低、4小时等低点（止损密集）、1小时等低点（止损密集）、4小时区间底",
    "strength": 10
-  },
-  {
-   "price": 44468,
-   "what": "上周低点",
-   "strength": 4
   }
  ],
  "record": {
