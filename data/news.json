@@ -1,11 +1,18 @@
 {
- "updated": "2027-01-01 22:57 SGT",
+ "updated": "2027-01-01 23:10 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold had a terrible year in 2026. What the Street expects in 2027",
+   "src": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWktDZktvUHozWTY5S1VFeXFjZmZNRWdLT0paMnRCNjdubkdoUEdCS2pielp5dm9GZGd4M2I2ZHE1eFlDRGM5NVpSNkZlczFpTVY1RFo1dVBOSGVlVGM3eDhvU29WZjhvbEhDODN5UVZUVkJKRElqRENwZ3J6am9OcTItSUJJdmRCazRTSTRJWDhtV05nNnFadU0xcUhTOGRUWFdn?oc=5",
+   "ms": 1798812729000,
+   "time": "01/01 22:12"
+  },
   {
    "t": "UBS Maintains $5,000 Gold Price Target for End-2027 and Forecasts Silver at $90 as Precious Metals Recovery Expected",
    "src": "Yahoo Finance",
@@ -26,13 +33,6 @@
    "url": "https://www.investing.com/analysis/golds-yearend-close-points-to-deepening-bearish-momentum-200694521",
    "ms": 1798789380000,
    "time": "01/01 15:43"
-  },
-  {
-   "t": "Gold prices see worst year since 2013, with spot prices down 36% from record high",
-   "src": "Investing.com South Africa",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT1F0Z3U5Y0hYZmM0UG5TenhPUXZ1bWNDUTZjNnRFT1ppdDllM01RLVNEU2dQTGM3Qzd4dkhXRHc0aVk4b2JjS2QzRFE3YjFZOUZrU3U5U294ZHJFU2JrOGJCUFN0V1lWUWJiYWMxc0g1RkI0ZWNPX2ZtMU9hUm55Q3pHTWFxYm5qamZhSjUtT3psMnlEeTB4SHZueHVLeGh2aTg1dlhLckRDeXdSZDRIeXpudEtyeGVoUnVFekFwa1kxTEdheXgySkd3?oc=5",
-   "ms": 1798769909000,
-   "time": "01/01 10:18"
   },
   {
    "t": "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
