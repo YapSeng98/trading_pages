@@ -4,6 +4,41 @@
  "tested": [
   {
    "date": "2027-01-02",
+   "idea": "The rule on the newest prices, 19 August to 31 December 2026",
+   "verdict": "found",
+   "result": "18 trades, 7 won, +0.51R a trade. All were sells in a falling market, so it is too little to prove anything.",
+   "where": "research/recent"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Always use the exit that won most often lately",
+   "verdict": "failed",
+   "result": "It wins 52 in 100 instead of 31, but earns less a trade (+0.11R instead of +0.17R).",
+   "where": "research/recent"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Always use the exit that earned most lately",
+   "verdict": "failed",
+   "result": "It earned less than the plain 3R target (+0.14R instead of +0.17R).",
+   "where": "research/recent"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Change the stop size to what worked lately",
+   "verdict": "failed",
+   "result": "It earned less than half as much (+0.07R a trade) and fell deeper.",
+   "where": "research/recent"
+  },
+  {
+   "date": "2027-01-02",
+   "idea": "Pause after a losing year, or stop the side that has been losing",
+   "verdict": "failed",
+   "result": "Slightly better a trade, about the same profit a year and a much smaller worst fall, but within chance. Watched on new prices, not used.",
+   "where": "research/recent"
+  },
+  {
+   "date": "2027-01-02",
    "idea": "Wait when price has already run far in 5 days (don't chase)",
    "verdict": "failed",
    "result": "It looked best of six warning signs in 2008 to 2016, then did the opposite in 2017 to 2026. Skipping those trades would have cost money.",
@@ -122,6 +157,7 @@
   }
  ],
  "watch": [
-  "Trades right after three losses in a row averaged +0.02R against +0.19R for the rest (2008-2026), and sells -0.03R against +0.24R for buys. Both were seen after looking, so old prices cannot settle them: only trades from 2027 on can."
+  "Trades right after three losses in a row averaged +0.02R against +0.19R for the rest (2008-2026), and sells -0.03R against +0.24R for buys. Both were seen after looking, so old prices cannot settle them: only trades from 2027 on can.",
+  "Pausing when the rule's last 12 months averaged below zero, or dropping a side whose last 24 months did, cut the worst fall from 44.7R to 19.8R and 14.8R (2010-2026) at about the same yearly total. Noticed after the run and within chance: judge on trades from 2027 on, with the same definitions (research/recent/PLAN.md, T3 and T4)."
  ]
 }
