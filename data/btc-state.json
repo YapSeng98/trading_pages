@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01 15:14 SGT",
+ "updated": "2027-01-01 16:08 SGT",
  "source": "币安 BTC/USDT",
  "marketOpen": true,
- "price": 49389.5,
- "priceTime": "2027-01-01 15:00 SGT",
+ "price": 49423,
+ "priceTime": "2027-01-01 16:00 SGT",
  "priceNote": "最近一根已收盘 15 分钟 K 线的收盘价",
  "today": {
   "open": 49383,
   "high": 49489.4,
   "low": 49080.7,
-  "changeFromPrevClose": 6.5,
-  "changePct": 0.01,
+  "changeFromPrevClose": 40,
+  "changePct": 0.08,
   "note": "按 UTC 换日（新加坡时间早上 8 点）"
  },
  "previousDay": {
@@ -80,7 +80,7 @@
    "text": "4 小时收盘跌破这里，就三周期同向向下"
   }
  ],
- "score": -4,
+ "score": -2,
  "timeframes": [
   {
    "tf": "W",
@@ -107,8 +107,8 @@
    "name": "4 小时",
    "trend": "向上",
    "since": "2026-12-31 08:00 SGT",
-   "rsi": 49.9,
-   "atr": 847.3,
+   "rsi": 51.6,
+   "atr": 812.95,
    "turnsUpAbove": 51691.6,
    "turnsDownBelow": 47703.3
   },
@@ -117,28 +117,23 @@
    "name": "1 小时",
    "trend": "向上",
    "since": "2026-12-29 08:00 SGT",
-   "rsi": 45.7,
-   "atr": 346.11,
+   "rsi": 46.5,
+   "atr": 332.25,
    "turnsUpAbove": 49729,
    "turnsDownBelow": 49080.7
   },
   {
    "tf": "15M",
    "name": "15 分钟",
-   "trend": "向下",
-   "since": "2027-01-01 09:45 SGT",
-   "rsi": 58.4,
-   "atr": 105.02,
-   "turnsUpAbove": 49414.5,
+   "trend": "向上",
+   "since": "2027-01-01 16:00 SGT",
+   "rsi": 59.6,
+   "atr": 96.79,
+   "turnsUpAbove": null,
    "turnsDownBelow": 49100
   }
  ],
  "resistance": [
-  {
-   "price": 49414.5,
-   "what": "1小时近期小高点",
-   "strength": 1
-  },
   {
    "price": 49729,
    "what": "1小时前高、4小时区间中点",
@@ -150,21 +145,31 @@
    "strength": 7
   },
   {
-   "price": 50923.6,
-   "what": "4小时双底目标",
-   "strength": 1
-  },
-  {
-   "price": 51027.8,
+   "price": 51012.4,
    "what": "4小时 200 均线",
    "strength": 2
+  },
+  {
+   "price": 51691.6,
+   "what": "昨日高点、4小时前高、4小时区间顶、1小时区间顶、4小时近期小高点",
+   "strength": 9
+  },
+  {
+   "price": 52718,
+   "what": "日线区间中点",
+   "strength": 1
   }
  ],
  "support": [
   {
    "price": 49300,
-   "what": "4小时双底关键位、1小时向上突破位、4小时向上转折位",
-   "strength": 4
+   "what": "4小时向上转折位",
+   "strength": 1
+  },
+  {
+   "price": 49250,
+   "what": "1小时向上突破位",
+   "strength": 1
   },
   {
    "price": 49080.7,
@@ -180,11 +185,6 @@
    "price": 48198.1,
    "what": "1小时区间底",
    "strength": 1
-  },
-  {
-   "price": 47703.3,
-   "what": "4小时前低、4小时等低点（止损密集）、1小时等低点（止损密集）、4小时区间底",
-   "strength": 10
   }
  ],
  "record": {
