@@ -154,6 +154,7 @@
       [].forEach.call(document.querySelectorAll(".js-live-price"), function (e) { e.textContent = "$" + fmt(st.price, 0); });
       [].forEach.call(document.querySelectorAll(".js-live-time"), function (e) { e.textContent = (st.priceTime || "") + tr(" · 最近收盘，休市中", " · last close, market shut"); });
     }
+    if (shut && vTag && !/休市|Market closed/.test(vTag)) vTag = tr("休市中 · ", "Market closed · ") + vTag;   // the live answer knows weekends, not holidays
     var vOld = !L && old, vWhen = L ? tr("按 " + L.at + " 收盘的 K 线实时算的。", "Worked out live from the " + L.at + " close. ") : vOld ? tr("这是 " + ageTxt + "算的。", "Worked out " + ageTxt + ". ") : "";
     set("pulse-verdict", vTag || "—");
     set("pulse-verdict-d", EN
@@ -165,7 +166,7 @@
       tfs.forEach(function (t, i) {
         var up = t.trend === "向上", dn = t.trend === "向下", chip = el("span", "tfl " + (up ? "up" : dn ? "dn" : "un") + (i < 3 ? " big" : ""));
         chip.appendChild(el("i", null, SHORT[t.tf] || t.tf)); chip.appendChild(el("b", null, up ? "▲" : dn ? "▼" : "–"));
-        var sm = t.since && /^\d{4}-(\d{2})-(\d{2})/.exec(t.since); if (sm) chip.appendChild(el("small", null, tr("自 ", "since ") + (+sm[1]) + "/" + (+sm[2])));
+        var was = t.since ? t : (st.timeframes || []).filter(function (x) { return x.tf === t.tf && x.trend === t.trend; })[0] || t, sm = was.since && /^\d{4}-(\d{2})-(\d{2})/.exec(was.since); if (sm) chip.appendChild(el("small", null, tr("自 ", "since ") + (+sm[1]) + "/" + (+sm[2])));
         tfBox.appendChild(chip);
       });
       if (!tfs.length) tfBox.textContent = "—";

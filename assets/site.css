@@ -374,7 +374,7 @@ h1,.hero h1,header h1{font-family:'Saira','Noto Sans SC',sans-serif!important;fo
 @media(max-width:640px){.desk .gold-card{padding:16px}.gc-al{gap:14px}.desk .tfl{padding:8px 0}.desk .tfv{min-height:170px}.px-card .px-n .pbig{font-size:26px}.px-card .px-c{font-size:14px}.g7 #g7svg{height:270px}.desk .vd{margin:8px 0 14px}}
 @media(max-width:860px){.navbar{overflow:visible;padding:6px 12px;-webkit-mask-image:none!important;mask-image:none!important}.navbar a.nl{display:none}.navbar .brand{margin-right:auto}.navbar .brand .t{display:inline!important}.nav-gear,.nav-bell{margin:0 0 0 6px}.set-panel{left:auto;right:12px}}
 @media(max-width:640px){.mf h2{white-space:nowrap}.px-card .px-n{display:none}
-  .pstat .stamp{line-height:1.45}#refresh-now{font-size:0;margin-left:auto}#refresh-now::before{content:"⟳";font-size:16px;line-height:1}#howto-b,#refresh-now{min-height:36px}
+  .pstat .stamp{line-height:1.45}#refresh-now{width:40px;padding:0 0 0 14px;justify-content:flex-start;overflow:hidden;white-space:nowrap;letter-spacing:12px;margin-left:auto}#howto-b,#refresh-now{min-height:36px}
   /* gold and Bitcoin on a phone: the four long background sections are one line each until opened (assets/market-page.js) */
   .mf>.card-head{position:relative;margin:0!important;padding-right:26px;flex-wrap:nowrap}.mf>.card-head .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;border:0;background:none;padding:0;color:var(--dim);font-weight:400;min-width:0}
   .mf-b{position:absolute;inset:-18px -16px;border:0;background:none;cursor:pointer}.mf-b::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
@@ -382,3 +382,4 @@ h1,.hero h1,header h1{font-family:'Saira','Noto Sans SC',sans-serif!important;fo
   .mf:not(.open)>*:not(.card-head){height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;visibility:hidden}.mf.open>.card-head{margin-bottom:16px!important}}
 @media(min-width:641px){.mf-b{display:none}}
 @media(min-width:1021px){.desk .tfl{padding:13px 2px}.gc-al{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:where(a){color:#FFD06A}   /* a link no page has coloured: gold, not the browser blue that cannot be read on navy */
