@@ -141,6 +141,11 @@
     set("pulse-gold", EN
       ? dayWord + (chg === null ? "" : " " + sgn(chg) + " USD (" + sgn(pct, 2) + "%)") + ", range " + fmt(dayLo) + "–" + fmt(dayHi) + ". " + (shut ? "" : "Yesterday closed " + fmt(pd.close) + ", range " + fmt(pd.low) + "–" + fmt(pd.high) + ". ") + "Last week's range " + fmt(pw.low) + "–" + fmt(pw.high) + "."
       : dayWord + (chg === null ? "" : " " + sgn(chg) + " 美元（" + sgn(pct, 2) + "%）") + "，区间 " + fmt(dayLo) + "–" + fmt(dayHi) + "。" + (shut ? "" : "昨日收 " + fmt(pd.close) + "，区间 " + fmt(pd.low) + "–" + fmt(pd.high) + "。") + "上周区间 " + fmt(pw.low) + "–" + fmt(pw.high) + "。");
+    // shut, and no live price to move (a holiday: the weekend is handled by gold-live.js): the last close, said as such
+    if (shut && S.live === null && typeof st.price === "number") {
+      [].forEach.call(document.querySelectorAll(".js-live-price"), function (e) { e.textContent = "$" + fmt(st.price, 0); });
+      [].forEach.call(document.querySelectorAll(".js-live-time"), function (e) { e.textContent = (st.priceTime || "") + tr(" · 最近收盘，休市中", " · last close, market shut"); });
+    }
     var vOld = !L && old, vWhen = L ? tr("按 " + L.at + " 收盘的 K 线实时算的。", "Worked out live from the " + L.at + " close. ") : vOld ? tr("这是 " + ageTxt + "算的。", "Worked out " + ageTxt + ". ") : "";
     set("pulse-verdict", vTag || "—");
     set("pulse-verdict-d", EN
@@ -265,7 +270,7 @@
     });
     var info = el("div", "bq info"), p1 = el("p"), p2 = el("p");
     p1.appendChild(el("b", null, tr("数据时间", "Data as of"))); p1.appendChild(el("br")); p1.appendChild(document.createTextNode(d ? String(d.updated || "").slice(5, 16) + " SGT" : "—"));
-    p2.textContent = tr("Yahoo、FRED、币安。黄金看下面。参考，不是信号。", "Yahoo, FRED, Binance. Context, not a signal.");
+    p2.textContent = tr("Yahoo、FRED、币安。参考，不是信号。", "Yahoo, FRED, Binance. Context, not a signal.");
     info.appendChild(p1); info.appendChild(p2); box.appendChild(info);
   }
   // ---------- 规则成绩: the rule's paper record on the home page (2026-11-29) ----------
