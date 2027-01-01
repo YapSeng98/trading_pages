@@ -105,7 +105,8 @@ jobs:
         run: python3 scripts/update_drivers.py || echo "::warning::drivers not updated"
       - name: Commit if the data changed
         run: |
-          git add data/calendar.json data/xau-state.json data/xau-signals.json data/news.json data/btc-state.json data/btc-signals.json data/drivers.json data/xau-days.json data/brain.json 2>/dev/null || true
+          # one at a time: git add saves nothing at all when a single path does not exist yet
+          for f in data/calendar.json data/xau-state.json data/xau-signals.json data/news.json data/btc-state.json data/btc-signals.json data/drivers.json data/xau-days.json data/brain.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git config user.name "market-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
