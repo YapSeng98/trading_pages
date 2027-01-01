@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 14:20 SGT",
+ "updated": "2027-01-01 14:33 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,25 +7,11 @@
  ],
  "items": [
   {
-   "t": "Gold prices see worst year since 2013, with spot prices down 36% from record high",
-   "src": "Investing.com South Africa",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT1F0Z3U5Y0hYZmM0UG5TenhPUXZ1bWNDUTZjNnRFT1ppdDllM01RLVNEU2dQTGM3Qzd4dkhXRHc0aVk4b2JjS2QzRFE3YjFZOUZrU3U5U294ZHJFU2JrOGJCUFN0V1lWUWJiYWMxc0g1RkI0ZWNPX2ZtMU9hUm55Q3pHTWFxYm5qamZhSjUtT3psMnlEeTB4SHZueHVLeGh2aTg1dlhLckRDeXdSZDRIeXpudEtyeGVoUnVFekFwa1kxTEdheXgySkd3?oc=5",
-   "ms": 1798769909000,
-   "time": "01/01 10:18"
-  },
-  {
    "t": "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
    "src": "Kitco",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMURCbVFRNGlYanYya01aWkdTZm9ZcTFPLWNWSE9XQzlEN0ZqMTVfbXVOZnI0ajFxalV6ei1hei1TZ2FFeFpUMDVneWUtNVpRb1h6YldDOU10SEp6Q1V0a2cyVEFIZTFGelhGdHpRT2huanZVNHRCSlBULXhnWXVWcE5OeFZmLU12U3d5NngwRTRGWFNRZGo3bDVZLU1oMlZLQVc3YmtKeVAzT082Qmc?oc=5",
    "ms": 1798756297000,
    "time": "01/01 06:31"
-  },
-  {
-   "t": "Over 50% of retail investors see silver prices above $60/oz in 2027, experts predict silver in top spot once rally resumes",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWXFic1UzM2JpUjFDdEJoRi1ILVUwMFdHbFo1aUVSVjdwR2dlQUFEdnV2WnVwNkFTdWRTYWQyWUpZemZZaXlNdEFvQTZ4Z0dhNzhHLURCZ012WDg4ckNyMUZCaWtqT0lfaDF1RTNaSW45djZuYTNqOEljVTZ2MzVHRVhFX1hDLXBmYlBNb2hKU3NhQjFaWWQ5eWV0ZzRXbk85SmxoSTRkQjJvV1RFUGY1azhIZ1N3eTRxNFBSUA?oc=5",
-   "ms": 1798754535000,
-   "time": "01/01 06:02"
   },
   {
    "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
@@ -47,13 +33,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
    "ms": 1798743825000,
    "time": "01/01 03:03"
-  },
-  {
-   "t": "Gold Soars As Traders Opt For Dip-Buying Amid Rising Middle East Tensions",
-   "src": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRGxEVWJzVzZ6ZE1fWjRRakdoV29SNkdjSGp2R3JiWlFTZHNvd0E5dlRlRDRLTmtpLU5udmkyNU1uTWZ6RDA2cE1ONHRodzNiOGVMUUFTdlo3aXlCVEZ5U21vb1p4VHNYWEdrY0dueEZwZWxPYnd2aHlkSG9wN282eUpSYXRiZmVTY1AydUl6dWE2VzhZWVBsaU9oRFMzX00?oc=5",
-   "ms": 1798742460000,
-   "time": "01/01 02:41"
   },
   {
    "t": "U.S. copper tariffs ignite fresh inflation fears, creating another headwind for gold in 2027",
@@ -98,18 +77,39 @@
    "time": "12/31 23:24"
   },
   {
-   "t": "Gold Prices Today: What The Precious Metal’s Latest Move Is Telling Investors",
-   "src": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMlJYY2tnWXpEVURHV1dCSnpTSGl3dTRxcmZWalNibmgxSjVhZnRCRFVvemcza0g2c3prdUV6S3JKVVE5cEZhaUNVN2IwWVRKaUhXQkdoSHg3UDZDTnpVdmlXM09PNHpBejk0MmhVSkNkbW43QkJhSUcyVEFEc0RyT21TVWg1a25KbUhaOXdETE16endSNDBqenlaNFpTbHNVU3k5NQ?oc=5",
-   "ms": 1798729895000,
-   "time": "12/31 23:11"
-  },
-  {
    "t": "Will Billions in Fund Trades Boost Gold, Silver and Oil in January?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/will-billions-in-fund-trades-boost-gold-silver-and-oil-in-january-200694509",
    "ms": 1798729800000,
    "time": "12/31 23:10"
+  },
+  {
+   "t": "United States Initial Jobless Claims rose to 188K last week",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOc2l5Y2ZhRmk0YWxVTHVSUFp1NWJrTlRXNG5mTDdULXFYTkd6VnREUTJ0ZVlBVk55Yzlmc2w0SHpqMHdKV1IxeXJYOGZUSVRqWkdiSmJ4aFJ4QUppZlpKeThLYmFQSGd3WFVZbURRZmllaUo2aWd5LUNLdFp4b2d4SWVJaEJGTC1YNEp6MW82NTVaWkhOa09PdC0ta2dtaThXZV80UA?oc=5",
+   "ms": 1798728303000,
+   "time": "12/31 22:45"
+  },
+  {
+   "t": "Gold heads for worst year since 2013 amid hawkish Fed outlook",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckd3aXBxNzZON2dORl94TWd6ZkZGV3BvQ1ItR0h2Ykx3Y2xPMndnTnJXODd1R2JQZERTY3VWVU5pa1RXUUxNeFEtS01WeFJETlFZZUIya0o4QjVOTE5GZTRnZXhlN1hUQTJ0QzAwNDRoRGRIUnNacUZBdkcweGxRZFdmejUybVd0MG9mMVByYUVMczg5OG9UTHdPX2diVGpHc0VxMWloOFQ4bGtXWThxN0Vn?oc=5",
+   "ms": 1798727195000,
+   "time": "12/31 22:26"
+  },
+  {
+   "t": "Fed rate hike fears drag gold price towards worst annual loss since 2013",
+   "src": "mining.com",
+   "url": "https://www.mining.com/web/fed-rate-hike-fears-drag-gold-price-towards-worst-annual-loss-since-2013/",
+   "ms": 1798725427000,
+   "time": "12/31 21:57"
+  },
+  {
+   "t": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYjRreW56YnlFeFhjRDR6d0FZQVIyMU1oREZCVGdvS215Unl5TTJ5VnFLUnpHR3diSXpwT2JmdDhYMVctVXJqYllxZmFySlV0Mjk4V3NJVEVlMExESFBodUdTaEd5dDhTYmdDZ2FaeDZRazNlUXlJa1pYcXJuX3dYbERoNGNhMTBSV1B4LWh5NnlzOHJTbGFUU0Z5THc0dXg3TDVSLXh6ZWxSRjVTVjJ2Sk1sS3lMZw?oc=5",
+   "ms": 1798725334000,
+   "time": "12/31 21:55"
   }
  ]
 }
