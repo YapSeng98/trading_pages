@@ -2,7 +2,7 @@
 
 Written on 2027-01-02, before any number below was computed. Owner: "can get the recent data for strategy and improve the win
 rate". Asked ChatGPT on its own first; its four tests (new data on the unchanged rule, walk-forward adaptation, a small fixed set
-of alternatives, comparison with the 0.75R exit) are in.
+of alternatives, comparison with the 0.75R exit) are in; second round 94% agreement.
 
 Data: the 15-minute file of `research/trend-life/bars.py` to 2026-08-18, then Dukascopy's 15-minute bid candles
 (`fetch.js`) to the close of 2026-12-31. Where both exist the two are compared; if their closes differ by more than $1 in the median
@@ -21,10 +21,14 @@ Exits on offer: a target of 0.5, 0.75, 1, 1.5, 2 or 3R; the trailing stop; half 
 - T5. Stop 2, 3 or 4 x the 1-hour ATR, target 3 x that stop, whichever had the highest average R.
 
 Compared with the unchanged rule over the same months, 2010-03 to 2026-12, in 2010-2018 and 2019-2026.
-- *Better*: average R at least 0.05 higher, yearly Sharpe higher in both halves, and higher in at least 99.8% of 4,000 bootstraps over calendar
-  months (0.05 / 21: sixteen ideas judged before, five now).
+- *Better*: average R at least 0.05 higher, yearly Sharpe higher in both halves, and higher in at least 99.8% of 4,000 bootstraps (0.05 / 21:
+  sixteen ideas judged before, five now). The bootstrap draws blocks of 6 months in a row, the same months for both (ChatGPT: single months
+  lose the dependence between them).
 - *Wins more at no cost*: win rate at least 5 points higher in both halves, average R not lower in either, worst fall not deeper over all.
   That earns a paper book, not a place in the signal.
+
+Trades a year are reported beside every version, since T3 and T4 can lose less simply by trading less. The same five with a 36-month window
+(T3: 18) are reported as a check and get no verdict.
 
 **Described only:** win rate and average R of the rule by calendar year, and for each exit on offer over the last 24 months.
 
