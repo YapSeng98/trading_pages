@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 12:58 SGT",
+ "updated": "2027-01-01 13:12 SGT",
  "sources": [
   "Google News",
   "Investing.com",
@@ -7,11 +7,81 @@
  ],
  "items": [
   {
+   "t": "Gold prices see worst year since 2013, with spot prices down 36% from record high",
+   "src": "Investing.com South Africa",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT1F0Z3U5Y0hYZmM0UG5TenhPUXZ1bWNDUTZjNnRFT1ppdDllM01RLVNEU2dQTGM3Qzd4dkhXRHc0aVk4b2JjS2QzRFE3YjFZOUZrU3U5U294ZHJFU2JrOGJCUFN0V1lWUWJiYWMxc0g1RkI0ZWNPX2ZtMU9hUm55Q3pHTWFxYm5qamZhSjUtT3psMnlEeTB4SHZueHVLeGh2aTg1dlhLckRDeXdSZDRIeXpudEtyeGVoUnVFekFwa1kxTEdheXgySkd3?oc=5",
+   "ms": 1798769909000,
+   "time": "01/01 10:18"
+  },
+  {
+   "t": "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMURCbVFRNGlYanYya01aWkdTZm9ZcTFPLWNWSE9XQzlEN0ZqMTVfbXVOZnI0ajFxalV6ei1hei1TZ2FFeFpUMDVneWUtNVpRb1h6YldDOU10SEp6Q1V0a2cyVEFIZTFGelhGdHpRT2huanZVNHRCSlBULXhnWXVWcE5OeFZmLU12U3d5NngwRTRGWFNRZGo3bDVZLU1oMlZLQVc3YmtKeVAzT082Qmc?oc=5",
+   "ms": 1798756297000,
+   "time": "01/01 06:31"
+  },
+  {
+   "t": "Over 50% of retail investors see silver prices above $60/oz in 2027, experts predict silver in top spot once rally resumes",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWXFic1UzM2JpUjFDdEJoRi1ILVUwMFdHbFo1aUVSVjdwR2dlQUFEdnV2WnVwNkFTdWRTYWQyWUpZemZZaXlNdEFvQTZ4Z0dhNzhHLURCZ012WDg4ckNyMUZCaWtqT0lfaDF1RTNaSW45djZuYTNqOEljVTZ2MzVHRVhFX1hDLXBmYlBNb2hKU3NhQjFaWWQ5eWV0ZzRXbk85SmxoSTRkQjJvV1RFUGY1azhIZ1N3eTRxNFBSUA?oc=5",
+   "ms": 1798754535000,
+   "time": "01/01 06:02"
+  },
+  {
+   "t": "Oil top gainer among commodities in 2026, precious metals take a beating",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaDNYbTN4T2VVNXAwOGlXdFZGVDY3Vnd3NlRjTGIydzN2QWN4Mkh5Yjc3OTVMT2QzOFN5SHc4OU1nUXdCLWNHSEY1WWY3Zm9teC1hSktqeURkekcyNENuUkxCVFhoMEVIZk5POVRGNHFwQjNqQ3RNdnQzbE5KM203TVltVHFjWTRMWEZmMzNFRWRwRTdzZmhxZHVEanNRODc4V1JPZXNNQmFkdDRrMjRCUVpUQ1piQ2duZUE?oc=5",
+   "ms": 1798748477000,
+   "time": "01/01 04:21"
+  },
+  {
+   "t": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQjlEV3hSNGYzQW5uSzlJMnpzaEw1Njd6YzA5c1hKZ0FGcEtjaFZteGh6S1MzaFJGa0ZrNWwxblJNU1cxbkxGS1R5MGJSSFp0VDNIdXNhejByRVR2WnhGb0R4NXRjSkxrbVFobE1PNFFUZWRlRzZMcUIxcE4yeDNMb2Nfbll5RG5lYWROWlVFWTZwQTRvSnU3blRPS0VOLURSTXNxQnc3dkczck1LTnRuN3lTZnljQWhwaHZpVA?oc=5",
+   "ms": 1798747364000,
+   "time": "01/01 04:02"
+  },
+  {
+   "t": "Precious metals market report will not be published on Friday, Jan 1",
+   "src": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+   "ms": 1798743825000,
+   "time": "01/01 03:03"
+  },
+  {
+   "t": "Gold Soars As Traders Opt For Dip-Buying Amid Rising Middle East Tensions",
+   "src": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRGxEVWJzVzZ6ZE1fWjRRakdoV29SNkdjSGp2R3JiWlFTZHNvd0E5dlRlRDRLTmtpLU5udmkyNU1uTWZ6RDA2cE1ONHRodzNiOGVMUUFTdlo3aXlCVEZ5U21vb1p4VHNYWEdrY0dueEZwZWxPYnd2aHlkSG9wN282eUpSYXRiZmVTY1AydUl6dWE2VzhZWVBsaU9oRFMzX00?oc=5",
+   "ms": 1798742460000,
+   "time": "01/01 02:41"
+  },
+  {
+   "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
+   "src": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
+   "ms": 1798739656000,
+   "time": "01/01 01:54"
+  },
+  {
    "t": "Gold and Platinum Hit Targets: What Comes Next?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/gold-and-platinum-hit-targets-what-comes-next-200694518",
    "ms": 1798738080000,
    "time": "01/01 01:28"
+  },
+  {
+   "t": "Gold price will rise to $4,500/oz in 2027, silver will reach $56/oz as inflation cools and the Fed pauses – J.P. Morgan",
+   "src": "Kitco",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjE3bXJ5R1hudE5sRll3cGMxNjBMOXRKZnJjWXM4anIwVzV4QWhua1oyRGZfVkQ1eGszcTVjUW1kcGFEZUloRU8teTRudWRkaHJMaFZEc2ZOejh3NVE0ai1YN1pnenJ3QldvZGVIOHIxX0JsS1c0ZDVXWWg1S1FyYnhTNXlFT0tGa2M2cjdKSDFyUnFpcGZ1cFF0WFJaSnpGUlFXZmpxWUhlZ1lJUTRWb3JIUmU2NEtpdVhSTHFB?oc=5",
+   "ms": 1798737057000,
+   "time": "01/01 01:10"
+  },
+  {
+   "t": "Forecasting the upcoming week: Dollar's 2026 rally faces first 2027 NFP test",
+   "src": "FXStreet",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNN2lTR0FFeWdRam1XVmYxSlYxcHczaTE5V282eUpCLUpzV0ZvWTN1TnJ4UkNxMXNUNFJtU3hXLU01RjMtVGYyb2w2SzV1VmlSUVE4ZjJRWjRKZkZXOTM5Y3JTeWFzRlUzTVVlLXFBWm53WWZwWXdTRDJhSlNmaU5vbU9EN2Z0dDY2N3FuRHFQQ015Y2s3MTN1RTdLNVFrVkpibzlfUGlvZzdiR3ZHSHFaWHJFNFAzX29pWm5keTJB?oc=5",
+   "ms": 1798734915000,
+   "time": "01/01 00:35"
   },
   {
    "t": "Gold price dip spurs buying in India and China",
@@ -21,6 +91,13 @@
    "time": "12/31 23:24"
   },
   {
+   "t": "Gold Prices Today: What The Precious Metal’s Latest Move Is Telling Investors",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMlJYY2tnWXpEVURHV1dCSnpTSGl3dTRxcmZWalNibmgxSjVhZnRCRFVvemcza0g2c3prdUV6S3JKVVE5cEZhaUNVN2IwWVRKaUhXQkdoSHg3UDZDTnpVdmlXM09PNHpBejk0MmhVSkNkbW43QkJhSUcyVEFEc0RyT21TVWg1a25KbUhaOXdETE16endSNDBqenlaNFpTbHNVU3k5NQ?oc=5",
+   "ms": 1798729895000,
+   "time": "12/31 23:11"
+  },
+  {
    "t": "Will Billions in Fund Trades Boost Gold, Silver and Oil in January?",
    "src": "Investing.com",
    "url": "https://www.investing.com/analysis/will-billions-in-fund-trades-boost-gold-silver-and-oil-in-january-200694509",
@@ -28,67 +105,11 @@
    "time": "12/31 23:10"
   },
   {
-   "t": "Fed rate hike fears drag gold price towards worst annual loss since 2013",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/fed-rate-hike-fears-drag-gold-price-towards-worst-annual-loss-since-2013/",
-   "ms": 1798725427000,
-   "time": "12/31 21:57"
-  },
-  {
-   "t": "Gold Needs a 57% Rally to Revisit Its January High",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-needs-a-57-rally-to-revisit-its-january-high-200694485",
-   "ms": 1798700760000,
-   "time": "12/31 15:06"
-  },
-  {
-   "t": "Gold Bears Eye New Lows in 2027 as Congress May Rein In Trump",
-   "src": "Investing.com",
-   "url": "https://www.investing.com/analysis/gold-bears-eye-new-lows-in-2027-as-congress-may-rein-in-trump-200694482",
-   "ms": 1798699740000,
-   "time": "12/31 14:49"
-  },
-  {
-   "t": "Gold price nears one-month low as dollar firms ahead of Fed minutes",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-nears-one-month-low-as-dollar-firms-ahead-of-fed-minutes/",
-   "ms": 1798646261000,
-   "time": "12/30 23:57"
-  },
-  {
-   "t": "Gold prices to average $4,200 in 2027, ease by 2030: report",
-   "src": "mining.com",
-   "url": "https://www.mining.com/gold-prices-to-average-4200-in-2027-easing-by-2030-report/",
-   "ms": 1798635600000,
-   "time": "12/30 21:00"
-  },
-  {
-   "t": "Gold price steady as traders eye Fed minutes; firm dollar, yields cap gains",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-steady-as-traders-eye-fed-minutes-firm-dollar-yields-cap-gains/",
-   "ms": 1798558250000,
-   "time": "12/29 23:30"
-  },
-  {
-   "t": "Gold price declines in line with equities after US strike on Cuba",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/gold-price-declines-in-line-with-equities-after-us-strike-on-cuba/",
-   "ms": 1798478166000,
-   "time": "12/29 01:16"
-  },
-  {
-   "t": "China’s November net gold imports via Hong Kong fall 17.8% m/m",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/chinas-november-net-gold-imports-via-hong-kong-fall-17-8-m-m/",
-   "ms": 1798465384000,
-   "time": "12/28 21:43"
-  },
-  {
-   "t": "Firm dollar and Fed rate hike bets pressure gold prices",
-   "src": "mining.com",
-   "url": "https://www.mining.com/web/firm-dollar-and-fed-rate-hike-bets-pressure-gold-prices/",
-   "ms": 1798464169000,
-   "time": "12/28 21:22"
+   "t": "Current price of gold as of December 31, 2026",
+   "src": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiakpvVEdzMkRJaGV6VDRXWE9KQi1LWlZwY3pTN1hoZVNkUVpCLUVXalNEWjZWTUliTlR0c0V5WGtDanBKT3pnSVV6dnI0NjhEbWVYU3dIME5DMEhiMEQ4cHRCTW1wcEkyaEJOMDN3?oc=5",
+   "ms": 1798729080000,
+   "time": "12/31 22:58"
   }
  ]
 }
