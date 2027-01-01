@@ -1,0 +1,66 @@
+{
+ "updated": "2027-01-01 18:03 SGT",
+ "note": {
+  "id": 1,
+  "made": "2027-01-01 18:03 SGT",
+  "day": "2026-12-31",
+  "headline": "Gold bounced on the last day of 2026, but the big trend is still down",
+  "trend": "The weekly, daily and 4-hour charts all point down. Gold closed at $3,577 after a low of $3,509, so the 1-hour and 15-minute charts have turned up. That is a bounce inside a falling market, not a new uptrend.",
+  "drove": "Shares fell, and reports of possible US strikes on Iran pushed oil up, so some people bought gold for safety. Bargain hunters came in after a 12-month low. This happened even though the dollar and the US 10-year yield both rose, which usually hurts gold. Fed minutes showed most officials expect more rate rises.",
+  "change": "A 4-hour candle closing above $3,624 would break the agreement between the big charts. A 1-hour candle closing below $3,548 would say the bounce is over. The daily chart turns up only above $3,854.",
+  "sources": [
+   {
+    "title": "Gold rises 1.59% to US$3,577 as silver jumps 4.55% (The Rio Times)",
+    "url": "https://www.riotimesonline.com/gold-silver-precious-metals-thursday-december-31-2026/",
+    "date": "2026-12-31"
+   },
+   {
+    "title": "Gold trades near $3,553 as Fed minutes signal further rate hikes (FinScans)",
+    "url": "https://finscans.com/news/2026/12/31/gold-trades-near-3553-as-hawkish-fed-minutes-signal-further",
+    "date": "2026-12-31"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "id": 1,
+   "day": "2026-12-31",
+   "headline": "Gold bounced on the last day of 2026, but the big trend is still down"
+  }
+ ],
+ "forecasts": [
+  {
+   "id": 1,
+   "made": "2027-01-01 18:03 SGT",
+   "day": "2026-12-31",
+   "close": 3577.1,
+   "state": "down",
+   "width": 1.08,
+   "base": 2.2437,
+   "p": {
+    "up": 0.55,
+    "wider": 0.6,
+    "same": 0.45
+   },
+   "usual": {
+    "up": 0.554,
+    "wider": 0.57,
+    "same": 0.49
+   },
+   "why": {
+    "up": "Nothing I can test says which way the next week goes, so I stay at the usual rate.",
+    "wider": "Two of the last three days were bigger than the year's normal day, and Iran and Fed news can both move gold.",
+    "same": "Price is only about $47 under the level that turns the 4-hour chart up, so this can break more easily than usual."
+   },
+   "hash": "091e9d078aaa58d0"
+  }
+ ],
+ "results": {},
+ "score": {
+  "scored": 0,
+  "windows": 0,
+  "need": 200,
+  "by": {},
+  "verdict": "preliminary"
+ }
+}
