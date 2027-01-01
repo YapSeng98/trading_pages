@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 05:58 SGT",
+ "updated": "2027-01-02 06:53 SGT",
  "source": "现货金 XAU/USD（Dukascopy 买价）",
  "note": null,
  "marketOpen": false,
@@ -56,10 +56,10 @@
   "low": 3508.8
  },
  "previousWeek": {
-  "open": 3655.6,
-  "high": 3690,
-  "low": 3567.7,
-  "close": 3635.7
+  "open": 3639.4,
+  "high": 3643.2,
+  "low": 3508.8,
+  "close": 3577.1
  },
  "verdict": {
   "level": "ready",
@@ -123,7 +123,7 @@
    "atr": 220.04,
    "ema20": 3956.7,
    "ema50": 4092.4,
-   "ema200": 3333.6,
+   "ema200": 3335.3,
    "emaOrder": "交错",
    "range": {
     "top": 4696.6,
@@ -269,9 +269,9 @@
  ],
  "support": [
   {
-   "price": 3567.7,
-   "what": "上周低点、1小时近期小低点、4小时区间中点",
-   "strength": 6
+   "price": 3565,
+   "what": "1小时近期小低点、4小时区间中点",
+   "strength": 2
   },
   {
    "price": 3548.3,
@@ -280,8 +280,8 @@
   },
   {
    "price": 3508.8,
-   "what": "昨日低点、4小时前低、4小时区间底、4小时近期小低点",
-   "strength": 8
+   "what": "上周低点、昨日低点、4小时前低、4小时区间底、4小时近期小低点",
+   "strength": 12
   },
   {
    "price": 3426.4,
