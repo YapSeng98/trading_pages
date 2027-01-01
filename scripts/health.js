@@ -7,7 +7,9 @@ const say = (k, n, x) => { if (k === "FAIL") bad++; console.log(k.padEnd(5) + n 
 const ms = s => Date.parse(String(s).replace(" SGT", ":00+08:00").replace(" ", "T")), hours = t => (now - t) / 3600000, H = h => h < 48 ? h.toFixed(1) + " h old" : (h / 24).toFixed(1) + " days old";
 const test = (n, f) => { try { const r = f(); say(r[0], n, r[1]); } catch (e) { say("FAIL", n, e.message); } };
 // trading hours since a moment, so a weekend does not read as a delay
-const traded = t => { let n = 0; for (let x = t; x < now && n < 200; x += 900000) if (!F.closed(x / 1000)) n += .25; return n; };
+// (Christmas and New Year's Day are shut for the whole broker day; the day is the one that ends 17:00 New York)
+const holiday = x => /-(12-25|01-01)$/.test(new Date((F.bucket(x / 1000, "D") + 43200) * 1000).toISOString().slice(0, 10));
+const traded = t => { let n = 0; for (let x = t; x < now && n < 200; x += 900000) if (!F.closed(x / 1000) && !holiday(x)) n += .25; return n; };
 const age = (f, get, warn, fail) => test(f, () => { const t = get(read(f)); if (!isFinite(t)) throw new Error("no readable time in it"); const h = traded(t); return [h > fail ? "FAIL" : h > warn ? "WARN" : "OK", H(hours(t)) + ", " + h.toFixed(1) + " trading hours"]; });
 age("xau-state.json", d => ms(d.updated), 2, 6);
 age("drivers.json", d => ms(d.updated), 30, 54);
