@@ -16,28 +16,28 @@
   };
   // the textbook pressure on gold when the driver rises: dollar and yields up weigh on gold; silver usually moves with it
   var PUSH = { dxy: -1, us10y: -1, real10y: -1 };
-  var css = "#drivers .drv-read{font-size:14px;line-height:1.7;color:var(--white,#E8ECF2);margin:2px 0 14px}" +
-    "#drivers .drv-read b.up{color:var(--bull,#34D399)}#drivers .drv-read b.dn{color:var(--bear,#F87171)}" +
+  var css = "#drivers .drv-read{font-size:14px;line-height:1.7;color:var(--white,#EEF4FB);margin:2px 0 14px}" +
+    "#drivers .drv-read b.up{color:var(--bull,#2FE0A2)}#drivers .drv-read b.dn{color:var(--bear,#FF6F80)}" +
     "#drivers .drv-rows{display:grid;gap:2px}" +
-    "#drivers .drv-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) repeat(3,minmax(0,.65fr)) minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:10px;padding:9px 10px;border-radius:12px}" +
+    "#drivers .drv-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) repeat(3,minmax(0,.65fr)) minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:10px;padding:9px 10px;border-radius:6px}" +
     "#drivers .drv-row:not(.drv-head):hover{background:rgba(255,255,255,.03)}" +
-    "#drivers .drv-head{font-size:11px;color:var(--dim,#7B8595);padding-top:0;padding-bottom:4px}" +
-    "#drivers .drv-nm b{display:block;font-size:13.5px;color:var(--white,#E8ECF2);font-weight:600}#drivers .drv-nm small{font:400 11px var(--f-m,'IBM Plex Mono',monospace);color:var(--dim,#7B8595)}" +
-    "#drivers .drv-v{font:600 14px var(--f-m,'IBM Plex Mono',monospace);color:var(--white,#E8ECF2);font-variant-numeric:tabular-nums}" +
-    "#drivers .drv-c{font:500 12.5px var(--f-m,'IBM Plex Mono',monospace);font-variant-numeric:tabular-nums;color:var(--text,#AEB7C4)}#drivers .drv-c.up{color:var(--bull,#34D399)}#drivers .drv-c.dn{color:var(--bear,#F87171)}" +
+    "#drivers .drv-head{font-size:11px;color:var(--dim,#8499B3);padding-top:0;padding-bottom:4px}" +
+    "#drivers .drv-nm b{display:block;font-size:13.5px;color:var(--white,#EEF4FB);font-weight:600}#drivers .drv-nm small{font:400 11px var(--f-m,'Saira','Noto Sans SC',sans-serif);color:var(--dim,#8499B3)}" +
+    "#drivers .drv-v{font:600 14px var(--f-m,'Saira','Noto Sans SC',sans-serif);color:var(--white,#EEF4FB);font-variant-numeric:tabular-nums}" +
+    "#drivers .drv-c{font:500 12.5px var(--f-m,'Saira','Noto Sans SC',sans-serif);font-variant-numeric:tabular-nums;color:var(--text,#B7C6D8)}#drivers .drv-c.up{color:var(--bull,#2FE0A2)}#drivers .drv-c.dn{color:var(--bear,#FF6F80)}" +
     "#drivers .drv-sp svg{display:block;width:100%;height:28px}" +
     "#drivers .drv-k{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}#drivers .drv-k .bar{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}" +
     "#drivers .drv-k .bar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.25)}#drivers .drv-k .bar i{position:absolute;top:0;bottom:0;border-radius:3px}" +
-    "#drivers .drv-k span{font-size:11px;color:var(--dim,#7B8595)}#drivers .drv-k span b{color:var(--text,#AEB7C4);font-weight:600}" +
-    "#drivers .drv-gold{background:rgba(212,167,44,.06);border:1px solid rgba(212,167,44,.18)}" +
-    "#drivers .drv-row.live .drv-v::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bull,#34D399);margin-right:6px;vertical-align:2px}" +
-    "#drivers .drv-nm small b{display:inline;font:inherit;color:var(--bull,#34D399);font-weight:500}" +
-    "#drivers .drv-today{font-size:13px;line-height:1.7;color:var(--text,#AEB7C4);margin:-6px 0 14px;padding:9px 12px;border-radius:12px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.16)}" +
-    "#drivers .drv-today b{color:var(--white,#E8ECF2);font-weight:600}#drivers .drv-today b.up{color:var(--bull,#34D399)}#drivers .drv-today b.dn{color:var(--bear,#F87171)}" +
-    "#drivers .drv-ft{font-size:11.5px;line-height:1.65;color:var(--dim,#7B8595);margin-top:12px}" +
+    "#drivers .drv-k span{font-size:11px;color:var(--dim,#8499B3)}#drivers .drv-k span b{color:var(--text,#B7C6D8);font-weight:600}" +
+    "#drivers .drv-gold{background:rgba(240,185,58,.06);border:1px solid rgba(240,185,58,.18)}" +
+    "#drivers .drv-row.live .drv-v::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bull,#2FE0A2);margin-right:6px;vertical-align:2px}" +
+    "#drivers .drv-nm small b{display:inline;font:inherit;color:var(--bull,#2FE0A2);font-weight:500}" +
+    "#drivers .drv-today{font-size:13px;line-height:1.7;color:var(--text,#B7C6D8);margin:-6px 0 14px;padding:9px 12px;border-radius:6px;background:rgba(47,224,162,.06);border:1px solid rgba(47,224,162,.16)}" +
+    "#drivers .drv-today b{color:var(--white,#EEF4FB);font-weight:600}#drivers .drv-today b.up{color:var(--bull,#2FE0A2)}#drivers .drv-today b.dn{color:var(--bear,#FF6F80)}" +
+    "#drivers .drv-ft{font-size:11.5px;line-height:1.65;color:var(--dim,#8499B3);margin-top:12px}" +
     "@media(max-width:760px){#drivers .drv-head{display:none}#drivers .drv-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'nm v' 'ch ch' 'sp k';row-gap:6px;padding:12px 10px;border-top:1px solid rgba(255,255,255,.05)}" +
     "#drivers .drv-nm{grid-area:nm}#drivers .drv-v{grid-area:v;text-align:right}#drivers .drv-chs{grid-area:ch;display:flex;gap:14px}#drivers .drv-sp{grid-area:sp}#drivers .drv-k{grid-area:k;min-width:120px}" +
-    "#drivers .drv-c::before{content:attr(data-l);color:var(--dim,#7B8595);margin-right:4px;font-family:inherit}}" +
+    "#drivers .drv-c::before{content:attr(data-l);color:var(--dim,#8499B3);margin-right:4px;font-family:inherit}}" +
     "@media(min-width:761px){#drivers .drv-chs{display:contents}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -65,7 +65,7 @@
     if (!vals || vals.length < 2) return svg;
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), r = hi - lo || 1;
     var pts = vals.map(function (v, i) { return (i * W / (vals.length - 1)).toFixed(1) + "," + (2 + (H - 4) * (1 - (v - lo) / r)).toFixed(1); });
-    var pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts.join(" ")); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--gold-lt,#E6BE55)"); pl.setAttribute("stroke-width", "1.5"); pl.setAttribute("vector-effect", "non-scaling-stroke"); pl.setAttribute("stroke-linejoin", "round");
+    var pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts.join(" ")); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--gold-lt,#FFD06A)"); pl.setAttribute("stroke-width", "1.5"); pl.setAttribute("vector-effect", "non-scaling-stroke"); pl.setAttribute("stroke-linejoin", "round");
     svg.appendChild(pl); return svg;
   }
   function read(gold, rows) {      // this week: which drivers pushed against gold and which helped, by the textbook direction
@@ -113,7 +113,7 @@
       var c1 = chg(s, live ? (live.wait ? null : live.chg) : s.chg1d), c2 = chg(s, s.chg1w), c3 = chg(s, s.chg1m), isG = s.id === "gold";
       var k = isG ? h("div", { class: "drv-k" }, [h("span", { text: tx("参照", "the reference") })]) : (function () {
         var c = s.corr60, bar = h("div", { class: "bar" }), i = h("i");
-        if (typeof c === "number") { var w = Math.min(1, Math.abs(c)) * 50; i.style.width = w + "%"; i.style.left = c >= 0 ? "50%" : (50 - w) + "%"; i.style.background = c >= 0 ? "var(--gold,#D4A72C)" : "#7CC4FF"; bar.appendChild(i); }
+        if (typeof c === "number") { var w = Math.min(1, Math.abs(c)) * 50; i.style.width = w + "%"; i.style.left = c >= 0 ? "50%" : (50 - w) + "%"; i.style.background = c >= 0 ? "var(--gold,#F0B93A)" : "#7CC4FF"; bar.appendChild(i); }
         return h("div", { class: "drv-k", title: tx("相关系数：60 天 ", "Correlation: 60 days ") + (c === null || c === undefined ? "—" : c) + tx("，250 天 ", ", 250 days ") + (typeof s.corr250 === "number" ? s.corr250 : "—") }, [bar, h("span", null, [h("b", { text: typeof c === "number" ? (c > 0 ? "+" : "") + c.toFixed(2) : "—" }), " " + link(c)])]);
       })();
       list.appendChild(h("div", { class: "drv-row" + (isG ? " drv-gold" : "") + (live ? " live" : ""), role: "row" }, [

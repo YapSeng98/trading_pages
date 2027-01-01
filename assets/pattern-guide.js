@@ -12,7 +12,7 @@
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
   var tr = window.T || function (zh) { return zh; }, EN = window.LANG === "en";
-  var C = { bull: "var(--m-bull,#0ab074)", bear: "var(--m-bear,#db2943)", gold: "var(--gold,#D4A72C)", ink: "var(--ink,#E8ECF2)", dim: "var(--dim,#7B8595)" };
+  var C = { bull: "var(--m-bull,#16C78C)", bear: "var(--m-bear,#F2475E)", gold: "var(--gold,#F0B93A)", ink: "var(--ink,#EEF4FB)", dim: "var(--dim,#8499B3)" };
   function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function sv(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
@@ -124,9 +124,9 @@
     sv("rect", { x: X(s.dir ? 60 : 64), y: T - 6, width: R - X(s.dir ? 60 : 64), height: B - T + 12, fill: "rgba(255,255,255,.025)" }, svg);
     if (s.band) {          // the area between a triangle's / wedge's / channel's lines
       var b = s.band, at = function (st, en, x) { return st + (en - st) * (x - b[4]) / (60 - b[4]); };
-      sv("polygon", { points: [[b[4], b[0]], [b[5], at(b[0], b[1], b[5])], [b[5], at(b[2], b[3], b[5])], [b[4], b[2]]].map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" "), fill: s.dir > 0 ? "rgba(10,176,116,.09)" : s.dir < 0 ? "rgba(219,41,67,.09)" : "rgba(212,167,44,.09)" }, svg);
+      sv("polygon", { points: [[b[4], b[0]], [b[5], at(b[0], b[1], b[5])], [b[5], at(b[2], b[3], b[5])], [b[4], b[2]]].map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" "), fill: s.dir > 0 ? "rgba(22,199,140,.09)" : s.dir < 0 ? "rgba(242,71,94,.09)" : "rgba(240,185,58,.09)" }, svg);
     }
-    if (s.box) sv("rect", { x: X(s.box.x0), y: Y(s.box.y0), width: X(s.box.x1) - X(s.box.x0), height: Y(s.box.y1) - Y(s.box.y0), fill: "rgba(212,167,44,.08)", stroke: C.gold, "stroke-dasharray": "3 3" }, svg);
+    if (s.box) sv("rect", { x: X(s.box.x0), y: Y(s.box.y0), width: X(s.box.x1) - X(s.box.x0), height: Y(s.box.y1) - Y(s.box.y0), fill: "rgba(240,185,58,.08)", stroke: C.gold, "stroke-dasharray": "3 3" }, svg);
     if (s.pole) sv("line", { x1: X(s.pole[0][0]), y1: Y(s.pole[0][1]), x2: X(s.pole[1][0]), y2: Y(s.pole[1][1]), stroke: s.dir > 0 ? C.bull : C.bear, "stroke-width": 7, "stroke-linecap": "round", opacity: 0.28 }, svg);
     s.lines.forEach(function (l) { sv("line", { x1: X(l[0][0]), y1: Y(l[0][1]), x2: X(l[1][0]), y2: Y(l[1][1]), stroke: C.gold, "stroke-width": 1.6, "stroke-linecap": "round" }, svg); });
     var nk = s.lines.filter(function (l) { return l[2] === "neck"; })[0];
@@ -136,7 +136,7 @@
     if (s.pole) tx(svg, X((s.pole[0][0] + s.pole[1][0]) / 2) + 6, Y((s.pole[0][1] + s.pole[1][1]) / 2) + 4, tr("旗杆", "pole"), { class: "pg-lab", fill: C.dim });
     sv("polyline", { points: s.path.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" "), fill: "none", stroke: C.ink, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     var WORD = { top: tr("顶", "top"), bottom: tr("底", "bottom"), head: tr("头", "head"), ls: tr("左肩", "L shoulder"), rs: tr("右肩", "R shoulder") };
-    s.pts.forEach(function (q) { sv("circle", { cx: X(q[0]), cy: Y(q[1]), r: 4, fill: "var(--bg2,#11151C)", stroke: C.gold, "stroke-width": 2 }, svg); tx(svg, X(q[0]), Y(q[1]) + (q[1] < 50 ? -9 : 17), WORD[q[2]] || "", { class: "pg-lab", "text-anchor": "middle", fill: C.ink }); });
+    s.pts.forEach(function (q) { sv("circle", { cx: X(q[0]), cy: Y(q[1]), r: 4, fill: "var(--bg2,#0D1828)", stroke: C.gold, "stroke-width": 2 }, svg); tx(svg, X(q[0]), Y(q[1]) + (q[1] < 50 ? -9 : 17), WORD[q[2]] || "", { class: "pg-lab", "text-anchor": "middle", fill: C.ink }); });
     if (!s.dir) { tx(svg, X(68), Y(50), tr("等它选边", "waiting for a side"), { class: "pg-lab", fill: C.dim }); return svg; }
     // the three levels, the measured move, and their labels in the right margin with this pattern's own prices
     var lv = [["entry", s.entry, C.gold, "5 3", vals.entryWord || tr("进场", "Entry")], ["stop", s.stop, C.bear, "2 3", tr("止损 SL", "Stop SL")], ["target", s.target, C.bull, "2 3", tr("止盈 TP", "Target TP")]];
@@ -168,24 +168,24 @@
   function record(url) { return REC[url] || (REC[url] = fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d && d.patterns && d.patterns.own || null; }).catch(function () { return null; })); }
 
   // ---------- the popup ----------
-  var CSS = ".pg-dlg{margin:auto;border:0;padding:0;background:transparent;width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 40px);color:var(--text,#AEB7C4);overflow:visible}" +
+  var CSS = ".pg-dlg{margin:auto;border:0;padding:0;background:transparent;width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 40px);color:var(--text,#B7C6D8);overflow:visible}" +
     ".pg-dlg::backdrop{background:rgba(4,6,14,.66)}" +
-    ".pg-box{position:relative;background:var(--bg2,#0E1220);border:1px solid rgba(212,167,44,.32);border-radius:20px;padding:18px 18px 16px;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.55);font-size:13px;line-height:1.65}" +
-    ".pg-h{display:flex;align-items:flex-start;gap:10px}.pg-h h3{margin:0;font:600 16px/1.4 'Inter','Noto Sans SC',sans-serif;color:var(--ink,#E8ECF2)}" +
-    ".pg-h h3 .up{color:#34D399}.pg-h h3 .dn{color:#F87171}" +
-    ".pg-x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--ink,#E8ECF2);font-size:20px;line-height:1;cursor:pointer}.pg-x:hover{background:rgba(255,255,255,.08)}" +
-    ".pg-st{margin:4px 0 2px;color:var(--dim,#7B8595);font-size:12.5px}.pg-st i{font-style:normal;color:#C2A055;border:1px solid rgba(212,167,44,.35);border-radius:999px;padding:1px 8px;margin-right:6px;font-size:11px}" +
-    ".pg-svg{display:block;width:100%;height:auto;margin:8px 0 2px}.pg-svg .pg-lab{font:600 11px 'Inter','Noto Sans SC',sans-serif}.pg-svg .pg-val{font:500 11px 'IBM Plex Mono',monospace}" +
-    ".pg-cap{font-size:11px;color:var(--dim,#7B8595);margin:0 0 4px}" +
-    ".pg-box h4{margin:14px 0 6px;font:600 13px/1.4 'Inter','Noto Sans SC',sans-serif;color:var(--ink,#E8ECF2)}" +
+    ".pg-box{position:relative;background:var(--bg2,#0E1220);border:1px solid rgba(240,185,58,.32);border-radius:6px;padding:18px 18px 16px;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.55);font-size:13px;line-height:1.65}" +
+    ".pg-h{display:flex;align-items:flex-start;gap:10px}.pg-h h3{margin:0;font:600 16px/1.4 'Inter','Noto Sans SC',sans-serif;color:var(--ink,#EEF4FB)}" +
+    ".pg-h h3 .up{color:#2FE0A2}.pg-h h3 .dn{color:#FF6F80}" +
+    ".pg-x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:4px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--ink,#EEF4FB);font-size:20px;line-height:1;cursor:pointer}.pg-x:hover{background:rgba(255,255,255,.08)}" +
+    ".pg-st{margin:4px 0 2px;color:var(--dim,#8499B3);font-size:12.5px}.pg-st i{font-style:normal;color:#D9AE55;border:1px solid rgba(240,185,58,.35);border-radius:3px;padding:1px 8px;margin-right:6px;font-size:11px}" +
+    ".pg-svg{display:block;width:100%;height:auto;margin:8px 0 2px}.pg-svg .pg-lab{font:600 11px 'Inter','Noto Sans SC',sans-serif}.pg-svg .pg-val{font:500 11px 'Saira','Noto Sans SC',sans-serif}" +
+    ".pg-cap{font-size:11px;color:var(--dim,#8499B3);margin:0 0 4px}" +
+    ".pg-box h4{margin:14px 0 6px;font:600 13px/1.4 'Inter','Noto Sans SC',sans-serif;color:var(--ink,#EEF4FB)}" +
     ".pg-box ol{margin:0;padding-left:20px}.pg-box ol li{margin:3px 0}" +
     ".pg-tbl{width:100%;border-collapse:collapse}.pg-tbl td{padding:7px 6px;border-top:1px solid rgba(255,255,255,.07);vertical-align:top}" +
-    ".pg-tbl td:first-child{white-space:nowrap;font-weight:600;color:var(--ink,#E8ECF2);padding-left:0}.pg-tbl td:last-child{text-align:right;white-space:nowrap;font:600 13px 'IBM Plex Mono',monospace;color:var(--ink,#E8ECF2);padding-right:0}" +
-    ".pg-tbl tr.e td:first-child{color:#E6BE55}.pg-tbl tr.s td:first-child{color:#F87171}.pg-tbl tr.t td:first-child{color:#34D399}.pg-tbl .weak{color:#F59E0B}" +
-    ".pg-now{margin-top:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--ink,#E8ECF2)}" +
-    ".pg-rec{margin-top:12px;font-size:12px;color:var(--dim,#7B8595)}.pg-rec b{color:var(--text,#AEB7C4)}" +
-    ".vp-how{border:1px solid rgba(212,167,44,.4);background:rgba(212,167,44,.08);color:#E6BE55;font:500 12px/1.2 'Inter','Noto Sans SC',sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;margin-left:6px;white-space:nowrap}.vp-how:hover{background:rgba(212,167,44,.16)}" +
-    "@media(max-width:640px){.pg-dlg{width:100vw;margin:auto 0 0;max-height:90vh}.pg-box{border-radius:20px 20px 0 0;max-height:90vh;padding:16px 16px 20px}.vp-how{min-height:34px;margin:6px 0 0}}" +
+    ".pg-tbl td:first-child{white-space:nowrap;font-weight:600;color:var(--ink,#EEF4FB);padding-left:0}.pg-tbl td:last-child{text-align:right;white-space:nowrap;font:600 13px 'Saira','Noto Sans SC',sans-serif;color:var(--ink,#EEF4FB);padding-right:0}" +
+    ".pg-tbl tr.e td:first-child{color:#FFD06A}.pg-tbl tr.s td:first-child{color:#FF6F80}.pg-tbl tr.t td:first-child{color:#2FE0A2}.pg-tbl .weak{color:#F59E0B}" +
+    ".pg-now{margin-top:10px;padding:9px 11px;border-radius:6px;background:rgba(255,255,255,.04);color:var(--ink,#EEF4FB)}" +
+    ".pg-rec{margin-top:12px;font-size:12px;color:var(--dim,#8499B3)}.pg-rec b{color:var(--text,#B7C6D8)}" +
+    ".vp-how{border:1px solid rgba(240,185,58,.4);background:rgba(240,185,58,.08);color:#FFD06A;font:500 12px/1.2 'Inter','Noto Sans SC',sans-serif;padding:6px 11px;border-radius:3px;cursor:pointer;margin-left:6px;white-space:nowrap}.vp-how:hover{background:rgba(240,185,58,.16)}" +
+    "@media(max-width:640px){.pg-dlg{width:100vw;margin:auto 0 0;max-height:90vh}.pg-box{border-radius:6px 20px 0 0;max-height:90vh;padding:16px 16px 20px}.vp-how{min-height:34px;margin:6px 0 0}}" +
     "@media(prefers-reduced-motion:no-preference){.pg-dlg[open] .pg-box{animation:pgIn .16s ease-out}}@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}";
   function style() { if (document.getElementById("pg-css")) return; var s = document.createElement("style"); s.id = "pg-css"; s.textContent = CSS; document.head.appendChild(s); }
   style();

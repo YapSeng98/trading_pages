@@ -12,7 +12,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var tr = window.T || function (zh) { return zh; };
   var LAB = { top: tr("顶", "top"), bottom: tr("底", "bottom"), ls: tr("左肩", "L shoulder"), head: tr("头", "head"), rs: tr("右肩", "R shoulder") };
-  var C = { bull: "var(--m-bull,#0ab074)", bear: "var(--m-bear,#db2943)", gold: "var(--gold,#D4A72C)", ink: "var(--ink,#E8ECF2)", dim: "var(--dim,#7B8595)" };
+  var C = { bull: "var(--m-bull,#16C78C)", bear: "var(--m-bear,#F2475E)", gold: "var(--gold,#F0B93A)", ink: "var(--ink,#EEF4FB)", dim: "var(--dim,#8499B3)" };
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function txt(p, x, y, s, a) { var t = el("text", Object.assign({ x: x.toFixed(1), y: y.toFixed(1) }, a || {}), p); t.textContent = s; return t; }
   function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
@@ -66,11 +66,11 @@
       pts.push(X(ext).toFixed(1) + "," + Y(lineAt(up, ext)).toFixed(1));
       for (var j = ext; j >= a0; j -= Math.max(1, Math.round((ext - a0) / 40))) pts.push(X(j).toFixed(1) + "," + Y(lineAt(dn, j)).toFixed(1));
       pts.push(X(a0).toFixed(1) + "," + Y(lineAt(dn, a0)).toFixed(1));
-      el("polygon", { points: pts.join(" "), fill: dir > 0 ? "rgba(10,176,116,.10)" : dir < 0 ? "rgba(219,41,67,.10)" : "rgba(212,167,44,.10)", "clip-path": clip }, svg);
+      el("polygon", { points: pts.join(" "), fill: dir > 0 ? "rgba(22,199,140,.10)" : dir < 0 ? "rgba(242,71,94,.10)" : "rgba(240,185,58,.10)", "clip-path": clip }, svg);
     }
     if (g.box) {                                       // a flag's consolidation
       var b0 = at(g.box.t0), b1 = at(g.box.t1);
-      if (b0 !== null && b1 !== null) el("rect", { x: X(b0) - cw / 2, y: Y(g.box.hi), width: (b1 - b0 + 1) * cw, height: Math.max(2, Y(g.box.lo) - Y(g.box.hi)), fill: "rgba(212,167,44,.08)", stroke: C.gold, "stroke-dasharray": "3 3", "stroke-width": 1 }, svg);
+      if (b0 !== null && b1 !== null) el("rect", { x: X(b0) - cw / 2, y: Y(g.box.hi), width: (b1 - b0 + 1) * cw, height: Math.max(2, Y(g.box.lo) - Y(g.box.hi)), fill: "rgba(240,185,58,.08)", stroke: C.gold, "stroke-dasharray": "3 3", "stroke-width": 1 }, svg);
     }
 
     // the candles
@@ -96,7 +96,7 @@
       var r = rows[i], high = q.k === "top" || q.k === "hi" || ((q.k === "ls" || q.k === "head" || q.k === "rs") && q.p >= (r[1] + r[4]) / 2), x = X(i), y = Y(q.p);
       if (q.k === "neck") { el("rect", { x: (x - 3).toFixed(1), y: (y - 3).toFixed(1), width: 6, height: 6, transform: "rotate(45 " + x.toFixed(1) + " " + y.toFixed(1) + ")", fill: C.gold }, svg); return; }
       if (q.k === "pole") return;
-      el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: LAB[q.k] ? 4.5 : 3, fill: "var(--bg2,#11151C)", stroke: C.gold, "stroke-width": 2 }, svg);
+      el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: LAB[q.k] ? 4.5 : 3, fill: "var(--bg2,#0D1828)", stroke: C.gold, "stroke-width": 2 }, svg);
       if (LAB[q.k]) txt(svg, x, high ? y - 9 : y + 17, LAB[q.k], { class: "pc-lab", "text-anchor": "middle", fill: C.ink });
     });
 
@@ -110,7 +110,7 @@
       labs.push({ y: y, text: lv.label + (off ? (lv.v > hi ? " ↑" : " ↓") : ""), val: o.fmt ? o.fmt(lv.v) : String(lv.v), col: COLS[lv.kind] });
     });
     var lastR = rows[e], cy = Y(lastR[4]);
-    el("circle", { cx: X(e).toFixed(1), cy: cy.toFixed(1), r: 3.5, fill: C.ink, stroke: "var(--bg2,#11151C)", "stroke-width": 1.5 }, svg);
+    el("circle", { cx: X(e).toFixed(1), cy: cy.toFixed(1), r: 3.5, fill: C.ink, stroke: "var(--bg2,#0D1828)", "stroke-width": 1.5 }, svg);
     labs.push({ y: cy, text: tr("最后收盘", "last close"), val: o.fmt ? o.fmt(lastR[4]) : String(lastR[4]), col: C.ink, close: true });
     if (plan) {                                        // the measured move, as an arrow from the last close toward the target
       var ty = clampY(Y(plan.target)), tx = xEnd + (xR - xEnd) * 0.55;
@@ -180,7 +180,7 @@
     svg.addEventListener("pointerleave", function () { vl.setAttribute("visibility", "hidden"); tip.hidden = true; });
     wrap.appendChild(svg); wrap.appendChild(tip);
     var leg = document.createElement("div"); leg.className = "pc-leg";
-    leg.innerHTML = '<span><i style="background:var(--gold,#D4A72C)"></i>' + tr("形态的线", "Pattern lines") + '</span><span><i class="d" style="border-color:var(--gold,#D4A72C)"></i>' + tr("突破位", "Break level") + '</span><span><i class="d" style="border-color:' + COLS.stop + '"></i>' + tr("失效位", "Fails") + '</span><span><i class="d" style="border-color:' + COLS.tgt + '"></i>' + tr("目标", "Target") + '</span><span>' + tr("右边灰色区域：最后一根之后", "Grey area on the right: after the last bar") + '</span>';
+    leg.innerHTML = '<span><i style="background:var(--gold,#F0B93A)"></i>' + tr("形态的线", "Pattern lines") + '</span><span><i class="d" style="border-color:var(--gold,#F0B93A)"></i>' + tr("突破位", "Break level") + '</span><span><i class="d" style="border-color:' + COLS.stop + '"></i>' + tr("失效位", "Fails") + '</span><span><i class="d" style="border-color:' + COLS.tgt + '"></i>' + tr("目标", "Target") + '</span><span>' + tr("右边灰色区域：最后一根之后", "Grey area on the right: after the last bar") + '</span>';
     hollow = document.createElement("span"); hollow.hidden = true;
     hollow.innerHTML = '<i style="width:7px;height:11px;border:1.3px solid currentColor;background:none;border-radius:1px;vertical-align:-1px"></i>' + tr("空心 K 线：还没收盘的这一根", "Hollow candle: the one still forming");
     leg.appendChild(hollow);

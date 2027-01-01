@@ -64,7 +64,11 @@ const WAY = { bullish: "向上", bearish: "向下", unclear: "不明" };
   const now = Date.now(); let feed, note = null;
   try { feed = await spot(now); } catch (e) { note = "spot feed failed (" + e.message + "), used PAXG"; console.error(note); feed = await paxg(now); }
   E.XAU_TFS.forEach(c => { c.bars = 0; });
-  const eng = E.runXauEngine(feed, now), V = P.verdict(eng), LV = P.levels(eng, { each: 5 }), K = feed.K;
+  const eng = E.runXauEngine(feed, now);
+  // a holiday: shut although the clock says open, once no candle has closed for an hour (XauFeed.holiday)
+  const shut = F.closed(now / 1000) || (feed.source === "spot" && F.holiday(now / 1000) && now - feed.priceAt > 3600000);
+  if (shut && eng.overall) eng.overall.marketOpen = false;
+  const V = P.verdict(eng), LV = P.levels(eng, { each: 5 }), K = feed.K;
   if (typeof eng.price !== "number") throw new Error("engine returned no price");
 
   // today so far (broker day: from 17:00 New York), from the finished quarter-hours
@@ -74,7 +78,7 @@ const WAY = { bullish: "向上", bearish: "向下", unclear: "不明" };
 
   const state = {
     updated: SGT(now), source: feed.source === "spot" ? "现货金 XAU/USD（Dukascopy 买价）" : "PAXG 代币行情校准到现货（备用，价位可能差几美元）", note,
-    marketOpen: !F.closed(now / 1000),
+    marketOpen: !shut,
     price: r1(eng.price), priceTime: SGT(feed.priceAt), priceNote: "最近一根已收盘 15 分钟 K 线的收盘价",
     today: { open: today.length ? r1(today[0][1]) : null, high: r1(hi), low: r1(lo), changeFromPrevClose: prev ? r1(eng.price - prev[4]) : null, changePct: prev ? Math.round((eng.price / prev[4] - 1) * 10000) / 100 : null, note: "交易日按纽约 17:00 换日（新加坡时间早上 5 点或 6 点）" },
     previousDay: prev ? { date: new Date(prev[6]).toISOString().slice(0, 10), open: r1(prev[1]), high: r1(prev[2]), low: r1(prev[3]), close: r1(prev[4]) } : null,

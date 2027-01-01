@@ -8,28 +8,28 @@
 <script src="assets/i18n.js?v=2"></script>
 <title>策略 · Trading Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0B0E13">
+<meta name="theme-color" content="#08101C">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23D4A72C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
-  --gold:#D4A72C;--gold-lt:#E6BE55;--bear:#F87171;--bull:#34D399;
-  --bg:#0B0E13;--bg2:#11151C;--bg3:#171C25;--border:#212833;--text:#AEB7C4;--dim:#7B8595;--ink:#E8ECF2;
+  --gold:#F0B93A;--gold-lt:#FFD06A;--bear:#FF6F80;--bull:#2FE0A2;
+  --bg:#08101C;--bg2:#0D1828;--bg3:#122136;--border:#1D3048;--text:#B7C6D8;--dim:#8499B3;--ink:#EEF4FB;
   --r-lg:22px;--r-md:14px;--r-sm:10px;--shadow-sm:0 1px 2px rgba(0,0,0,.5),0 2px 12px rgba(0,0,0,.35);
-  --f-d:'Inter','Noto Sans SC',sans-serif;--f-m:'IBM Plex Mono',monospace;
+  --f-d:'Saira','Noto Sans SC',sans-serif;--f-m:'Saira','Noto Sans SC',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans SC',sans-serif;font-size:14px;line-height:1.7;min-height:100vh;-webkit-font-smoothing:antialiased}
 body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:48px 48px}
 a{color:var(--gold-lt)}
 .mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
-.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(11,14,19,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(8,16,28,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
 .navbar .brand{display:flex;align-items:center;gap:9px;font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:-.3px;margin-right:auto;white-space:nowrap;flex:none}
-.navbar .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#E8C96D,var(--gold));box-shadow:0 0 0 3px rgba(184,134,11,.15)}
-.navbar a.nl{font-size:12.5px;color:var(--dim);text-decoration:none;padding:7px 13px;border-radius:999px;transition:all .18s;white-space:nowrap;flex:none}
+.navbar .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#FFD884,var(--gold));box-shadow:0 0 0 3px rgba(184,134,11,.15)}
+.navbar a.nl{font-size:12.5px;color:var(--dim);text-decoration:none;padding:7px 13px;border-radius:3px;transition:all .18s;white-space:nowrap;flex:none}
 .navbar a.nl:hover{color:var(--ink);background:var(--bg3)}
 .navbar a.nl.on{color:var(--gold-lt);background:rgba(184,134,11,.10)}
 .wrap{max-width:980px;margin:0 auto;padding:30px 28px 70px}
@@ -38,10 +38,10 @@ h1 em{font-style:normal;color:var(--gold-lt)}
 h2{font-family:var(--f-d);font-size:18px;color:var(--ink);letter-spacing:-.3px;margin-bottom:10px}
 .lead{margin-top:8px;color:var(--text);font-size:15px}
 .box{margin-top:20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow-sm)}
-.box.key{border-color:rgba(212,167,44,.45)}
+.box.key{border-color:rgba(240,185,58,.45)}
 .steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px}
-.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:rgba(212,167,44,.14);color:var(--gold-lt);font:700 13px var(--f-d);display:flex;align-items:center;justify-content:center}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:rgba(240,185,58,.14);color:var(--gold-lt);font:700 13px var(--f-d);display:flex;align-items:center;justify-content:center}
 .steps b,.box p b,.box li b{color:var(--ink)}
 .sub{font-size:13px;color:var(--dim);margin:-4px 0 10px}
 .tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
@@ -64,12 +64,12 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);line-height:1.8}
   .tab{font-size:12px}.tab th,.tab td{padding:7px 5px}
 }
 @media(max-width:640px){/* phones: the blurred backgrounds cost the most while scrolling and barely show on this dark page */
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#0B0E13!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.navbar,.secnav{background:#08101C!important}.mesh::before,.mesh::after,.mesh .orb-violet{filter:none!important}}
 /* the evidence arrives from data files a moment after the page: keep its room so the sections below do not jump */
 #pf-seg:empty{display:block;min-height:194px}#pf-notes:empty{display:block;min-height:340px}
 @media(max-width:640px){#pf-notes:empty{min-height:880px}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=16">
+<link rel="stylesheet" href="assets/site.css?v=17">
 </head>
 <body>
 <nav class="navbar" aria-label="网站导航" data-en-label="Site navigation">
@@ -83,7 +83,7 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);line-height:1.8}
   <a class="nl" href="potential.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.9 4.9 1.8-4.9 1.8L12 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M19 15v4M17 17h4"/></svg>潜力精选</a>
 </nav>
 <main class="wrap">
-  <h1 data-en-html="Strategy &lt;em&gt;one rule&lt;/em&gt;">策略 <em>一条规则</em></h1>
+  <h1 data-en-html="Strategy: &lt;em&gt;one rule&lt;/em&gt;">策略：<em>一条规则</em></h1>
   <p class="lead" data-en="This site trades gold with one rule, the one that showed an edge in the replay: trade only when the big trend agrees, enter when the small timeframes turn too, stop at 3 × the 1-hour ATR, target 3R or a trailing stop. Below: the rule, the evidence, how much to risk a trade, and the methods tested that did not work.">这个网站只用一条在回放里有优势的规则做黄金：大方向一致才做，小周期转过来才进，止损 3 倍小时波幅，目标 3R 或跟踪止损。下面是规则、证据、每笔该冒多大风险，以及测过但没有用的做法。</p>
 
   <section class="box key" aria-labelledby="h-rule">

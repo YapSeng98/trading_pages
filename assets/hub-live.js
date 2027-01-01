@@ -67,15 +67,15 @@
     var W = 340, H = 96, L = 8, R = 52, T = 10, B = 18, X = function (i) { return L + i * (W - L - R) / (pts.length - 1); }, Y = function (v) { return T + (mx - v) * (H - T - B) / (mx - mn); };
     var line = pts.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.v).toFixed(1); });
     var defs = mk("defs", {}, svg), gr = mk("linearGradient", { id: "g7g", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    mk("stop", { offset: "0%", "stop-color": "#D4A72C", "stop-opacity": "0.28" }, gr); mk("stop", { offset: "100%", "stop-color": "#D4A72C", "stop-opacity": "0" }, gr);
+    mk("stop", { offset: "0%", "stop-color": "#F0B93A", "stop-opacity": "0.28" }, gr); mk("stop", { offset: "100%", "stop-color": "#F0B93A", "stop-opacity": "0" }, gr);
     mk("polygon", { points: line.join(" ") + " " + X(pts.length - 1).toFixed(1) + "," + (H - B) + " " + L + "," + (H - B), fill: "url(#g7g)" }, svg);
-    mk("polyline", { points: line.join(" "), fill: "none", stroke: "#D4A72C", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    mk("polyline", { points: line.join(" "), fill: "none", stroke: "#F0B93A", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     pts.forEach(function (p, i) {
-      mk("circle", { cx: X(i).toFixed(1), cy: Y(p.v).toFixed(1), r: i === pts.length - 1 ? "3.5" : "2", fill: "#D4A72C", stroke: "#11151C", "stroke-width": "1" }, svg);
-      mk("text", { x: i === 0 ? "0" : X(i).toFixed(1), y: H - 3, fill: "#7B8595", "font-size": "11", "font-family": "'IBM Plex Mono',monospace", "text-anchor": i === 0 ? "start" : "middle" }, svg).textContent = p.d;
+      mk("circle", { cx: X(i).toFixed(1), cy: Y(p.v).toFixed(1), r: i === pts.length - 1 ? "3.5" : "2", fill: "#F0B93A", stroke: "#0D1828", "stroke-width": "1" }, svg);
+      mk("text", { x: i === 0 ? "0" : X(i).toFixed(1), y: H - 3, fill: "#8499B3", "font-size": "11", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": i === 0 ? "start" : "middle" }, svg).textContent = p.d;
     });
     var last = pts[pts.length - 1];
-    mk("text", { x: (X(pts.length - 1) + 5).toFixed(1), y: (Y(last.v) + 3).toFixed(1), fill: "#E8ECF2", "font-size": "11", "font-weight": "700", "font-family": "'Inter',monospace" }, svg).textContent = "$" + fmt(last.v, 0);
+    mk("text", { x: (X(pts.length - 1) + 5).toFixed(1), y: (Y(last.v) + 3).toFixed(1), fill: "#EEF4FB", "font-size": "11", "font-weight": "700", "font-family": "'Inter',monospace" }, svg).textContent = "$" + fmt(last.v, 0);
     set("g7-range", tr("低 $", "Low $") + fmt(lo, 0) + tr(" · 高 $", " · High $") + fmt(hi, 0));
   }
   function drawScore(sc) {
@@ -83,11 +83,17 @@
     var cx = 85, cy = 82, r = 58, pt = function (p) { var a = Math.PI * (1 - p); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
     var arc = function (p0, p1, color) { var s = pt(Math.min(p0, p1)), e = pt(Math.max(p0, p1)); mk("path", { d: "M" + s[0].toFixed(1) + " " + s[1].toFixed(1) + " A" + r + " " + r + " 0 0 1 " + e[0].toFixed(1) + " " + e[1].toFixed(1), fill: "none", stroke: color, "stroke-width": 10, "stroke-linecap": "round" }, svg); };
     var p = (Math.max(-10, Math.min(10, sc)) + 10) / 20;
-    arc(0, 1, "#202733"); if (sc !== 0) arc(0.5, p, sc > 0 ? "#0ab074" : "#db2943");
-    mk("text", { x: cx, y: cy - 8, fill: "#E8ECF2", "font-size": "22", "font-weight": "700", "font-family": "'Inter',monospace", "text-anchor": "middle" }, svg).textContent = sgn(sc, 0);
-    mk("text", { x: cx, y: cy + 8, fill: "#7B8595", "font-size": "8.5", "font-family": "'IBM Plex Mono',monospace", "text-anchor": "middle" }, svg).textContent = scoreWord(sc) + tr(" · 范围 ±10", " · range ±10");
+    arc(0, 1, "#1A2C45"); if (sc !== 0) arc(0.5, p, sc > 0 ? "#16C78C" : "#F2475E");
+    mk("text", { x: cx, y: cy - 8, fill: "#EEF4FB", "font-size": "22", "font-weight": "700", "font-family": "'Inter',monospace", "text-anchor": "middle" }, svg).textContent = sgn(sc, 0);
+    mk("text", { x: cx, y: cy + 8, fill: "#8499B3", "font-size": "8.5", "font-family": "'Saira','Noto Sans SC',sans-serif", "text-anchor": "middle" }, svg).textContent = scoreWord(sc) + tr(" · 范围 ±10", " · range ±10");
   }
 
+  // New Year, Christmas: the file's job goes by the clock, so gold counts as shut when no 15-minute candle has closed for an hour
+  function shutIfHoliday(st) {
+    var F = window.XauFeed, at = st && Date.parse(String(st.priceTime || "").replace(" SGT", ":00+08:00").replace(" ", "T"));
+    if (st && st.marketOpen && F && F.holiday && F.holiday(Date.now() / 1000) && Date.now() - at > 3600000) st.marketOpen = false;
+    return st;
+  }
   function paint() {
     paintSince();
     var st = S.state, cal = S.cal, ev = upcoming(cal, false), hi = ev.filter(function (e) { return e.high; }), now = Date.now();
@@ -140,6 +146,8 @@
         tfBox.appendChild(chip);
       });
       if (!tfs.length) tfBox.textContent = "—";
+      var dl = $("hub-dial"), dd = {}; tfs.forEach(function (t) { dd[t.tf] = t.trend === "向上" ? 1 : t.trend === "向下" ? -1 : 0; });
+      if (dl && window.AlignDial && tfs.length) { S.dial = S.dial || AlignDial.mount(dl); S.dial.set({ dirs: dd, open: !!st.marketOpen }); }
     }
     set("pulse-tf-d", tr("周线、日线、4 小时同向才做；1 小时和 15 分钟也同向才进场。现在：", "Trade only when the weekly, daily and 4-hour agree; enter when the 1-hour and 15-minute agree too. Now: ") + big + tr("。", "."));
     chips("hub-main-chips", [
@@ -221,7 +229,7 @@
     c.appendChild(el("div", "bq-p", fmt(o.px, q.d) + (o.kind === "pp" ? "%" : "")));
     var d1 = bqChg(o.kind, o.d1), row = el("div", "bq-c"); row.appendChild(el("b", d1.c, d1.t));
     var w = bqChg(o.kind, o.w1), ws = el("span", null, tr("1周 ", "1W ") + w.t); row.appendChild(ws); c.appendChild(row);
-    var sp = (o.spark || []).slice(-20), col = sp.length > 1 && sp[sp.length - 1] < sp[0] ? "#F87171" : "#34D399"; c.appendChild(spark(sp, col));
+    var sp = (o.spark || []).slice(-20), col = sp.length > 1 && sp[sp.length - 1] < sp[0] ? "#FF6F80" : "#2FE0A2"; c.appendChild(spark(sp, col));
     var f = el("div", "bq-f", o.when);
     if (q.push && typeof o.w1 === "number" && o.w1 !== 0) { f.appendChild(document.createTextNode(" · ")); var hw = o.w1 * q.push < 0; f.appendChild(el("em", hw ? "hw" : "tw", hw ? tr("金价逆风", "headwind") : tr("金价顺风", "tailwind"))); f.title = tr("这一周的走向通常对金价" + (hw ? "不利" : "有利"), "This week's move usually " + (hw ? "weighs on" : "supports") + " gold"); }
     c.title = (EN ? q.en : q.zh) + " · " + o.src + (sp.length > 1 ? tr(" · 曲线：近 " + sp.length + " 个收盘", " · line: last " + sp.length + " closes") : "");
@@ -270,9 +278,9 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var bars = done.slice(-24).map(function (x) { return { r: x.R, id: x.id }; }); if (oR !== null) bars.push({ r: oR, id: open.id, open: true });
     var W = 300, H = 74, mid = H / 2, mx = Math.max(3, Math.max.apply(null, bars.map(function (x) { return Math.abs(x.r); }).concat([1]))), bw = Math.min(22, (W - 4) / Math.max(bars.length, 1) - 4);
-    mk("line", { x1: 0, x2: W, y1: mid, y2: mid, stroke: "#2C3442", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }, svg);
+    mk("line", { x1: 0, x2: W, y1: mid, y2: mid, stroke: "#2A4362", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }, svg);
     bars.forEach(function (x, i) {
-      var hgt = Math.max(1.5, Math.abs(x.r) / mx * (mid - 3)), xx = 2 + i * (bw + 4), col = x.r >= 0 ? "#34D399" : "#F87171";
+      var hgt = Math.max(1.5, Math.abs(x.r) / mx * (mid - 3)), xx = 2 + i * (bw + 4), col = x.r >= 0 ? "#2FE0A2" : "#FF6F80";
       var r = mk("rect", { x: xx.toFixed(1), y: (x.r >= 0 ? mid - hgt : mid).toFixed(1), width: bw.toFixed(1), height: hgt.toFixed(1), rx: 1.5, fill: x.open ? "none" : col, stroke: x.open ? col : "none", "stroke-width": x.open ? 1.2 : 0, "stroke-dasharray": x.open ? "3 2" : "", "vector-effect": "non-scaling-stroke" }, svg);
       mk("title", {}, r).textContent = "#" + x.id + " " + sgn(x.r, 2) + "R" + (x.open ? tr("（持仓中，按现价）", " (open, at the price now)") : "");
     });
@@ -305,7 +313,7 @@
     get("data/btc-state.json").then(function (d) { if (d) S.btc = d; paintBoard(); });
     getOnce("data/xau-signals.json").then(function (d) { S.sig = d; paintRecord(); });
     getOnce("data/xau-backtest.json").then(function (d) { S.bt = d; paintRecord(); });
-    return Promise.all([get("data/xau-state.json"), get("data/calendar.json")]).then(function (r) { S.state = r[0]; S.cal = r[1]; S.tried = true; paint(); paintSys(); paintRecord(); });
+    return Promise.all([get("data/xau-state.json"), get("data/calendar.json")]).then(function (r) { S.state = shutIfHoliday(r[0]); S.cal = r[1]; S.tried = true; paint(); paintSys(); paintRecord(); });
   }
 
   // ---------- 系统状态: is every part still updating itself? ----------

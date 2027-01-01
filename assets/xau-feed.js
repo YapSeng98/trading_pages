@@ -36,6 +36,16 @@ var XauFeed = (function () {
     var d = new Date((tSec + serverOff(tSec) - 7 * 3600) * 1000), wd = d.getUTCDay(), hr = d.getUTCHours();
     return wd === 6 || (wd === 5 && hr >= 17) || (wd === 0 && hr < 18);
   }
+  // Days gold is shut or closes early besides weekends (New York date). A date alone does not say it is shut (24 and 31
+  // December trade in the morning): the pages ask this only when the newest 15-minute candle is over 45 minutes old.
+  function holiday(tSec) { var d = new Date((tSec - 5 * 3600) * 1000).toISOString().slice(5, 10); return d === "12-24" || d === "12-25" || d === "12-31" || d === "01-01"; }
+  // When it opens again after such a day: 18:00 New York that evening (the next evening after 24 or 31 December), or after the weekend.
+  function reopen(tSec) {
+    var t = Math.ceil(tSec / 900) * 900;
+    if (!closed(tSec) && holiday(tSec)) { var dd = new Date((tSec - 5 * 3600) * 1000).getUTCDate(); t = bucket(tSec, "D") + 86400 * (dd === 24 || dd === 31 ? 2 : 1) + 3600; }
+    for (var i = 0; i < 700 && closed(t); i++) t += 900;
+    return t;
+  }
   // Friday's close (17:00 New York) of the week whose Monday 00:00 UTC is monSec, as Unix seconds.
   function fridayClose(monSec) { var fri = monSec + 4 * 86400; return fri + (usDst(fri + 43200) ? 21 : 22) * 3600; }
   function bucket(tSec, tf) {
@@ -228,7 +238,7 @@ var XauFeed = (function () {
   // second opinion on the live price
   function minutes(n) { return duk("1MIN", n || 20, 8000); }
 
-  return { load: load, hasCache: hasCache, loadInst: loadInst, daily: daily, minutes: minutes, closed: closed, serverOff: serverOff, usDst: usDst, bucket: bucket, build: build, DUR: DUR,
+  return { load: load, hasCache: hasCache, loadInst: loadInst, daily: daily, minutes: minutes, closed: closed, holiday: holiday, reopen: reopen, serverOff: serverOff, usDst: usDst, bucket: bucket, build: build, DUR: DUR,
     spotCandles: spotCandles, paxgCandles: paxgCandles, clean: clean, NEED: NEED, DUK: DUK, BIN: BIN, SPOT: SPOT };   // the pure parts, for scripts/update_gold.js
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = XauFeed;

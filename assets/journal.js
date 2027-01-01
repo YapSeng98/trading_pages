@@ -284,7 +284,7 @@
   function confetti() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var cv = h("canvas", { id: "confetti", "aria-hidden": "true" }); document.body.appendChild(cv);
-    var W = cv.width = window.innerWidth, H = cv.height = window.innerHeight, x = cv.getContext("2d"), cols = ["#E8C96D", "#D4A72C", "#F5B23E", "#34D399", "#A99BFF", "#E8ECF2"], P = [], t0 = performance.now();
+    var W = cv.width = window.innerWidth, H = cv.height = window.innerHeight, x = cv.getContext("2d"), cols = ["#FFD884", "#F0B93A", "#FFC24D", "#2FE0A2", "#A99BFF", "#EEF4FB"], P = [], t0 = performance.now();
     for (var i = 0; i < 160; i++) P.push({ x: W * (0.2 + Math.random() * 0.6), y: H * 0.25, vx: (Math.random() - 0.5) * 9, vy: -4 - Math.random() * 9, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, w: 5 + Math.random() * 6, c: cols[i % cols.length] });
     (function step(ts) {
       var k = (ts - t0) / 1000; x.clearRect(0, 0, W, H);
@@ -320,7 +320,7 @@
     $("c-save").textContent = (V.edit && V.edit.c === "cash" ? tr("保存修改 ", "Save changes ") : tr("记下提现 ", "Log withdrawal ")) + (isFinite(c) && c > 0 ? D.cur + money(c, 2) : "") + (V.cplat ? " · " + V.cplat : "") + on;
   }
   // a platform's initial on a colour picked from its name, so the same platform looks the same everywhere
-  var MONO = ["#E6BE55", "#5EE3B0", "#A99BFF", "#7CC4FF", "#F59AB0", "#B5E36B"];
+  var MONO = ["#FFD06A", "#5EE3B0", "#A99BFF", "#7CC4FF", "#F59AB0", "#B5E36B"];
   function mono(p) { var k = 0; for (var i = 0; i < p.length; i++) k = (k * 31 + p.charCodeAt(i)) >>> 0; return h("span", { class: "mono", style: "background:" + MONO[k % MONO.length], "aria-hidden": "true", text: p.charAt(0).toUpperCase() }); }
   function chipRow(el, sel, pick) {
     clear(el);
@@ -751,7 +751,7 @@
     sv("polygon", { points: X(0).toFixed(1) + "," + Y(0).toFixed(1) + " " + line.join(" ") + " " + X(pts.length - 1).toFixed(1) + "," + Y(0).toFixed(1), fill: "url(#eqg)" }, svg);
     // below the previous high: the drawdown, shaded
     var under = pts.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.pk).toFixed(1); }).concat(line.slice().reverse());
-    sv("polygon", { points: under.join(" "), fill: "rgba(219,41,67,.16)" }, svg);
+    sv("polygon", { points: under.join(" "), fill: "rgba(242,71,94,.16)" }, svg);
     sv("polyline", { points: pts.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.pk).toFixed(1); }).join(" "), fill: "none", stroke: "rgba(255,255,255,.22)", "stroke-width": 1, "stroke-dasharray": "3 4" }, svg);
     sv("polyline", { points: line.join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     var lastY = Y(cum); sv("circle", { cx: X(pts.length - 1), cy: lastY, r: 4.5, fill: col, stroke: "var(--bg2)", "stroke-width": 2 }, svg);
@@ -764,7 +764,7 @@
     var vl = sv("line", { y1: T, y2: H - B, stroke: "var(--dim)", "stroke-width": 1, "stroke-dasharray": "2 3", visibility: "hidden" }, svg), dot = sv("circle", { r: 4.5, fill: "var(--ink)", visibility: "hidden" }, svg);
     sv("rect", { x: L, y: T, width: W - L - R, height: H - T, fill: "transparent" }, svg);
     box.appendChild(svg); var tip = h("div", { class: "tip", hidden: true }); box.appendChild(tip);
-    box.appendChild(h("div", { class: "legend" }, [h("span", {}, [h("i", { style: "background:" + col + ";height:3px;vertical-align:3px" }), tr("累计盈亏", "Running total")]), h("span", {}, [h("i", { style: "background:rgba(219,41,67,.35)" }), tr("从高点回落的部分", "Fall from a previous high")]), Object.keys(cashAt).length ? h("span", {}, [h("i", { style: "background:var(--m-gold);clip-path:polygon(50% 0,100% 100%,0 100%)" }), tr("提现（不算进曲线）", "Withdrawal (not in the line)")]) : null]));
+    box.appendChild(h("div", { class: "legend" }, [h("span", {}, [h("i", { style: "background:" + col + ";height:3px;vertical-align:3px" }), tr("累计盈亏", "Running total")]), h("span", {}, [h("i", { style: "background:rgba(242,71,94,.35)" }), tr("从高点回落的部分", "Fall from a previous high")]), Object.keys(cashAt).length ? h("span", {}, [h("i", { style: "background:var(--m-gold);clip-path:polygon(50% 0,100% 100%,0 100%)" }), tr("提现（不算进曲线）", "Withdrawal (not in the line)")]) : null]));
     var show = function (ev) {
       var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(pts.length - 1, Math.round((px - L) / ((W - L - R) / (pts.length - 1))))), p = pts[i];
       vl.setAttribute("x1", X(i)); vl.setAttribute("x2", X(i)); vl.setAttribute("visibility", "visible"); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(p.v)); dot.setAttribute("visibility", "visible");

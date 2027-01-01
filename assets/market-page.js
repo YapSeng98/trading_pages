@@ -112,13 +112,19 @@
   // spot by the gap between the two (S.gap), which is measured again whenever a fresh spot quote arrives.
   function sh(p) { return num(p); }
   function unsh(p) { return num(p); }
-  function marketOpen() { return !Feed.closed(Date.now() / 1000); }
+  // Shut at the weekend, and on a holiday once the spot feed has had no candle for 45 minutes (2027-01-01: on New Year's
+  // Day the page went on naming closing times for candles that were not being made).
+  function quietNow() {
+    if (!Feed.holiday || !S.feed || S.feed.source !== "spot" || !Feed.holiday(Date.now() / 1000)) return false;
+    var k = S.feed.K["15M"], l = k && k[k.length - 1]; return !!l && Date.now() - l[0] > 3600000;
+  }
+  function marketOpen() { return !Feed.closed(Date.now() / 1000) && !quietNow(); }
   // a verdict tag the data file wrote in Chinese, restated in English (as daily-live.js does)
   function tagEn(t) { return !EN ? t : String(t || "").replace("休市中 · ", "Market closed · ").replace("仅观察 · ", "Watch only · ").replace("可以顺势做空", "Go short with the trend").replace("可以顺势做多", "Go long with the trend")
     .replace("等小周期转多", "Waiting for the small timeframes to turn up").replace("等小周期转空", "Waiting for the small timeframes to turn down").replace(/回调中 · 大方向向上/, "Pullback · big trend up").replace(/反弹中 · 大方向向下/, "Bounce · big trend down").replace("先观望", "Wait"); }
   // When gold opens again: the first quarter-hour Feed.closed lets through (Sunday 18:00 New York, which is Monday
   // 07:00 SGT in winter and 06:00 SGT in summer), as words: "周一 07:00 SGT（还有 15 小时 10 分）".
-  function nextOpen() { var t = Math.ceil(Date.now() / 900000) * 900; for (var i = 0; i < 700 && Feed.closed(t); i++) t += 900; return t * 1000; }
+  function nextOpen() { if (quietNow()) return Feed.reopen(Date.now() / 1000) * 1000; var t = Math.ceil(Date.now() / 900000) * 900; for (var i = 0; i < 700 && Feed.closed(t); i++) t += 900; return t * 1000; }
   function openWords() {
     var t = nextOpen(), wd = new Date(t + 8 * 3600000).getUTCDay();
     return EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][wd] + " " + sgt(t, "t") + " SGT (in " + left(t - Date.now()) + ")"
@@ -324,6 +330,8 @@
       var sinceTxt = !since ? "" : EN ? "since " + (Date.now() - since < 86400000 ? sgt(since, "t") : sgt(since, "d")) : Date.now() - since < 86400000 ? sgt(since, "t") + " 起" : sgt(since, "d") + " 起";
       tfl.appendChild(h("div", { class: "tfc " + (v.v === 1 ? "bull" : v.v === -1 ? "bear" : "") + (against ? " counter" : ""), title: tip, "aria-label": tip }, [h("div", { class: "n", text: P.TF_ZH[v.tf].replace(" ", "") }), h("div", { class: "a", text: v.v === 1 ? "▲" : v.v === -1 ? "▼" : "—" }), h("div", { class: "w", text: dirWord }), against ? h("div", { class: "c", text: v.v > 0 ? tx("回调中", "pullback") : tx("反弹中", "bounce") }) : null, h("div", { class: "s", text: sinceTxt })]));
     });
+    var dl = $("v-dial"), dd = {}; vs.forEach(function (v) { dd[v.tf] = v.v; });
+    if (dl && window.AlignDial) { S.dial = S.dial || AlignDial.mount(dl); S.dial.set({ dirs: dd, open: marketOpen() }); }
     // where each big timeframe would turn, always in view (the boxes' tooltips don't show on a phone)
     var tt = $("tfl-turn"), lp = num(S.live);
     if (!tt) { tt = h("p", { class: "tfl-note", id: "tfl-turn" }); $("tfl-note").parentNode.insertBefore(tt, $("tfl-note")); }
@@ -645,7 +653,7 @@
     if (inR(e) && s !== null) { var ys = Math.max(T, Math.min(H - B, y(s))); sv("rect", { x: wx, y: Math.min(y(e), ys), width: W - R - wx, height: Math.abs(y(e) - ys), fill: "var(--m-bear)", "fill-opacity": 0.1 }, svg); }
     var far = t2 !== null ? t2 : t1;
     if (inR(e) && far !== null) { var yf = Math.max(T, Math.min(H - B, y(far))); sv("rect", { x: wx, y: Math.min(y(e), yf), width: W - R - wx, height: Math.abs(y(e) - yf), fill: "var(--m-bull)", "fill-opacity": 0.1 }, svg); }
-    [["entry", e, "var(--m-blue)", "#0B0E13", tx("入场", "Entry")], ["stop", s, "var(--m-bear)", "#FFFFFF", tx("止损", "Stop")], ["tp1", t1, "var(--m-bull)", "#0B0E13", tx("目标1", "TP1")], ["tp2", t2, "var(--m-bull)", "#0B0E13", tx("目标2", "TP2")]].forEach(function (d) {
+    [["entry", e, "var(--m-blue)", "#08101C", tx("入场", "Entry")], ["stop", s, "var(--m-bear)", "#FFFFFF", tx("止损", "Stop")], ["tp1", t1, "var(--m-bull)", "#08101C", tx("目标1", "TP1")], ["tp2", t2, "var(--m-bull)", "#08101C", tx("目标2", "TP2")]].forEach(function (d) {
       if (!inR(d[1])) return;
       sv("line", { x1: L, x2: W - R, y1: y(d[1]), y2: y(d[1]), stroke: d[2], "stroke-width": 1.5 }, svg);
       tags.push({ y: y(d[1]), text: Math.round(d[1]).toLocaleString("en-US"), fill: d[2], ink: d[3] });
@@ -655,11 +663,11 @@
     palList().forEach(function (a) {                                            // your price alerts that are still waiting
       var p = sh(a.price); if (a.at || !inR(p)) return;
       sv("line", { x1: L, x2: W - R, y1: y(p), y2: y(p), stroke: "#A78BFA", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
-      tags.push({ y: y(p), text: "🔔" + Math.round(p).toLocaleString("en-US"), fill: "#A78BFA", ink: "#0B0E13" });
+      tags.push({ y: y(p), text: "🔔" + Math.round(p).toLocaleString("en-US"), fill: "#A78BFA", ink: "#08101C" });
     });
     if (inR(price)) {
       sv("line", { x1: L, x2: W - R, y1: y(price), y2: y(price), stroke: "var(--m-gold)", "stroke-width": 1.25 }, svg);
-      tags.push({ y: y(price), text: fmt(price, 1), fill: "var(--m-gold)", ink: "#0B0E13" });
+      tags.push({ y: y(price), text: fmt(price, 1), fill: "var(--m-gold)", ink: "#08101C" });
     }
 
     // labels: strongest first, skip any that would collide
@@ -2369,22 +2377,22 @@
   S.chgBig = !!LS.get("chgBig", false);
   (function () {
     var st = document.createElement("style");
-    st.textContent = ".v-pre{margin:10px 0 0;padding:10px 13px;border:1px dashed rgba(212,167,44,.45);border-radius:12px;background:rgba(212,167,44,.06);font-size:12.5px;line-height:1.7;color:var(--text)}.v-pre b{color:var(--gold-lt)}" +
-      ".snd-chip{position:fixed;right:16px;bottom:16px;z-index:60;border:1px solid rgba(212,167,44,.5);background:rgba(21,21,28,.95);color:var(--gold-lt);font:600 12.5px/1 var(--f-d);padding:11px 15px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:pointer}@media(max-width:640px){.snd-chip{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:11.5px;padding:8px 12px}}" +
+    st.textContent = ".v-pre{margin:10px 0 0;padding:10px 13px;border:1px dashed rgba(240,185,58,.45);border-radius:6px;background:rgba(240,185,58,.06);font-size:12.5px;line-height:1.7;color:var(--text)}.v-pre b{color:var(--gold-lt)}" +
+      ".snd-chip{position:fixed;right:16px;bottom:16px;z-index:60;border:1px solid rgba(240,185,58,.5);background:rgba(13,24,40,.95);color:var(--gold-lt);font:600 12.5px/1 var(--f-d);padding:11px 15px;border-radius:3px;box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:pointer}@media(max-width:640px){.snd-chip{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:11.5px;padding:8px 12px}}" +
       ".nsnd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--gold-lt)}.nsnd.on{color:var(--dim)}.nopts{display:flex;flex-direction:column;gap:6px;margin-top:10px}.nopt{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--text);cursor:pointer}" +
-      ".hc{display:grid;gap:4px;margin:0 0 16px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg3);font-size:13px;line-height:1.7;color:var(--text)}.hc b{color:var(--ink)}.hc.ok{border-color:rgba(52,211,153,.35)}.hc.low{border-color:rgba(212,167,44,.55);background:rgba(212,167,44,.06)}.hc.stop{border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.07)}.hc-w.low{color:var(--gold-lt)}.hc-w.stop{color:var(--bear);font-weight:700}" +
+      ".hc{display:grid;gap:4px;margin:0 0 16px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg3);font-size:13px;line-height:1.7;color:var(--text)}.hc b{color:var(--ink)}.hc.ok{border-color:rgba(47,224,162,.35)}.hc.low{border-color:rgba(240,185,58,.55);background:rgba(240,185,58,.06)}.hc.stop{border-color:rgba(255,111,128,.6);background:rgba(255,111,128,.07)}.hc-w.low{color:var(--gold-lt)}.hc-w.stop{color:var(--bear);font-weight:700}" +
       ".sh-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.sh-t{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;min-width:0}.sh-t .k{font-size:11.5px;color:var(--dim)}.sh-t .v{font-size:16px;font-weight:700;color:var(--ink);margin-top:3px}.sh-t .d{font-size:11.5px;color:var(--dim);margin-top:2px}" +
-      ".sh-sub{font-size:12px;font-weight:700;color:var(--gold-lt);margin:4px 0 8px}.sh-lv{list-style:none;margin:0 0 10px;padding:0}.sh-lv li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text)}.sh-lv li b{color:var(--ink)}.sh-lv li.res b{color:var(--bear)}.sh-lv li.sup b{color:var(--bull)}.sh-lv li.now{background:rgba(212,167,44,.08);border-radius:8px}.sh-lv li.now b{color:var(--gold-lt)}.sh-lv .dd{color:var(--dim);font-size:11.5px}" +
-      ".sh-tf{font-size:12.5px;color:var(--text);margin:0 0 14px;line-height:1.7}.sh-ref{border:1px solid rgba(212,167,44,.35);border-radius:var(--r-md);padding:14px 16px;background:rgba(212,167,44,.05)}.sh-ref.off{border-color:var(--border);background:var(--bg3)}.sh-rh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.sh-rh b{font-size:13px;color:var(--ink)}.sh-ref p{margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--text)}.sh-ref .sh-note{font-size:12px;color:var(--dim)}" +
+      ".sh-sub{font-size:12px;font-weight:700;color:var(--gold-lt);margin:4px 0 8px}.sh-lv{list-style:none;margin:0 0 10px;padding:0}.sh-lv li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text)}.sh-lv li b{color:var(--ink)}.sh-lv li.res b{color:var(--bear)}.sh-lv li.sup b{color:var(--bull)}.sh-lv li.now{background:rgba(240,185,58,.08);border-radius:4px}.sh-lv li.now b{color:var(--gold-lt)}.sh-lv .dd{color:var(--dim);font-size:11.5px}" +
+      ".sh-tf{font-size:12.5px;color:var(--text);margin:0 0 14px;line-height:1.7}.sh-ref{border:1px solid rgba(240,185,58,.35);border-radius:var(--r-md);padding:14px 16px;background:rgba(240,185,58,.05)}.sh-ref.off{border-color:var(--border);background:var(--bg3)}.sh-rh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.sh-rh b{font-size:13px;color:var(--ink)}.sh-ref p{margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--text)}.sh-ref .sh-note{font-size:12px;color:var(--dim)}" +
       ".sh-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:860px){.sh-cols{grid-template-columns:minmax(0,1fr)}}" +
       "@media(max-width:640px){.sh-tiles{grid-template-columns:1fr 1fr}.sh-t:nth-child(2){grid-column:1/-1;order:3}.sh-lv li{grid-template-columns:72px minmax(0,1fr) auto;gap:8px;padding:8px 2px}}" +
       ".cg-now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--text);margin-bottom:12px}.cg-now b{color:var(--ink)}.cg-now .btn{margin-left:auto}" +
       ".cg-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:0}" +
-      ".cg{display:grid;grid-template-columns:96px 64px 112px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 4px;border-top:1px solid var(--border);font-size:12.5px;color:var(--dim)}" +
+      ".cg{display:grid;grid-template-columns:96px 64px " + (EN ? "206px" : "118px") + " minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 4px;border-top:1px solid var(--border);font-size:12.5px;color:var(--dim)}" +
       ".cg.big{color:var(--text)}.cg.big .cg-tf{font-weight:700}" +
       ".cg-t{font-family:var(--f-m);font-size:11.5px;white-space:nowrap}.cg-tf{font-family:var(--f-m);font-size:11.5px;padding:3px 8px;border-radius:6px;text-align:center;background:var(--bg3)}" +
       ".cg-tf.up,.cg-d.up{color:var(--bull)}.cg-tf.dn,.cg-d.dn{color:var(--bear)}.cg-d{font-weight:600;white-space:nowrap}.cg-p{font-family:var(--f-m);font-size:11.5px;min-width:0}" +
-      ".cg-a{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--bg3);white-space:nowrap}.cg-a.sig{color:var(--gold-lt);background:rgba(212,167,44,.12)}" +
+      ".cg-a{font-size:11.5px;padding:3px 9px;border-radius:3px;background:var(--bg3);white-space:nowrap}.cg-a.sig{color:var(--gold-lt);background:rgba(240,185,58,.12)}" +
       "@media(max-width:700px){.cg{grid-template-columns:auto auto minmax(0,1fr)}.cg-p,.cg-a{grid-column:1/-1}.cg-a{justify-self:start}}";
     document.head.appendChild(st);
   })();
@@ -2699,7 +2707,7 @@
     Promise.all([Feed.load(), Promise.race([quotes, wait])]).then(function (res) {
       quotes.then(function () { if (S.E) { calibrate(); setLive(); paintLive(); } }, function () {});
       var feed = res[0], E = runXauEngine(feed); if (!E || num(E.price) === null) throw new Error(tx("行情接口没有返回数据", "the price feed returned no data"));
-      S.feed = feed; S.E = E; S.lastRun = Date.now(); S.lastQ = Math.floor((Date.now() - 25000) / 900000);
+      S.feed = feed; S.E = E; if (quietNow() && E.overall) E.overall.marketOpen = false; S.lastRun = Date.now(); S.lastQ = Math.floor((Date.now() - 25000) / 900000);
       calibrate(); setLive();
       // the finished minutes since the last quarter-hour: they complete the candle that is still forming, and stand
       // in for the price service when it has given no fresh quote
