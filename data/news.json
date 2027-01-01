@@ -1,11 +1,18 @@
 {
- "updated": "2027-01-02 07:20 SGT",
+ "updated": "2027-01-02 07:34 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "Gold Had a Terrible 2026. Can It Rebound in the New Year?",
+   "src": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZkJCN3c1cjF2YU4wMFJVdVBXaHY2em1XaTNoM1JyeXNscHZWQVVLRXVlQW1ZcVF5ZUNscW1HWkFhMU9ac2pwOVEtYUdGS2xjX3FPYm1YemNlMXVSOW1yU2VoMjloWE1mMzdKS2FDTm0tMDRWWnBodDNRYTV2U1EtSmp1M210eFNtd3M3ZEFmN1pRMTMtMWRTSkw0Q3BSZVVuUGc?oc=5",
+   "ms": 1798832102000,
+   "time": "01/02 03:35"
+  },
   {
    "t": "Gold had a terrible year in 2026. What the Street expects in 2027",
    "src": "CNBC",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-and-platinum-hit-targets-what-comes-next-200694518",
    "ms": 1798738080000,
    "time": "01/01 01:28"
-  },
-  {
-   "t": "Gold price will rise to $4,500/oz in 2027, silver will reach $56/oz as inflation cools and the Fed pauses – J.P. Morgan",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjE3bXJ5R1hudE5sRll3cGMxNjBMOXRKZnJjWXM4anIwVzV4QWhua1oyRGZfVkQ1eGszcTVjUW1kcGFEZUloRU8teTRudWRkaHJMaFZEc2ZOejh3NVE0ai1YN1pnenJ3QldvZGVIOHIxX0JsS1c0ZDVXWWg1S1FyYnhTNXlFT0tGa2M2cjdKSDFyUnFpcGZ1cFF0WFJaSnpGUlFXZmpxWUhlZ1lJUTRWb3JIUmU2NEtpdVhSTHFB?oc=5",
-   "ms": 1798737057000,
-   "time": "01/01 01:10"
   }
  ]
 }
