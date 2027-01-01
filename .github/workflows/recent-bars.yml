@@ -1,0 +1,31 @@
+# The newest 15-minute gold candles for the studies in research/ (research/recent/fetch.js): monthly, by hand, or when
+# the script changes. Nothing on the site reads the file.
+name: Recent gold candles
+
+on:
+  schedule:
+    - cron: "20 3 2 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["research/recent/fetch.js", ".github/workflows/recent-bars.yml"]
+
+permissions: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (node24)
+      - run: node research/recent/fetch.js
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/recent/bars15.csv.gz
+          git diff --cached --quiet && exit 0
+          git commit -m "Recent gold candles"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
