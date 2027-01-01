@@ -67,3 +67,4 @@ out.rule.pass = out.rule.early > 0 && out.rule.late > 0 && out.rule.diff >= .15 
 out.now = { er: r(er[er.length - 1]), base: r(erBase[erBase.length - 1]) };
 console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) fs.writeFileSync(path.join(ROOT, "data/trend-life.json"), JSON.stringify(out) + "\n");
+if (process.env.TRADES) fs.writeFileSync(process.env.TRADES, JSON.stringify(tr.map(z => [z.t, z.d, z.R])));

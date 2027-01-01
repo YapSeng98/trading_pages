@@ -23,7 +23,15 @@ const ms = s => Date.parse(String(s).replace(" SGT", ":00+08:00").replace(" ", "
 const avg = a => a.reduce((x, y) => x + y, 0) / a.length, med = a => { const b = [...a].sort((x, y) => x - y), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; };
 const r = (v, d) => Math.round(v * 10 ** d) / 10 ** d, NAME = { "1": "up", "-1": "down", "0": "mixed" }, KEYS = ["up", "wider", "same"];
 
-/* The last 300 finished broker days with the big three's reading at each close: [date, close ms, h, l, c, state]. */
+/* The last 300 finished broker days with the big three's reading at each close: [date, close ms, h, l, c, state, d]. d is the
+   distance, in daily ATR and at most 5, to the nearest close that would change the reading, as research/forecast-models has it. */
+function distance(K, t) {
+  const F = require(path.join(ROOT, "assets/xau-feed.js")); global.XauFeed = F; const E = require(path.join(ROOT, "assets/xau-engine.js")), keep = { W: 300, D: 600, "4H": 800 };
+  const T = ["W", "D", "4H"].map(tf => { const k = K[tf].filter(x => x[6] + 1 - (tf === "W" ? 2 * 86400000 : 0) <= t).slice(-keep[tf]); return E.xAnalyzeTf(E.XAU_TFS.find(c => c.tf === tf), k, k[k.length - 1][6] + 1); });
+  const s = T.map(x => x.trend === "bullish" ? 1 : x.trend === "bearish" ? -1 : 0), day = K.D.filter(x => x[6] + 1 <= t).pop(), c = day[4], far = (x, to) => { const l = to > 0 ? x.swingHigh : x.swingLow; return typeof l === "number" ? Math.max(0, (l - c) * to) / T[1].atr : 5; };
+  let d = 5; if (s[0] && s[0] === s[1] && s[1] === s[2]) d = Math.min(...T.map(x => far(x, -s[0]))); else for (const k of [1, -1]) { const odd = [0, 1, 2].filter(j => s[j] !== k); if (odd.length === 1) d = Math.min(d, far(T[odd[0]], k)); }
+  return r(Math.min(5, d), 3);
+}
 function saveDays(K) {
   const F = require(path.join(ROOT, "assets/xau-feed.js")), box = { module: { exports: {} }, XauFeed: F };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/xau-engine.js"), "utf8") + "\n;module.exports.S = xStructure;", box);
@@ -34,15 +42,24 @@ function saveDays(K) {
   }
   const last = (tf, t) => { let v = 0; for (const [e, d] of T[tf]) { if (e > t) break; v = d; } return v; };
   const days = K.D.slice(-300).map(x => { const t = x[6] + 1, a = [last("W", t), last("D", t), last("4H", t)]; return [new Date(x[6]).toISOString().slice(0, 10), t, r(x[2], 2), r(x[3], 2), r(x[4], 2), a[0] && a[0] === a[1] && a[1] === a[2] ? a[0] : 0]; });
+  const had = new Map(((read("xau-days.json") || {}).days || []).filter(x => x.length > 6).map(x => [x[0] + x[4] + x[5], x[6]]));   // worked out once a day
+  days.forEach((x, i) => { const k = x[0] + x[4] + x[5]; x[6] = had.has(k) ? had.get(k) : i >= days.length - 60 ? distance(K, x[1]) : null; });
   const old = read("xau-days.json"); if (old && JSON.stringify(old.days) === JSON.stringify(days)) return false;
-  fs.writeFileSync(at("xau-days.json"), JSON.stringify({ updated: SGT(Date.now()), what: "broker days (17:00 New York): date, close time ms, high, low, close, big three (1 up, -1 down, 0 mixed)", days }) + "\n"); return true;
+  fs.writeFileSync(at("xau-days.json"), JSON.stringify({ updated: SGT(Date.now()), what: "broker days (17:00 New York): date, close time ms, high, low, close, big three (1 up, -1 down, 0 mixed), distance in daily ATR to the nearest close that changes it", days }) + "\n"); return true;
 }
 const load = () => read("brain.json") || { updated: null, note: null, notes: [], forecasts: [], results: {}, score: null };
 const hash = (f, prev) => { const { hash: _, ...x } = f; return crypto.createHash("sha256").update(prev + JSON.stringify(x)).digest("hex").slice(0, 16); };
 function check(B) { let p = ""; for (const f of B.forecasts) { if (hash(f, p) !== f.hash) throw new Error("forecast " + f.id + " was changed after it was locked"); p = f.hash; } return B.forecasts.length; }
+/* the two models that passed in research/forecast-models: a starting point, not the yardstick. They were too low below 20%
+   and 45%, and a correction failed its test, so the page writes "20% or less" and "45% or less" there; the raw number is what is stored and scored. */
+function model(days, M) {
+  if (!M) return null; const d = days[days.length - 1], rg = days.map(x => (x[2] - x[3]) / x[4] * 100), base = med(rg.slice(-250)), p = (x, { b }) => r(Math.min(.95, Math.max(.05, 1 / (1 + Math.exp(-x.reduce((s, v, j) => s + v * b[j], 0))))), 3), o = {};
+  if (M.m1 && M.m1.pass) o.wider = p([1, Math.log(rg[rg.length - 1] / base), Math.log(avg(rg.slice(-5)) / base), Math.log(avg(rg.slice(-20)) / base)], M.m1);
+  if (M.m2 && M.m2.pass && typeof d[6] === "number") { const l = Math.log(1 + d[6]); o.same = p(d[5] ? [+(d[5] > 0), +(d[5] < 0), 0, l, 0] : [0, 0, 1, 0, l], M.m2); } return o;
+}
 function now(days, L) {                                          // the situation at the last finished close and its usual rates
   const i = days.length - 1, rg = days.map(d => (d[2] - d[3]) / d[4] * 100), base = med(rg.slice(-250)), q = avg(rg.slice(-20)) / base, t = q <= L.range5.cuts[0] ? 0 : q <= L.range5.cuts[1] ? 1 : 2, state = NAME[days[i][5]];
-  return { day: days[i][0], closeMs: days[i][1], close: days[i][4], state, width: r(q, 2), base: r(base, 4), usual: { up: r(L.after["5"].all.up / 100, 3), wider: L.range5.thirds[t].wider / 100, same: L.state5[state].same / 100 } };
+  return { day: days[i][0], closeMs: days[i][1], close: days[i][4], state, width: r(q, 2), base: r(base, 4), usual: { up: r(L.after["5"].all.up / 100, 3), wider: L.range5.thirds[t].wider / 100, same: L.state5[state].same / 100 }, model: model(days, read("forecast-models.json")) };
 }
 function score(B, days) {
   let n = 0;
@@ -53,6 +70,8 @@ function score(B, days) {
   }
   const done = B.forecasts.filter(f => B.results[f.id]), S = { scored: done.length, windows: Math.floor(done.length / 5), need: 200, by: {} }, sq = (p, h) => (p - h) ** 2;
   for (const k of KEYS) { if (!done.length) break; const h = f => B.results[f.id].hit[k], own = avg(done.map(f => sq(f.p[k], h(f)))), usual = avg(done.map(f => sq(f.usual[k], h(f)))); S.by[k] = { brier: r(own, 4), usual: r(usual, 4), said: r(avg(done.map(f => f.p[k])), 3), happened: r(avg(done.map(h)), 3) }; }
+  // the models' own numbers, scored on the same days: does the writer add anything to them?
+  for (const k of ["wider", "same"]) { const m = done.filter(f => f.model && typeof f.model[k] === "number"); if (m.length) S.by[k].model = { n: m.length, brier: r(avg(m.map(f => sq(f.model[k], B.results[f.id].hit[k]))), 4), usual: r(avg(m.map(f => sq(f.usual[k], B.results[f.id].hit[k]))), 4) }; }
   if (done.length) {
     const d = done.map(f => avg(KEYS.map(k => sq(f.usual[k], B.results[f.id].hit[k]) - sq(f.p[k], B.results[f.id].hit[k]))));
     S.better = r(avg(d), 4); S.skill = r(S.better / avg(KEYS.map(k => S.by[k].usual)) * 100, 1);
@@ -74,14 +93,14 @@ function add(B, N, days, L, ST, t) {
   const today = SGT(t).slice(0, 10), src = N.sources || []; if (src.length < 2 || src.length > 6) bad.push("2 to 6 sources");
   for (const s of src) { if (!/^https:\/\//.test(s.url || "") || !s.title) bad.push("a source needs a title and an https link"); if (!/^\d{4}-\d\d-\d\d$/.test(s.date || "") || s.date > today) bad.push("source date missing or in the future: " + s.title); else if (Date.parse(today) - Date.parse(s.date) > 8 * 86400000) bad.push("source older than 8 days: " + s.title); }
   if (bad.length) throw new Error("not added:\n- " + bad.join("\n- "));
-  const f = { id: B.forecasts.length + 1, made: SGT(t), day: Z.day, close: Z.close, state: Z.state, width: Z.width, base: Z.base, p: { up: r(N.p.up, 2), wider: r(N.p.wider, 2), same: r(N.p.same, 2) }, usual: Z.usual, why: { up: N.why.up, wider: N.why.wider, same: N.why.same } };
+  const f = { id: B.forecasts.length + 1, made: SGT(t), day: Z.day, close: Z.close, state: Z.state, width: Z.width, base: Z.base, p: { up: r(N.p.up, 2), wider: r(N.p.wider, 2), same: r(N.p.same, 2) }, usual: Z.usual, model: Z.model, why: { up: N.why.up, wider: N.why.wider, same: N.why.same } };
   f.hash = hash(f, B.forecasts.length ? B.forecasts[B.forecasts.length - 1].hash : ""); B.forecasts.push(f);
   B.note = { id: f.id, made: f.made, day: f.day, headline: N.headline, trend: N.trend, drove: N.drove, change: N.change, sources: src.map(s => ({ title: String(s.title).slice(0, 140), url: s.url, date: s.date })) };
   B.notes = [{ id: f.id, day: f.day, headline: N.headline }, ...B.notes].slice(0, 60); B.updated = f.made; return f;
 }
 /* the market job's entry: never throws, so the gold files are written whatever happens here */
 function daily(K) { try { saveDays(K); const B = load(); if (!B.forecasts.length) return; check(B); if (score(B, read("xau-days.json").days)) write("brain.json", B); } catch (e) { console.error("brain: " + e.message); } }
-if (typeof module !== "undefined") module.exports = { saveDays, daily, now, score, add, check, load, hash };
+if (typeof module !== "undefined") module.exports = { saveDays, distance, daily, model, now, score, add, check, load, hash };
 if (require.main === module) {
   const [cmd, file] = process.argv.slice(2), B = load(), L = read("trend-life.json"), D = read("xau-days.json"), ST = read("xau-state.json");
   try {

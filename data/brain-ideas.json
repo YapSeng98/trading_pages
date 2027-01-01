@@ -2,16 +2,86 @@
  "what": "Ideas tested for gold-signal.html, newest first, and the queue. verdict: found (a description), held up, failed.",
  "rules": "One idea at a time, top of the queue. Write PLAN.md with fixed pass marks and commit it before running. Holm's correction over every idea already tested in `tested` with verdict held up or failed. Prices from 2027-01-01 on are the untouched holdout: never used to choose anything. An idea may improve the forecasts; changing the trading rule is the owner's decision, never the job's. It is fine if nothing ever holds up.",
  "tested": [
-  {"date": "2027-01-01", "idea": "The rule earns less when it enters a quiet market", "verdict": "failed", "result": "Quiet markets made slightly more, not less, and the sign changed between periods.", "where": "research/trend-life"},
-  {"date": "2027-01-01", "idea": "The rule earns more when gold has been trending", "verdict": "failed", "result": "Trending or not, it averaged the same per trade.", "where": "research/trend-life"},
-  {"date": "2027-01-01", "idea": "Old trends are about to end", "verdict": "failed", "result": "A 13-week-old weekly trend went on about as long as a new one.", "where": "research/trend-life"},
-  {"date": "2027-01-01", "idea": "All three big charts agreeing tells you where price goes next", "verdict": "failed", "result": "Gold rose over the next 5 days about 56 times in 100 after all up, and 57 after all down.", "where": "research/trend-life"},
-  {"date": "2027-01-01", "idea": "Big daily moves are followed by more big daily moves", "verdict": "held up", "result": "After wide weeks the next 5 days were wide 84 times in 100, after quiet ones 30.", "where": "research/trend-life"}
+  {
+   "date": "2027-01-01",
+   "idea": "The two forecasts can be corrected where they were too low",
+   "verdict": "failed",
+   "result": "The correction made things worse in both periods. Very low numbers are not shown instead.",
+   "where": "research/forecast-models"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "The rule earns more when the big charts are likely to keep agreeing",
+   "verdict": "failed",
+   "result": "Much better since 2019, no difference at all before. Too uneven to trust, so the rule stays as it is.",
+   "where": "research/forecast-models"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "The closer price is to a turning level, the sooner the big charts stop agreeing",
+   "verdict": "held up",
+   "result": "Forecasts using this were 6% closer to the truth than the usual rate, before and after 2019. Now used on this page.",
+   "where": "research/forecast-models"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "A mix of the last 1, 5 and 20 days' moves forecasts how big next week's moves are",
+   "verdict": "held up",
+   "result": "Forecasts using this were 8% closer to the truth than the usual rate, before and after 2019. Now used on this page.",
+   "where": "research/forecast-models"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "The rule earns less when it enters a quiet market",
+   "verdict": "failed",
+   "result": "Quiet markets made slightly more, not less, and the sign changed between periods.",
+   "where": "research/trend-life"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "The rule earns more when gold has been trending",
+   "verdict": "failed",
+   "result": "Trending or not, it averaged the same per trade.",
+   "where": "research/trend-life"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "Old trends are about to end",
+   "verdict": "failed",
+   "result": "A 13-week-old weekly trend went on about as long as a new one.",
+   "where": "research/trend-life"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "All three big charts agreeing tells you where price goes next",
+   "verdict": "failed",
+   "result": "Gold rose over the next 5 days about 56 times in 100 after all up, and 57 after all down.",
+   "where": "research/trend-life"
+  },
+  {
+   "date": "2027-01-01",
+   "idea": "Big daily moves are followed by more big daily moves",
+   "verdict": "held up",
+   "result": "After wide weeks the next 5 days were wide 84 times in 100, after quiet ones 30.",
+   "where": "research/trend-life"
+  }
  ],
  "queue": [
-  {"idea": "A simple mix of the last 1, 5 and 20 days' moves forecasts the size of next week's moves better than today's three-step rate.", "pass": "Brier score at least 5% lower than the thirds baseline in data/trend-life.json on years not used to fit it, 95% block-bootstrap interval of the improvement above zero, and better in both 2010-2018 and 2019-2026."},
-  {"idea": "The closer price is to a level that turns a big chart, the less likely the three big charts read the same 5 days later.", "pass": "Same marks as the first, against the state baseline."},
-  {"idea": "Weeks with a US rate decision, inflation or jobs report have bigger moves than the usual rate already expects.", "pass": "Same marks; each event type on its own, dates from official calendars only."},
-  {"idea": "After three losses in a row, the next trade is no better or worse than any other.", "pass": "Descriptive: average and interval of trades after 3 straight losses against the rest. Expected: no difference."}
+  {
+   "idea": "Weeks with a US rate decision, inflation or jobs report have bigger moves than the usual rate already expects.",
+   "pass": "Against the tested range model (M1 in research/forecast-models), not the usual rate: Brier at least 2% lower walk-forward from 2012, better in both 2012-2018 and 2019-2026, bootstrap over months above zero at Holm's level. Rate decisions, inflation and jobs reports each on their own, event windows fixed beforehand, dates from the Fed's and the BLS's own calendars only. The three event types count as three ideas in Holm's correction."
+  },
+  {
+   "idea": "After three losses in a row, the next trade is no better or worse than any other.",
+   "pass": "Descriptive: average and interval of trades after 3 straight losses against the rest. Expected: no difference."
+  },
+  {
+   "idea": "Gold's own long-term direction (12 months) says something about the next 20 days that the usual rate misses.",
+   "pass": "Brier score at least 5% lower than the plain up rate, walk-forward 2010 on, better in both halves, bootstrap over months above zero at Holm's level."
+  },
+  {
+   "idea": "The size of tomorrow's move can be forecast better than its usual rate.",
+   "pass": "Same method and marks as M1 in research/forecast-models, one day ahead."
+  }
  ]
 }
