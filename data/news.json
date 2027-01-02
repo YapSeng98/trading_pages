@@ -1,18 +1,11 @@
 {
- "updated": "2027-01-02 08:28 SGT",
+ "updated": "2027-01-02 08:42 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
-  {
-   "t": "US Dollar Bulls Face a High Fed Hurdle, Gold Rallies Towards Resistance",
-   "src": "Forex.com",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVmJsQmhRSGZwYXoybzZocC1KVDIwb2RPcWd2ZjlkdDhzTlNQOTE5ZVVmYk1PcXVfOGgxcUw3YVZoM2doZFhEX0VnQzZ2Zy0yQW9EcWhmX2NqRmxNYXIzTHdGcjlxaXN2LTc3eFl0UE5FV0JLWGxNX3JVY3ZjS3pDcWtjYWtkOEhZcFJBd2RnT2x6Tk1BYVVXRnhIZy1WTy13VGZtblVQTjZOMVBESnVZOTZtcFdPNU5h?oc=5",
-   "ms": 1798843356000,
-   "time": "01/02 06:42"
-  },
   {
    "t": "Gold Had a Terrible 2026. Can It Rebound in the New Year?",
    "src": "Yahoo Finance",
@@ -106,10 +99,17 @@
   },
   {
    "t": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
-   "src": "Bloomberg",
+   "src": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
    "ms": 1798739656000,
    "time": "01/01 01:54"
+  },
+  {
+   "t": "Gold and Platinum Hit Targets: What Comes Next?",
+   "src": "Investing.com",
+   "url": "https://www.investing.com/analysis/gold-and-platinum-hit-targets-what-comes-next-200694518",
+   "ms": 1798738080000,
+   "time": "01/01 01:28"
   }
  ]
 }
