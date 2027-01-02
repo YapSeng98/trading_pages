@@ -1,11 +1,18 @@
 {
- "updated": "2027-01-02 12:06 SGT",
+ "updated": "2027-01-02 12:20 SGT",
  "sources": [
   "Google News",
   "Investing.com",
   "mining.com"
  ],
  "items": [
+  {
+   "t": "US Dollar Bulls Face a High Fed Hurdle, Gold Rallies Towards Resistance",
+   "src": "Forex.com",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQUV4clktWFpQdGgtd3JTMFJIVkxudk9RNlVXSWdHUmY5c3NHcDBsVEFxamxQejBkb2g3WGRucGJUMG1KUXZjQVMxVFA1cnNuU0s2eWMwUXpPUDFYMGlVel9CbXVQVWp6bFVSWVNMd3p3TFZGMXZ0V2xVS29MaTdXRFpBTE9iellLdklnQjVTRjRQcUVycWVmSUxtRDlucHg0T08wOGg3Z3U3dGhpZy15ZXhiXzB4bTRo?oc=5",
+   "ms": 1798835013000,
+   "time": "01/02 04:23"
+  },
   {
    "t": "Gold Had a Terrible 2026. Can It Rebound in the New Year?",
    "src": "Yahoo Finance",
@@ -103,13 +110,6 @@
    "url": "https://www.investing.com/analysis/gold-and-platinum-hit-targets-what-comes-next-200694518",
    "ms": 1798738080000,
    "time": "01/01 01:28"
-  },
-  {
-   "t": "Gold price will rise to $4,500/oz in 2027, silver will reach $56/oz as inflation cools and the Fed pauses – J.P. Morgan",
-   "src": "Kitco",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjE3bXJ5R1hudE5sRll3cGMxNjBMOXRKZnJjWXM4anIwVzV4QWhua1oyRGZfVkQ1eGszcTVjUW1kcGFEZUloRU8teTRudWRkaHJMaFZEc2ZOejh3NVE0ai1YN1pnenJ3QldvZGVIOHIxX0JsS1c0ZDVXWWg1S1FyYnhTNXlFT0tGa2M2cjdKSDFyUnFpcGZ1cFF0WFJaSnpGUlFXZmpxWUhlZ1lJUTRWb3JIUmU2NEtpdVhSTHFB?oc=5",
-   "ms": 1798737057000,
-   "time": "01/01 01:10"
   }
  ]
 }
